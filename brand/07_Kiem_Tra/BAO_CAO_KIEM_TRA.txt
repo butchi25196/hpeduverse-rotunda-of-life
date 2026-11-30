@@ -1,0 +1,15 @@
+HPEduVerse v1.3 – kiểm tra bàn giao
+
+[OK] Logo ngang có/không slogan
+[OK] Logo đứng
+[OK] Logo đơn sắc navy/trắng
+[OK] Bản nền sáng/tối
+[OK] Icon từ ảnh gốc
+[OK] Favicon .ico nhiều kích thước
+[OK] SVG truy vết từ bitmap
+[OK] Cẩm nang PDF 8 trang
+[OK] Bảng màu JSON
+[OK] Ảnh gốc đã chốt nguyên pixel
+[OK] Ứng dụng số và hệ sinh thái
+
+Ghi chú: Vector truy vết có thể khác pixel gốc ở viền nét.

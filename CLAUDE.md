@@ -1,0 +1,10 @@
+# HPEduVerse — The Rotunda of Life | Phase 1
+
+## Vai trò và quy tắc
+- Bạn là Claude Code trong thư mục dự án. Thực thi `docs/PHASE-1.md` ngay khi được yêu cầu bắt đầu, không chỉ trả lời bằng kế hoạch. Đọc file này, `docs/PHASE-1.md`, `config/assets-manifest.json`, rồi khảo sát các đoạn mã liên quan trong `index.html`. `docs/BASELINE-V5.md` giải thích chức năng hiện có. Không đọc toàn bộ XLSX hay GLB vào ngữ cảnh; manifest đã trích từ Excel V7.
+- Không phá tính năng V5: menu sách khảo cổ, Brachiosaurus ở sảnh, 11 phòng, click cửa hai chiều, click-to-move + WASD + kéo chuột, PaleoDex phục dựng, Sổ giám định cổ sinh, phần thưởng Legacy of Life và My Museum. Giữ dữ liệu học tập, key lưu tiến độ; giữ bản sao trước chỉnh sửa. Không đổi tên tài nguyên tùy tiện.
+- Dùng các skill `threejs-geometry`, `threejs-loaders`, `threejs-materials`, `threejs-textures`, `threejs-lighting`, `threejs-interaction` nếu đã cài; ưu tiên đọc từng skill đúng nhiệm vụ. Skill là hướng dẫn, không phải thư viện runtime. Nếu thiếu, dùng API Three.js phù hợp phiên bản hiện có; không tự cài thêm package hoặc nâng cấp hàng loạt.
+- Ưu tiên dùng tài nguyên thực tế sẵn có. Tất cả đường dẫn lấy từ manifest, không suy đoán theo basename nếu trùng. Chạy audit trước. Tài nguyên thiếu/hỏng chỉ tạo placeholder ghi rõ hoặc để bệ trống, không tự tải, không tự chế dữ liệu khoa học. Không chặn khởi động vì thiếu 67 mục.
+- Chỉ một renderer WebGL hoạt động; tải cảnh hiện hành, không nạp đồng thời 11 phòng. Không thêm engine, framework, diorama hay hệ sinh thái thời gian thực. Dựng kiến trúc đơn giản bằng hình học tham số và PBR, dùng GLB cho chi tiết trọng yếu.
+- Mục tiêu máy i5-8350U, 16GB, UHD 620: chế độ Low mặc định, đo thật trước khi kết luận; không tuyên bố FPS hay test chưa thực hiện. Giữ nguyên file nguồn GLB và ảnh; tài nguyên tối ưu tạo bản dẫn xuất riêng nếu cần.
+- Các quyết định mới ưu tiên hơn checklist cũ: `main-door.glb` đóng nguyên khối, không yêu cầu tách cánh/animation; `coffer.glb` người dùng mô tả là mái vòm, phải xác minh toàn mái hay module; GLB đèn chỉ hình dáng, ánh sáng lập trình.

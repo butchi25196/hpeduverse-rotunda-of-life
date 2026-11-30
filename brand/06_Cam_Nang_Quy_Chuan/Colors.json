@@ -1,0 +1,15 @@
+{
+  "brand": "HPEduVerse",
+  "version": "1.3",
+  "primary": {
+    "name": "Deep Navy",
+    "hex": "#0B2B4D"
+  },
+  "secondary": {
+    "name": "Coral",
+    "hex": "#FF6036"
+  },
+  "neutral_background": "#FFFFFF",
+  "slogan": "Khám phá tri thức – Kiến tạo tương lai",
+  "original_reference": "00_Ban_Chot_Goc/LOGO_CHOT_ANH_GOC_GIU_NGUY_1448x1086.png"
+}
