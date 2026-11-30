@@ -1,0 +1,5 @@
+node_modules/
+dist/
+asset-audit.json
+.vite/
+test-results/

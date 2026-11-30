@@ -1,0 +1,25 @@
+{
+  "name": "hpeduverse-rotunda-of-life",
+  "private": true,
+  "version": "0.6.0-phase1a",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "audit": "python tools/audit-assets.py",
+    "inspect-glb": "node tools/inspect-glb.mjs",
+    "derive-assets": "node tools/derive-assets.mjs"
+  },
+  "dependencies": {
+    "three": "0.160.1"
+  },
+  "devDependencies": {
+    "vite": "6.4.6",
+    "@gltf-transform/core": "4.5.1",
+    "@gltf-transform/extensions": "4.5.1",
+    "@gltf-transform/functions": "4.5.1",
+    "draco3dgltf": "1.5.7",
+    "meshoptimizer": "0.25.0"
+  }
+}

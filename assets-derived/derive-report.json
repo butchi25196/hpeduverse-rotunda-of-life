@@ -1,0 +1,61 @@
+{
+  "note": "Bản dẫn xuất từ assets/ bằng meshoptimizer simplify + Draco. Nguồn giữ nguyên.",
+  "generated": "2026-11-30T21:14:03.939Z",
+  "assets": {
+    "low:assets/architecture/column.glb": {
+      "sourceTriangles": 2596044,
+      "triangles": 12752,
+      "bytes": 82108
+    },
+    "high:assets/architecture/column.glb": {
+      "sourceTriangles": 2596044,
+      "triangles": 59963,
+      "bytes": 238588
+    },
+    "low:assets/architecture/arch.glb": {
+      "sourceTriangles": 1842140,
+      "triangles": 79991,
+      "bytes": 644648
+    },
+    "high:assets/architecture/arch.glb": {
+      "sourceTriangles": 1842140,
+      "triangles": 149995,
+      "bytes": 902996
+    },
+    "low:assets/architecture/coffer.glb": {
+      "sourceTriangles": 331267,
+      "triangles": 139941,
+      "bytes": 1206556
+    },
+    "low:assets/architecture/cornice.glb": {
+      "sourceTriangles": 45925,
+      "triangles": 6744,
+      "bytes": 22676
+    },
+    "high:assets/architecture/cornice.glb": {
+      "sourceTriangles": 45925,
+      "triangles": 8999,
+      "bytes": 31308
+    },
+    "low:assets/architecture/wall-sconce.glb": {
+      "sourceTriangles": 59986,
+      "triangles": 4068,
+      "bytes": 257988
+    },
+    "high:assets/architecture/wall-sconce.glb": {
+      "sourceTriangles": 59986,
+      "triangles": 15025,
+      "bytes": 323368
+    },
+    "low:assets/skeletons/brachiosaurus-skeleton.glb": {
+      "sourceTriangles": 4737402,
+      "triangles": 159990,
+      "bytes": 1320252
+    },
+    "high:assets/skeletons/brachiosaurus-skeleton.glb": {
+      "sourceTriangles": 4737402,
+      "triangles": 449976,
+      "bytes": 2299204
+    }
+  }
+}

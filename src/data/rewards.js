@@ -1,0 +1,4 @@
+// Trích nguyên văn từ Prototype V5: Legacy of Life (12 hiện vật) và 12 nhóm xương T. rex.
+export const rewards=["Bản đồ Dòng thời gian", "Hóa thạch bọ ba thùy", "Hóa thạch Tiktaalik", "Lá hóa thạch", "Hộp sọ Dimetrodon", "Dấu chân khủng long cổ", "Hóa thạch Archaeopteryx", "Răng T. rex", "Hóa thạch cúc đá", "Mẫu địa tầng K–Pg", "Ngà voi ma mút", "Công cụ đá"];
+export const partNames=["PART_01_PELVIS", "PART_02_LEFT_LEG", "PART_03_RIGHT_LEG", "PART_04_DORSAL_SPINE", "PART_05_RIB_CAGE", "PART_06_SHOULDER_GIRDLE", "PART_07_NECK", "PART_08_SKULL", "PART_09_MANDIBLE", "PART_10_FORELIMBS", "PART_11_TAIL_PROXIMAL", "PART_12_TAIL_DISTAL"];
+export const partLabels=["Khung chậu và xương cùng", "Chân sau trái", "Chân sau phải", "Đốt sống lưng", "Xương sườn và sườn bụng", "Đai vai", "Đốt sống cổ", "Hộp sọ và răng trên", "Hàm dưới và răng", "Hai chi trước", "Đuôi phía gốc", "Đuôi phía ngọn"];
