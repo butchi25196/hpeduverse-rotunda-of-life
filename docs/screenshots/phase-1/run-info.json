@@ -1,0 +1,117 @@
+{
+ "note": "SwiftShader (CPU WebGL) trong container, DPR 2, chế độ Low. FPS không đại diện cho UHD 620.",
+ "shots": {
+  "01-tong-quan-sanh": {
+   "calls": 69,
+   "triangles": 1378052,
+   "geometries": 43,
+   "textures": 44,
+   "programs": 11,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "2 FPS · 1.378.052 △",
+   "lights": 5,
+   "tier": "low",
+   "moveSpeed": 6.6000000000000005
+  },
+  "02-mai-vom-entablature": {
+   "calls": 68,
+   "triangles": 1235751,
+   "geometries": 46,
+   "textures": 51,
+   "programs": 12,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "2 FPS · 1.235.751 △",
+   "lights": 5,
+   "tier": "low",
+   "moveSpeed": 6.6000000000000005
+  },
+  "03-cot-modular": {
+   "calls": 59,
+   "triangles": 676051,
+   "geometries": 50,
+   "textures": 50,
+   "programs": 14,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "2 FPS · 676.051 △",
+   "lights": 5,
+   "tier": "low",
+   "moveSpeed": 6.6000000000000005
+  },
+  "04-dau-cot-modular": {
+   "calls": 35,
+   "triangles": 563705,
+   "geometries": 50,
+   "textures": 50,
+   "programs": 14,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "3 FPS · 563.705 △",
+   "lights": 5,
+   "tier": "low",
+   "moveSpeed": 6.6000000000000005
+  },
+  "05-brachiosaurus": {
+   "calls": 70,
+   "triangles": 1212552,
+   "geometries": 46,
+   "textures": 53,
+   "programs": 12,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "2 FPS · 1.212.552 △",
+   "lights": 5,
+   "tier": "low",
+   "moveSpeed": 6.6000000000000005
+  },
+  "06-cong-chinh": {
+   "calls": 58,
+   "triangles": 707308,
+   "geometries": 52,
+   "textures": 57,
+   "programs": 15,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "3 FPS · 707.308 △",
+   "lights": 5,
+   "tier": "low",
+   "moveSpeed": 6.6000000000000005
+  },
+  "07-cong-phong-06": {
+   "calls": 44,
+   "triangles": 692455,
+   "geometries": 52,
+   "textures": 57,
+   "programs": 15,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "3 FPS · 692.455 △",
+   "lights": 5,
+   "tier": "low",
+   "moveSpeed": 6.6000000000000005
+  }
+ }
+}

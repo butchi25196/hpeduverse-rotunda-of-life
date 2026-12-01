@@ -13,6 +13,8 @@ const DEFAULT = [
   'assets/architecture/coffer.glb', 'assets/architecture/column.glb', 'assets/architecture/arch.glb',
   'assets/architecture/main-door.glb', 'assets/architecture/cornice.glb', 'assets/architecture/wall-sconce.glb',
   'assets/architecture/track-spot.glb', 'assets/architecture/floor-uplight.glb', 'assets/skeletons/brachiosaurus-skeleton.glb',
+  // Phase 1: bộ cột modular + bản tham chiếu nguyên khối
+  'assets/architecture/column-full.glb', 'assets/architecture/column-base.glb', 'assets/architecture/column-shaft.glb', 'assets/architecture/column-capital.glb',
 ];
 const files = process.argv.slice(2).length ? process.argv.slice(2) : DEFAULT;
 const r3 = (v) => v.map((x) => Math.round(x * 1000) / 1000);

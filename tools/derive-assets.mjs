@@ -17,11 +17,11 @@ const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies(
 await MeshoptSimplifier.ready;
 
 // Số tam giác mục tiêu theo tier, chọn theo ngân sách Intel UHD 620 (xem docs/IMPLEMENTATION-REPORT.md).
+// Phase 1: coffer.glb/cornice.glb không còn dùng trong sảnh (mái + phào procedural) -> không dẫn xuất nữa.
+// Cột modular: xem tools/derive-column-modular.mjs (gộp 3 bộ phận thành 1 GLB Meshopt + WebP).
 const TARGETS = {
   'assets/architecture/column.glb': { low: 14000, high: 60000, sloppy: ['low'] },
   'assets/architecture/arch.glb': { low: 80000, high: 150000 }, // < 80k: đỉnh vòm biến dạng; sloppy làm gãy vòm
-  'assets/architecture/coffer.glb': { low: 140000, high: null },
-  'assets/architecture/cornice.glb': { low: 4500, high: 9000 },
   'assets/architecture/wall-sconce.glb': { low: 4000, high: 15000, keepMeshes: true }, // giữ mesh riêng để tách kính đèn
   'assets/skeletons/brachiosaurus-skeleton.glb': { low: 160000, high: 450000 },
 };

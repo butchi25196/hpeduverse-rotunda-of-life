@@ -10,13 +10,13 @@ export const MATERIAL_SPECS = {
   'floor-burgundy': { tex: 'TX-02', tileMeters: 1.6, roughness: 0.34, metalness: 0 },
   'floor-limestone': { tex: 'TX-05', tileMeters: 2.4, roughness: 0.42, metalness: 0 },
   medallion: { tex: 'TX-04', tileMeters: null, roughness: 0.36, metalness: 0 },
-  'wall-stone': { tex: 'TX-05', tileMeters: 3.2, roughness: 0.78, metalness: 0 },
-  'column-stone': { tex: 'TX-06', tileMeters: 2.0, roughness: 0.6, metalness: 0 },
+  'wall-stone': { tex: 'TX-05', tileMeters: 3.2, roughness: 0.78, metalness: 0, color: 0xe2e5ef }, // tint hơi lạnh: texture gốc ngả vàng (B/R ≈ 0.8)
+  'column-stone': { tex: 'TX-06', tileMeters: 2.0, roughness: 0.6, metalness: 0, color: 0xefeff2 },
   'marble-black': { tex: 'TX-03', tileMeters: 1.6, roughness: 0.22, metalness: 0 },
   pedestal: { tex: 'TX-12', tileMeters: 1.6, roughness: 0.55, metalness: 0 },
   bronze: { tex: 'TX-10', tileMeters: 1.0, roughness: 0.38, metalness: 0.85 },
   walnut: { tex: 'TX-09', tileMeters: 1.2, roughness: 0.48, metalness: 0 },
-  plaster: { tex: 'TX-07', tileMeters: 4.0, roughness: 0.86, metalness: 0 },
+  plaster: { tex: 'TX-07', tileMeters: 4.0, roughness: 0.86, metalness: 0, color: 0xe9e7e4 },
   vestibule: { tex: 'TX-05', tileMeters: 3.2, roughness: 0.9, metalness: 0, color: 0x6f675c },
 };
 

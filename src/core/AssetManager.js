@@ -4,6 +4,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { DRACOLoader } from 'three/addons/loaders/DRACOLoader.js';
+import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
 const MANIFEST_URL = 'config/assets-manifest.json';
@@ -20,7 +21,7 @@ export class AssetManager {
     this.listeners = new Set();
     this.ready = this.#init();
     const draco = new DRACOLoader().setDecoderPath('./vendor/draco/');
-    this.gltfLoader = new GLTFLoader().setDRACOLoader(draco);
+    this.gltfLoader = new GLTFLoader().setDRACOLoader(draco).setMeshoptDecoder(MeshoptDecoder); // EXT_meshopt_compression (cột modular)
     this.textureLoader = new THREE.TextureLoader();
     this.rgbeLoader = new RGBELoader();
   }

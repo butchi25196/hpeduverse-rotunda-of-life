@@ -1,8 +1,16 @@
 {
   "source": "checklist-v7.xlsx, 4 nhóm tài nguyên; trạng thái do người dùng đánh dấu, chưa kiểm tra file thực tế",
-  "revision": "phase1-v5-v7",
-  "count": 144,
+  "revision": "phase1-v5-v7+phase1-2026-12-01",
+  "count": 148,
   "reportedAvailable": 77,
+  "roadmap": {
+    "P1": "Nền tảng · sảnh Rotunda · đồ hoạ, ánh sáng, vật liệu · UI/UX (design tokens, menu sách, HUD, màn hình tải) · điều khiển",
+    "P2": "11 phòng trưng bày · hiện vật · PaleoDex · thước phim · âm thanh · tham quan có hướng dẫn",
+    "P3": "Giáo dục · Sổ giám định cổ sinh · Legacy of Life · My Museum · thành tích · chứng nhận · tối ưu · phát hành"
+  },
+  "derived": {
+    "assets/architecture/column-modular.glb": "Chỉ tồn tại trong assets-derived/<tier>/ — gộp AR-01B/C/D (tools/derive-column-modular.mjs). Không phải tài nguyên nguồn."
+  },
   "assets": [
     {
       "id": "AR-01",
@@ -15,7 +23,59 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Đầu cột Corinthian và chân cột có hình học nổi; một mẫu lặp lại. Giữ UV/PBR. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ."
+      "notes": "Đầu cột Corinthian và chân cột có hình học nổi; một mẫu lặp lại. Giữ UV/PBR. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ. [Phase 1 – 2026-12-01] Thay bằng bộ cột modular AR-01B/C/D qua ColumnFactory; column.glb chỉ còn là fallback khi bộ modular lỗi."
+    },
+    {
+      "id": "AR-01F",
+      "group": "Kiến trúc GLB",
+      "location": "Chung",
+      "name": "Cột Corinthian nguyên khối (tham chiếu)",
+      "priority": "P0",
+      "format": "GLB",
+      "path": "assets/architecture/column-full.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": "Người dùng bổ sung 2026-12-01",
+      "license": null,
+      "notes": "Chỉ dùng đối chiếu hình dáng/tỉ lệ khi lắp ráp modular; không đặt vào cảnh. Cùng hệ toạ độ với arch.glb."
+    },
+    {
+      "id": "AR-01B",
+      "group": "Kiến trúc GLB",
+      "location": "Chung",
+      "name": "Chân cột Corinthian (module)",
+      "priority": "P0",
+      "format": "GLB",
+      "path": "assets/architecture/column-base.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": "Người dùng bổ sung 2026-12-01",
+      "license": null,
+      "notes": "Module chân cột, y 0–0.068 (hệ toạ độ arch.glb). Không kéo giãn. Dẫn xuất gộp: assets-derived/<tier>/architecture/column-modular.glb."
+    },
+    {
+      "id": "AR-01C",
+      "group": "Kiến trúc GLB",
+      "location": "Chung",
+      "name": "Thân cột Corinthian có rãnh khía (module)",
+      "priority": "P0",
+      "format": "GLB",
+      "path": "assets/architecture/column-shaft.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": "Người dùng bổ sung 2026-12-01",
+      "license": null,
+      "notes": "Module thân cột, y 0.068–0.508. Bộ phận DUY NHẤT được kéo theo chiều cao; UV trụ theo mét lập trình. Dẫn xuất gộp column-modular.glb."
+    },
+    {
+      "id": "AR-01D",
+      "group": "Kiến trúc GLB",
+      "location": "Chung",
+      "name": "Đầu cột Corinthian (module)",
+      "priority": "P0",
+      "format": "GLB",
+      "path": "assets/architecture/column-capital.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": "Người dùng bổ sung 2026-12-01",
+      "license": null,
+      "notes": "Module đầu cột acanthus/volute, y 0.508–0.679. Không kéo giãn. Dẫn xuất gộp column-modular.glb."
     },
     {
       "id": "AR-02",
@@ -54,7 +114,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Một đoạn phào hoa văn nổi, có thể lặp; phào trơn Claude tự dựng. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ."
+      "notes": "Một đoạn phào hoa văn nổi, có thể lặp; phào trơn Claude tự dựng. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ. [Phase 1 – 2026-12-01] KHÔNG còn đặt trong sảnh: entablature/phào tròn liên tục dựng procedural (LatheGeometry). File giữ nguyên, không xoá."
     },
     {
       "id": "AR-07",
@@ -119,7 +179,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Người dùng xác nhận đã có GLB mái vòm coffer.glb. Kiểm tra thực tế: nếu toàn mái, lắp một lần; nếu module, lặp phù hợp hình học. Không giả định kích thước hay topology. Ưu tiên tích hợp vào sảnh."
+      "notes": "Người dùng xác nhận đã có GLB mái vòm coffer.glb. Kiểm tra thực tế: nếu toàn mái, lắp một lần; nếu module, lặp phù hợp hình học. Không giả định kích thước hay topology. Ưu tiên tích hợp vào sảnh. [Phase 1 – 2026-12-01] KHÔNG còn đặt trong sảnh: mái vòm coffer + oculus dựng procedural (src/hall/HallArchitecture.js). File giữ nguyên, không xoá."
     },
     {
       "id": "AR-08",

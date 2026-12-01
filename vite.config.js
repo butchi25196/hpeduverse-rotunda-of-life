@@ -46,7 +46,7 @@ export default defineConfig({
   },
   // Gom three + addons vào một bản tối ưu duy nhất ở chế độ dev (tránh cảnh báo nhiều bản Three.js).
   optimizeDeps: {
-    include: ['three', 'three/addons/loaders/GLTFLoader.js', 'three/addons/loaders/DRACOLoader.js', 'three/addons/loaders/RGBELoader.js', 'three/addons/environments/RoomEnvironment.js', 'three/addons/utils/BufferGeometryUtils.js'],
+    include: ['three', 'three/addons/loaders/GLTFLoader.js', 'three/addons/loaders/DRACOLoader.js', 'three/addons/libs/meshopt_decoder.module.js', 'three/addons/loaders/RGBELoader.js', 'three/addons/environments/RoomEnvironment.js', 'three/addons/utils/BufferGeometryUtils.js'],
   },
   server: { host: '127.0.0.1', port: 5173 },
   preview: { host: '127.0.0.1', port: 4173 },

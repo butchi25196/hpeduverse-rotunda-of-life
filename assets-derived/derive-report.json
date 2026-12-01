@@ -1,6 +1,6 @@
 {
-  "note": "Bản dẫn xuất từ assets/ bằng meshoptimizer simplify + Draco. Nguồn giữ nguyên.",
-  "generated": "2026-11-30T21:14:03.939Z",
+  "note": "B\u1ea3n d\u1eabn xu\u1ea5t t\u1eeb assets/: meshoptimizer simplify + Draco (derive-assets.mjs); c\u1ed9t modular g\u1ed9p + Meshopt + WebP (derive-column-modular.mjs). Ngu\u1ed3n gi\u1eef nguy\u00ean.",
+  "generated": "2026-12-01T03:19:42.720Z",
   "assets": {
     "low:assets/architecture/column.glb": {
       "sourceTriangles": 2596044,
@@ -22,21 +22,6 @@
       "triangles": 149995,
       "bytes": 902996
     },
-    "low:assets/architecture/coffer.glb": {
-      "sourceTriangles": 331267,
-      "triangles": 139941,
-      "bytes": 1206556
-    },
-    "low:assets/architecture/cornice.glb": {
-      "sourceTriangles": 45925,
-      "triangles": 6744,
-      "bytes": 22676
-    },
-    "high:assets/architecture/cornice.glb": {
-      "sourceTriangles": 45925,
-      "triangles": 8999,
-      "bytes": 31308
-    },
     "low:assets/architecture/wall-sconce.glb": {
       "sourceTriangles": 59986,
       "triangles": 4068,
@@ -56,6 +41,110 @@
       "sourceTriangles": 4737402,
       "triangles": 449976,
       "bytes": 2299204
+    },
+    "low:base": {
+      "sourceTriangles": 61176,
+      "triangles": 15052
+    },
+    "low:shaft": {
+      "sourceTriangles": 144028,
+      "triangles": 7740
+    },
+    "low:capital": {
+      "sourceTriangles": 515435,
+      "triangles": 26000
+    },
+    "low:texture0": {
+      "sourceKB": 2503,
+      "webpKB": 90,
+      "size": 1024
+    },
+    "low:texture1": {
+      "sourceKB": 1694,
+      "webpKB": 34,
+      "size": 1024
+    },
+    "low:texture2": {
+      "sourceKB": 1890,
+      "webpKB": 8,
+      "size": 1024
+    },
+    "low:assets/architecture/column-modular.glb": {
+      "sources": [
+        "assets/architecture/column-base.glb",
+        "assets/architecture/column-shaft.glb",
+        "assets/architecture/column-capital.glb"
+      ],
+      "sourceTriangles": 720639,
+      "triangles": 48792,
+      "bytes": 599008,
+      "meshes": 3,
+      "materials": 2,
+      "textures": 3,
+      "bounds": {
+        "min": [
+          -0.3938,
+          0,
+          -0.1113
+        ],
+        "max": [
+          -0.1664,
+          0.6791,
+          0.1113
+        ]
+      }
+    },
+    "high:base": {
+      "sourceTriangles": 61176,
+      "triangles": 24000
+    },
+    "high:shaft": {
+      "sourceTriangles": 144028,
+      "triangles": 14000
+    },
+    "high:capital": {
+      "sourceTriangles": 515435,
+      "triangles": 109999
+    },
+    "high:texture0": {
+      "sourceKB": 2503,
+      "webpKB": 271,
+      "size": 2048
+    },
+    "high:texture1": {
+      "sourceKB": 1694,
+      "webpKB": 137,
+      "size": 2048
+    },
+    "high:texture2": {
+      "sourceKB": 1890,
+      "webpKB": 48,
+      "size": 2048
+    },
+    "high:assets/architecture/column-modular.glb": {
+      "sources": [
+        "assets/architecture/column-base.glb",
+        "assets/architecture/column-shaft.glb",
+        "assets/architecture/column-capital.glb"
+      ],
+      "sourceTriangles": 720639,
+      "triangles": 147999,
+      "bytes": 1794440,
+      "meshes": 3,
+      "materials": 2,
+      "textures": 3,
+      "bounds": {
+        "min": [
+          -0.3938,
+          0,
+          -0.1113
+        ],
+        "max": [
+          -0.1664,
+          0.6791,
+          0.1113
+        ]
+      }
     }
   }
 }

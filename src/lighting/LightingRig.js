@@ -1,6 +1,6 @@
 // Hệ chiếu sáng lập trình cho sảnh Rotunda (độc lập với mesh đèn GLB — GLB chỉ là hình dáng).
 // Đơn vị vật lý của three r160 (useLegacyLights = false): SpotLight tính bằng candela, decay 2.
-// Low: Hemisphere + 1 Directional (giếng trời) + 2 SpotLight. High: thêm 2 SpotLight + 1 hắt dưới + 1 bóng đổ.
+// Low: Hemisphere + 1 Directional (giếng trời) + 2 SpotLight + 1 hắt mái. High: thêm 2 SpotLight + 1 hắt dưới + 1 bóng đổ.
 import * as THREE from 'three';
 
 /** Kelvin -> màu RGB tuyến tính gần đúng (Tanner Helland), dùng cho đèn. */
@@ -15,19 +15,23 @@ export function kelvin(k) {
 }
 
 export const LIGHT_PRESETS = {
-  // Mục tiêu mỹ thuật: nền ~3000K, hiện vật 3500–4000K, giếng trời ~5500K.
+  // Phase 1: bớt ngả vàng — nền 4800K, đèn rọi hiện vật 3900–4300K, giếng trời 5600K; vật liệu đá được tint trung hoà.
+  // Low: Hemisphere + giếng trời + 2 đèn rọi từ trên xuống + 1 đèn hắt mái vòm = 5 nguồn, không bóng động.
+  // High: thêm 2 đèn rọi + 1 đèn hắt từ dưới bệ lên bộ xương + 1 bóng đổ (giếng trời) = 8 nguồn.
   hall: {
     exposure: 1.0,
-    hemi: { sky: 3200, ground: 0x3b3128, intensity: { hybrid: 0.75, gallery: 0.55 } },
-    sky: { k: 5600, intensity: { hybrid: 1.6, gallery: 0.35 }, from: [3, 40, 6], to: [0, 0, 0] },
+    hemi: { sky: 4800, ground: 0x4a4440, intensity: { hybrid: 0.9, gallery: 0.65 } },
+    sky: { k: 5600, intensity: { hybrid: 1.7, gallery: 0.4 }, from: [3, 40, 6], to: [0, 0, 0] },
     keys: [
-      // [vị trí đèn trên ray (góc độ quanh trục Y), mục tiêu, candela, Kelvin]
-      { bay: 0, target: [0, 5.0, 0], cd: 1800, k: 3800 },
-      { bay: 11, target: [0, 3.2, 0], cd: 1100, k: 3800 },
-      { bay: 5, target: [0, 6.0, 0], cd: 1400, k: 4000, high: true },
-      { bay: 6, target: [0, 3.5, 0], cd: 900, k: 3600, high: true },
+      // [phân khu có đèn trên ray (tâm phân khu), mục tiêu, candela, Kelvin] — bộ xương ×1.8 cao ≈ 22 m
+      { bay: 0, target: [0, 8.0, 0], cd: 2600, k: 4300 },
+      { bay: 11, target: [0, 4.0, 0], cd: 1600, k: 4300 },
+      { bay: 5, target: [0, 12.0, 0], cd: 2400, k: 4100, high: true },
+      { bay: 6, target: [0, 4.0, 0], cd: 1300, k: 3900, high: true },
     ],
-    uplight: { from: [0, 0.65, 3.35], to: [0, 7, -0.5], cd: 140, k: 3300, high: true },
+    // Đèn hắt sáng mái vòm: từ trên đỉnh bộ xương chiếu lên làm nổi gờ bậc coffer.
+    domeWash: { from: [0, 12.5, 0], to: [0, 30, 0], cd: 460, k: 5000, angle: 1.15 },
+    uplight: { from: [0, 0.7, 3.75], to: [0, 12, -0.5], cd: 320, k: 3600, high: true },
   },
 };
 
@@ -47,7 +51,7 @@ export class LightingRig {
       this.sky.castShadow = true;
       this.sky.shadow.mapSize.set(1024, 1024);
       const c = this.sky.shadow.camera;
-      c.left = -9; c.right = 9; c.top = 9; c.bottom = -9; c.near = 20; c.far = 60;
+      c.left = -14; c.right = 14; c.top = 14; c.bottom = -14; c.near = 15; c.far = 70;
       this.sky.shadow.bias = -0.0008;
       this.sky.shadow.normalBias = 0.04;
     }
@@ -68,6 +72,14 @@ export class LightingRig {
       this.group.add(l, l.target);
       this.spots.push(l);
     }
+    {
+      const w = P.domeWash;
+      const d = new THREE.SpotLight(kelvin(w.k), w.cd, 0, w.angle, 1, 2);
+      d.position.set(...w.from); d.target.position.set(...w.to);
+      d.userData.cd = w.cd; d.userData.wash = true;
+      this.group.add(d, d.target);
+      this.spots.push(d);
+    }
     if (P.uplight.high && this.tier === 'high') {
       const u = new THREE.SpotLight(kelvin(P.uplight.k), P.uplight.cd, 14, 0.55, 0.8, 2);
       u.position.set(...P.uplight.from);
@@ -84,7 +96,7 @@ export class LightingRig {
     this.mode = mode === 'gallery' ? 'gallery' : 'hybrid';
     this.hemi.intensity = P.hemi.intensity[this.mode];
     this.sky.intensity = P.sky.intensity[this.mode];
-    for (const s of this.spots) s.intensity = s.userData.cd * (this.mode === 'gallery' ? 1.35 : 1);
+    for (const s of this.spots) s.intensity = s.userData.cd * (this.mode === 'gallery' && !s.userData.wash ? 1.35 : 1);
   }
 
   get activeLightCount() { return 2 + this.spots.length; }

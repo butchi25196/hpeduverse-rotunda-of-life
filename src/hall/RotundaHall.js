@@ -1,5 +1,7 @@
-// Sảnh chính Rotunda — GLB thực tế (arch, column, cornice, coffer, main-door, wall-sconce, track-spot,
-// brachiosaurus-skeleton) + kiến trúc procedural (sàn, tường, bệ, khung tranh, ray đèn) + ánh sáng lập trình.
+// Sảnh chính Rotunda — GLB thực tế (arch, cột modular qua ColumnFactory, main-door, wall-sconce, track-spot,
+// brachiosaurus-skeleton) + kiến trúc procedural (sàn, tường tròn, entablature tròn, mái vòm coffer + oculus,
+// bệ, rào đồng thau dây nhung, khung tranh, ray đèn) + ánh sáng lập trình.
+// Phase 1: coffer.glb và cornice.glb KHÔNG còn đặt vào sảnh (file giữ nguyên trong assets/).
 // Toạ độ: mét, Y-up, tâm sảnh tại gốc; phân khu i có tâm tại góc a = i·30° theo hướng (sin a, 0, cos a);
 // phân khu 0 = cổng chính (+Z) như V5. Mỗi phân khu có hệ cục bộ: +X tiếp tuyến, +Z hướng vào tâm.
 import * as THREE from 'three';
@@ -8,6 +10,8 @@ import { assets } from '../core/AssetManager.js';
 import { material, scaledMaterial } from '../materials/MaterialLibrary.js';
 import { LightingRig } from '../lighting/LightingRig.js';
 import { HALL, HALL_SPEC, BAY, TAU } from './hallConfig.js';
+import { bend, bendMatrix, wallBayGeometry, flatBox, flatStrip, entablatureProfile, latheRing, cofferedDome, stanchionGeometry, ropeGeometry, contactShadowTexture } from './HallArchitecture.js';
+import { columnFactory } from '../architecture/ColumnFactory.js';
 
 export { HALL_SPEC };
 
@@ -146,16 +150,16 @@ export class RotundaHall {
     assets.setRenderer(this.renderer);
     this.#buildFloor();
     this.#buildWalls();
-    this.#buildLedge();
+    this.#buildEntablature();
+    this.#buildDome();
     this.#buildMurals();
     this.#buildPlinth();
     this.#buildTrack();
     this.#placeholdersInit();
+    this.jobTotal = 7;
     const jobs = [
-      this.#job('AR-05', () => this.#loadDome()),
       this.#job('AR-02', () => this.#loadArches()),
       this.#job('AR-01', () => this.#loadColumns()),
-      this.#job('AR-04', () => this.#loadCornice()),
       this.#job('AR-03', () => this.#loadDoor()),
       this.#job('AR-07', () => this.#loadSconces()),
       this.#job('AR-08', () => this.#loadTrackSpots()),
@@ -170,7 +174,7 @@ export class RotundaHall {
   }
 
   async #job(id, fn) {
-    try { await fn(); this.loaded.push(id); this.#status(`Đang nạp sảnh… ${this.loaded.length}/9`); }
+    try { await fn(); this.loaded.push(id); this.#status(`Đang nạp sảnh… ${this.loaded.length}/${this.jobTotal}`); }
     catch (e) { this.failed.push({ id, error: e.message }); console.warn(`[RotundaHall] ${id}:`, e.message); this.#status(`Thiếu/hỏng ${id}`); throw e; }
   }
 
@@ -205,60 +209,109 @@ export class RotundaHall {
   }
 
   #buildWalls() {
-    const { openHalf: oh, spring, H, wallThick, wallInner } = HALL;
-    const hw = (wallInner + wallThick) * Math.tan(BAY / 2);
-    const s = new THREE.Shape();
-    s.moveTo(-hw, 0); s.lineTo(-oh, 0); s.lineTo(-oh, spring);
-    s.absarc(0, spring, oh, Math.PI, 0, true);
-    s.lineTo(oh, 0); s.lineTo(hw, 0); s.lineTo(hw, H); s.lineTo(-hw, H); s.lineTo(-hw, 0);
-    const bayGeo = new THREE.ExtrudeGeometry(s, { depth: wallThick, bevelEnabled: false, curveSegments: 28 }).translate(0, 0, -wallThick);
+    // Tường TRÒN liền khối (12 phân khu uốn lên trụ R = wallInner, gặp nhau đúng tại ±15°): khoảng mở cuốn vòm
+    // trùng khoảng mở thật của arch.glb (rộng 2·openHalf, chân vòm spring), má cửa + mặt dưới cuốn xuyên hết bề dày tường.
+    const { openHalf: oh, wallThick } = HALL;
+    const R = HALL.wallInner, hw = (R * BAY) / 2;
     const mats = Array.from({ length: 12 }, (_, i) => bayMatrix(i));
+    const bayGeo = wallBayGeometry();
     const wall = this.#own(new THREE.Mesh(mergeTransformed(bayGeo, mats), scaledMaterial('wall-stone', 1, 1)));
     wall.name = 'walls'; wall.receiveShadow = true;
     bayGeo.dispose();
-    // Chân tường cẩm thạch tối hai bên cổng.
-    const skirtW = hw - oh - 0.1;
-    const skirt = new THREE.BoxGeometry(skirtW, 0.34, 0.07);
+    // Chân tường cẩm thạch tối: chạy theo cung giữa chân vòm và chân cột (bị khối chân cột/chân vòm che mép).
+    const archHalf = HALL.archWidth / 2;
     const skirtParts = [];
-    for (const m of mats) for (const side of [-1, 1]) skirtParts.push(skirt.clone().applyMatrix4(mul(m.clone(), T(side * (oh + 0.1 + skirtW / 2), 0.17, 0.035))));
+    for (const m of mats) for (const [a, b] of [[-hw, -archHalf + 0.05], [archHalf - 0.05, hw]]) skirtParts.push(bend(flatBox(a, b, 0, 0.34, 0, 0.07, 0.25)).applyMatrix4(m));
     const sk = this.#own(new THREE.Mesh(mergeGeometries(skirtParts), scaledMaterial('marble-black', 1, 1)));
+    sk.name = 'skirting';
+    skirtParts.forEach((g) => g.dispose());
     // Hành lang tối phía sau mỗi khoảng mở (BackSide: nhìn từ sảnh thấy lòng hành lang, không chặn lối).
     const vest = new THREE.BoxGeometry(2 * oh + 0.3, HALL.openTop + 0.4, 2.8);
     const vestGeo = mergeTransformed(vest, mats.map((m) => mul(m.clone(), T(0, (HALL.openTop + 0.4) / 2, -wallThick - 1.4))));
     const vm = scaledMaterial('vestibule', 3, 3).clone(); vm.side = THREE.BackSide; this.ownedMaterials.add(vm);
     const ve = this.#own(new THREE.Mesh(vestGeo, vm));
-    // Ngưỡng đồng tại mỗi cổng.
-    const sill = new THREE.BoxGeometry(2 * oh, 0.02, wallThick + 0.1);
-    const sillGeo = mergeTransformed(sill, mats.map((m) => mul(m.clone(), T(0, 0.01, -wallThick / 2))));
+    // Ngưỡng đồng tại mỗi cổng (mặt sàn, bám đúng bề dày tường cong).
+    const sill = bend(flatBox(-oh, oh, 0, 0.02, -wallThick - 0.05, 0.05, 0.2));
+    const sillGeo = mergeTransformed(sill, mats);
     const si = this.#own(new THREE.Mesh(sillGeo, material('bronze')));
-    [skirt, vest, sill].forEach((x) => x.dispose());
+    [vest, sill].forEach((x) => x.dispose());
     this.root.add(wall, sk, ve, si);
   }
 
-  #buildLedge() {
-    // Gờ đỡ chân mái (che khe giữa tường 12 cạnh và vành mái tròn) + băng phù điêu (ornament).
-    const ring = new THREE.RingGeometry(16.85, 17.9, 120, 1).rotateX(Math.PI / 2);
-    const ledge = this.#own(new THREE.Mesh(ring, material('plaster')));
-    ledge.position.y = HALL.ledgeY;
-    const drum = new THREE.CylinderGeometry(16.95, 16.95, HALL.domeBase - HALL.ledgeY, 120, 1, true);
-    const frieze = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.8, side: THREE.BackSide, envMapIntensity: 0.5 });
+  /** Entablature tròn liên tục (architrave – frieze – cornice + dentil) và khối nhô phía trên mỗi cột. */
+  #buildEntablature() {
+    const prof = entablatureProfile();
+    const R = HALL.wallInner;
+    const stone = scaledMaterial('column-stone', 1, 1);
+    const archi = this.#own(new THREE.Mesh(latheRing([...prof.architrave, ...prof.cornice], 240), stone));
+    archi.name = 'entablature'; archi.receiveShadow = true;
+    // Frieze: băng phù điêu TX-08 lặp theo chu vi, giữ tỉ lệ ảnh (không méo).
+    const friezeGeo = latheRing(prof.frieze, 240);
+    const frieze = new THREE.MeshStandardMaterial({ color: 0xe8dcc6, roughness: 0.78, envMapIntensity: 0.5 });
     this.ownedMaterials.add(frieze);
+    const [fy0, fy1] = [prof.frieze[0][0][0], prof.frieze[0][1][0]];
     assets.texture('TX-08').then((t0) => {
       const t = t0.clone(); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
-      // Băng hoa văn chiếm ~42% giữa ảnh: lặp theo chu vi để giữ tỉ lệ không méo.
-      const bandH = HALL.domeBase - HALL.ledgeY; t.repeat.set(Math.round((TAU * 16.95) / (bandH / 0.42)), 0.42); t.offset.set(0, 0.29);
-      t.needsUpdate = true; frieze.map = t; frieze.needsUpdate = true; this.ownedTextures.add(t);
-    }).catch(() => frieze.color.set(0xd9ccb3));
-    const dr = this.#own(new THREE.Mesh(drum, frieze));
-    dr.position.y = (HALL.domeBase + HALL.ledgeY) / 2;
-    this.root.add(ledge, dr);
+      // UV u = mét chu vi, v = mét dọc profile. Băng hoa văn ≈ 42% giữa ảnh vuông.
+      const bandH = fy1 - fy0; t.repeat.set(0.42 / bandH, 0.42 / bandH); t.offset.set(0, 0.29);
+      t.needsUpdate = true; frieze.map = t; frieze.color.set(0xffffff); frieze.needsUpdate = true; this.ownedTextures.add(t);
+    }).catch(() => {});
+    const fr = this.#own(new THREE.Mesh(friezeGeo, frieze));
+    fr.name = 'frieze';
+    // Răng cưa (dentil): một InstancedMesh quanh chu vi.
+    const d = prof.dentil, rr = R - (d.d0 + d.d1) / 2, count = Math.floor((TAU * rr) / d.pitch);
+    const dg = new THREE.BoxGeometry(d.w, d.h, d.d1 - d.d0);
+    this.ownedGeometries.add(dg);
+    const dent = new THREE.InstancedMesh(dg, stone, count);
+    for (let k = 0; k < count; k++) { const a = (k / count) * TAU; dent.setMatrixAt(k, mul(T(Math.sin(a) * rr, d.y + d.h / 2, Math.cos(a) * rr), RY(a))); }
+    dent.computeBoundingSphere(); dent.name = 'dentils';
+    // Ressaut: khối entablature nhô ra trên mỗi cột (đỡ abacus), mặt trước phẳng, uốn theo tường ở mặt sau.
+    const rs = HALL.ressaut, eb = HALL.entablature.base;
+    const block = new THREE.BoxGeometry(rs.width, rs.top - eb, rs.depth + 0.3).translate(0, (rs.top + eb) / 2, rs.depth / 2 - 0.15);
+    const cap = new THREE.BoxGeometry(rs.width + 0.12, 0.1, rs.depth + 0.36).translate(0, rs.top + 0.05, rs.depth / 2 - 0.12);
+    const one = mergeGeometries([block, cap]);
+    const blocks = mergeTransformed(one, Array.from({ length: 12 }, (_, i) => bayMatrix(i + 0.5)));
+    [block, cap, one].forEach((g) => g.dispose());
+    const rb = this.#own(new THREE.Mesh(blocks, scaledMaterial('column-stone', 1, 1)));
+    rb.name = 'ressauts';
+    this.root.add(archi, fr, dent, rb);
+    this.entablatureInfo = { base: eb, top: HALL.entablature.top, maxProjection: 0.84, dentils: count, ressauts: 12, triangles: (archi.geometry.index.count + friezeGeo.index.count) / 3 + count * 12 };
+  }
+
+  /** Mái vòm procedural: bán cầu coffer 5 hàng × 28 ô, 3 bậc lõm, gờ đồng tâm, oculus mở trời. */
+  #buildDome() {
+    const D = cofferedDome();
+    const plaster = new THREE.MeshStandardMaterial({ color: 0xf1e8d8, roughness: 0.86, metalness: 0, vertexColors: true, envMapIntensity: 0.55 });
+    const smooth = new THREE.MeshStandardMaterial({ color: 0xf1e8d8, roughness: 0.86, metalness: 0, envMapIntensity: 0.55 });
+    const molding = new THREE.MeshStandardMaterial({ color: 0xe9dcc2, roughness: 0.7, metalness: 0, envMapIntensity: 0.6 });
+    [plaster, smooth, molding].forEach((m) => this.ownedMaterials.add(m));
+    assets.texture('TX-07').then((t0) => {
+      for (const m of [plaster, smooth]) {
+        const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 4, 1 / 4); t.needsUpdate = true;
+        this.ownedTextures.add(t); m.map = t; m.color.set(0xe9e7e4); m.needsUpdate = true; // trung hoà sắc vàng của TX-07
+      }
+    }).catch(() => {});
+    const g = new THREE.Group(); g.name = 'dome';
+    const add = (geo, mat, name) => { const m = this.#own(new THREE.Mesh(geo, mat)); m.name = name; g.add(m); return m; };
+    add(D.coffers, plaster, 'dome-coffers');
+    add(D.bands, smooth, 'dome-bands');
+    add(D.rings, molding, 'dome-moldings');
+    add(D.oculusRim, molding, 'oculus-rim');
+    // Bầu trời phía trên oculus (không chiếu sáng; ánh sáng giếng trời là DirectionalLight lập trình).
+    const sky = new THREE.Mesh(new THREE.CircleGeometry(HALL.dome.oculus + 0.4, 48).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xdfeaf0 }));
+    this.ownedGeometries.add(sky.geometry); this.ownedMaterials.add(sky.material);
+    sky.position.y = D.info.oculusY + 1.2; sky.name = 'oculus-sky';
+    g.add(sky);
+    this.root.add(g);
+    this.domeInfo = { kind: 'procedural', ...D.info, triangles: Math.round(D.info.triangles + D.bands.index.count / 3 + D.rings.index.count / 3 + D.oculusRim.index.count / 3) };
   }
 
   #buildMurals() {
     const { w, h, y, border: b } = HALL.mural;
     const frameParts = [];
-    const frameBox = (fw, fh, x, yy) => new THREE.BoxGeometry(fw, fh, 0.09).translate(x, yy, 0.045);
-    const oneFrame = mergeGeometries([frameBox(w + 2 * b, b, 0, y + h / 2 + b / 2), frameBox(w + 2 * b, b, 0, y - h / 2 - b / 2), frameBox(b, h, -w / 2 - b / 2, y), frameBox(b, h, w / 2 + b / 2, y)]);
+    // Khung + tranh uốn theo mặt tường tròn (không hở mép như tấm phẳng đặt trên tường cong).
+    const frameBox = (x0, x1, y0, y1) => flatBox(x0, x1, y0, y1, 0, 0.09, 0.2);
+    const oneFrame = bend(mergeGeometries([frameBox(-w / 2 - b, w / 2 + b, y + h / 2, y + h / 2 + b), frameBox(-w / 2 - b, w / 2 + b, y - h / 2 - b, y - h / 2), frameBox(-w / 2 - b, -w / 2, y - h / 2, y + h / 2), frameBox(w / 2, w / 2 + b, y - h / 2, y + h / 2)]));
     const plaqueZ = (HALL.archDepth - HALL.archEmbed) / 2;
     const plaqueFrame = new THREE.BoxGeometry(HALL.plaque.w + 0.1, HALL.plaque.h + 0.1, 0.05).translate(0, HALL.plaque.y, plaqueZ - 0.03);
     for (let i = 0; i < 12; i++) { frameParts.push(oneFrame.clone().applyMatrix4(bayMatrix(i))); if (i) frameParts.push(plaqueFrame.clone().applyMatrix4(bayMatrix(i))); }
@@ -266,7 +319,7 @@ export class RotundaHall {
     frames.name = 'mural-frames';
     this.root.add(frames);
     oneFrame.dispose(); plaqueFrame.dispose();
-    const muralGeo = new THREE.PlaneGeometry(w, h); this.ownedGeometries.add(muralGeo);
+    const muralGeo = bend(flatStrip(-w / 2, w / 2, y - h / 2, y + h / 2, 0.06, 0.15)); this.ownedGeometries.add(muralGeo);
     const plaqueGeo = new THREE.PlaneGeometry(HALL.plaque.w, HALL.plaque.h); this.ownedGeometries.add(plaqueGeo);
     const rooms = this.getRoomInfo();
     for (let i = 1; i <= 11; i++) {
@@ -274,7 +327,7 @@ export class RotundaHall {
       const m = new THREE.MeshStandardMaterial({ color: 0x8d8478, roughness: 0.82, envMapIntensity: 0.3 });
       this.ownedMaterials.add(m);
       const mesh = new THREE.Mesh(muralGeo, m);
-      mesh.applyMatrix4(mul(bayMatrix(i), T(0, y, 0.095)));
+      mesh.applyMatrix4(bayMatrix(i));
       mesh.name = `mural-${id}`;
       this.root.add(mesh);
       // Tranh cổng theo manifest MU-Pxx; nếu đường dẫn manifest không tồn tại, dùng tranh panorama cùng phòng (MU-xx).
@@ -322,7 +375,7 @@ export class RotundaHall {
     const mm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.08 });
     this.ownedMaterials.add(mm);
     const panel = new THREE.Mesh(muralGeo, mm);
-    panel.applyMatrix4(mul(M.clone(), T(0, HALL.mural.y, 0.095)));
+    panel.applyMatrix4(M.clone());
     panel.name = 'brand-panel';
     this.root.add(panel);
     loadImage(BRAND.logo).then((im) => tex.userData.redraw((g, w, h) => {
@@ -391,24 +444,34 @@ export class RotundaHall {
     ell(rx, rz, 0.36, 0.14 + 0.18, scaledMaterial('pedestal', per(rx, rz), 0.36));
     ell(rx + 0.03, rz + 0.03, 0.05, 0.49, material('bronze'));
     ell(rx + 0.12, rz + 0.12, top - 0.515, (top + 0.515) / 2, scaledMaterial('floor-ivory', per(rx, rz), 0.1));
-    // Rào chắn: trụ đồng + tay vịn elip.
+    // Rào chắn: trụ đồng thau tiện (đế tròn, chóp cầu) + dây nhung đỏ đô võng giữa các trụ. Không phát sáng.
     const { rx: Rx, rz: Rz, h, posts } = HALL.rail;
-    const post = new THREE.CylinderGeometry(0.035, 0.045, h, 12).translate(0, h / 2, 0);
-    const knob = new THREE.SphereGeometry(0.06, 12, 8).translate(0, h + 0.03, 0);
-    const postGeo = mergeGeometries([post, knob]); post.dispose(); knob.dispose();
-    const pm = new THREE.InstancedMesh(postGeo, material('bronze'), posts);
+    const postGeo = stanchionGeometry(h);
     this.ownedGeometries.add(postGeo);
+    const brass = new THREE.MeshStandardMaterial({ name: 'hall:brass', color: 0xc8a34e, metalness: 1, roughness: 0.28, envMapIntensity: 1.0 });
+    this.ownedMaterials.add(brass);
+    assets.texture('TX-10').then((t0) => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.25, 0.25); t.needsUpdate = true; this.ownedTextures.add(t); brass.roughnessMap = null; brass.map = t; brass.color.set(0xe2c372); brass.needsUpdate = true; }).catch(() => {});
+    const pm = new THREE.InstancedMesh(postGeo, brass, posts);
     for (let k = 0; k < posts; k++) { const t = k / posts * TAU; pm.setMatrixAt(k, T(Rx * Math.cos(t), 0, Rz * Math.sin(t))); }
-    pm.computeBoundingSphere(); g.add(pm);
-    const curve = new THREE.CatmullRomCurve3(Array.from({ length: 64 }, (_, k) => { const t = k / 64 * TAU; return new THREE.Vector3(Rx * Math.cos(t), h - 0.06, Rz * Math.sin(t)); }), true);
-    g.add(this.#own(new THREE.Mesh(new THREE.TubeGeometry(curve, 220, 0.022, 6, true), material('bronze'))));
+    pm.computeBoundingSphere(); pm.name = 'stanchions'; g.add(pm);
+    const velvet = new THREE.MeshStandardMaterial({ name: 'hall:velvet', color: 0x6d1020, roughness: 0.95, metalness: 0, envMapIntensity: 0.25 });
+    this.ownedMaterials.add(velvet);
+    assets.texture('TX-13').then((t0) => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 1); t.needsUpdate = true; this.ownedTextures.add(t); velvet.map = t; velvet.color.set(0x8a1a2c); velvet.needsUpdate = true; }).catch(() => {});
+    const rope = this.#own(new THREE.Mesh(ropeGeometry(Rx, Rz, posts, h - 0.075, 0.14, 0.022), velvet));
+    rope.name = 'velvet-rope'; g.add(rope);
+    // Bóng tiếp xúc giả dưới bộ xương (decal trên mặt bệ) — thay bóng động ở Low.
+    const cst = contactShadowTexture(); this.ownedTextures.add(cst);
+    const cs = this.#own(new THREE.Mesh(new THREE.PlaneGeometry(2 * rx * 0.95, 2 * rz * 0.95).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ map: cst, transparent: true, depthWrite: false, opacity: 0.9 })));
+    this.ownedMaterials.add(cs.material);
+    cs.position.y = top + 0.004; cs.name = 'contact-shadow'; cs.renderOrder = 1; g.add(cs);
     // Bảng tên trên mép trước bệ (hướng cửa chính).
     const tex = canvasTexture(1024, 256, (c, w, hh) => {
       c.fillStyle = '#211c16'; c.fillRect(0, 0, w, hh); c.strokeStyle = '#b89356'; c.lineWidth = 6; c.strokeRect(10, 10, w - 20, hh - 20);
       c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#efdcb0'; c.font = '700 74px Georgia, serif'; c.fillText('BRACHIOSAURUS', w / 2, 74);
       c.fillStyle = '#d8c59c'; fitText(c, 'Bộ xương trưng bày · Kỷ Jura muộn · Bắc Mỹ', w - 80, 38, '500', 'system-ui, Segoe UI, sans-serif'); c.fillText('Bộ xương trưng bày · Kỷ Jura muộn · Bắc Mỹ', w / 2, 150);
-      c.fillStyle = '#a99c80'; fitText(c, 'Mô hình 3D · quy mô tạm (cao ~12 m), chưa đối chiếu số đo mẫu gốc', w - 80, 26, '400', 'system-ui, Segoe UI, sans-serif');
-      c.fillText('Mô hình 3D · quy mô tạm (cao ~12 m), chưa đối chiếu số đo mẫu gốc', w / 2, 205);
+      const note = `Mô hình 3D phóng ×${HALL.skeleton.enlarge} (cao ≈ ${(HALL.skeleton.targetHeight * HALL.skeleton.enlarge).toFixed(1)} m) · tỉ lệ trưng bày, chưa đối chiếu số đo mẫu gốc`;
+      c.fillStyle = '#a99c80'; fitText(c, note, w - 80, 26, '400', 'system-ui, Segoe UI, sans-serif');
+      c.fillText(note, w / 2, 205);
     });
     this.ownedTextures.add(tex);
     const lm = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.5, metalness: 0.1, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: 0.1 });
@@ -426,13 +489,13 @@ export class RotundaHall {
   }
 
   #trackFixtureMatrix(i) {
-    const b = (i + 0.5) * BAY;
+    const b = i * BAY; // tâm phân khu (khối ressaut trên cột chiếm các góc (i+0.5)·30°)
     const p = new THREE.Vector3(Math.sin(b) * HALL.track.radius, HALL.track.y, Math.cos(b) * HALL.track.radius);
     return mul(T(p.x, p.y, p.z), RY(b + Math.PI / 2), S(1.6));
   }
 
   #buildTrack() {
-    const ring = new THREE.TorusGeometry(HALL.track.radius, 0.035, 6, 180).rotateX(Math.PI / 2);
+    const ring = new THREE.TorusGeometry(HALL.track.radius, 0.03, 6, 240).rotateX(Math.PI / 2);
     const rail = this.#own(new THREE.Mesh(ring, material('bronze')));
     rail.position.y = HALL.track.y + 0.02;
     this.root.add(rail);
@@ -447,10 +510,6 @@ export class RotundaHall {
       if (labelText) { const l = labelSprite(labelText); l.position.copy(labelPos); l.visible = false; obj.add(l); obj.userData.label = l; }
       this.placeholders.set(key, obj); this.root.add(obj);
     };
-    const dome = this.#own(new THREE.Mesh(new THREE.SphereGeometry(HALL.domeRim, 48, 16, 0, TAU, 0, Math.PI / 2), material('plaster').clone()));
-    dome.material.side = THREE.BackSide; this.ownedMaterials.add(dome.material);
-    dome.position.y = HALL.domeBase;
-    add('AR-05', dome, 'PLACEHOLDER · mái vòm procedural (coffer.glb chưa nạp)', new THREE.Vector3(0, 9, 0));
     const pier = new THREE.BoxGeometry(0.7, HALL.spring, 0.8).translate(0, HALL.spring / 2, 0.4);
     const head = new THREE.BoxGeometry(HALL.archWidth, HALL.archH - HALL.spring, 0.8).translate(0, (HALL.archH + HALL.spring) / 2, 0.4);
     const frameGeo = mergeGeometries([pier.clone().translate(-HALL.openHalf - 0.35, 0, 0), pier.clone().translate(HALL.openHalf + 0.35, 0, 0), head]);
@@ -459,7 +518,7 @@ export class RotundaHall {
     for (let i = 0; i < 12; i++) arches.setMatrixAt(i, bayMatrix(i));
     arches.computeBoundingSphere();
     add('AR-02', arches, null);
-    const col = new THREE.CylinderGeometry(0.7, 0.78, HALL.H, 20).translate(0, HALL.H / 2, 0);
+    const col = new THREE.CylinderGeometry(0.43, 0.6, HALL.columnHeight, 20).translate(0, HALL.columnHeight / 2, 0);
     const cols = new THREE.InstancedMesh(col, material('column-stone'), 12);
     this.ownedGeometries.add(col);
     for (let i = 0; i < 12; i++) { const b = (i + 0.5) * BAY; cols.setMatrixAt(i, T(Math.sin(b) * HALL.columnRadius, 0, Math.cos(b) * HALL.columnRadius)); }
@@ -494,31 +553,6 @@ export class RotundaHall {
     catch (e) { this.#resolvePlaceholder(key, false); throw e; }
   }
 
-  #loadDome() {
-    return this.#withPlaceholder('AR-05', async () => {
-      const g = await assets.gltf('AR-05', { tier: this.tier });
-      const dome = g.scene.clone();
-      const box = preciseBox(g.scene);
-      // Kiểm tra: coffer.glb là mái Pantheon trọn vẹn (360°, có oculus), không phải module -> dùng một lần, không dựng mái procedural.
-      const rim = Math.max(box.max.x - box.min.x, box.max.z - box.min.z) / 2;
-      const s = HALL.domeRim / rim;
-      const c = box.getCenter(new THREE.Vector3());
-      dome.scale.setScalar(s);
-      dome.position.set(-c.x * s, HALL.domeBase - box.min.y * s, -c.z * s);
-      dome.traverse((o) => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = false; o.frustumCulled = true; } });
-      dome.name = 'dome-coffer';
-      this.root.add(dome);
-      const height = (box.max.y - box.min.y) * s;
-      this.domeInfo = { scale: +s.toFixed(4), rimRadius: HALL.domeRim, base: HALL.domeBase, top: +(HALL.domeBase + height).toFixed(2), sourceSize: box.getSize(new THREE.Vector3()).toArray().map((v) => +v.toFixed(3)), triangles: g.userData.triangles, url: g.userData.url };
-      // Kính giếng trời phía trên oculus (oculus đo được r ≈ 2.4 đơn vị gốc).
-      const sky = new THREE.Mesh(new THREE.CircleGeometry(2.6 * s, 48).rotateX(Math.PI / 2), new THREE.MeshBasicMaterial({ color: 0xe9f1f4 }));
-      this.ownedGeometries.add(sky.geometry); this.ownedMaterials.add(sky.material);
-      sky.position.y = HALL.domeBase + height + 0.4;
-      sky.name = 'oculus-sky';
-      this.root.add(sky);
-    });
-  }
-
   #loadArches() {
     return this.#withPlaceholder('AR-02', async () => {
       const g = await assets.gltf('AR-02', { tier: this.tier });
@@ -533,41 +567,26 @@ export class RotundaHall {
 
   #loadColumns() {
     return this.#withPlaceholder('AR-01', async () => {
-      const g = await assets.gltf('AR-01', { tier: this.tier });
-      const box = preciseBox(g.scene), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-      const s = HALL.H / size.y;
-      const N = mul(S(s), T(-c.x, -box.min.y, -c.z));
-      // column.glb chỉ có màu xám phẳng (không texture): tint sang đá kem trên bản sao vật liệu, file nguồn giữ nguyên.
-      const tinted = new Map();
-      const materialFor = (o) => {
-        if (!tinted.has(o.material)) { const m = o.material.clone(); m.color.set(0xd9ccb2); m.roughness = 0.62; m.metalness = 0; tinted.set(o.material, m); this.ownedMaterials.add(m); }
-        return tinted.get(o.material);
-      };
       const mats = Array.from({ length: 12 }, (_, i) => { const b = (i + 0.5) * BAY; return mul(T(Math.sin(b) * HALL.columnRadius, 0, Math.cos(b) * HALL.columnRadius), RY(b)); });
-      const inst = placeGLB(g.scene, N, mats, { materialFor, castShadow: this.tier === 'high' });
-      inst.name = 'columns'; this.root.add(inst);
-      this.columnInfo = { scale: +s.toFixed(3), diameter: +(size.x * s).toFixed(2), triangles: g.userData.triangles, url: g.userData.url };
+      try {
+        // Cột MODULAR dùng chung (chân + thân kéo theo chiều cao + đầu cột), 1 GLB dẫn xuất cho cả 12 cột.
+        const f = columnFactory(this.tier);
+        f.scale = HALL.columnScale;
+        await f.load();
+        const grp = f.create(HALL.columnHeight, mats, { castShadow: this.tier === 'high', name: 'columns' });
+        this.root.add(grp);
+        this.columnInfo = { kind: 'modular', ...grp.userData.column, source: f.source, joints: f.dims.joints };
+      } catch (e) {
+        // Fallback: column.glb cũ (scale đồng nhất theo chiều cao) — chỉ khi bộ modular hỏng/thiếu.
+        console.warn('[RotundaHall] Cột modular lỗi, dùng column.glb:', e.message);
+        const g = await assets.gltf('AR-01', { tier: this.tier });
+        const box = preciseBox(g.scene), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
+        const s = HALL.columnHeight / size.y;
+        const inst = placeGLB(g.scene, mul(S(s), T(-c.x, -box.min.y, -c.z)), mats, { castShadow: this.tier === 'high' });
+        inst.name = 'columns'; this.root.add(inst);
+        this.columnInfo = { kind: 'legacy column.glb', error: e.message, scale: +s.toFixed(3), triangles: g.userData.triangles };
+      }
     });
-  }
-
-  #loadCornice() {
-    return (async () => {
-      const g = await assets.gltf('AR-04', { tier: this.tier });
-      const box = preciseBox(g.scene), size = box.getSize(new THREE.Vector3());
-      const half = HALL.wallInner * Math.tan(BAY / 2);
-      const s = half / size.x; // 2 đoạn/phân khu, scale đồng nhất (không kéo méo hoa văn)
-      const N = mul(T(0, HALL.ledgeY - size.y * s, 0), S(s), T(-box.min.x, -box.min.y, -box.min.z));
-      const mats = [];
-      for (let i = 0; i < 12; i++) for (const x0 of [-half, 0]) mats.push(mul(bayMatrix(i), T(x0, 0, 0)));
-      const tinted = new Map();
-      const materialFor = (o) => {
-        if (!tinted.has(o.material)) { const m = o.material.clone(); m.color.set(0xe2d6bf); m.roughness = 0.7; tinted.set(o.material, m); this.ownedMaterials.add(m); }
-        return tinted.get(o.material);
-      };
-      const inst = instanceGLB(g.scene, N, mats, { materialFor });
-      inst.name = 'cornice'; this.root.add(inst);
-      this.corniceInfo = { scale: +s.toFixed(3), segments: mats.length, height: +(size.y * s).toFixed(2), triangles: g.userData.triangles, url: g.userData.url };
-    })();
   }
 
   #loadDoor() {
@@ -599,7 +618,7 @@ export class RotundaHall {
       // Tấm đế ở -X của GLB -> quay để tay đèn hướng vào tâm (+Z cục bộ), đế áp mặt tường.
       const N = mul(T(0, 0, -box.min.x * s), RY(-Math.PI / 2), S(s));
       const mats = [];
-      for (let i = 0; i < 12; i++) for (const side of [-1, 1]) mats.push(mul(bayMatrix(i), T(side * HALL.sconceTangent, HALL.sconceY, 0)));
+      for (let i = 0; i < 12; i++) for (const side of [-1, 1]) mats.push(mul(bayMatrix(i), bendMatrix(side * HALL.sconceTangent, HALL.sconceY, 0)));
       const glassMat = new Map();
       const materialFor = (o) => {
         if (!/Cylinder\.010/.test(o.name)) return o.material;
@@ -643,7 +662,9 @@ export class RotundaHall {
       wrap.updateMatrixWorld(true);
       let box = preciseBox(wrap), size = box.getSize(new THREE.Vector3());
       const L = HALL.skeleton;
-      const s = Math.min(L.targetHeight / size.y, (2 * L.maxHalfLen) / size.x, (2 * L.maxHalfWid) / size.z);
+      // Scale Phase 1A (giới hạn cũ) × enlarge 1.8 — nhân ĐÚNG MỘT LẦN, đồng nhất 3 trục.
+      const sBase = Math.min(L.targetHeight / size.y, (2 * L.maxHalfLen) / size.x, (2 * L.maxHalfWid) / size.z);
+      const s = sBase * L.enlarge;
       wrap.scale.setScalar(s);
       wrap.updateMatrixWorld(true);
       box = preciseBox(wrap); const c = box.getCenter(new THREE.Vector3());
@@ -653,7 +674,7 @@ export class RotundaHall {
       wrap.name = 'brachiosaurus-skeleton';
       this.root.add(wrap);
       box = preciseBox(wrap); size = box.getSize(new THREE.Vector3());
-      this.skeletonInfo = { scale: +s.toFixed(3), rotationY: +angle.toFixed(3), size: size.toArray().map((v) => +v.toFixed(2)), triangles: g.userData.triangles, url: g.userData.url };
+      this.skeletonInfo = { scale: +s.toFixed(3), baseScale: +sBase.toFixed(3), enlarge: L.enlarge, top: +box.max.y.toFixed(2), rotationY: +angle.toFixed(3), size: size.toArray().map((v) => +v.toFixed(2)), triangles: g.userData.triangles, url: g.userData.url };
       this.#skeletonProxies(wrap, box);
     });
   }
@@ -730,8 +751,8 @@ export class RotundaHall {
 
   info() {
     return {
-      tier: this.tier, loaded: [...this.loaded], failed: [...this.failed],
-      dome: this.domeInfo, arch: this.archInfo, column: this.columnInfo, cornice: this.corniceInfo, door: this.doorInfo, sconce: this.sconceInfo, skeleton: this.skeletonInfo,
+      tier: this.tier, jobs: this.jobTotal, loaded: [...this.loaded], failed: [...this.failed],
+      dome: this.domeInfo, arch: this.archInfo, column: this.columnInfo, entablature: this.entablatureInfo, door: this.doorInfo, sconce: this.sconceInfo, skeleton: this.skeletonInfo,
       lights: this.lighting.activeLightCount, placeholders: [...this.placeholders.keys()],
     };
   }

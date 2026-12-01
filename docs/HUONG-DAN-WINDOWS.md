@@ -1,4 +1,4 @@
-# Hướng dẫn khởi chạy trên Windows — HPEduVerse · The Rotunda of Life (Phase 1A)
+# Hướng dẫn khởi chạy trên Windows — HPEduVerse · The Rotunda of Life (Phase 1)
 
 Ứng dụng nạp GLB/texture bằng HTTP, vì vậy **không mở trực tiếp `index.html` bằng đúp chuột** (trình duyệt chặn `file://`). Dùng một trong các cách dưới đây.
 
@@ -34,8 +34,8 @@ py -m http.server 8080 -d dist
 - Dùng Chrome/Edge bản mới, cắm sạc, chế độ nguồn *Best performance*.
 - Kiểm tra `chrome://gpu` (hoặc `edge://gpu`): mục *WebGL2* phải là *Hardware accelerated*. Nếu trình duyệt đang chạy phần mềm (SwiftShader) thì FPS sẽ rất thấp.
 - Trong thanh điều khiển dưới khung 3D, ô chất lượng:
-  - **Thấp · UHD 620** / **Vừa** (mặc định): dùng bộ GLB dẫn xuất *Low*, 4 nguồn sáng, không bóng đổ động.
-  - **Cao**: dùng bộ GLB dẫn xuất *High*, 7 nguồn sáng, 1 bóng đổ — chỉ dành cho GPU rời.
+  - **Thấp · UHD 620** / **Vừa** (mặc định): dùng bộ GLB dẫn xuất *Low*, 5 nguồn sáng (nền, giếng trời, 2 đèn rọi, 1 đèn hắt mái vòm), không bóng đổ động, bóng tiếp xúc giả dưới bộ xương.
+  - **Cao**: dùng bộ GLB dẫn xuất *High*, 8 nguồn sáng, 1 bóng đổ — chỉ dành cho GPU rời.
 - Góc trên phải khung 3D hiển thị `FPS · số tam giác`. Trong DevTools Console có thể gọi `rotundaPerf()` (draw call, tam giác, texture), `rotundaHall()` (tài nguyên đã nạp/lỗi, thông số đặt GLB), `rotundaAssets()` (trạng thái từng tài nguyên).
 
 ## 5. Công cụ kiểm tra tài nguyên
@@ -43,6 +43,7 @@ py -m http.server 8080 -d dist
 py tools\audit-assets.py          :: kiểm tra đường dẫn/header theo manifest -> asset-audit.json
 npm run inspect-glb               :: đo bounds/tam giác/vật liệu GLB -> docs\asset-inspection.json
 npm run derive-assets             :: tạo lại bản dẫn xuất Low/High trong assets-derived\ (không sửa assets\)
+npm run derive-columns            :: chỉ tạo lại cột modular column-modular.glb (cần Python + Pillow để đổi cỡ texture)
 ```
 Xem GLB riêng lẻ khi đang `npm run dev`: `http://127.0.0.1:5173/tools/viewer/?f=assets/architecture/arch.glb&view=front` (view: `front|side|top|below|iso|inside`).
 

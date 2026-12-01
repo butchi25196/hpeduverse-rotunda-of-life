@@ -23,16 +23,31 @@ export const HALL = {
   archEmbed,
   archCenter: wallInner - (archDepth / 2 - archEmbed),
   columnRadius: 16.9,
-  ledgeY: 9.94,
+  // Cột modular (ColumnFactory, scale 7 = đúng tỉ lệ cột liền của arch.glb): đỉnh abacus đỡ đáy architrave.
+  columnScale: 7,
+  columnHeight: 9.25,
+  wallTop: 10.3,
+  // Entablature tròn liên tục: architrave 9.25–9.64, frieze 9.64–9.92, cornice 9.92–10.30 (nhô tối đa 0.84 m).
+  entablature: { base: 9.25, top: 10.3 },
+  // Khối nhô (ressaut) của entablature phía trên mỗi cột: đỡ abacus đầu cột.
+  ressaut: { width: 1.8, depth: 1.0, top: 9.98 },
   domeBase: 10.3,
-  domeRim: 17.0,
-  plinth: { rx: 7.0, rz: 2.9, top: 0.6 },
-  rail: { rx: 7.8, rz: 3.6, h: 0.95, posts: 26 },
-  skeleton: { targetHeight: 12.0, maxHalfLen: 6.5, maxHalfWid: 2.45 },
+  domeRim: 16.9,
+  // Mái vòm procedural: bán cầu Rd, 5 hàng × 28 ô coffer, 3 bậc lõm (tỉ lệ co tích luỹ, độ sâu m), oculus r = 3.3 m.
+  dome: {
+    radius: 16.9, base: 10.3, oculus: 3.3, columns: 28,
+    rows: [0.12, 0.3317, 0.5332, 0.7168, 0.8775, 1.0137],
+    insets: [0.12, 0.26, 0.4], depths: [0.18, 0.32, 0.42], rib: 0.2,
+  },
+  // Bộ xương ×1.8 so với Phase 1A (scale cũ tính từ giới hạn cũ, nhân enlarge MỘT lần) -> cao ≈ 21.6 m.
+  plinth: { rx: 11.8, rz: 3.3, top: 0.6 },
+  rail: { rx: 12.6, rz: 4.2, h: 0.95, posts: 28 },
+  skeleton: { targetHeight: 12.0, maxHalfLen: 6.5, maxHalfWid: 2.45, enlarge: 1.8 },
   walkRadius: 15.3,
-  mural: { w: 4.5, h: 1.5, y: 8.55, border: 0.12 }, // tỉ lệ 3:1 đúng ảnh 2172×724
+  mural: { w: 4.5, h: 1.5, y: 8.12, border: 0.12 }, // tỉ lệ 3:1 đúng ảnh 2172×724; ngay trên đỉnh vòm (7.0), dưới architrave (9.25)
   plaque: { w: 2.5, h: 0.42, y: 4.3 }, // biển tên treo trong lòng vòm, ngay dưới chân vòm
-  track: { radius: 15.55, y: 9.3 },
+  // Ray đèn rọi ngay dưới mặt dưới corona (y 10.08), đèn treo ở tâm mỗi phân khu.
+  track: { radius: 16.5, y: 10.06 },
   sconceTangent: 3.15,
   sconceY: 3.75,
 };

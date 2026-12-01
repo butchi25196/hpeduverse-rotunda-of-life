@@ -1,0 +1,172 @@
+/* HPEduVerse · The Rotunda of Life — Design tokens & thành phần UI dùng chung (Phase 1).
+   Nhận diện: HPEduVerse Brand V1.3 (Deep Navy #0B2B4D, Coral #FF6036 — chỉ hai màu thương hiệu phẳng; trắng là nền).
+   Ngôn ngữ bảo tàng cổ sinh: giấy da (parchment), bìa da, đồng thau, mực sepia; serif cho tiêu đề, sans cho thao tác.
+   Chỉ RESTYLE các lớp V5 sẵn có (không đổi id/cấu trúc/handler). Tiền tố `body` để thắng CSS nội tuyến V5 trong mọi thứ tự nạp. */
+:root {
+  /* Thương hiệu */
+  --hp-navy: #0B2B4D;
+  --hp-navy-700: #0f3760;
+  --hp-navy-900: #071c33;
+  --hp-coral: #FF6036;
+  --hp-coral-600: #e9542d;
+  /* Bảo tàng */
+  --museum-ink: #ece3d2;
+  --museum-muted: #a9b2bd;
+  --museum-surface: #0d1824;      /* bề mặt chính HUD/panel (navy rất tối) */
+  --museum-surface-2: #13233a;    /* thẻ/khối trong panel */
+  --museum-line: #2a3a50;
+  --brass: #c8a34e;
+  --brass-light: #e2c47a;
+  --brass-deep: #8d6b2c;
+  --parchment: #efe1c0;
+  --parchment-ink: #43301f;
+  --parchment-line: #b49a72;
+  --sepia: #6b4a2e;
+  --success: #6fae7d;
+  /* Kiểu chữ */
+  --font-display: Georgia, 'Times New Roman', serif;
+  --font-ui: system-ui, 'Segoe UI', Roboto, sans-serif;
+  /* Hình khối */
+  --radius-s: 6px;
+  --radius-m: 10px;
+  --radius-l: 14px;
+  --shadow-1: 0 6px 22px #0006;
+  --shadow-2: 0 24px 70px #000a;
+  --hud-blur: blur(8px);
+  /* Ánh xạ token V5 -> token Phase 1 */
+  --ink: var(--museum-ink);
+  --muted: var(--museum-muted);
+  --gold: var(--brass);
+  --line: var(--museum-line);
+  --panel: var(--museum-surface);
+  --bg: var(--hp-navy-900);
+}
+
+/* ---------- Nút (component: .hp-btn = button V5) ---------- */
+body button { background: var(--museum-surface-2); border: 1px solid #344a66; border-radius: var(--radius-s); color: var(--museum-ink); transition: background .15s, border-color .15s, transform .1s; }
+body button:hover, body button:focus-visible { background: #1b3150; border-color: var(--brass); }
+body button:focus-visible { outline: 2px solid var(--brass-light); outline-offset: 2px; }
+body button:active { transform: translateY(1px); }
+body button.primary, body button.active { background: var(--hp-coral); border-color: var(--hp-coral); color: #fff; font-weight: 650; }
+body button.primary:hover, body button.active:hover { background: var(--hp-coral-600); border-color: var(--hp-coral-600); }
+
+/* ---------- Khung ứng dụng ---------- */
+body .header { background: linear-gradient(180deg, var(--hp-navy-900), var(--museum-surface)); border-bottom: 1px solid #c8a34e44; }
+body .logo { border-color: var(--brass); color: var(--brass-light); background: radial-gradient(circle at 50% 35%, #1c3456, var(--hp-navy-900)); }
+body .sidebar, body .panel { background: var(--museum-surface); }
+body .navitem.active { background: #17304f; border-color: #c8a34e88; color: #fff3dc; box-shadow: inset 3px 0 0 var(--hp-coral); }
+body .navitem>span { color: var(--brass-light); }
+body .progress { background: #22344c; }
+body .progress>i { background: linear-gradient(90deg, var(--brass), var(--brass-light)); }
+body .eyebrow, body .sectionlabel { color: #9fb0c4; letter-spacing: 1.8px; }
+
+/* ---------- HUD trên khung 3D ---------- */
+body .label, body .metric, body .subtitle, body .controls, body .map, body .walkStatus, body .toast {
+  background: #0b1626d9; border: 1px solid #c8a34e55; box-shadow: var(--shadow-1);
+  -webkit-backdrop-filter: var(--hud-blur); backdrop-filter: var(--hud-blur);
+}
+body .label { border-radius: var(--radius-m); border-left: 3px solid var(--hp-coral); }
+body .label b { font-family: var(--font-display); color: #fbf1de; }
+body .label small, body .eyebrow.gold, body .gold { color: var(--brass-light); }
+body .subtitle { border-radius: var(--radius-m); }
+body .subtitle .eyebrow, body .subtitle b { color: var(--brass-light); }
+body .controls { border-radius: var(--radius-l); padding: 6px; gap: 6px; }
+body .controls button, body .controls select { border-radius: 8px; }
+body .controls select { background: var(--museum-surface-2); border-color: #344a66; color: var(--museum-ink); }
+body .pad button { background: #0b1626d9; border-color: #c8a34e55; }
+body .hotspot { background: #0b1626e6; border-color: #c8a34e99; border-radius: 999px; padding: 6px 11px; }
+body .hotspot:hover { background: var(--hp-coral); border-color: var(--hp-coral); color: #fff; }
+body .toast { border-radius: var(--radius-m); border-color: var(--brass); color: #fff3dc; }
+body .walkStatus { border-radius: 999px; color: var(--brass-light); }
+
+/* ---------- Hộp thoại (component: .dialog article) ---------- */
+body .dialog { background: #050c16cc; -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+body .dialog article {
+  background: linear-gradient(180deg, #13233a, #0d1824 40%); border: 1px solid #c8a34e66; border-top: 3px solid var(--brass);
+  border-radius: var(--radius-l); box-shadow: var(--shadow-2);
+}
+body .dialog h2 { font-family: var(--font-display); color: #fbf1de; }
+body .notice { border-color: #c8a34e66; background: #c8a34e14; color: #f0dfb5; border-radius: var(--radius-s); }
+body .success { border-color: #6fae7d; background: #1f3d2c; color: #c6ecd0; }
+
+/* ---------- Thẻ dùng chung: PaleoDex · Sổ giám định · My Museum ---------- */
+body .exhibitCard, body .learnbox, body .discoveryBox, body .rewardHint, body .profileVisual, body .statGrid>div {
+  background: linear-gradient(145deg, #162a45, #0f1d31); border: 1px solid #c8a34e44; border-radius: var(--radius-m);
+}
+body .dexTile { background: linear-gradient(160deg, #15284a, #0e1b2f); border: 1px solid #344a66; border-radius: var(--radius-m); }
+body .dexTile:hover { border-color: var(--brass); background: linear-gradient(160deg, #1b3358, #11223b); }
+body .dexTile b, body .statGrid b, body .learnprogress strong { color: var(--brass-light); }
+body .tag { border-color: #c8a34e77; color: var(--brass-light); background: #c8a34e12; }
+body .answer { background: #12233a; border-color: #344a66; border-radius: var(--radius-s); }
+body .answer span { border-color: #c8a34e77; color: var(--brass-light); }
+body .answer.chosen { background: #1e3657; border-color: var(--brass); }
+body .reward { border-color: #344a66; border-radius: var(--radius-m); }
+body .reward.unlocked { border-color: var(--brass); background: #c8a34e10; }
+body .scoreRing { background: conic-gradient(var(--brass) var(--pct), #22344c 0); }
+body .scoreRing:before { background: var(--museum-surface); }
+body .certificate { background: url(../../assets/ui/parchment.webp) center/cover, var(--parchment); border: 6px double var(--brass-deep); color: var(--parchment-ink); border-radius: 4px; }
+
+/* ---------- Menu sách khảo cổ ---------- */
+body .mainMenu { background: radial-gradient(ellipse at 50% 40%, #12243b 0%, var(--hp-navy-900) 70%); }
+body .fieldBook {
+  border-color: #3b2418; border-image: none;
+  background: url(../../assets/ui/book-leather.webp) center/cover, #4d3022;
+  box-shadow: 0 36px 90px #000c, inset 0 0 0 2px #c8a34e88;
+}
+body .bookPage { background: repeating-linear-gradient(0deg, #96744e08 0 1px, transparent 1px 5px), url(../../assets/ui/parchment.webp) center/cover, var(--parchment); color: var(--parchment-ink); }
+body .fieldBook h1 { color: var(--hp-navy); }
+body .fieldBook h2 { color: var(--sepia); }
+body .fieldBook .eyebrow { color: #8a6a44; }
+body .bookPage button { border-color: var(--parchment-line); background: #fbf3dfb0; color: var(--parchment-ink); border-radius: var(--radius-s); }
+body .bookPage button:hover { background: #ead6a8; color: #2c1d10; border-color: var(--brass-deep); }
+body .bookPage button.primary { background: var(--hp-navy); border-color: var(--hp-navy); color: #fff; box-shadow: inset 0 -3px 0 var(--hp-coral); }
+body .bookPage button.primary:hover { background: var(--hp-navy-700); color: #fff; }
+body .bookRooms span { border-color: var(--parchment-line); border-radius: 4px; background: #fbf3df70; }
+body .bookRooms .done { background: var(--hp-navy); color: #fff; border-color: var(--hp-navy); }
+body .bookPlate { border-color: #987d55; background: #fbf3df80; }
+.menuBrand { display: flex; align-items: center; gap: 12px; margin-bottom: 6px; }
+.menuBrand img { height: 34px; width: auto; display: block; }
+.menuBrand span { font: 600 10px/1.2 var(--font-ui); letter-spacing: 2px; color: #8a6a44; text-transform: uppercase; }
+
+/* ---------- Màn hình tải dùng chung (component: .loading-screen) ---------- */
+.loading-screen { position: fixed; inset: 0; z-index: 90; display: grid; place-items: center; padding: 18px; background: radial-gradient(ellipse at 50% 45%, #12243bf2, #071c33fa 70%); opacity: 0; pointer-events: none; transition: opacity .28s ease; }
+.loading-screen.open { opacity: 1; pointer-events: auto; }
+.loading-book { display: grid; grid-template-columns: 1fr 1fr; width: min(980px, 100%); min-height: 440px; max-height: 92vh; border: 12px solid #3b2418; border-radius: 14px 20px 20px 14px; background: url(../../assets/ui/book-leather.webp) center/cover, #4d3022; box-shadow: 0 36px 90px #000c, inset 0 0 0 2px #c8a34e88; color: var(--parchment-ink); font-family: var(--font-display); overflow: hidden; }
+.loading-page { position: relative; padding: clamp(18px, 3.2vw, 42px); background: url(../../assets/ui/parchment.webp) center/cover, var(--parchment); overflow: auto; }
+.loading-page:first-child { border-right: 1px solid #b39971; box-shadow: inset -24px 0 30px -24px #5a3d2266; }
+.loading-page:last-child { box-shadow: inset 24px 0 30px -24px #5a3d2266; }
+.loading-brand { height: 28px; width: auto; display: block; margin-bottom: 18px; }
+.loading-kicker { font: 600 10px/1.2 var(--font-ui); letter-spacing: 2.2px; text-transform: uppercase; color: #8a6a44; }
+.loading-title { font-size: clamp(28px, 3.4vw, 44px); line-height: 1.05; color: var(--hp-navy); margin: 10px 0 8px; letter-spacing: -.5px; }
+.loading-sub { font-style: italic; color: var(--sepia); margin: 0 0 16px; }
+.loading-plate { margin: 0; border: 1px solid #987d55; padding: 8px; background: #fbf3df80; }
+.loading-plate div { aspect-ratio: 16/9; background: #d8c49a center/cover no-repeat; filter: sepia(.25) contrast(1.02); }
+.loading-plate figcaption { font: 10px/1.4 var(--font-ui); letter-spacing: 1.6px; color: #7a5f40; text-transform: uppercase; text-align: center; margin-top: 6px; }
+.loading-status { font: 600 13px/1.4 var(--font-ui); color: var(--hp-navy); margin: 4px 0 12px; }
+.loading-steps { list-style: none; margin: 0; padding: 0; font: 13px/1.4 var(--font-ui); color: var(--parchment-ink); }
+.loading-steps li { display: grid; grid-template-columns: 22px 1fr auto; gap: 8px; align-items: center; padding: 8px 0; border-bottom: 1px dashed #b49a7288; }
+.loading-steps li i { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #a98a5c; display: block; }
+.loading-steps li.run i { border-color: var(--hp-navy) transparent var(--hp-navy) var(--hp-navy); animation: hpSpin .9s linear infinite; }
+.loading-steps li.ok i { background: var(--hp-navy); border-color: var(--hp-navy); box-shadow: inset 0 0 0 2px var(--parchment); }
+.loading-steps li.fail i { background: var(--hp-coral); border-color: var(--hp-coral); }
+.loading-steps li small { color: #7a5f40; font-size: 11px; text-align: right; }
+.loading-steps li.fail small { color: #b23d1c; }
+.loading-feed { margin-top: 10px; min-height: 2.8em; font: 11px/1.4 ui-monospace, Consolas, monospace; color: #6d5536; word-break: break-all; }
+.loading-count { font: 600 11px var(--font-ui); letter-spacing: 1.4px; color: #8a6a44; text-transform: uppercase; margin-top: 14px; }
+.loading-bar { height: 4px; background: #d6c39b; border-radius: 2px; overflow: hidden; margin-top: 6px; }
+.loading-bar i { display: block; height: 100%; width: 0; background: var(--hp-navy); transition: width .25s ease; }
+.loading-actions { margin-top: 16px; display: flex; gap: 8px; flex-wrap: wrap; }
+.loading-actions[hidden] { display: none; }
+.loading-actions button { background: var(--hp-navy); border-color: var(--hp-navy); color: #fff; padding: 10px 14px; font: 600 13px var(--font-ui); box-shadow: inset 0 -3px 0 var(--hp-coral); }
+.loading-note { font: 12px/1.45 var(--font-ui); color: #8a3a1f; margin-top: 10px; }
+@keyframes hpSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .loading-screen { transition: none; } .loading-steps li.run i { animation: none; } }
+@media (max-width: 760px) {
+  .loading-book { grid-template-columns: 1fr; min-height: 0; }
+  .loading-page:first-child { display: none; }
+  .menuBrand img { height: 26px; }
+}
+/* Mở tức thì (che cảnh cũ ngay), đóng mờ dần. */
+.loading-screen.open { transition: none; }
+body .logo img { width: 26px; height: 26px; object-fit: contain; display: block; }
+body .menuBrand img { height: 46px; }
