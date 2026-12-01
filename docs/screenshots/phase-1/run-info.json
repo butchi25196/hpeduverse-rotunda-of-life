@@ -113,5 +113,43 @@
    "tier": "low",
    "moveSpeed": 6.6000000000000005
   }
+ },
+ "ornament_pass": {
+  "shots": {
+   "10-hoa-van-entablature": {
+    "calls": 53,
+    "triangles": 912485,
+    "lights": 5,
+    "tier": "low"
+   },
+   "11-ressaut-hoa-thi": {
+    "calls": 43,
+    "triangles": 620595,
+    "lights": 5,
+    "tier": "low"
+   },
+   "12-chan-vom-acanthus": {
+    "calls": 81,
+    "triangles": 1656437,
+    "lights": 5,
+    "tier": "low"
+   },
+   "13-tong-quan": {
+    "calls": 82,
+    "triangles": 1654236,
+    "lights": 5,
+    "tier": "low"
+   }
+  },
+  "ornament": {
+   "drawCalls": 3,
+   "rosettes": 84,
+   "ammonites": 12,
+   "eggs": 837,
+   "leaves": 224,
+   "brassRings": 3,
+   "triangles": 160836,
+   "cove": "shader (2 dải đèn vòng lập trình, không thêm nguồn sáng)"
+  }
  }
 }

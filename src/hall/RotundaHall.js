@@ -10,8 +10,9 @@ import { assets } from '../core/AssetManager.js';
 import { material, scaledMaterial } from '../materials/MaterialLibrary.js';
 import { LightingRig } from '../lighting/LightingRig.js';
 import { HALL, HALL_SPEC, BAY, TAU } from './hallConfig.js';
-import { bend, bendMatrix, wallBayGeometry, flatBox, flatStrip, entablatureProfile, latheRing, cofferedDome, stanchionGeometry, ropeGeometry, contactShadowTexture } from './HallArchitecture.js';
+import { bend, bendMatrix, wallBayGeometry, flatBox, flatStrip, entablatureProfile, stringCourseProfile, latheRing, cofferedDome, stanchionGeometry, ropeGeometry, contactShadowTexture } from './HallArchitecture.js';
 import { columnFactory } from '../architecture/ColumnFactory.js';
+import { applyCove, friezeTextures, FRIEZE_TILES, rosetteGeometry, ammoniteGeometry, eggDartGeometry, acanthusLeafGeometry, Batch, ringFrame, thinRing } from './HallOrnament.js';
 
 export { HALL_SPEC };
 
@@ -152,6 +153,7 @@ export class RotundaHall {
     this.#buildWalls();
     this.#buildEntablature();
     this.#buildDome();
+    this.#buildOrnaments();
     this.#buildMurals();
     this.#buildPlinth();
     this.#buildTrack();
@@ -242,20 +244,17 @@ export class RotundaHall {
   #buildEntablature() {
     const prof = entablatureProfile();
     const R = HALL.wallInner;
-    const stone = scaledMaterial('column-stone', 1, 1);
+    const stone = applyCove(scaledMaterial('column-stone', 1, 1));
     const archi = this.#own(new THREE.Mesh(latheRing([...prof.architrave, ...prof.cornice], 240), stone));
     archi.name = 'entablature'; archi.receiveShadow = true;
-    // Frieze: băng phù điêu TX-08 lặp theo chu vi, giữ tỉ lệ ảnh (không méo).
-    const friezeGeo = latheRing(prof.frieze, 240);
-    const frieze = new THREE.MeshStandardMaterial({ color: 0xe8dcc6, roughness: 0.78, envMapIntensity: 0.5 });
-    this.ownedMaterials.add(frieze);
+    // Frieze: phù điêu acanthus + đường cuộn procedural (normal map + albedo hốc tối), 96 ô lặp/vòng;
+    // tâm mỗi ô trùng một huy chương 3D (#buildOrnaments). Trước đây dùng ảnh phẳng TX-08 (vẫn giữ trong manifest).
+    const friezeGeo = latheRing(prof.frieze, 360);
+    const ft = friezeTextures(this.tier === 'high' ? 2048 : 1024);
     const [fy0, fy1] = [prof.frieze[0][0][0], prof.frieze[0][1][0]];
-    assets.texture('TX-08').then((t0) => {
-      const t = t0.clone(); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping;
-      // UV u = mét chu vi, v = mét dọc profile. Băng hoa văn ≈ 42% giữa ảnh vuông.
-      const bandH = fy1 - fy0; t.repeat.set(0.42 / bandH, 0.42 / bandH); t.offset.set(0, 0.29);
-      t.needsUpdate = true; frieze.map = t; frieze.color.set(0xffffff); frieze.needsUpdate = true; this.ownedTextures.add(t);
-    }).catch(() => {});
+    for (const tx of [ft.normal, ft.albedo]) { tx.repeat.set(FRIEZE_TILES / (TAU * R), 1 / (fy1 - fy0)); tx.offset.set(0.5, 0); this.ownedTextures.add(tx); }
+    const frieze = applyCove(new THREE.MeshStandardMaterial({ name: 'hall:frieze-relief', color: 0xffffff, map: ft.albedo, normalMap: ft.normal, normalScale: new THREE.Vector2(2.0, 2.0), roughness: 0.66, envMapIntensity: 0.55 }));
+    this.ownedMaterials.add(frieze);
     const fr = this.#own(new THREE.Mesh(friezeGeo, frieze));
     fr.name = 'frieze';
     // Răng cưa (dentil): một InstancedMesh quanh chu vi.
@@ -272,7 +271,7 @@ export class RotundaHall {
     const one = mergeGeometries([block, cap]);
     const blocks = mergeTransformed(one, Array.from({ length: 12 }, (_, i) => bayMatrix(i + 0.5)));
     [block, cap, one].forEach((g) => g.dispose());
-    const rb = this.#own(new THREE.Mesh(blocks, scaledMaterial('column-stone', 1, 1)));
+    const rb = this.#own(new THREE.Mesh(blocks, stone));
     rb.name = 'ressauts';
     this.root.add(archi, fr, dent, rb);
     this.entablatureInfo = { base: eb, top: HALL.entablature.top, maxProjection: 0.84, dentils: count, ressauts: 12, triangles: (archi.geometry.index.count + friezeGeo.index.count) / 3 + count * 12 };
@@ -284,7 +283,7 @@ export class RotundaHall {
     const plaster = new THREE.MeshStandardMaterial({ color: 0xf1e8d8, roughness: 0.86, metalness: 0, vertexColors: true, envMapIntensity: 0.55 });
     const smooth = new THREE.MeshStandardMaterial({ color: 0xf1e8d8, roughness: 0.86, metalness: 0, envMapIntensity: 0.55 });
     const molding = new THREE.MeshStandardMaterial({ color: 0xe9dcc2, roughness: 0.7, metalness: 0, envMapIntensity: 0.6 });
-    [plaster, smooth, molding].forEach((m) => this.ownedMaterials.add(m));
+    [plaster, smooth, molding].forEach((m) => { applyCove(m); this.ownedMaterials.add(m); });
     assets.texture('TX-07').then((t0) => {
       for (const m of [plaster, smooth]) {
         const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 4, 1 / 4); t.needsUpdate = true;
@@ -304,6 +303,74 @@ export class RotundaHall {
     g.add(sky);
     this.root.add(g);
     this.domeInfo = { kind: 'procedural', ...D.info, triangles: Math.round(D.info.triangles + D.bands.index.count / 3 + D.rings.index.count / 3 + D.oculusRim.index.count / 3) };
+  }
+
+  /**
+   * Hoa văn kiến trúc (bổ sung Phase 1): huy chương hoa thị/ammonite trên frieze, hàng trứng-mũi tên, hoa thị lớn trên ressaut,
+   * vòng lá acanthus chân vòm, gờ chỉ trên đỉnh vòm cổng, viền đồng mảnh. Gộp thành 3 mesh tĩnh: gờ chỉ (đá entablature),
+   * chi tiết đá ngà (vertex AO) và chi tiết đồng -> +3 draw call cho toàn bộ hoa văn.
+   */
+  #buildOrnaments() {
+    const R = HALL.wallInner, prof = entablatureProfile(), y0 = HALL.entablature.base;
+    const q = this.tier === 'high' ? 1.3 : 0.75; // Low: lưới nhẹ hơn cho UHD 620
+    const stoneB = new Batch(), brassB = new Batch();
+    const nearRessaut = (a, half) => { const f = a / BAY - 0.5; return Math.abs(f - Math.round(f)) < half; };
+    // 1) Huy chương frieze: tâm mỗi ô lặp (8 ô/phân khu). Trên tâm vòm cổng: ammonite; còn lại: hoa thị; bỏ ô trùng ressaut.
+    const rFace = R - prof.friezeFace, yMed = y0 + 0.53, rosR = 0.114, ammR = 0.12;
+    const ros = [], amm = [], boss = [];
+    for (let j = 0; j < FRIEZE_TILES; j++) {
+      if (j % 8 === 4) continue;
+      const a = (j / FRIEZE_TILES) * TAU, m = ringFrame(a, rFace - 0.002, yMed);
+      if (j % 8 === 0) amm.push(m.clone().multiply(new THREE.Matrix4().makeRotationZ(-0.35)));
+      else { ros.push(m); boss.push(m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, rosR * 0.1).scale(new THREE.Vector3(rosR * 0.26, rosR * 0.26, rosR * 0.3)))); }
+    }
+    // 2) Hoa thị lớn trên mặt trước mỗi ressaut (phía trên đầu cột).
+    const rs = HALL.ressaut, bigR = 0.25, yRs = (rs.top + y0) / 2;
+    const rosBig = [];
+    for (let i = 0; i < 12; i++) {
+      const m = mul(bayMatrix(i + 0.5), T(0, yRs, rs.depth + 0.002));
+      rosBig.push(m);
+      boss.push(m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, bigR * 0.1).scale(new THREE.Vector3(bigR * 0.26, bigR * 0.26, bigR * 0.3))));
+    }
+    stoneB.add(rosetteGeometry(rosR, q), ros);
+    stoneB.add(rosetteGeometry(bigR, q * 1.2), rosBig);
+    stoneB.add(ammoniteGeometry(ammR, q), amm);
+    // 3) Trứng-mũi tên trên ovolo (dưới răng cưa), bỏ đoạn nằm trong khối ressaut.
+    const e = prof.egg, rEgg = R - e.d, nEgg = Math.round((TAU * rEgg) / e.pitch), eggs = [];
+    for (let k = 0; k < nEgg; k++) { const a = (k / nEgg) * TAU; if (nearRessaut(a, 0.106)) continue; eggs.push(mul(ringFrame(a, rEgg, e.y), new THREE.Matrix4().makeRotationX(e.tilt))); }
+    stoneB.add(eggDartGeometry((TAU * rEgg) / nEgg, q), eggs);
+    // 4) Vòng lá acanthus quanh chân mái vòm: 2 lớp so le (lớp sau cao hơn, ló lên giữa các lá trước), 4 lá/ô coffer.
+    const D = HALL.dome, nLeaf = D.columns * 4, leaves = [], leavesBack = [];
+    for (let k = 0; k < nLeaf; k++) {
+      const a = ((k + 0.5) / nLeaf) * TAU;
+      leaves.push(ringFrame(a, D.radius - 0.05, D.base + 0.03));
+      leavesBack.push(mul(ringFrame(a + Math.PI / nLeaf, D.radius - 0.012, D.base + 0.03), new THREE.Matrix4().makeScale(0.78, 1.22, 0.7)));
+    }
+    const leafW = (TAU * D.radius) / nLeaf * 1.02;
+    stoneB.add(acanthusLeafGeometry(leafW, 1.1, q), leaves);
+    stoneB.add(acanthusLeafGeometry(leafW, 1.1, q), leavesBack);
+    // 5) Viền đồng mảnh (tiết chế): chân frieze, hạt chỉ trên đỉnh vòm cổng, trên vòng lá chân vòm; núm hoa thị.
+    const yLeafTop = D.base + 1.42;
+    brassB.add(thinRing(R - prof.friezeFace - 0.012, y0 + 0.39 + 0.013, 0.013), [new THREE.Matrix4()]);
+    brassB.add(thinRing(R - 0.06, HALL.archH + 0.06, 0.012), [new THREE.Matrix4()]);
+    brassB.add(thinRing(Math.sqrt(D.radius ** 2 - (yLeafTop - D.base) ** 2) - 0.012, yLeafTop, 0.016), [new THREE.Matrix4()]);
+    brassB.add(new THREE.SphereGeometry(1, 12, 6, 0, TAU, 0, Math.PI / 2).rotateX(Math.PI / 2), boss);
+
+    const ivory = applyCove(new THREE.MeshStandardMaterial({ name: 'hall:ornament-ivory', color: 0xe8e1d4, roughness: 0.6, metalness: 0, vertexColors: true, envMapIntensity: 0.6 }));
+    const brass = new THREE.MeshStandardMaterial({ name: 'hall:ornament-brass', color: 0xd7b469, metalness: 1, roughness: 0.32, envMapIntensity: 1.1 });
+    this.ownedMaterials.add(ivory); this.ownedMaterials.add(brass);
+    const orn = this.#own(new THREE.Mesh(stoneB.build(), ivory)); orn.name = 'ornament-ivory'; orn.receiveShadow = true;
+    const br = this.#own(new THREE.Mesh(brassB.build(), brass)); br.name = 'ornament-brass';
+    // Gờ chỉ liên tục trên đỉnh vòm cổng (cùng vật liệu đá entablature).
+    const sc = this.#own(new THREE.Mesh(latheRing(stringCourseProfile(), 360), applyCove(scaledMaterial('column-stone', 1, 1))));
+    sc.name = 'string-course'; sc.receiveShadow = true;
+    this.root.add(orn, br, sc);
+    const tri = (m) => m.geometry.attributes.position.count / 3 + (m.geometry.index ? 0 : 0);
+    this.ornamentInfo = {
+      drawCalls: 3, rosettes: ros.length + rosBig.length, ammonites: amm.length, eggs: eggs.length, leaves: leaves.length + leavesBack.length,
+      brassRings: 3, triangles: Math.round(tri(orn) + tri(br) + sc.geometry.index.count / 3),
+      cove: 'shader (2 dải đèn vòng lập trình, không thêm nguồn sáng)',
+    };
   }
 
   #buildMurals() {
@@ -752,7 +819,7 @@ export class RotundaHall {
   info() {
     return {
       tier: this.tier, jobs: this.jobTotal, loaded: [...this.loaded], failed: [...this.failed],
-      dome: this.domeInfo, arch: this.archInfo, column: this.columnInfo, entablature: this.entablatureInfo, door: this.doorInfo, sconce: this.sconceInfo, skeleton: this.skeletonInfo,
+      dome: this.domeInfo, arch: this.archInfo, column: this.columnInfo, entablature: this.entablatureInfo, ornament: this.ornamentInfo, door: this.doorInfo, sconce: this.sconceInfo, skeleton: this.skeletonInfo,
       lights: this.lighting.activeLightCount, placeholders: [...this.placeholders.keys()],
     };
   }

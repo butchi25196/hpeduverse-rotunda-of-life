@@ -119,7 +119,8 @@ export function flatBox(x0, x1, y0, y1, z0, z1, step = 0.2) {
 export function entablatureProfile() {
   const y0 = HALL.entablature.base;
   const P = (y, d) => [y0 + y, d];
-  const ovolo = (ya, yb, da, db, n = 5) => Array.from({ length: n + 1 }, (_, k) => { const a = (k / n) * Math.PI / 2; return P(ya + (yb - ya) * Math.sin(a), da + (db - da) * (1 - Math.cos(a))); });
+  // Ovolo LỒI (tâm cong tại (yb, da)): bầu gờ hướng xuống và ra phía người xem — đỡ hàng trứng-mũi tên.
+  const ovolo = (ya, yb, da, db, n = 7) => Array.from({ length: n + 1 }, (_, k) => { const a = (k / n) * Math.PI / 2; return P(yb - (yb - ya) * Math.cos(a), da + (db - da) * Math.sin(a)); });
   const cyma = (ya, yb, da, db, n = 8) => Array.from({ length: n + 1 }, (_, k) => { const s = k / n; const w = 0.5 - 0.5 * Math.cos(Math.PI * s); return P(ya + (yb - ya) * s, da + (db - da) * w); });
   return {
     // architrave: hai fascia + gờ nhỏ
@@ -136,7 +137,17 @@ export function entablatureProfile() {
       [P(1.05, 0.62), P(1.05, HALL.wallInner - HALL.dome.radius)],
     ],
     dentil: { y: y0 + 0.73, h: 0.10, d0: 0.24, d1: 0.34, w: 0.085, pitch: 0.17 },
+    // Trứng-mũi tên trên ovolo dưới hàng răng cưa: tâm cong (y0+.73, .12), bán trục (.06, .12), đặt ở góc 45°.
+    egg: { y: y0 + 0.73 - 0.06 * Math.SQRT1_2, d: 0.12 + 0.12 * Math.SQRT1_2, tilt: Math.atan2(Math.SQRT1_2 / 0.06, Math.SQRT1_2 / 0.12), pitch: 0.1 },
+    friezeFace: 0.12,
   };
+}
+
+/** Gờ chỉ (string course) liên tục ngay trên đỉnh các vòm cổng (y 7.0): fascia + cyma + gờ phẳng, đỡ chân khung tranh. */
+export function stringCourseProfile(y0 = HALL.archH) {
+  const P = (y, d) => [y0 + y, d];
+  const cyma = Array.from({ length: 9 }, (_, k) => { const s = k / 8, w = 0.5 - 0.5 * Math.cos(Math.PI * s); return P(0.1 + 0.09 * s, 0.05 + 0.08 * w); });
+  return [[P(0.005, 0), P(0.005, 0.05)], [P(0.005, 0.05), P(0.1, 0.05)], cyma, [P(0.19, 0.13), P(0.21, 0.13)], [P(0.21, 0.13), P(0.21, 0)]];
 }
 
 /** Quay profile (y, d) quanh trục Y với bán kính r = R − d. Pháp tuyến hướng vào tâm (FrontSide). */

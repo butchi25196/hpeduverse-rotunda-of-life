@@ -9,7 +9,8 @@ Nhánh: `phase-1a/rotunda-hall` (PR #1) · Cập nhật: 01/12/2026 · Phạm vi
 - **Màn hình tải dùng chung** (vào bảo tàng, sảnh ↔ phòng, My Museum, studio), khoá điều khiển, lỗi không chặn, quá 45 s có nút tiếp tục.
 - **Tốc độ đi ×1.5** (4,4 → 6,6 m/s) cho WASD/mũi tên/click-to-move.
 - **Design tokens + UI** theo Brand V1.3 (Navy #0B2B4D, Coral #FF6036) và chất liệu sổ khảo cổ.
-- Kiểm thử tự động: **27/27 + 8/8 + 2/2 mục đạt** (mục 8). Mọi số đo chạy trên Chromium headless + **SwiftShader (CPU)** — **chưa đo trên Intel UHD 620 thật, không tuyên bố đạt 30 FPS**.
+- **Bổ sung 01/12 (mục 12)**: hoa văn tân cổ điển liên tục (phù điêu acanthus, hoa thị, ammonite, trứng-mũi tên, vòng lá acanthus, viền đồng) + ánh sáng hắt trong shader; Web UI "3D first – UI on demand"; "Mặt bằng" → "Bản đồ bảo tàng".
+- Kiểm thử tự động: **27/27 + 8/8 + 2/2 mục đạt** (mục 8), thêm **18/18** test HUD (mục 12.5). Mọi số đo chạy trên Chromium headless + **SwiftShader (CPU)** — **chưa đo trên Intel UHD 620 thật, không tuyên bố đạt 30 FPS**.
 
 ## 2. Tệp thay đổi
 | Tệp | Nội dung |
@@ -216,3 +217,88 @@ Thông số chạy: `run-info.json`.
 - Nhãn HTML V5 của cổng vẫn hiển thị trên cảnh (hành vi V5).
 - Tài sản audit cũ vẫn đúng: tranh cổng 09/10 sai đuôi `.webp.webp` (dùng panorama), TX-17 thiếu.
 - Không tự merge PR. Không chuyển Phase 2 trước khi nghiệm thu.
+
+## 12. Bổ sung 01/12/2026 — Hoa văn kiến trúc & Web UI refinement
+
+Yêu cầu "PHASE 1 — ARCHITECTURAL ORNAMENT & WEB UI REFINEMENT". Chỉ bổ sung phần chưa đạt, không làm lại mục đã nghiệm thu. Phản hồi đo thực tế của người dùng: **trên 40 FPS trên Intel UHD 730** (bản Phase 1 trước bổ sung). Dư địa này được dùng cho hoa văn 3D thật; chế độ Low vẫn giữ lưới nhẹ cho UHD 620.
+
+### 12.1 Hoa văn kiến trúc (`src/hall/HallOrnament.js`, `#buildOrnaments` trong `RotundaHall.js`)
+Mọi dải chạy **liên tục theo chu vi**: lathe tròn 360 phân đoạn hoặc chi tiết đặt theo góc trên vòng tròn. Không có đoạn thẳng ghép gây góc gãy.
+
+| Vị trí | Chi tiết | Kỹ thuật |
+|---|---|---|
+| Entablature (9,25–10,30 m) | Phào nhiều tầng: architrave 2 fascia + ovolo lồi, frieze, ovolo lồi, răng cưa (620), corona, cyma recta | Lathe procedural (ovolo đổi từ lõm sang **lồi** đúng cổ điển) |
+| Frieze | Phù điêu lá acanthus + đường cuộn (rinceau) + vòng hạt quanh huy chương, 96 ô lặp/vòng | Heightmap vẽ procedural → **normal map + albedo hốc tối** (1K Low / 2K High), lặp liền mạch |
+| Frieze | 72 hoa thị 2 tầng 8 cánh có **núm đồng**, 12 **ammonite** cách điệu ngay trên tâm mỗi vòm cổng | Hình học nổi thật (polar relief), đặt đúng tâm mỗi ô phù điêu |
+| Ovolo dưới răng cưa | 837 trứng-mũi tên (egg-and-dart), bỏ đoạn nằm trong khối ressaut | Hình học nổi thật |
+| Trên đầu cột | Hoa thị lớn Ø 0,5 m + núm đồng trên mặt trước 12 khối ressaut | Hình học nổi thật |
+| Chân mái vòm | Vòng **lá acanthus** 2 lớp so le (224 lá, 4 lá/ô coffer), ngọn cuộn ra trước | Lưới lá procedural (thuỳ răng cưa, gân giữa, AO theo đỉnh) |
+| Khoảng tường trên đỉnh vòm cổng (7,0–7,21 m) | Gờ chỉ (string course): fascia + cyma, đỡ chân khung tranh | Lathe |
+| Viền đồng vàng (tiết chế) | 3 vòng half-round mảnh: chân frieze, gờ chỉ trên vòm, trên vòng lá chân vòm + núm hoa thị | Torus 384 phân đoạn, kim loại đồng satin |
+
+- Vật liệu: **đá kem ngà** dùng chung (`hall:ornament-ivory`, AO theo đỉnh lưới), frieze `hall:frieze-relief`, đồng `hall:ornament-brass`. Không thêm GLB nào.
+- Gộp: toàn bộ chi tiết lặp thành **3 mesh tĩnh** (đá ngà, đồng, gờ chỉ) → **+3 draw call** cho toàn bộ hoa văn.
+- Tam giác hoa văn: **160.836 (Low)**, khoảng 250 nghìn (High, lưới mịn hơn ×1,3).
+- Ảnh phẳng TX-08 không còn dùng cho frieze (vẫn giữ trong manifest).
+
+### 12.2 Ánh sáng hắt (cove) — không thêm nguồn sáng
+- Hai dải đèn vòng **lập trình trong shader** (`applyCove`), vá vào vật liệu entablature, frieze, hoa văn, gờ chỉ và mái vòm:
+  - Dải 1 ở dưới corona (r 16,8 m, y 9,99 m), hắt **xuống**, sượt qua mặt frieze ở góc 17–60°.
+  - Dải 2 trên đỉnh cornice (r 16,5 m, y 10,34 m), hắt **lên** vòng lá và chân vòm.
+- Ánh sáng tính theo pháp tuyến **sau normal map**, nên phù điêu có sáng tối thật theo hướng hắt.
+- Số nguồn sáng giữ nguyên: Low 5, High 8. Chi phí chỉ là vài phép tính trên các vật liệu được vá; không có lượt bóng đổ thêm.
+
+### 12.3 Web UI — IMMERSIVE HERITAGE EDITORIAL, "3D FIRST – UI ON DEMAND" (`src/ui/HudShell.js`, `theme.css`)
+- **Không gian 3D chiếm toàn viewport.** Bố cục 3 cột cũ (sidebar 228 px + panel 270 px) và thanh tiêu đề đã bỏ.
+- **Navigation Menu ẩn mặc định**, là ngăn kéo trái mở bằng nút "Menu". Nội dung:
+  - danh sách 11 phòng + sảnh, tiến độ học tập;
+  - nhóm *Học tập & di sản* (PaleoDex, Di sản);
+  - nhóm *Tài nguyên*;
+  - nút *Thoát* ở chân ngăn.
+  Chọn mục thì menu tự đóng.
+- **Hồ sơ phòng** và **Thiết lập** là thẻ overlay bên phải, mở từ thanh công cụ trên phải. Thanh công cụ có 3 nút biểu tượng SVG cùng nét: Hồ sơ, Thiết lập, Toàn màn hình. Mỗi lúc chỉ mở một ngăn. Khung 3D **không đổi kích thước** khi mở ngăn (đã kiểm thử).
+- **Thiết lập** gom các mục trước đây rải ở nhiều nơi:
+  - chất lượng đồ hoạ;
+  - ánh sáng;
+  - hiện/ẩn bản đồ;
+  - thông số hiệu năng (mặc định **ẩn**, dành cho giáo viên/kỹ thuật);
+  - trạng thái đồ hoạ;
+  - bảng phím điều khiển.
+  Tuỳ chọn hiển thị lưu ở key mới `rotunda-ui-v1`. Các key học tập `rotunda-learning-*` không đổi.
+- **Thanh điều khiển dưới** chia 3 nhóm có vạch ngăn: *Không gian* (Sảnh, Thoát so sánh), *Di chuyển* (Tự do, Chuột FPS, Vị trí đầu), *Thuyết minh* (‹, Thuyết minh, ›, Đọc).
+- **Phím mũi tên trên màn hình** chỉ hiện trên thiết bị cảm ứng.
+- **Không lặp chức năng**: mỗi nút chỉ có một vị trí (đã kiểm thử theo id).
+- **Esc** đóng ngăn đang mở và trả focus về khung 3D. Bấm vào cảnh 3D cũng đóng ngăn.
+- **Bản đồ bảo tàng** thu gọn được. Mặc định mở khi màn hình rộng từ 1100 px, thu gọn trên màn hình hẹp.
+- **Typography**: serif Georgia → Noto Serif → Times New Roman; UI Segoe UI → Noto Sans → Roboto. Các font này đủ dấu tiếng Việt, không tải font ngoài.
+- Hộp thoại, toast và màn hình tải dùng chung token, z-index trên ngăn kéo. Không tạo hệ thống giao diện thứ hai.
+- Đã xem bố cục ở 1600×900, 1366×768 và 760×900. Nút toàn màn hình dùng Fullscreen API; nút tự ẩn nếu trình duyệt không hỗ trợ.
+
+### 12.4 Chuẩn hoá thuật ngữ
+- "MẶT BẰNG" → **"BẢN ĐỒ BẢO TÀNG"**, tên rút gọn **"Bản đồ"** khi bản đồ thu gọn.
+- Đã đổi ở tiêu đề bản đồ, nút thu gọn (title), `aria-label` của SVG bản đồ và mục Thiết lập.
+- Không còn chuỗi "Mặt bằng" trong HTML hay mã. Không đổi tên biến hoặc API nội bộ (`renderMap`, `#mapSvg` giữ nguyên).
+
+### 12.5 Nghiệm thu bổ sung
+- **27/27** test chức năng cũ đạt trên bản build mới (vào sảnh, cổng hai chiều, PaleoDex, Sổ giám định, My Museum, studio, màn hình tải…).
+- **18/18** test HUD mới (`tools/tests/hud.cjs`, chạy: `npm run build && npx vite preview` rồi `node tools/tests/hud.cjs`) đạt:
+  - 3D toàn viewport; menu ẩn mặc định; ngăn kéo không đổi kích thước 3D;
+  - nhãn và aria "Bản đồ bảo tàng";
+  - tiến độ học tập giữ nguyên;
+  - Esc trả focus;
+  - không lặp nút;
+  - Thiết lập chứa Chất lượng và Ánh sáng;
+  - chuyển ngăn;
+  - **WASD và kéo chuột điều khiển camera sau khi đóng UI**;
+  - bản đồ thu gọn;
+  - tuỳ chọn được lưu;
+  - không lỗi JS.
+- Đo chi phí (Low, SwiftShader, 1600×900):
+  - Hoa văn: **+3 draw call**, +161 nghìn tam giác, số đèn giữ nguyên 5.
+  - Ở cùng góc tổng quan: 69 → 82 draw call, 1,38 → 1,65 triệu tam giác. Phần lớn chênh lệch đến từ việc **khung 3D nay rộng toàn màn hình** (1600 thay vì ~1065 px), nên thấy nhiều vòm, cột và đèn hơn. Số điểm ảnh cần vẽ cũng tăng khoảng 1,5 lần.
+  - Cần đo lại FPS trên máy thật. Nếu UHD 620 bị thấp, chọn "Thấp · UHD 620" trong Thiết lập.
+- Ảnh nghiệm thu mới:
+  - kiến trúc: `10-hoa-van-entablature`, `11-ressaut-hoa-thi`, `12-chan-vom-acanthus`, `13-tong-quan`;
+  - giao diện: `14-ui-hud-3d-toan-man-hinh`, `15-ui-navigation-menu`, `16-ui-ho-so-phong`, `17-ui-thiet-lap`, `18-ui-man-hinh-hep`, `19-ui-ban-do-thu-gon`.
+- Chưa chụp ở chế độ fullscreen thật (Chromium headless không có màn hình). Bố cục fullscreen giống viewport cùng kích thước vì khung 3D luôn bám viewport.
+- Giới hạn còn lại: ảnh chụp bằng SwiftShader có tông hơi ngả ô liu ở mái vòm so với GPU thật; cần xem trên máy thật để chốt màu.
