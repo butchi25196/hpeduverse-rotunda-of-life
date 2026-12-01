@@ -302,3 +302,14 @@ Mọi dải chạy **liên tục theo chu vi**: lathe tròn 360 phân đoạn ho
   - giao diện: `14-ui-hud-3d-toan-man-hinh`, `15-ui-navigation-menu`, `16-ui-ho-so-phong`, `17-ui-thiet-lap`, `18-ui-man-hinh-hep`, `19-ui-ban-do-thu-gon`.
 - Chưa chụp ở chế độ fullscreen thật (Chromium headless không có màn hình). Bố cục fullscreen giống viewport cùng kích thước vì khung 3D luôn bám viewport.
 - Giới hạn còn lại: ảnh chụp bằng SwiftShader có tông hơi ngả ô liu ở mái vòm so với GPU thật; cần xem trên máy thật để chốt màu.
+
+### 12.6 Skill thiết kế
+- **frontend-design** (người dùng thêm vào repo): đã rà lại giao diện mới.
+  - Bỏ các nhãn IN HOA nối bằng dấu "·" ở đầu ngăn kéo.
+  - Tiêu đề nhóm trong menu/thiết lập dùng serif chữ thường câu.
+  - Điểm nhấn duy nhất là Coral cho trạng thái đang chọn; đồng thau chỉ làm viền.
+  - Danh sách phòng giữ số thứ tự vì đó đúng là trình tự thời gian.
+- **web-design-guidelines**: tệp quy tắc `references/command.md` **không có trong repo** (skill chỉ có SKILL.md và yêu cầu không tải từ mạng), nên chưa rà theo bộ quy tắc đó.
+  - Đã tự kiểm các điểm cơ bản: nút biểu tượng có `aria-label`; `focus-visible` rõ; `prefers-reduced-motion`; ngăn đóng được `inert`; công tắc `role="switch"`.
+- **ui-ux-pro-max**: không có trong repo.
+- 34 âm thanh UI mới (`assets/audio/ui/`) đã nhận. Việc gắn âm thanh thuộc Phase 2 (âm thanh), chưa nối vào giao diện.

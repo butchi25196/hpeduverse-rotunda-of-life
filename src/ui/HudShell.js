@@ -32,7 +32,7 @@ function el(tag, attrs = {}, html = '') {
 
 function drawerHead(title, kicker, closeId) {
   const h = el('header', { class: 'hp-drawer-head' });
-  h.innerHTML = `<div><div class="hp-kicker">${kicker}</div><h2 class="hp-drawer-title">${title}</h2></div>`;
+  h.innerHTML = `<div>${kicker ? `<div class="hp-kicker">${kicker}</div>` : ''}<h2 class="hp-drawer-title">${title}</h2></div>`;
   const b = el('button', { type: 'button', class: 'hp-icon-btn', id: closeId, 'aria-label': `Đóng ${title.toLowerCase()}` }, svg('close'));
   h.append(b);
   return { h, b };
@@ -59,7 +59,7 @@ export function initHud() {
   nav.prepend(navHead.h);
   // Nhóm "Học tập" và "Tài nguyên" (gom các nút trước đây rải trên thanh tiêu đề).
   const group = (title, ids) => {
-    const g = el('section', { class: 'hp-nav-group', 'aria-label': title }, `<div class="sectionlabel">${title}</div>`);
+    const g = el('section', { class: 'hp-nav-group', 'aria-label': title }, `<h3 class="hp-group-title">${title}</h3>`);
     for (const id of ids) { const b = $(id); if (b) { b.classList.add('hp-nav-action'); g.append(b); } }
     return g;
   };
@@ -70,14 +70,14 @@ export function initHud() {
 
   // ---------- Hồ sơ phòng (ngăn phải) — bọc #panel, V5 vẫn ghi nội dung vào #panel như cũ ----------
   const room = el('aside', { id: 'roomDrawer', class: 'hp-drawer hp-drawer-right', 'aria-label': 'Hồ sơ phòng' });
-  const roomHead = drawerHead('Hồ sơ phòng', 'Nhiệm vụ · hiện vật · tiến độ', 'roomClose');
+  const roomHead = drawerHead('Hồ sơ phòng', '', 'roomClose');
   room.append(roomHead.h);
   panel.parentNode.insertBefore(room, panel);
   room.append(panel);
 
   // ---------- Thiết lập (ngăn phải) ----------
   const set = el('aside', { id: 'settingsDrawer', class: 'hp-drawer hp-drawer-right', 'aria-label': 'Thiết lập' });
-  const setHead = drawerHead('Thiết lập', 'Đồ hoạ · ánh sáng · hiển thị', 'settingsClose');
+  const setHead = drawerHead('Thiết lập', '', 'settingsClose');
   set.append(setHead.h);
   const body = el('div', { class: 'hp-settings' });
   const row = (label, hint, control) => { const r = el('div', { class: 'hp-set-row' }, `<div><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</div>`); r.append(control); return r; };
@@ -93,7 +93,7 @@ export function initHud() {
   const sys = el('div', { class: 'hp-set-row hp-set-sys' }, '<div><b>Trạng thái đồ hoạ</b></div>');
   if (engine) { engine.classList.add('hp-engine'); sys.append(engine); }
   body.append(sys);
-  body.append(el('div', { class: 'hp-keys' }, '<div class="sectionlabel">Điều khiển</div><dl><dt>Click sàn</dt><dd>Đi đến điểm đã chọn</dd><dt>W A S D · mũi tên</dt><dd>Di chuyển</dd><dt>Kéo chuột</dt><dd>Nhìn quanh</dd><dt>Esc</dt><dd>Đóng bảng đang mở</dd></dl>'));
+  body.append(el('div', { class: 'hp-keys' }, '<h3 class="hp-group-title">Điều khiển</h3><dl><dt>Click sàn</dt><dd>Đi đến điểm đã chọn</dd><dt>W A S D · mũi tên</dt><dd>Di chuyển</dd><dt>Kéo chuột</dt><dd>Nhìn quanh</dd><dt>Esc</dt><dd>Đóng bảng đang mở</dd></dl>'));
   set.append(body);
   room.after(set);
 

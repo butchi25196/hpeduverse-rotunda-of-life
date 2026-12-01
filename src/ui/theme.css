@@ -333,3 +333,6 @@ body .toast { top: 76px; font-size: 13px; }
 .hp-nav-foot { background: #08131f; box-shadow: 0 -12px 18px #08131f; }
 body.hp-immersive .map { width: 200px; }
 body .hp-map-head { letter-spacing: 1.2px; white-space: nowrap; }
+/* Tiêu đề nhóm trong ngăn kéo: chữ thường câu (sentence case), serif nhỏ — tránh nhãn IN HOA lặp lại. */
+.hp-group-title { font: 400 17px/1.2 var(--font-display); color: #f4e6c8; margin: 20px 0 6px; letter-spacing: .1px; }
+.hp-drawer-head .hp-drawer-title { margin-top: 0 !important; }
