@@ -12,6 +12,7 @@ import { LightingRig } from '../lighting/LightingRig.js';
 import { HALL, HALL_SPEC, BAY, TAU } from './hallConfig.js';
 import { bend, bendMatrix, wallBayGeometry, flatBox, flatStrip, entablatureProfile, stringCourseProfile, latheRing, cofferedDome, stanchionGeometry, ropeGeometry, contactShadowTexture } from './HallArchitecture.js';
 import { columnFactory } from '../architecture/ColumnFactory.js';
+import { createDoorSets } from '../architecture/DoorFactory.js';
 import { applyCove, friezeTextures, FRIEZE_TILES, rosetteGeometry, ammoniteGeometry, eggDartGeometry, acanthusLeafGeometry, Batch, ringFrame, thinRing } from './HallOrnament.js';
 
 export { HALL_SPEC };
@@ -151,6 +152,7 @@ export class RotundaHall {
     assets.setRenderer(this.renderer);
     this.#buildFloor();
     this.#buildWalls();
+    this.#buildRoomDoors();
     this.#buildEntablature();
     this.#buildDome();
     this.#buildOrnaments();
@@ -169,6 +171,7 @@ export class RotundaHall {
       this.#job('LT-01', () => this.#loadEnvironment()),
     ];
     this.building = Promise.allSettled(jobs).then(() => {
+      this.#coveAll();
       this.#status(this.failed.length ? `Sảnh: ${this.loaded.length} tài nguyên, ${this.failed.length} lỗi` : `Sảnh: đã nạp ${this.loaded.length} tài nguyên`);
       return this;
     });
@@ -240,6 +243,15 @@ export class RotundaHall {
     this.root.add(wall, sk, ve, si);
   }
 
+  /** Final Delta (mục 1): cửa vòm hai cánh gỗ pano + ô kính quạt cho 11 cổng phòng (bộ cửa dùng chung với cửa ra trong phòng). */
+  #buildRoomDoors() {
+    const mats = Array.from({ length: 11 }, (_, k) => bayMatrix(k + 1));
+    const doors = createDoorSets({ halfWidth: HALL.openHalf, spring: HALL.spring, wallThick: HALL.wallThick }, mats, 'room-doors');
+    doors.traverse((o) => { if (o.isMesh) this.ownedGeometries.add(o.geometry); });
+    this.roomDoorInfo = doors.userData.door;
+    this.root.add(doors);
+  }
+
   /** Entablature tròn liên tục (architrave – frieze – cornice + dentil) và khối nhô phía trên mỗi cột. */
   #buildEntablature() {
     const prof = entablatureProfile();
@@ -284,10 +296,12 @@ export class RotundaHall {
     const smooth = new THREE.MeshStandardMaterial({ color: 0xf1e8d8, roughness: 0.86, metalness: 0, envMapIntensity: 0.55 });
     const molding = new THREE.MeshStandardMaterial({ color: 0xe9dcc2, roughness: 0.7, metalness: 0, envMapIntensity: 0.6 });
     [plaster, smooth, molding].forEach((m) => { applyCove(m); this.ownedMaterials.add(m); });
-    assets.texture('TX-07').then((t0) => {
-      for (const m of [plaster, smooth]) {
-        const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 4, 1 / 4); t.needsUpdate = true;
-        this.ownedTextures.add(t); m.map = t; m.color.set(0xe9e7e4); m.needsUpdate = true; // trung hoà sắc vàng của TX-07
+    // Final Delta: mái vòm dùng CÙNG đá ngà với cổng vòm/cột/entablature (TX-06, tông trắng ngà trung tính) thay thạch cao
+    // TX-07 ngả vàng ô liu -> đồng bộ màu toàn kiến trúc.
+    assets.texture('TX-06').then((t0) => {
+      for (const m of [plaster, smooth, molding]) {
+        const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 2, 1 / 2); t.needsUpdate = true;
+        this.ownedTextures.add(t); m.map = t; m.color.set(m === molding ? 0xf6f4ef : 0xf1efea); m.needsUpdate = true;
       }
     }).catch(() => {});
     const g = new THREE.Group(); g.name = 'dome';
@@ -349,6 +363,25 @@ export class RotundaHall {
     const leafW = (TAU * D.radius) / nLeaf * 1.02;
     stoneB.add(acanthusLeafGeometry(leafW, 1.1, q), leaves);
     stoneB.add(acanthusLeafGeometry(leafW, 1.1, q), leavesBack);
+    // 4b) Hoa thị giữa mỗi ô coffer (đá ngà + núm đồng) — điểm nhấn mái vòm, nhỏ dần lên đỉnh theo kích thước ô.
+    {
+      const C = new THREE.Vector3(0, D.base, 0), up = new THREE.Vector3(0, 1, 0), dT = TAU / D.columns, rowsN = D.rows.length - 1;
+      const domeRos = [];
+      for (let r = 0; r < rowsN; r++) {
+        const pc = (D.rows[r] + D.rows[r + 1]) / 2, sc = 1 - 0.45 * (r / (rowsN - 1));
+        const depth = D.depths[D.depths.length - 1] * sc, rr = D.radius + depth - 0.01;
+        const floorW = (dT * D.radius * Math.cos(pc) - 2 * D.rib) * (1 - D.insets[D.insets.length - 1]);
+        const s = Math.min(floorW, (D.rows[r + 1] - D.rows[r]) * D.radius * (1 - D.insets[D.insets.length - 1])) * 0.36;
+        for (let c = 0; c < D.columns; c++) {
+          const tc = (c + 0.5) * dT, P = new THREE.Vector3(rr * Math.cos(pc) * Math.sin(tc), D.base + rr * Math.sin(pc), rr * Math.cos(pc) * Math.cos(tc));
+          const m = new THREE.Matrix4().lookAt(C, P, up).setPosition(P).multiply(new THREE.Matrix4().makeScale(s, s, s));
+          domeRos.push(m);
+          boss.push(m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.1).scale(new THREE.Vector3(0.26, 0.26, 0.3))));
+        }
+      }
+      stoneB.add(rosetteGeometry(1, q * 0.6), domeRos);
+      this.domeRosettes = domeRos.length;
+    }
     // 5) Viền đồng mảnh (tiết chế): chân frieze, hạt chỉ trên đỉnh vòm cổng, trên vòng lá chân vòm; núm hoa thị.
     const yLeafTop = D.base + 1.42;
     brassB.add(thinRing(R - prof.friezeFace - 0.012, y0 + 0.39 + 0.013, 0.013), [new THREE.Matrix4()]);
@@ -369,7 +402,7 @@ export class RotundaHall {
     this.ornamentInfo = {
       drawCalls: 3, rosettes: ros.length + rosBig.length, ammonites: amm.length, eggs: eggs.length, leaves: leaves.length + leavesBack.length,
       brassRings: 3, triangles: Math.round(tri(orn) + tri(br) + sc.geometry.index.count / 3),
-      cove: 'shader (2 dải đèn vòng lập trình, không thêm nguồn sáng)',
+      cove: 'shader (3 dải đèn vòng lập trình, không thêm nguồn sáng)', domeRosettes: this.domeRosettes,
     };
   }
 
@@ -475,12 +508,22 @@ export class RotundaHall {
     this.root.add(plaque);
     // Ô bán nguyệt phía trên cửa (cửa GLB thấp hơn khoảng mở của vòm): đá kem + biểu tượng HP.
     const { openHalf: oh, spring } = HALL;
+    // Final Delta: mép dưới ô bán nguyệt đi theo ĐỈNH VÒM của cửa (bán kính = nửa bề rộng cửa) — không còn ô mở vuông
+    // phía trên cửa; cửa nằm gọn trong lòng cổng vòm, có gờ archivolt đá ngà ôm đỉnh cửa.
+    const ydc = doorTop - oh; // tâm cung đỉnh cửa
     const lun = new THREE.Shape();
-    lun.moveTo(-oh, doorTop); lun.lineTo(oh, doorTop); lun.lineTo(oh, spring); lun.absarc(0, spring, oh, 0, Math.PI, false); lun.lineTo(-oh, doorTop);
-    const lunGeo = new THREE.ShapeGeometry(lun, 24);
+    lun.moveTo(-oh, ydc); lun.lineTo(-oh, spring); lun.absarc(0, spring, oh, Math.PI, 0, true); lun.lineTo(oh, ydc);
+    lun.absarc(0, ydc, oh, 0, Math.PI, false);
+    const lunGeo = new THREE.ShapeGeometry(lun, 32);
     const lunette = this.#own(new THREE.Mesh(lunGeo, scaledMaterial('column-stone', 1, 1)));
     lunette.applyMatrix4(mul(M.clone(), T(0, 0, 0.12)));
-    this.root.add(lunette);
+    const arcMold = new THREE.TorusGeometry(oh + 0.02, 0.055, 10, 64, Math.PI).translate(0, ydc, 0);
+    const jambs = [-1, 1].map((sx) => new THREE.CylinderGeometry(0.055, 0.055, ydc, 10).translate(sx * (oh + 0.02), ydc / 2, 0));
+    const moldGeo = mergeGeometries([arcMold, ...jambs]); [arcMold, ...jambs].forEach((g) => g.dispose());
+    const mold = this.#own(new THREE.Mesh(moldGeo, scaledMaterial('column-stone', 1, 1)));
+    mold.applyMatrix4(mul(M.clone(), T(0, 0, 0.17)));
+    mold.name = 'main-gate-archivolt';
+    this.root.add(lunette, mold);
     const st = canvasTexture(512, 512, (g, w, h) => { g.fillStyle = '#ffffff'; g.beginPath(); g.arc(w / 2, h / 2, w / 2 - 6, 0, TAU); g.fill(); });
     this.ownedTextures.add(st);
     const sm = new THREE.MeshStandardMaterial({ map: st, transparent: true, roughness: 0.6, emissive: 0xffffff, emissiveMap: st, emissiveIntensity: 0.08 });
@@ -515,16 +558,17 @@ export class RotundaHall {
     const { rx: Rx, rz: Rz, h, posts } = HALL.rail;
     const postGeo = stanchionGeometry(h);
     this.ownedGeometries.add(postGeo);
-    const brass = new THREE.MeshStandardMaterial({ name: 'hall:brass', color: 0xc8a34e, metalness: 1, roughness: 0.28, envMapIntensity: 1.0 });
+    // Đồng thau ĐÁNH BÓNG thật (PBR kim loại, không emissive): F0 vàng đồng, nhám thấp, phản chiếu env map rõ.
+    const brass = new THREE.MeshPhysicalMaterial({ name: 'hall:polished-brass', color: 0xf2cf6e, metalness: 1, roughness: 0.14, envMapIntensity: 1.6, clearcoat: 0.6, clearcoatRoughness: 0.08 });
     this.ownedMaterials.add(brass);
-    assets.texture('TX-10').then((t0) => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(0.25, 0.25); t.needsUpdate = true; this.ownedTextures.add(t); brass.roughnessMap = null; brass.map = t; brass.color.set(0xe2c372); brass.needsUpdate = true; }).catch(() => {});
     const pm = new THREE.InstancedMesh(postGeo, brass, posts);
     for (let k = 0; k < posts; k++) { const t = k / posts * TAU; pm.setMatrixAt(k, T(Rx * Math.cos(t), 0, Rz * Math.sin(t))); }
     pm.computeBoundingSphere(); pm.name = 'stanchions'; g.add(pm);
-    const velvet = new THREE.MeshStandardMaterial({ name: 'hall:velvet', color: 0x6d1020, roughness: 0.95, metalness: 0, envMapIntensity: 0.25 });
+    // Nhung đỏ burgundy: sheen (ánh lông nhung ở mép) + vân TX-13; võng catenary tự nhiên giữa các trụ.
+    const velvet = new THREE.MeshPhysicalMaterial({ name: 'hall:velvet', color: 0x7e0f24, roughness: 0.82, metalness: 0, sheen: 1, sheenColor: new THREE.Color(0xd0465f), sheenRoughness: 0.45, envMapIntensity: 0.35 });
     this.ownedMaterials.add(velvet);
-    assets.texture('TX-13').then((t0) => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 1); t.needsUpdate = true; this.ownedTextures.add(t); velvet.map = t; velvet.color.set(0x8a1a2c); velvet.needsUpdate = true; }).catch(() => {});
-    const rope = this.#own(new THREE.Mesh(ropeGeometry(Rx, Rz, posts, h - 0.075, 0.14, 0.022), velvet));
+    assets.texture('TX-13').then((t0) => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 1); t.needsUpdate = true; this.ownedTextures.add(t); velvet.map = t; velvet.color.set(0xa3162f); velvet.needsUpdate = true; }).catch(() => {});
+    const rope = this.#own(new THREE.Mesh(ropeGeometry(Rx, Rz, posts, h - 0.075, 0.17, 0.028), velvet));
     rope.name = 'velvet-rope'; g.add(rope);
     // Bóng tiếp xúc giả dưới bộ xương (decal trên mặt bệ) — thay bóng động ở Low.
     const cst = contactShadowTexture(); this.ownedTextures.add(cst);
@@ -553,6 +597,22 @@ export class RotundaHall {
     proxy.userData.kind = 'plinth';
     this.ownedGeometries.add(proxy.geometry);
     this.proxies.add(proxy);
+  }
+
+  /** Lớp ánh sáng kiến trúc: vá dải hắt (cove) vào mọi vật liệu kiến trúc đã nạp (tường, tranh, khung, cột, cổng vòm, cửa).
+   *  Bỏ qua bộ xương (đã có đèn nhấn riêng), vật liệu trong suốt, kim loại thuần và vật liệu không chiếu sáng. */
+  #coveAll() {
+    const skel = this.root.getObjectByName('brachiosaurus-skeleton');
+    let n = 0;
+    this.root.traverse((o) => {
+      if (!o.isMesh) return;
+      for (let p = o; p; p = p.parent) if (p === skel) return;
+      for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+        if (!m?.isMeshStandardMaterial || m.transparent || m.metalness >= 0.9 || m.userData.cove) continue;
+        applyCove(m); n++;
+      }
+    });
+    this.coveMaterials = n;
   }
 
   #trackFixtureMatrix(i) {
@@ -737,13 +797,39 @@ export class RotundaHall {
       box = preciseBox(wrap); const c = box.getCenter(new THREE.Vector3());
       wrap.position.set(-c.x, HALL.plinth.top - box.min.y, -c.z);
       wrap.updateMatrixWorld(true);
+      // Căn theo 4 CHÂN (không theo hộp bao): lấy các đỉnh sát đáy (≤ 0,35 m trên mặt bệ), tâm hộp XZ của chúng -> tâm bệ.
+      const feet = this.#footprint(wrap, HALL.plinth.top + 0.35);
+      if (feet) { wrap.position.x -= feet.cx; wrap.position.z -= feet.cz; wrap.updateMatrixWorld(true); }
       wrap.traverse((o) => { if (o.isMesh) { o.castShadow = this.tier === 'high'; } });
       wrap.name = 'brachiosaurus-skeleton';
       this.root.add(wrap);
       box = preciseBox(wrap); size = box.getSize(new THREE.Vector3());
-      this.skeletonInfo = { scale: +s.toFixed(3), baseScale: +sBase.toFixed(3), enlarge: L.enlarge, top: +box.max.y.toFixed(2), rotationY: +angle.toFixed(3), size: size.toArray().map((v) => +v.toFixed(2)), triangles: g.userData.triangles, url: g.userData.url };
+      const fp = this.#footprint(wrap, HALL.plinth.top + 0.35, true);
+      this.skeletonInfo = { feet: fp, scale: +s.toFixed(3), baseScale: +sBase.toFixed(3), enlarge: L.enlarge, top: +box.max.y.toFixed(2), rotationY: +angle.toFixed(3), size: size.toArray().map((v) => +v.toFixed(2)), triangles: g.userData.triangles, url: g.userData.url };
       this.#skeletonProxies(wrap, box);
     });
+  }
+
+  /** Dấu chân bộ xương: hộp XZ của các đỉnh thấp hơn yCut; full=true đo thêm bán kính chân xa nhất và phần nhô thấp nhất ngoài rào. */
+  #footprint(obj, yCut, full = false) {
+    const v = new THREE.Vector3(); let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity, n = 0, rMax = 0, lowOut = Infinity;
+    const rail = HALL.rail.rx;
+    obj.updateMatrixWorld(true);
+    obj.traverse((o) => {
+      if (!o.isMesh) return;
+      const p = o.geometry.attributes.position, step = Math.max(1, Math.floor(p.count / 40000));
+      for (let k = 0; k < p.count; k += step) {
+        v.fromBufferAttribute(p, k).applyMatrix4(o.matrixWorld);
+        const r = Math.hypot(v.x, v.z);
+        if (r > rail - 0.2) lowOut = Math.min(lowOut, v.y);
+        if (v.y > yCut) continue;
+        n++; x0 = Math.min(x0, v.x); x1 = Math.max(x1, v.x); z0 = Math.min(z0, v.z); z1 = Math.max(z1, v.z); rMax = Math.max(rMax, r);
+      }
+    });
+    if (!n) return null;
+    const out = { cx: (x0 + x1) / 2, cz: (z0 + z1) / 2, samples: n };
+    if (full) Object.assign(out, { size: [+(x1 - x0).toFixed(2), +(z1 - z0).toFixed(2)], center: [+out.cx.toFixed(3), +out.cz.toFixed(3)], footRadius: +rMax.toFixed(2), lowestOutsideRail: Number.isFinite(lowOut) ? +lowOut.toFixed(2) : null });
+    return out;
   }
 
   /** Proxy chọn/che khuất bộ xương: lưới ô hộp thô từ mật độ đỉnh (không raycast mesh chi tiết). */
@@ -819,7 +905,7 @@ export class RotundaHall {
   info() {
     return {
       tier: this.tier, jobs: this.jobTotal, loaded: [...this.loaded], failed: [...this.failed],
-      dome: this.domeInfo, arch: this.archInfo, column: this.columnInfo, entablature: this.entablatureInfo, ornament: this.ornamentInfo, door: this.doorInfo, sconce: this.sconceInfo, skeleton: this.skeletonInfo,
+      dome: this.domeInfo, arch: this.archInfo, column: this.columnInfo, entablature: this.entablatureInfo, ornament: this.ornamentInfo, door: this.doorInfo, roomDoors: this.roomDoorInfo, sconce: this.sconceInfo, skeleton: this.skeletonInfo,
       lights: this.lighting.activeLightCount, placeholders: [...this.placeholders.keys()],
     };
   }

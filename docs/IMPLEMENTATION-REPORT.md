@@ -313,3 +313,53 @@ Mọi dải chạy **liên tục theo chu vi**: lathe tròn 360 phân đoạn ho
   - Đã tự kiểm các điểm cơ bản: nút biểu tượng có `aria-label`; `focus-visible` rõ; `prefers-reduced-motion`; ngăn đóng được `inert`; công tắc `role="switch"`.
 - **ui-ux-pro-max**: không có trong repo.
 - 34 âm thanh UI mới (`assets/audio/ui/`) đã nhận. Việc gắn âm thanh thuộc Phase 2 (âm thanh), chưa nối vào giao diện.
+
+## 13. Final Delta Supplement (02/12/2026) — chỉ sửa phần chưa đạt
+
+Nguyên tắc: không làm lại hoa văn, Web UI nền tảng hay shader cove đang tốt; không tạo hệ thống trùng lặp (cửa sảnh và cửa phòng dùng chung `DoorFactory`, cột phòng dùng chung `ColumnFactory`). Không chuyển sang Phase 2, không merge PR #1.
+
+### 13.1 Thay đổi chính
+| Phần | File | Nội dung |
+|---|---|---|
+| Cửa (mục 1) | `src/architecture/DoorFactory.js` (mới), `RotundaHall.#buildRoomDoors`, `GalleryDressing.js` | Bộ cửa vòm hai cánh gỗ óc chó pano nổi (TX-09, UV theo mét), mở hé 70° vào hành lang, ô kính quạt bán nguyệt có song đồng toả tia, khuôn ốp má cửa. 11 cổng ở sảnh (3 draw call cho cả 11) + cửa ra mỗi phòng có archivolt đá ngà, đá khoá, trụ áp. Click vào/ra vẫn là phép thử phẳng giải tích của V5 nên không bị cánh cửa chặn. |
+| Cột chắn (mục 2) | `RotundaHall.#buildPlinth` | Đồng thau đánh bóng `MeshPhysicalMaterial` (metalness 1, roughness 0.14, clearcoat), dây nhung đỏ đô có sheen, võng tự nhiên; không emissive. |
+| Sảnh chờ + sách (mục 3) | `src/ui/Lobby.js` (mới), `theme.css` | Trạng thái 1: logo HPEduVerse, "Đang tải và cập nhật tài nguyên…", thanh tiến độ theo 5 bước thật (ảnh thương hiệu, manifest 148 mục, phông chữ, bộ dựng Three.js, 7 job GLB sảnh). Trạng thái 2: sách da đóng, bìa dập nổi Brachiosaurus trong huy chương mạ vàng, tự mở bìa (một transform CSS 3D) rồi nhường cho sổ tay khảo cổ V5. Sau 8 s có nút "Tiếp tục với tài nguyên đã có"; trần chờ GLB 30 s. `prefers-reduced-motion`: chỉ chuyển mờ. |
+| Web UI (mục 4) | `HudShell.js`, `theme.css`, `index.html` | Thẻ ngữ cảnh (mục 12); ảnh minh hoạ trong sổ tay thay bằng ảnh chụp sảnh hiện tại (ảnh V5 cũ đã lỗi thời); công tắc "Nhãn trong không gian" trong Thiết lập. |
+| Cột phòng (mục 5) | `GalleryDressing.js`, `v5-app.js classicColumn` | Ở chế độ Three.js, cột trụ procedural V5 được thay bằng cột modular `ColumnFactory` (cùng bộ với sảnh), giữ vị trí + vùng va chạm V5; phòng cao (06/07/08) phóng đồng nhất ×1.61/×1.06 để thân giữ tỉ lệ ≈ 1:10. Renderer dự phòng (raw/CPU) giữ nguyên cột V5. |
+| Cột phình (mục 6) | `ColumnFactory.geometry` | **Lỗi có thật**: thân cột được kéo đều ×2.46 nên cụm astragal/cổ cột ở đỉnh thân (0.12 m) phình thành ~0.30 m. Sửa: kéo từng đoạn, vành chân thân (3 %) và cụm astragal (7.5 %) giữ nguyên tỉ lệ, chỉ đoạn thân trơn ở giữa được kéo. Đo trên hình học đã dựng: astragal 0.111 m (tự nhiên 0.123 m). |
+| Mái vòm (mục 7) | `RotundaHall.#buildDome/#buildOrnaments` | Đá ngà TX-06 cùng tông với vòm cổng; 140 hoa hồng đá + nhụy đồng giữa mỗi ô coffer. |
+| Cổng chính (mục 8) | `RotundaHall.#buildMainBay` | Ô bán nguyệt đi theo đỉnh vòm cửa (không còn ô vuông), gờ archivolt ôm cửa. |
+| Ánh sáng (mục 9) | `LightingRig.js`, `HallOrnament.js`, `GalleryDressing.js` | Sảnh: hemi thấp + key 4000–4800 K vào bộ xương/cổng + cove 3 vòng (entablature, chân vòm, dải tranh). Phòng: nền (hemi ×0.75, sun ×0.6) · kiến trúc (giếng trời phát sáng, đèn hắt tranh, đèn hắt tường cửa) · nhấn hiện vật (spot hẹp bệ chính + spot bệ phụ) · phụ trợ (đèn cửa). 5 spot + hemi + sun = 7 nguồn. |
+| Bệ tròn (mục 10) | `hallConfig.js`, `RotundaHall.#loadSkeleton/#footprint` | Bệ tròn r 7.2 m đúng tâm sảnh, lan can r 8.0; bộ xương căn theo tâm 4 bàn chân (lệch 0.00 m). Điểm thấp nhất ngoài lan can 4.34 m → lối đi quanh bệ thông thoáng. |
+| Phòng chân thực (mục 11) | `src/gallery/GalleryDressing.js` (mới) | Vật liệu PBR thay vật liệu canvas V5 (sàn đá TX-01, cẩm thạch đen TX-03, gỗ TX-09, vàng/đồng kim loại, kính); viền sàn cẩm thạch tối; giếng trời kính mờ lưới đồng; tranh phục dựng thật MU-01…11 treo đúng tỉ lệ 3:1 thay dải tranh tạm 63 m; bệ có chân đá + chỉ vàng + gờ; tủ kính có khung đồng. Không thêm dữ liệu khoa học. Shader giữ đúng pháp tuyến V5 (V5 có thứ tự đỉnh không thống nhất, DoubleSide lật sáng). |
+| Nhãn nổi (mục 12) | `HudShell.js`, `theme.css`, `v5-app.js` | Lớp `#hotspots` ẩn; một thẻ ngữ cảnh (loại + tên + nút "Xem"/phím **E**) cho điểm tương tác gần tâm nhìn trong 9.5 m (sảnh 12.5 m). Hành động V5 giữ nguyên; click trực tiếp vào bộ xương/cửa/sàn vẫn hoạt động. |
+| Khung tranh (mục 13) | `v5-app.js frame()`, `GalleryDressing.js` | Khung V5 nhiều bậc: bảng nền tối, nẹp óc chó, gờ mạ vàng nổi, lòng máng đồng, chỉ vàng sát tranh, hoa góc; độ dày theo cỡ khung. Tranh lớn có khung cong nhiều bậc. Áp dụng cho mọi bảng tên/bảng bằng chứng trong 11 phòng. |
+
+### 13.2 Kiểm thử (bản build, Chromium + SwiftShader)
+- `tools/tests/final-delta.cjs` **18/18 PASS**: 5 bước tải thật (`hall:7/7`), lịch sử trạng thái `loading → book → opening → done`, menu nhận focus; 11 cổng sảnh có cửa; bệ tròn + chân bộ xương lệch 0.00 m; astragal 0.111 m; nhãn nổi ẩn; thẻ ngữ cảnh chọn đúng "03 · Rừng Than Đá khổng lồ" và phím E vào phòng 03; 11 phòng đều có cửa, 6 cột modular, tranh MU-xx `ok`, 3 lớp đèn, 5 spot, 67–69 draw call; click cửa phòng về sảnh; 0 lỗi JS.
+- Hồi quy chức năng V5 (27 mục) **27/27 PASS**, HUD (`tools/tests/hud.cjs`) **18/18 PASS**.
+- Hiệu năng: phòng 67–69 draw call, 0.06–0.16 triệu tam giác (SwiftShader). **Chưa đo trên Intel UHD 620 / UHD 730 thật** sau Final Delta.
+
+### 13.3 Ảnh nghiệm thu (`docs/screenshots/phase-1/20…35`)
+20 sảnh chờ đang tải · 21 sách đóng dập nổi · 22 sách đang mở · 23 sổ tay mở (menu) · 24 cổng chính · 25 cửa 11 cổng ở sảnh · 26 bệ tròn trung tâm · 27 cột chắn vàng + nhung đỏ · 28 ánh sáng sảnh/mái vòm · 29 đỉnh cột (hết phình) · 30 cửa phòng · 31 cột phòng · 32 ánh sáng phòng · 33 khung tranh + bảng tên · 34 thẻ ngữ cảnh (không nhãn nổi) · 35 phòng cao 06. Ảnh 20 chụp khi phản hồi GLB được làm chậm 2.5 s để thấy trạng thái tải; tiến độ vẫn là trạng thái thật.
+
+### 13.4 Trạng thái từng mục
+| # | Mục | Trạng thái |
+|---|---|---|
+| 1 | Cửa 11 phòng | PASS |
+| 2 | Cột chắn vàng đồng + nhung đỏ | PASS |
+| 3 | Sảnh chờ + sách dập nổi tự mở | PASS |
+| 4 | Web UI | PASS (chỉ sửa điểm yếu) |
+| 5 | Cột trong phòng | PASS |
+| 6 | Cột lớn phình gần đỉnh | PASS (lỗi có thật, đã sửa) |
+| 7 | Mái vòm | PASS |
+| 8 | Cổng chính vòm | PASS |
+| 9 | Ánh sáng phân lớp | PASS (render); hiệu năng UHD thật: NOT TESTED |
+| 10 | Bệ tròn + căn chân bộ xương | PASS |
+| 11 | Chân thực phòng | PASS (trình bày; hiện vật vẫn "chờ GLB" như trước — thuộc Phase 2) |
+| 12 | Bỏ nhãn nổi | PASS |
+| 13 | Khung tranh | PASS |
+| 14 | Nguyên tắc thực hiện | PASS |
+| 15 | Nghiệm thu: build, test, báo cáo, ảnh | PASS; FPS trên UHD 620/730 thật: NOT TESTED |
+
+**READY FOR USER ACCEPTANCE** — mọi mục đã xử lý và kiểm chứng trong SwiftShader; riêng FPS trên máy UHD thật cần anh/chị đo lại.

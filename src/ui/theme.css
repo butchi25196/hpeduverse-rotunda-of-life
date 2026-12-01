@@ -336,3 +336,82 @@ body .hp-map-head { letter-spacing: 1.2px; white-space: nowrap; }
 /* Tiêu đề nhóm trong ngăn kéo: chữ thường câu (sentence case), serif nhỏ — tránh nhãn IN HOA lặp lại. */
 .hp-group-title { font: 400 17px/1.2 var(--font-display); color: #f4e6c8; margin: 20px 0 6px; letter-spacing: .1px; }
 .hp-drawer-head .hp-drawer-title { margin-top: 0 !important; }
+/* Final Delta (mục 12): bỏ nhãn nổi trong cảnh 3D — thay bằng một thẻ ngữ cảnh cạnh thanh điều khiển.
+   Nhãn vẫn tồn tại trong DOM (giữ hành động V5) và có thể bật lại trong Thiết lập. */
+body.hp-immersive:not(.hp-show-labels) #hotspots { visibility: hidden; }
+body.hp-immersive:not(.hp-show-labels) #hotspots .hotspot { pointer-events: none; }
+.hp-context { position: absolute; left: 50%; bottom: calc(var(--hud-gap, 16px) + 122px); transform: translateX(-50%); z-index: 22;
+  display: flex; align-items: center; gap: 12px; max-width: min(560px, calc(100% - 32px)); padding: 8px 8px 8px 16px;
+  background: linear-gradient(180deg, #0f2238f2, #0a182af2); border: 1px solid #c8a34e66; border-radius: 14px; box-shadow: var(--shadow-1);
+  color: var(--museum-ink); backdrop-filter: var(--hud-blur); animation: hpCtxIn .18s ease-out; }
+.hp-context[hidden] { display: none; }
+.hp-context-kind { font: 600 10.5px/1 var(--font-ui); letter-spacing: 1.4px; text-transform: uppercase; color: var(--brass-light); white-space: nowrap; }
+.hp-context-title { font: 400 16px/1.25 var(--font-display); color: #f6ead0; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hp-context-go { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; white-space: nowrap; background: var(--hp-coral) !important; border-color: var(--hp-coral) !important; color: #fff !important; border-radius: 10px; padding: 7px 10px 7px 13px; font-weight: 600; }
+.hp-context-go:hover, .hp-context-go:focus-visible { background: var(--hp-coral-600) !important; }
+.hp-context-go kbd { font: 600 11px/1 var(--font-ui); padding: 3px 6px; border-radius: 5px; background: #ffffff2e; border: 1px solid #ffffff55; }
+@keyframes hpCtxIn { from { opacity: 0; transform: translate(-50%, 6px); } to { opacity: 1; transform: translate(-50%, 0); } }
+@media (prefers-reduced-motion: reduce) { .hp-context { animation: none; } }
+@media (max-width: 760px) { .hp-context { bottom: 132px; } .hp-context-kind { display: none; } }
+/* ---------- Final Delta (mục 3): sảnh chờ khởi động + sách đóng dập nổi tự mở ---------- */
+.lobby { position: fixed; inset: 0; z-index: 95; display: grid; place-items: center; padding: 20px; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 38%, #163256 0%, #0B2B4D 38%, #061727 100%); color: var(--museum-ink); transition: opacity .45s ease; }
+.lobby::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+  background: repeating-linear-gradient(0deg, #ffffff05 0 1px, transparent 1px 4px), radial-gradient(circle at 50% 120%, #c8a34e22, transparent 55%); }
+.lobby.leaving { opacity: 0; pointer-events: none; }
+.lobby[hidden] { display: none; }
+.lobby-stage { position: relative; display: grid; place-items: center; width: min(560px, 100%); min-height: 420px; perspective: 1800px; }
+.lobby-loading { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; width: 100%; transition: opacity .35s ease, transform .35s ease; }
+.lobby-logo { width: min(320px, 72vw); height: auto; }
+.lobby-kicker { font: 600 10.5px/1.4 var(--font-ui); letter-spacing: 2.2px; color: var(--brass-light); }
+.lobby-msg { margin: 10px 0 2px; font: 400 19px/1.35 var(--font-display); color: #f3e7cc; }
+.lobby-bar { width: min(380px, 80vw); height: 4px; border-radius: 4px; background: #ffffff1a; overflow: hidden; }
+.lobby-bar i { display: block; height: 100%; width: 0; background: linear-gradient(90deg, var(--brass), var(--hp-coral)); transition: width .3s ease; }
+.lobby-steps { list-style: none; margin: 8px 0 0; padding: 0; width: min(380px, 80vw); display: grid; gap: 4px; font: 12px/1.4 var(--font-ui); color: var(--museum-muted); }
+.lobby-steps li { display: flex; justify-content: space-between; gap: 12px; }
+.lobby-steps li::before { content: ''; width: 6px; height: 6px; margin-top: 6px; border-radius: 50%; background: #ffffff33; flex: none; }
+.lobby-steps li span { flex: 1; text-align: left; }
+.lobby-steps em { font-style: normal; color: #c9d2dc; font-variant-numeric: tabular-nums; }
+.lobby-steps li.ok::before { background: var(--success); }
+.lobby-steps li.warn::before { background: var(--hp-coral); }
+.lobby-steps li.warn em { color: #ffb59c; }
+.lobby-skip { margin-top: 8px; background: transparent !important; border: 1px solid #c8a34e88 !important; color: var(--brass-light) !important; border-radius: 10px; padding: 8px 14px; }
+.lobby-skip:hover, .lobby-skip:focus-visible { background: #c8a34e22 !important; }
+/* Sách đóng: bìa da nâu sẫm, viền mạ vàng, huy chương khủng long dập nổi; gáy và mép giấy. */
+.lobby-book { grid-area: 1 / 1; position: relative; width: min(340px, 64vw); aspect-ratio: 3 / 4; transform-style: preserve-3d;
+  opacity: 0; transform: translateY(18px) rotateX(8deg) scale(.96); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
+.lb-pages { position: absolute; inset: 6px 4px 6px 10px; border-radius: 3px 6px 6px 3px; background: repeating-linear-gradient(0deg, #efe1c0 0 2px, #d9c69f 2px 3px); box-shadow: 0 26px 60px #000a; }
+.lb-spine { position: absolute; left: -10px; top: 0; bottom: 0; width: 16px; border-radius: 6px 0 0 6px; background: linear-gradient(90deg, #2a170e, #5a3522 55%, #3a2214); }
+.lb-cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.45,.05,.2,1); }
+.lb-front, .lb-inside { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.lb-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 26px 22px; color: #e8c97c;
+  background: radial-gradient(ellipse at 40% 30%, #6e4329 0%, #4c2c1a 55%, #331b10 100%), #4c2c1a;
+  box-shadow: inset 0 0 0 1px #00000066, inset 0 0 40px #00000088, inset 8px 0 14px -6px #0009; }
+.lb-front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .35;
+  background: repeating-radial-gradient(circle at 30% 20%, #ffffff08 0 1px, transparent 1px 3px), repeating-radial-gradient(circle at 70% 80%, #00000014 0 1px, transparent 1px 4px); }
+.lb-frame { position: absolute; inset: 12px; border: 2px solid #c9a65599; border-radius: 3px 7px 7px 3px; box-shadow: inset 0 0 0 4px #00000022, inset 0 0 0 5px #c9a65544; }
+.lb-title-top { font: 600 8.5px/1 var(--font-ui); letter-spacing: 2px; color: #d9b768cc; }
+.lb-dino { width: 76%; height: auto; overflow: visible; }
+.lb-ring { fill: none; stroke: #c9a655; stroke-width: 1.6; opacity: .85; }
+.lb-ring-hi { fill: #00000018; stroke: #00000055; stroke-width: 3.2; }
+.lb-hi { fill: #c08a5a; opacity: .85; }
+.lb-lo { fill: #160b05; opacity: .9; }
+.lb-face { fill: #56311d; }
+.lb-title { font: 400 26px/1.05 var(--font-display); text-align: center; color: #ecd08a; text-shadow: 0 1px 0 #00000099, 0 -1px 0 #ffffff22; }
+.lb-sub { font: italic 12px/1.2 var(--font-display); color: #d8bd80cc; }
+.lb-inside { transform: rotateY(180deg); background: linear-gradient(90deg, #e9d8b1, #f3e7cc); box-shadow: inset -12px 0 22px -10px #0006; }
+.lobby-stage[data-state="book"] .lobby-loading, .lobby-stage[data-state="opening"] .lobby-loading { opacity: 0; transform: translateY(-10px); pointer-events: none; }
+.lobby-stage[data-state="book"] .lobby-book, .lobby-stage[data-state="opening"] .lobby-book { opacity: 1; transform: none; }
+.lobby-stage[data-state="opening"] .lb-cover { transform: rotateY(-168deg); }
+.lobby-stage[data-state="opening"] .lobby-book { transform: translateX(14%) scale(1.04); transition-duration: 1.2s; }
+@media (prefers-reduced-motion: reduce) {
+  .lobby-book, .lb-cover, .lobby-loading, .lobby { transition-duration: .01s !important; }
+  .lobby-stage[data-state="opening"] .lb-cover { transform: none; }
+}
+.lb-page-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; color: var(--parchment-ink); }
+.lb-page-in img { width: 62%; height: auto; opacity: .9; }
+.lb-page-in span { font: 600 8.5px/1 var(--font-ui); letter-spacing: 2px; color: #7a5b38; margin-top: 10px; }
+.lb-page-in b { font: 400 22px/1.1 var(--font-display); color: #4a331f; }
+.lb-page-in i { font: italic 12px/1.2 var(--font-display); color: #7a5b38; }
+/* Final Delta (mục 4): ảnh minh hoạ trong sổ tay = ảnh chụp sảnh hiện tại (thay ảnh V5 cũ), sepia nhẹ cho khớp trang giấy. */
+.bookPlate .menuArt { background-image: url('./img/menu-hall.jpg') !important; background-size: cover !important; background-position: center 40% !important; filter: sepia(.35) contrast(.95) saturate(.9) !important; }

@@ -1,0 +1,222 @@
+// GalleryDressing — lớp trình bày Three.js cho 11 phòng V5 (Final Delta, mục 1/5/9/11/13). CHỈ trình bày:
+// không đổi bố cục, va chạm, hotspot, dữ liệu học tập hay hiện vật của V5 (renderer raw/CPU giữ nguyên hình học V5).
+//
+//  • Vật liệu PBR: ánh xạ vật liệu canvas V5 (sàn, cẩm thạch tối, gỗ, đồng, vàng, kính, trần) sang MaterialLibrary/TX thực tế.
+//  • Cột: bộ cột modular ColumnFactory (cùng bộ với sảnh) thay cột trụ procedural V5; vị trí/va chạm lấy từ V5.
+//  • Cửa ra: bộ cửa vòm hai cánh + ô kính quạt dùng chung DoorFactory với 11 cổng ở sảnh.
+//  • Khung tranh: tranh tường bán nguyệt có nẹp gờ mạ vàng trên/dưới; khung phẳng V5 đã nâng cấp nhiều bậc trong v5-app.
+//  • Trần: giếng trời mờ (laylight) có lưới đồng; sàn có viền cẩm thạch tối tạo chiều sâu.
+//  • Ánh sáng phân lớp: nền (hemi thấp) · kiến trúc (laylight + đèn hắt tường tranh) · nhấn hiện vật (spot hẹp vào bệ chính
+//    và bệ phụ) · phụ trợ (đèn cửa). Tổng ≤ 7 nguồn sáng để giữ UHD 620 chế độ Low.
+import * as THREE from 'three';
+import { material, scaledMaterial } from '../materials/MaterialLibrary.js';
+import { columnFactory } from '../architecture/ColumnFactory.js';
+import { assets } from '../core/AssetManager.js';
+import { createDoorSets } from '../architecture/DoorFactory.js';
+
+const keep = (m) => { m.userData.keep = true; return m; };
+// Hình học V5 có pháp tuyến tường minh nhưng thứ tự đỉnh không thống nhất; với DoubleSide three lật pháp tuyến theo
+// mặt nhìn thấy -> một số mảng tường nhận sáng từ phía sau (sọc sáng phía trên cửa). Giữ đúng pháp tuyến V5.
+const v5Normals = (m) => {
+  m.onBeforeCompile = (sh) => { sh.fragmentShader = sh.fragmentShader.replace('#include <normal_fragment_begin>', THREE.ShaderChunk.normal_fragment_begin.replace(/\*= faceDirection/g, '*= 1.0')); };
+  m.customProgramCacheKey = () => 'v5-normals';
+  return m;
+};
+const cache = new Map();
+const once = (k, f) => { if (!cache.has(k)) cache.set(k, keep(f())); return cache.get(k); };
+const onceV5 = (k, f) => once(k, () => v5Normals(f()));
+
+/** Tile V5: box()/quad() dùng UV = mét / 2 → texture TX theo mét cần repeat = 2 / tileMeters. */
+function tiled(name, color, rough, extra = {}) {
+  const base = material(name); // MaterialLibrary: texture TX gắn khi tải xong
+  const m = new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, envMapIntensity: 0.6, side: THREE.DoubleSide, ...extra });
+  m.name = `gallery:${name}`;
+  const apply = () => {
+    if (!base.map) return false;
+    const t = base.map.clone(); const tile = base.map.userData.tileMeters || 2;
+    t.repeat.set(2 / tile, 2 / tile); t.needsUpdate = true; m.map = t; m.needsUpdate = true; return true;
+  };
+  if (!apply()) { const iv = setInterval(() => { if (apply()) clearInterval(iv); }, 120); setTimeout(() => clearInterval(iv), 15000); }
+  return m;
+}
+
+/** Vật liệu PBR thay vật liệu canvas V5 theo id (null = giữ vật liệu V5, ví dụ tranh/bảng tên/đèn/vật liệu xương). */
+export function galleryMaterial(id) {
+  return BATCH_IDS.has(id) ? onceV5(`v5:${id}`, () => makeMaterial(id)) : makeMaterial(id);
+}
+const BATCH_IDS = new Set(['marble', 'dark-marble', 'wood', 'limestone', 'ivory', 'roof', 'gold', 'bronze', 'glass', 'recess', 'wall-plaster']);
+
+function makeMaterial(id) {
+  switch (id) {
+    case 'marble': return once(id, () => tiled('floor-ivory', 0xcfc6b8, 0.3, { envMapIntensity: 0.8 }));
+    case 'dark-marble': return once(id, () => tiled('marble-black', 0x9a948c, 0.2, { envMapIntensity: 0.9 }));
+    case 'wood': return once(id, () => tiled('walnut', 0xb59a88, 0.45));
+    case 'limestone': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:limestone', color: 0xe4d8c2, roughness: 0.82, side: THREE.DoubleSide, envMapIntensity: 0.4 }));
+    case 'wall-plaster': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:wall-plaster', color: 0xd8cbb2, roughness: 0.88, side: THREE.DoubleSide, envMapIntensity: 0.35 }));
+    case 'ivory': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:ivory', color: 0xece2cc, roughness: 0.5, side: THREE.DoubleSide, envMapIntensity: 0.5 }));
+    case 'roof': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:ceiling', color: 0xe6dcc8, roughness: 0.9, side: THREE.DoubleSide, emissive: 0xcfc2aa, emissiveIntensity: 0.22 }));
+    case 'gold': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:gilt', color: 0xe3bb63, metalness: 1, roughness: 0.22, envMapIntensity: 1.4, side: THREE.DoubleSide }));
+    case 'bronze': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:bronze', color: 0xa77a42, metalness: 1, roughness: 0.3, envMapIntensity: 1.2, side: THREE.DoubleSide }));
+    case 'glass': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:glass', color: 0xdbe9e8, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.16, depthWrite: false, envMapIntensity: 1.8, side: THREE.DoubleSide }));
+    case 'recess': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:recess', color: 0x2a2622, roughness: 0.9, side: THREE.DoubleSide }));
+    default: return null;
+  }
+}
+
+/** Kính mờ giếng trời kiểu bảo tàng thế kỷ 19: nền trắng sữa ấm, lưới chì hình thoi mảnh, viền ô đậm hơn. */
+function laylightTexture() {
+  return once('laylight-tex', () => {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const gr = g.createRadialGradient(128, 128, 20, 128, 128, 180); gr.addColorStop(0, '#fffaf0'); gr.addColorStop(1, '#efe4cf');
+    g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
+    g.strokeStyle = 'rgba(120,96,60,.35)'; g.lineWidth = 2;
+    for (let k = -256; k <= 512; k += 64) { g.beginPath(); g.moveTo(k, 0); g.lineTo(k + 256, 256); g.stroke(); g.beginPath(); g.moveTo(k, 256); g.lineTo(k + 256, 0); g.stroke(); }
+    g.strokeStyle = 'rgba(110,84,48,.55)'; g.lineWidth = 6; g.strokeRect(3, 3, 250, 250);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4;
+    return t;
+  });
+}
+
+/** Nẹp cong (lathe quanh trục Y) theo cung tường bán nguyệt: profile [[dr, dy], …] tính từ bán kính R. */
+function curvedRail(R, y, profile, from, len) {
+  const pts = profile.map(([dr, dy]) => new THREE.Vector2(R - dr, y + dy));
+  return new THREE.LatheGeometry(pts, 96, from, len);
+}
+
+/**
+ * Dựng lớp trình bày cho phòng hiện hành.
+ * @param {{group:THREE.Group, zone:number, tier:'low'|'high', dim:{R:number,D:number,H:number}, dress:{columns:{x:number,z:number,h:number}[], plinths:{x:number,z:number,w:number,dep:number,main:boolean}[], cases:{x:number,z:number}[]}, isCurrent:()=>boolean}} o
+ * @returns {{lights:THREE.Light[], info:object, ready:Promise<void>}}
+ */
+export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCurrent }) {
+  const root = new THREE.Group(); root.name = 'gallery-dressing'; group.add(root);
+  const gilt = galleryMaterial('gold'), bronze = galleryMaterial('bronze'), dark = galleryMaterial('dark-marble');
+  const info = { columns: 0, doors: null, lights: 0, laylight: true };
+
+  // --- Sàn: viền cẩm thạch tối (chữ U dọc tường bên + cung bán nguyệt) tạo chiều sâu.
+  const inlay = [];
+  const flat = (g) => g.rotateX(-Math.PI / 2).translate(0, 0.004, 0);
+  const bw = 0.55, inset = 2.2;
+  inlay.push(flat(new THREE.RingGeometry(R - inset - bw, R - inset, 64, 1, 0, Math.PI)));
+  for (const s of [-1, 1]) inlay.push(flat(new THREE.PlaneGeometry(bw, D - 2.5)).translate(s * (R - inset - bw / 2), 0, (D - 2.5) / 2));
+  inlay.push(flat(new THREE.PlaneGeometry(2 * (R - inset), bw)).translate(0, 0, D - 2.5 - bw / 2));
+  for (const g of inlay) root.add(new THREE.Mesh(g, dark));
+
+  // --- Trần: giếng trời mờ phát sáng nhẹ + lưới đồng; ánh sáng thật do đèn định hướng/hemi đảm nhận.
+  const lw = R * 0.9, lz0 = -R * 0.55, lz1 = D - 3.5;
+  const nx = 6, nz = Math.max(4, Math.round((lz1 - lz0) / 3.2));
+  const layTex = laylightTexture().clone(); layTex.repeat.set(nx, nz); layTex.needsUpdate = true;
+  const layMat = new THREE.MeshStandardMaterial({ name: 'gallery:laylight', color: 0xf6efe2, map: layTex, emissive: 0xffeed6, emissiveMap: layTex, emissiveIntensity: 0.5, roughness: 0.9 });
+  const lay = new THREE.Mesh(new THREE.PlaneGeometry(lw, lz1 - lz0).rotateX(Math.PI / 2).translate(0, H - 0.03, (lz0 + lz1) / 2), layMat);
+  root.add(lay);
+  const grid = [];
+  for (let i = 0; i <= nx; i++) grid.push(new THREE.BoxGeometry(0.09, 0.12, lz1 - lz0).translate(-lw / 2 + (lw * i) / nx, H - 0.08, (lz0 + lz1) / 2));
+  for (let j = 0; j <= nz; j++) grid.push(new THREE.BoxGeometry(lw, 0.12, 0.09).translate(0, H - 0.08, lz0 + ((lz1 - lz0) * j) / nz));
+  grid.push(new THREE.BoxGeometry(lw + 0.7, 0.3, 0.35).translate(0, H - 0.15, lz0), new THREE.BoxGeometry(lw + 0.7, 0.3, 0.35).translate(0, H - 0.15, lz1));
+  for (const s of [-1, 1]) grid.push(new THREE.BoxGeometry(0.35, 0.3, lz1 - lz0).translate(s * (lw / 2 + 0.17), H - 0.15, (lz0 + lz1) / 2));
+  for (const g of grid) root.add(new THREE.Mesh(g, bronze));
+
+  // --- Tranh tường bán nguyệt (V5 kéo từ y 0.65 đến H − 0.45): khung nẹp mạ vàng nhiều bậc trên/dưới + chỉ đồng.
+  const yb = 0.65, yt = H - 0.45, rr = R - 0.07;
+  const railProfile = (sgn) => [[0, 0], [0.06, 0], [0.06, sgn * 0.03], [0.13, sgn * 0.05], [0.16, sgn * 0.1], [0.12, sgn * 0.14], [0.12, sgn * 0.18], [0.02, sgn * 0.2], [0, sgn * 0.2]];
+  const prof = (sgn) => (sgn > 0 ? railProfile(1) : railProfile(-1).reverse());
+  root.add(new THREE.Mesh(curvedRail(rr, yb - 0.02, prof(-1), Math.PI / 2, Math.PI), gilt));
+  root.add(new THREE.Mesh(curvedRail(rr, yt + 0.02, prof(1), Math.PI / 2, Math.PI), gilt));
+  root.add(new THREE.Mesh(curvedRail(rr, yb + 0.12, [[0, 0], [0.03, 0], [0.03, 0.03], [0, 0.03]], Math.PI / 2, Math.PI), bronze));
+  root.add(new THREE.Mesh(curvedRail(rr, yt - 0.15, [[0, 0], [0.03, 0], [0.03, 0.03], [0, 0.03]], Math.PI / 2, Math.PI), bronze));
+
+  // Nẹp tường bên nối tiếp nẹp tranh bán nguyệt (cùng cao độ) chạy dọc hai tường bên tới tường cửa: phòng liền một hệ gờ.
+  for (const sx of [-1, 1]) for (const [y, h, d, m] of [[yb - 0.12, 0.2, 0.16, gilt], [yt + 0.12, 0.2, 0.16, gilt], [yb + 0.135, 0.03, 0.03, bronze], [yt - 0.135, 0.03, 0.03, bronze]]) {
+    root.add(new THREE.Mesh(new THREE.BoxGeometry(d, h, D - 0.6).translate(sx * (R - 0.28 - d / 2), y, (D - 0.6) / 2), m));
+  }
+
+  // --- Tranh phục dựng thật của phòng (MU-xx, ảnh 3:1 theo manifest) treo giữa vách bán nguyệt như tranh sơn dầu lớn,
+  // đúng tỉ lệ ảnh (không kéo giãn 63 m như dải tranh tạm V5). Nạp được thì dải tranh tạm V5 đổi thành tường trát;
+  // lỗi tải thì giữ nguyên dải tranh tạm V5 (có ghi rõ "minh hoạ tạm").
+  const id = String(zone).padStart(2, '0');
+  info.painting = { id: `MU-${id}`, status: 'loading' };
+  const painting = assets.texture(`MU-${id}`).then((tex) => {
+    if (!isCurrent()) return;
+    const ph = Math.min(H * 0.52, 8.5), arc = (3 * ph) / (R - 0.35), y0 = Math.max(2.6, (H - ph) / 2 + 0.6);
+    const t = tex.clone(); t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; t.offset.x = 1; t.needsUpdate = true;
+    const pm = new THREE.MeshStandardMaterial({ name: 'gallery:painting', map: t, roughness: 0.62, side: THREE.BackSide, envMapIntensity: 0.2 });
+    const r0 = R - 0.35;
+    root.add(new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, ph, 64, 1, true, Math.PI - arc / 2, arc).translate(0, y0 + ph / 2, 0), pm));
+    // Khung cong nhiều bậc: nẹp ngang trên/dưới (lathe) + hai thanh đứng.
+    const a0 = Math.PI - arc / 2 - 0.012, al = arc + 0.024;
+    const prof = [[0, 0], [0.05, 0], [0.05, 0.04], [0.14, 0.07], [0.2, 0.14], [0.16, 0.2], [0.16, 0.25], [0.04, 0.28], [0, 0.28]];
+    root.add(new THREE.Mesh(curvedRail(r0 + 0.02, y0 + ph, prof, a0, al), gilt));
+    root.add(new THREE.Mesh(curvedRail(r0 + 0.02, y0, prof.map(([a, b]) => [a, -b]).reverse(), a0, al), gilt));
+    for (const s of [-1, 1]) {
+      const a = Math.PI + s * (arc / 2 + 0.006), cx = Math.sin(a) * (r0 - 0.06), cz = Math.cos(a) * (r0 - 0.06);
+      const post = new THREE.BoxGeometry(0.24, ph + 0.56, 0.18).rotateY(a).translate(cx, y0 + ph / 2, cz);
+      root.add(new THREE.Mesh(post, gilt));
+    }
+    root.add(new THREE.Mesh(new THREE.CylinderGeometry(r0 + 0.25, r0 + 0.25, ph + 0.7, 48, 1, true, a0 - 0.03, al + 0.06).translate(0, y0 + ph / 2, 0), keep(new THREE.MeshStandardMaterial({ name: 'gallery:frame-back', color: 0x3a2a20, roughness: 0.7, side: THREE.BackSide }))));
+    // Dải tranh tạm V5 -> tường trát (giữ nguyên hình học, chỉ đổi vật liệu).
+    group.traverse((o) => { if (o.isMesh && String(o.userData.v5id || '').startsWith('mural-')) o.material = galleryMaterial('wall-plaster'); });
+    info.painting = { id: `MU-${id}`, status: 'ok', size: [+(3 * ph).toFixed(2), +ph.toFixed(2)], y: +y0.toFixed(2) };
+  }).catch((e) => { info.painting = { id: `MU-${id}`, status: 'missing', error: e.message }; });
+
+  // --- Cửa ra: bộ cửa dùng chung (hệ cục bộ: mặt tường trong tại z = D − 0.275, +z cục bộ hướng vào phòng).
+  const doorM = new THREE.Matrix4().makeTranslation(0, 0, D - 0.275).multiply(new THREE.Matrix4().makeRotationY(Math.PI));
+  const doors = createDoorSets({ halfWidth: 2.4, spring: 3.0, wallThick: 0.55 }, [doorM], 'gallery-exit-door');
+  root.add(doors);
+  info.doors = doors.userData.door;
+  // Khung vòm cửa: archivolt đá ngà nhiều gờ + đá khoá đỉnh vòm + hai trụ áp tường có đế và mũ.
+  const ivoryM = galleryMaterial('ivory'), zA = D - 0.32;
+  const arcs = [[2.62, 0.09], [2.8, 0.06]].map(([r, t]) => new THREE.TorusGeometry(r, t, 10, 48, Math.PI).translate(0, 3.0, zA));
+  for (const g of arcs) root.add(new THREE.Mesh(g, ivoryM));
+  root.add(new THREE.Mesh(new THREE.TorusGeometry(2.71, 0.035, 8, 48, Math.PI).translate(0, 3.0, zA - 0.04), gilt));
+  root.add(new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.7, 0.3).translate(0, 3.0 + 2.72, zA), ivoryM)); // đá khoá
+  for (const sx of [-1, 1]) {
+    root.add(new THREE.Mesh(new THREE.BoxGeometry(0.42, 3.0, 0.22).translate(sx * 2.71, 1.5, zA), ivoryM));
+    root.add(new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.32, 0.3).translate(sx * 2.71, 0.16, zA), dark));
+    root.add(new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.16, 0.32).translate(sx * 2.71, 3.0, zA), ivoryM));
+    root.add(new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.05, 0.25).translate(sx * 2.71, 2.88, zA - 0.01), gilt));
+  }
+
+  // --- Bệ: chân đá tối + gờ đồng (bổ sung cho bệ V5) — dựng ở v5-app; ở đây thêm bóng tiếp xúc mềm dưới bệ.
+  // --- Cột modular (cùng ColumnFactory với sảnh). Cột cao được phóng đồng nhất để giữ tỉ lệ thân ≈ 1:10.
+  const f = columnFactory(tier);
+  const ready = f.load().then(() => {
+    if (!isCurrent()) return;
+    const byH = new Map();
+    for (const c of dress.columns) {
+      const s = Math.max(1, c.h / 9.25 * 0.85);
+      const key = (c.h / s).toFixed(3);
+      if (!byH.has(key)) byH.set(key, { h: c.h / s, s, mats: [] });
+      byH.get(key).mats.push(new THREE.Matrix4().makeTranslation(c.x, 0, c.z).multiply(new THREE.Matrix4().makeScale(s, s, s)));
+    }
+    for (const { h, mats } of byH.values()) {
+      const cols = f.create(h, mats, { name: 'gallery-columns' });
+      cols.traverse((o) => { if (o.isMesh) o.userData.keep = true; }); // geometry/material thuộc cache ColumnFactory
+      root.add(cols);
+    }
+    info.columns = dress.columns.length;
+    info.columnScale = [...byH.values()].map((v) => +v.s.toFixed(2));
+  }).catch((e) => { info.columnError = e.message; });
+
+  // --- Ánh sáng phân lớp.
+  const lights = [];
+  const spot = (pos, tgt, cd, angle, pen, color = 0xfff1dc, layer = 'accent') => {
+    const l = new THREE.SpotLight(color, cd, 0, angle, pen, 2);
+    l.position.set(...pos); l.target.position.set(...tgt);
+    l.userData.power = cd; l.userData.layer = layer;
+    lights.push(l);
+  };
+  const main = dress.plinths.find((p) => p.main) || { x: 0, z: -R * 0.46, w: 4, dep: 3 };
+  // Nhấn hiện vật chính: spot hẹp, trung tính ấm (≈ 4000 K), từ trần phía trước bệ.
+  spot([main.x, H - 0.4, main.z + Math.min(8, H * 0.6)], [main.x, 1.2, main.z], 2400 * (H / 9.5) ** 2, 0.42, 0.55, 0xfff0dc, 'accent');
+  // Hắt tường tranh (kiến trúc): một spot rộng chiếu xiên lên tranh phục dựng ở vách bán nguyệt.
+  spot([0, H - 0.5, -R * 0.05], [0, H * 0.5, -R + 0.4], 900 * (H / 9.5) ** 2, 0.62, 1, 0xfff6ea, 'architectural');
+  // Nhấn các bệ phụ (một spot rộng giữa phòng) + đèn cửa (phụ trợ).
+  spot([0, H - 0.4, D * 0.45], [0, 0.6, D * 0.12], 900 * (H / 9.5) ** 2, 0.85, 0.8, 0xfff3e2, 'accent');
+  // Hắt sáng tường cửa (kiến trúc) + đèn khung cửa (phụ trợ, nhỏ).
+  const wd = Math.max(9, H * 0.7);
+  spot([0, H - 0.5, D - wd], [0, H * 0.42, D], 420 * (wd / 9) ** 2, 0.95, 1, 0xfff4e6, 'architectural');
+  spot([0, Math.min(H - 0.5, 7.5), D - 5], [0, 2.2, D - 0.3], 260, 0.5, 0.8, 0xffe9cc, 'auxiliary');
+  info.lights = lights.length;
+  info.layers = lights.map((l) => l.userData.layer);
+  return { lights, info, ready: Promise.allSettled([ready, painting]).then(() => {}) };
+}

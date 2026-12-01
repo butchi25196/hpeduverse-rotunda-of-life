@@ -18,7 +18,7 @@ const ICON = {
 const svg = (name) => `<svg class="hp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`;
 
 function loadPrefs() {
-  const def = { metric: false, map: window.matchMedia('(min-width: 1100px)').matches };
+  const def = { metric: false, labels: false, map: window.matchMedia('(min-width: 1100px)').matches };
   try { return { ...def, ...JSON.parse(localStorage.getItem(PREF_KEY) || '{}') }; } catch { return def; }
 }
 function savePrefs(p) { try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch { /* bỏ qua */ } }
@@ -86,8 +86,9 @@ export function initHud() {
   const light = $('lightBtn');
   if (light) body.append(row('Ánh sáng', 'Giếng trời + đèn, hoặc đèn trưng bày.', light));
   const check = (id, on) => { const c = el('input', { type: 'checkbox', id, class: 'hp-switch', role: 'switch' }); c.checked = !!on; return c; };
-  const metricChk = check('prefMetric', prefs.metric), mapChk = check('prefMap', prefs.map);
+  const metricChk = check('prefMetric', prefs.metric), mapChk = check('prefMap', prefs.map), labelChk = check('prefLabels', prefs.labels);
   body.append(row('Bản đồ bảo tàng', 'Hiện bản đồ thu nhỏ ở góc màn hình.', mapChk));
+  body.append(row('Nhãn trong không gian', 'Hiện lại toàn bộ nhãn nổi (mặc định tắt; dùng thẻ ngữ cảnh ở cuối màn hình).', labelChk));
   body.append(row('Thông số hiệu năng', 'FPS và số tam giác (dành cho giáo viên/kỹ thuật).', metricChk));
   const engine = $('engineStatus');
   const sys = el('div', { class: 'hp-set-row hp-set-sys' }, '<div><b>Trạng thái đồ hoạ</b></div>');
@@ -173,10 +174,12 @@ export function initHud() {
     document.body.classList.toggle('hp-show-metric', !!prefs.metric);
     map?.classList.toggle('collapsed', !prefs.map);
     $('mapToggle')?.setAttribute('aria-expanded', String(!!prefs.map));
-    metricChk.checked = !!prefs.metric; mapChk.checked = !!prefs.map;
+    metricChk.checked = !!prefs.metric; mapChk.checked = !!prefs.map; labelChk.checked = !!prefs.labels;
+    document.body.classList.toggle('hp-show-labels', !!prefs.labels);
   };
   metricChk.onchange = () => { prefs.metric = metricChk.checked; savePrefs(prefs); applyPrefs(); };
   mapChk.onchange = () => { prefs.map = mapChk.checked; savePrefs(prefs); applyPrefs(); };
+  labelChk.onchange = () => { prefs.labels = labelChk.checked; savePrefs(prefs); applyPrefs(); };
   $('mapToggle')?.addEventListener('click', () => { prefs.map = !prefs.map; savePrefs(prefs); applyPrefs(); });
   applyPrefs();
 
@@ -190,5 +193,51 @@ export function initHud() {
     fsBtn.title = on ? 'Thoát toàn màn hình' : 'Toàn màn hình'; fsBtn.setAttribute('aria-label', fsBtn.title);
   });
 
-  window.rotundaHud = () => ({ open, prefs: { ...prefs }, fullscreen: !!document.fullscreenElement });
+  // Final Delta (mục 12): không còn nhãn nổi trong cảnh 3D. Một THẺ NGỮ CẢNH duy nhất cho điểm tương tác gần tâm nhìn
+  // (trong tầm vài mét) — giữ nguyên hành động của hotspot V5 (mở hiện vật, vào/ra phòng, thước phim, sổ giám định).
+  const ctx = el('div', { class: 'hp-context', role: 'status', 'aria-live': 'polite', hidden: true });
+  ctx.innerHTML = '<span class="hp-context-kind"></span><b class="hp-context-title"></b><button type="button" class="hp-context-go"><span>Xem</span><kbd>E</kbd></button>';
+  stage.append(ctx);
+  const kindOf = (t) => (/^→/.test(t) ? ['Cổng phòng', 'Vào phòng'] : /^←/.test(t) ? ['Lối ra', 'Về sảnh'] : /^⎋/.test(t) ? ['Cổng chính', 'Mở'] : /^▶/.test(t) ? ['Thước phim', 'Xem'] : /^✎/.test(t) ? ['Sổ giám định', 'Mở sổ']
+    : /^Xương/.test(t) ? ['Bộ xương', 'Xem'] : /^Phục dựng/.test(t) ? ['Phục dựng', 'Xem'] : /^Mẫu/.test(t) ? ['Mẫu vật', 'Xem'] : ['Hiện vật', 'Xem']);
+  const clean = (t) => t.replace(/^[→←⎋▶✎◇\s]+/, '').replace(/^(Xương|Phục dựng|Mẫu)\s*·\s*/, '').replace(/^\d{2}\s+/, (m) => m.trim() + ' · ');
+  let target = null;
+  const blocked = () => $('dialog')?.classList.contains('open') || document.querySelector('#loadingScreen.open, #lobby.open') || !document.querySelector('#mainMenu')?.hidden && document.querySelector('#mainMenu')?.offsetParent;
+  const pick = () => {
+    if (blocked()) return null;
+    const r = stage.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * 0.55;
+    let best = null, bestScore = Infinity;
+    const maxD = (window.rotundaDiagnostics?.().zone ?? 0) === 0 ? 12.5 : 9.5; // sảnh rộng hơn phòng
+    for (const h of document.querySelectorAll('#hotspots .hotspot')) {
+      if (h.style.display === 'none') continue;
+      const d = parseFloat(h.dataset.d || '99'), x = parseFloat(h.style.left), y = parseFloat(h.style.top);
+      if (!(d <= maxD) || !Number.isFinite(x)) continue;
+      const off = Math.hypot(r.left + x - cx, r.top + y - cy) / r.width;
+      if (off > 0.36) continue;
+      const score = off + d / 30;
+      if (score < bestScore) { bestScore = score; best = h; }
+    }
+    return best;
+  };
+  const tick = () => {
+    const h = pick();
+    if (h !== target) {
+      target = h;
+      if (h) {
+        const [kind, verb] = kindOf(h.textContent);
+        ctx.querySelector('.hp-context-kind').textContent = kind;
+        ctx.querySelector('.hp-context-title').textContent = clean(h.textContent);
+        ctx.querySelector('.hp-context-go span').textContent = verb;
+      }
+      ctx.hidden = !h;
+    }
+  };
+  setInterval(tick, 160);
+  const activate = () => { if (target && document.body.contains(target)) { target.click(); target = null; ctx.hidden = true; } };
+  ctx.querySelector('.hp-context-go').addEventListener('click', activate);
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'e' || e.key === 'E') && !e.ctrlKey && !e.metaKey && !e.altKey && !ctx.hidden && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) { e.preventDefault(); activate(); }
+  });
+
+  window.rotundaHud = () => ({ open, prefs: { ...prefs }, fullscreen: !!document.fullscreenElement, context: ctx.hidden ? null : { kind: ctx.querySelector('.hp-context-kind').textContent, title: ctx.querySelector('.hp-context-title').textContent } });
 }

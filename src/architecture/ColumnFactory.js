@@ -25,6 +25,8 @@ export const COLUMN_SOURCES = {
 
 const PARTS = ['base', 'shaft', 'capital'];
 const SHAFT_TILE_METERS = 2.0;
+// Tỉ lệ (theo chiều dài thân gốc) của vành chân thân và cụm astragal đỉnh thân — không bị kéo dãn.
+const SHAFT_END_ZONES = [0.03, 0.075];
 
 /** Thuộc tính glTF lượng tử hoá (Int16/Int8 normalized) -> Float32 để biến đổi không mất chính xác. */
 function toFloat(attr) {
@@ -138,7 +140,7 @@ export class ColumnFactory {
     const shaftH = height - (d.shaft[0] * s) - capH;
     return {
       height, baseHeight: +baseH.toFixed(3), capitalHeight: +capH.toFixed(3), shaftHeight: +shaftH.toFixed(3),
-      shaftStretch: +(shaftH / shaftNatural).toFixed(3), shaftDiameter: +(2 * d.shaftRadius * s).toFixed(3),
+      shaftStretch: +(shaftH / shaftNatural).toFixed(3), shaftEndZonesRigid: SHAFT_END_ZONES, shaftDiameter: +(2 * d.shaftRadius * s).toFixed(3),
       baseWidth: +(2 * d.baseHalf * s).toFixed(3), capitalWidth: +(2 * d.capitalHalf * s).toFixed(3),
     };
   }
@@ -159,9 +161,14 @@ export class ColumnFactory {
     // Thân cột: hàn theo vị trí, kéo Y quanh đáy thân, tính lại pháp tuyến, sinh UV trụ theo mét.
     let shaft = this.#strip(this.parts.shaft.clone(), ['position']);
     shaft = mergeVertices(shaft, 1e-6);
-    const y0 = d.shaft[0];
+    // Kéo TỪNG ĐOẠN (Final Delta, sửa lỗi phình gần đỉnh): vành chân thân (apophyge) và vòng astragal/cổ cột ở đỉnh
+    // giữ nguyên tỉ lệ; chỉ đoạn thân trơn ở giữa được kéo dài. Trước đây kéo đều ×k làm vòng astragal (~0.2 m) phình thành ~0.5 m.
+    const y0 = d.shaft[0], L = d.shaft[1] - d.shaft[0];
+    const zb = SHAFT_END_ZONES[0] * L, zt = SHAFT_END_ZONES[1] * L, mid = L - zb - zt;
+    const kMid = (L * k - zb - zt) / mid; // đoạn giữa hấp thụ toàn bộ phần kéo dài
+    const remap = (t) => (t <= zb ? t : t >= L - zt ? t + (L * k - L) : zb + (t - zb) * kMid);
     const p = shaft.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * s, y0 * s + (p.getY(i) - y0) * s * k, p.getZ(i) * s);
+    for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * s, (y0 + remap(p.getY(i) - y0)) * s, p.getZ(i) * s);
     shaft.computeVertexNormals();
     shaft = shaft.toNonIndexed();
     const pos = shaft.attributes.position, uv = new Float32Array(pos.count * 2);
@@ -233,3 +240,25 @@ export function columnFactory(tier = 'low') {
   return factories.get(tier);
 }
 export function disposeColumnFactories() { for (const f of factories.values()) f.dispose(); factories.clear(); }
+
+/** Hồ sơ bán kính thân cột theo cao độ (đơn vị gốc, 0..1 dọc thân) — kiểm tra phình/thu (entasis). */
+export function shaftProfile(f, bins = 20) {
+  const p = f.parts.shaft.attributes.position, [y0, y1] = f.dims.shaft, out = Array.from({ length: bins }, () => 0);
+  const rings = new Map();
+  for (let i = 0; i < p.count; i++) { const k = (p.getY(i) - y0).toFixed(4); rings.set(k, Math.max(rings.get(k) || 0, Math.hypot(p.getX(i), p.getZ(i)) / f.dims.shaftRadius)); }
+  f._rings = [...rings].sort((a, b) => a[0] - b[0]).map(([y, r]) => [+y, +r.toFixed(3)]);
+  for (let i = 0; i < p.count; i++) {
+    const t = Math.min(bins - 1, Math.floor(((p.getY(i) - y0) / (y1 - y0)) * bins));
+    out[t] = Math.max(out[t], Math.hypot(p.getX(i), p.getZ(i)));
+  }
+  return out.map((r) => +(r / f.dims.shaftRadius).toFixed(3));
+}
+/** Chiều cao vòng astragal (phần loe > 95 % bán kính thân, gần đỉnh) đo trên hình học ĐÃ DỰNG — kiểm tra lỗi phình. */
+export function astragalSpan(f, height) {
+  const g = f.cache.get(height.toFixed(3)); if (!g) return null;
+  const p = g.shaft.attributes.position, R = f.dims.shaftRadius * f.scale, mid = height * 0.5;
+  let lo = Infinity, hi = -Infinity;
+  for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y > mid && Math.hypot(p.getX(i), p.getZ(i)) > 0.95 * R) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
+  return Number.isFinite(lo) ? +(hi - lo).toFixed(3) : 0;
+}
+if (typeof window !== 'undefined') window.rotundaColumns = (tier = 'low') => { const f = factories.get(tier); if (!f?.parts) return null; shaftProfile(f); return { ...f.info(), profile: shaftProfile(f), astragal: [...f.cache.keys()].map((h) => ({ height: +h, stretch: f.metrics(+h).shaftStretch, astragalSpan: astragalSpan(f, +h), natural: +(0.0176 * f.scale).toFixed(3) })) }; };

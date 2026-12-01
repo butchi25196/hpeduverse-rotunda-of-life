@@ -20,14 +20,15 @@ export const LIGHT_PRESETS = {
   // High: thêm 2 đèn rọi + 1 đèn hắt từ dưới bệ lên bộ xương + 1 bóng đổ (giếng trời) = 8 nguồn.
   hall: {
     exposure: 1.0,
-    hemi: { sky: 4800, ground: 0x4a4440, intensity: { hybrid: 0.9, gallery: 0.65 } },
-    sky: { k: 5600, intensity: { hybrid: 1.7, gallery: 0.4 }, from: [3, 40, 6], to: [0, 0, 0] },
+    // Final Delta — phân tầng: môi trường thấp hơn, nhấn hiện vật mạnh hơn, kiến trúc do dải hắt (shader cove) đảm nhận.
+    hemi: { sky: 4800, ground: 0x3a3532, intensity: { hybrid: 0.55, gallery: 0.42 } },
+    sky: { k: 5600, intensity: { hybrid: 1.25, gallery: 0.35 }, from: [3, 40, 6], to: [0, 0, 0] },
     keys: [
       // [phân khu có đèn trên ray (tâm phân khu), mục tiêu, candela, Kelvin] — bộ xương ×1.8 cao ≈ 22 m
-      { bay: 0, target: [0, 8.0, 0], cd: 2600, k: 4300 },
-      { bay: 11, target: [0, 4.0, 0], cd: 1600, k: 4300 },
-      { bay: 5, target: [0, 12.0, 0], cd: 2400, k: 4100, high: true },
-      { bay: 6, target: [0, 4.0, 0], cd: 1300, k: 3900, high: true },
+      { bay: 0, target: [0, 8.0, 0], cd: 4200, k: 4300 },
+      { bay: 11, target: [0, 4.0, 0], cd: 2700, k: 4300 },
+      { bay: 5, target: [0, 12.0, 0], cd: 3400, k: 4100, high: true },
+      { bay: 6, target: [0, 4.0, 0], cd: 2000, k: 3900, high: true },
     ],
     // Đèn hắt sáng mái vòm: từ trên đỉnh bộ xương chiếu lên làm nổi gờ bậc coffer.
     domeWash: { from: [0, 12.5, 0], to: [0, 30, 0], cd: 460, k: 5000, angle: 1.15 },

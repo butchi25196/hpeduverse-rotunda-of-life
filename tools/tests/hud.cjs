@@ -9,6 +9,7 @@ const { chromium } = require('playwright');
   await p.goto(process.env.URL || 'http://127.0.0.1:4173/'); await p.waitForTimeout(1000);
   await p.evaluate(() => localStorage.setItem('rotunda-learning-v1-progress', JSON.stringify({ 3: true })));
   await p.reload(); await p.waitForTimeout(1000);
+  await p.waitForFunction(() => !document.querySelector('#lobby.open'), null, { timeout: 120000 });
   await p.click('#enterBtn');
   await p.waitForFunction(() => !document.querySelector('#loadingScreen.open'), null, { timeout: 600000 });
   await p.waitForFunction(() => window.rotundaHall?.() && (window.rotundaHall().loaded.length + window.rotundaHall().failed.length) >= window.rotundaHall().jobs, null, { timeout: 600000 });

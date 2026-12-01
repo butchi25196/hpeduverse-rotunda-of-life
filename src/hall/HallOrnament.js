@@ -16,13 +16,15 @@ import { HALL, BAY, TAU } from './hallConfig.js';
 /** Hai dải đèn vòng: [0] dưới corona (cạnh ray đèn) hắt XUỐNG frieze/architrave; [1] trên đỉnh cornice hắt LÊN chân vòm.
  *  geo: x = bán kính vòng đèn, y = cao độ, z = tầm với (m), w = hướng (+1 lên, −1 xuống). */
 export const COVE = {
-  uCoveGeo: { value: [new THREE.Vector4(16.8, 9.99, 1.0, -1), new THREE.Vector4(16.5, 10.34, 3.2, 1)] },
-  uCoveCol: { value: [new THREE.Color(), new THREE.Color()] },
+  // [2] (Final Delta): dải hắt tường dưới architrave, chiếu XUỐNG tranh, đỉnh cổng vòm, đầu cột (lớp ánh sáng kiến trúc).
+  uCoveGeo: { value: [new THREE.Vector4(16.8, 9.99, 1.0, -1), new THREE.Vector4(16.5, 10.34, 3.2, 1), new THREE.Vector4(16.15, 9.15, 2.1, -1)] },
+  uCoveCol: { value: [new THREE.Color(), new THREE.Color(), new THREE.Color()] },
 };
-export function setCove(k = 4300, intensity = [2.2, 1.1], kelvin) {
+export function setCove(k = 4300, intensity = [2.4, 1.25, 1.7], kelvin) {
   const c = kelvin ? kelvin(k) : new THREE.Color(1, 0.93, 0.86);
   COVE.uCoveCol.value[0].copy(c).multiplyScalar(intensity[0]);
   COVE.uCoveCol.value[1].copy(c).multiplyScalar(intensity[1]);
+  COVE.uCoveCol.value[2].copy(c).multiplyScalar(intensity[2]);
 }
 setCove();
 
@@ -44,11 +46,11 @@ export function applyCove(mat) {
   #endif
     vCoveW = (modelMatrix * cw).xyz; }`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vCoveW;\nuniform vec4 uCoveGeo[2];\nuniform vec3 uCoveCol[2];')
+      .replace('#include <common>', '#include <common>\nvarying vec3 vCoveW;\nuniform vec4 uCoveGeo[3];\nuniform vec3 uCoveCol[3];')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
   {
     vec2 hz = vCoveW.xz; float hl = max(length(hz), 1e-3);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < 3; i++) {
       vec4 g = uCoveGeo[i];
       vec2 rp = hz / hl * g.x;
       vec3 Lw = vec3(rp.x - vCoveW.x, g.y - vCoveW.y, rp.y - vCoveW.z);

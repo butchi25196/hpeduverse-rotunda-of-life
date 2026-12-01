@@ -40,8 +40,9 @@ export const HALL = {
     insets: [0.12, 0.26, 0.4], depths: [0.18, 0.32, 0.42], rib: 0.2,
   },
   // Bộ xương ×1.8 so với Phase 1A (scale cũ tính từ giới hạn cũ, nhân enlarge MỘT lần) -> cao ≈ 21.6 m.
-  plinth: { rx: 11.8, rz: 3.3, top: 0.6 },
-  rail: { rx: 12.6, rz: 4.2, h: 0.95, posts: 28 },
+  // Bệ TRÒN chính giữa sảnh (Final Delta): bộ xương căn theo 4 chân vào tâm bệ.
+  plinth: { rx: 7.2, rz: 7.2, top: 0.6 },
+  rail: { rx: 8.0, rz: 8.0, h: 0.95, posts: 28 },
   skeleton: { targetHeight: 12.0, maxHalfLen: 6.5, maxHalfWid: 2.45, enlarge: 1.8 },
   walkRadius: 15.3,
   mural: { w: 4.5, h: 1.5, y: 8.12, border: 0.12 }, // tỉ lệ 3:1 đúng ảnh 2172×724; ngay trên đỉnh vòm (7.0), dưới architrave (9.25)
