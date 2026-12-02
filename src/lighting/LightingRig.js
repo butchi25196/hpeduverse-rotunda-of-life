@@ -39,7 +39,7 @@ export const LIGHT_PRESETS = {
       { from: [0, 0.68, -3.75], to: [0, 12, 0.5], cd: 300, k: 3400, high: true },
     ],
     // Chùm sáng nhìn thấy (additive, không phải nguồn sáng): độ đậm theo preset.
-    beams: { low: 0.035, high: 0.05 },
+    beams: { low: 0.6, high: 0.7 },
   },
 };
 
@@ -109,7 +109,7 @@ export class LightingRig {
       if (s.userData.wash) continue;
       const L = s.position.distanceTo(s.target.position) * (s.userData.uplight ? 0.85 : 0.9);
       const to = s.target.position.clone().sub(s.position).setLength(L).add(s.position);
-      list.push({ from: s.position, to, radius: beamRadius(s.angle, L, s.userData.uplight ? 0.55 : 0.8), color: s.color, gain: s.userData.uplight ? 0.8 : 1 });
+      list.push({ from: s.position, to, radius: beamRadius(s.angle, L, s.userData.uplight ? 0.55 : 0.8), color: s.color, gain: s.userData.uplight ? 0.4 : 1 });
     }
     list.push(...extra);
     this.beams = createBeams(list, { strength: P.beams[this.tier] ?? P.beams.low, name: 'hall-beams' });

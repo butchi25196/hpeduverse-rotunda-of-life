@@ -1,3 +1,4 @@
+// Lưu ý: mã GLSL chỉ được chứa ký tự ASCII (kể cả chú thích) — ANGLE từ chối shader có ký tự tiếng Việt.
 // Chùm sáng nhìn thấy được (mục 6.3) — rẻ: MỘT InstancedMesh hình nón cộng sáng (additive), không depth write,
 // không thêm nguồn sáng, không post-process. Độ đậm giảm dần theo chiều dài chùm và mờ ở mép (theo góc nhìn),
 // nên chỗ chùm chạm vật thể không có vệt cứng. Dùng chung cho đèn rọi ray (xuống), đèn hắt sàn (lên) và đèn phòng.
@@ -7,10 +8,12 @@ const vert = /* glsl */`
   varying float vT; varying vec3 vN; varying vec3 vV; varying vec3 vC;
   attribute vec3 beamColor;
   void main() {
-    vT = clamp(-position.y, 0.0, 1.0); // đỉnh nón tại gốc, chạy về −y (0 = đầu đèn, 1 = cuối chùm)
+    vT = clamp(-position.y, 0.0, 1.0); // apex at origin, beam runs along -y (0 = lamp, 1 = beam end)
     vC = beamColor;
     vec4 wp = modelMatrix * instanceMatrix * vec4(position, 1.0);
-    vN = normalize(mat3(modelMatrix) * mat3(instanceMatrix) * normal);
+    mat3 im = mat3(instanceMatrix);
+    vec3 n = normal / vec3(dot(im[0], im[0]), dot(im[1], im[1]), dot(im[2], im[2])); // inverse-transpose for non-uniform scale
+    vN = normalize(mat3(modelMatrix) * (im * n));
     vV = normalize(cameraPosition - wp.xyz);
     gl_Position = projectionMatrix * viewMatrix * wp;
   }`;
@@ -18,8 +21,8 @@ const frag = /* glsl */`
   uniform float strength;
   varying float vT; varying vec3 vN; varying vec3 vV; varying vec3 vC;
   void main() {
-    float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.6);       // lõi đậm, mép tan
-    float along = smoothstep(0.0, 0.08, vT) * pow(1.0 - vT, 1.4);        // mờ sát đầu đèn và về cuối
+    float edge = pow(abs(dot(normalize(vN), normalize(vV))), 1.6);       // dense core, soft rim
+    float along = smoothstep(0.0, 0.08, vT) * pow(1.0 - vT, 1.4);        // fade at lamp and towards the end
     gl_FragColor = vec4(vC * edge * along * strength, 1.0);
   }`;
 
