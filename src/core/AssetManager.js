@@ -98,6 +98,31 @@ export class AssetManager {
     }
   }
 
+  /**
+   * Giải phóng một GLB đã nạp (geometry/material/texture trên GPU + bản trong cache) khi cảnh hiện hành không dùng nữa.
+   * Chỉ gọi cho tài nguyên theo từng phòng (hiện vật); kiến trúc dùng chung không giải phóng.
+   */
+  async release(url) {
+    const p = this.cache.get(url);
+    if (!p) return false;
+    this.cache.delete(url);
+    try {
+      const g = await p;
+      const seen = new Set();
+      g.scene?.traverse((o) => {
+        if (!o.isMesh) return;
+        seen.add(o.geometry);
+        for (const m of Array.isArray(o.material) ? o.material : [o.material]) {
+          if (!m) continue;
+          seen.add(m);
+          for (const k in m) if (m[k]?.isTexture) seen.add(m[k]);
+        }
+      });
+      for (const x of seen) x.dispose?.();
+      return true;
+    } catch { return false; }
+  }
+
   #fail(key, url, e) {
     this.#set(key, 'failed', url, e.message);
     console.warn(`[AssetManager] Không nạp được ${key} (${url}):`, e.message);

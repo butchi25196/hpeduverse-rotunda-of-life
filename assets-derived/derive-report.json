@@ -1,6 +1,6 @@
 {
-  "note": "B\u1ea3n d\u1eabn xu\u1ea5t t\u1eeb assets/: meshoptimizer simplify + Draco (derive-assets.mjs); c\u1ed9t modular g\u1ed9p + Meshopt + WebP (derive-column-modular.mjs). Ngu\u1ed3n gi\u1eef nguy\u00ean.",
-  "generated": "2026-12-01T03:19:42.720Z",
+  "note": "Bản dẫn xuất từ assets/ bằng meshoptimizer simplify + Draco. Nguồn giữ nguyên.",
+  "generated": "2026-12-02T18:38:00.303Z",
   "assets": {
     "low:assets/architecture/column.glb": {
       "sourceTriangles": 2596044,
@@ -145,6 +145,320 @@
           0.1113
         ]
       }
+    },
+    "low:assets/exhibits/04/dimetrodon-skeleton.glb": {
+      "sourceTriangles": 4822582,
+      "triangles": 149987,
+      "bytes": 792492
+    },
+    "high:assets/exhibits/04/dimetrodon-skeleton.glb": {
+      "sourceTriangles": 4822582,
+      "triangles": 399976,
+      "bytes": 1631964
+    },
+    "low:assets/exhibits/08/mosasaurus-skeleton.glb": {
+      "sourceTriangles": 4939116,
+      "triangles": 149990,
+      "bytes": 1024176
+    },
+    "high:assets/exhibits/08/mosasaurus-skeleton.glb": {
+      "sourceTriangles": 4939116,
+      "triangles": 399979,
+      "bytes": 1832464
+    },
+    "low:assets/exhibits/10/mammoth-skeleton.glb": {
+      "sourceTriangles": 4785494,
+      "triangles": 149977,
+      "bytes": 961340
+    },
+    "high:assets/exhibits/10/mammoth-skeleton.glb": {
+      "sourceTriangles": 4785494,
+      "triangles": 399971,
+      "bytes": 1783748
+    },
+    "low:assets/exhibits/05/plateosaurus-skeleton.glb": {
+      "sourceTriangles": 249357,
+      "triangles": 119998,
+      "bytes": 2336036,
+      "converted": "specGloss->metalRough"
+    },
+    "high:assets/exhibits/05/plateosaurus-skeleton.glb": {
+      "sourceTriangles": 249357,
+      "triangles": 249357,
+      "bytes": 3062348,
+      "converted": "specGloss->metalRough"
+    },
+    "low:assets/exhibits/02/acanthostega.glb": {
+      "sourceTriangles": 4995900,
+      "triangles": 89993,
+      "bytes": 787368
+    },
+    "high:assets/exhibits/02/acanthostega.glb": {
+      "sourceTriangles": 4995900,
+      "triangles": 299997,
+      "bytes": 1522388
+    },
+    "low:assets/exhibits/02/dunkleosteus.glb": {
+      "sourceTriangles": 4757234,
+      "triangles": 90000,
+      "bytes": 723448
+    },
+    "high:assets/exhibits/02/dunkleosteus.glb": {
+      "sourceTriangles": 4757234,
+      "triangles": 299985,
+      "bytes": 1402220
+    },
+    "low:assets/exhibits/03/lepidodendron.glb": {
+      "sourceTriangles": 4795780,
+      "triangles": 89963,
+      "bytes": 798652
+    },
+    "high:assets/exhibits/03/lepidodendron.glb": {
+      "sourceTriangles": 4795780,
+      "triangles": 299969,
+      "bytes": 1589116
+    },
+    "low:assets/exhibits/04/edaphosaurus.glb": {
+      "sourceTriangles": 4732632,
+      "triangles": 90000,
+      "bytes": 607468
+    },
+    "high:assets/exhibits/04/edaphosaurus.glb": {
+      "sourceTriangles": 4732632,
+      "triangles": 299999,
+      "bytes": 1319912
+    },
+    "low:assets/exhibits/04/inostrancevia.glb": {
+      "sourceTriangles": 1916060,
+      "triangles": 90000,
+      "bytes": 501864
+    },
+    "high:assets/exhibits/04/inostrancevia.glb": {
+      "sourceTriangles": 1916060,
+      "triangles": 300000,
+      "bytes": 1157648
+    },
+    "low:assets/exhibits/05/coelophysis.glb": {
+      "sourceTriangles": 4765078,
+      "triangles": 89997,
+      "bytes": 875348
+    },
+    "high:assets/exhibits/05/coelophysis.glb": {
+      "sourceTriangles": 4765078,
+      "triangles": 299989,
+      "bytes": 1558588
+    },
+    "low:assets/exhibits/11/homo-erectus.glb": {
+      "sourceTriangles": 4961204,
+      "triangles": 109998,
+      "bytes": 856716
+    },
+    "high:assets/exhibits/11/homo-erectus.glb": {
+      "sourceTriangles": 4961204,
+      "triangles": 299973,
+      "bytes": 1541364
+    },
+    "low:assets/exhibits/11/homo-sapiens.glb": {
+      "sourceTriangles": 4852080,
+      "triangles": 109997,
+      "bytes": 876352
+    },
+    "high:assets/exhibits/11/homo-sapiens.glb": {
+      "sourceTriangles": 4852080,
+      "triangles": 299993,
+      "bytes": 1556264
+    },
+    "low:assets/exhibits/11/homo-erectus-bust.glb": {
+      "sourceTriangles": 4837738,
+      "triangles": 79585,
+      "bytes": 877604
+    },
+    "high:assets/exhibits/11/homo-erectus-bust.glb": {
+      "sourceTriangles": 4837738,
+      "triangles": 249860,
+      "bytes": 1493652
+    },
+    "low:assets/exhibits/11/homo-sapiens-bust.glb": {
+      "sourceTriangles": 4860614,
+      "triangles": 79819,
+      "bytes": 887532
+    },
+    "high:assets/exhibits/11/homo-sapiens-bust.glb": {
+      "sourceTriangles": 4860614,
+      "triangles": 249979,
+      "bytes": 1513352
+    },
+    "low:assets/exhibits/11/hominin-skull.glb": {
+      "sourceTriangles": 1601259,
+      "triangles": 58914,
+      "bytes": 269364
+    },
+    "high:assets/exhibits/11/hominin-skull.glb": {
+      "sourceTriangles": 1601259,
+      "triangles": 198071,
+      "bytes": 759520
+    },
+    "low:assets/models/human-reference.glb": {
+      "sourceTriangles": 4854628,
+      "triangles": 59998,
+      "bytes": 521132
+    },
+    "high:assets/models/human-reference.glb": {
+      "sourceTriangles": 4854628,
+      "triangles": 199993,
+      "bytes": 1038192
+    },
+    "low:assets/exhibits/01/anomalocaris.glb": {
+      "sourceTriangles": 480992,
+      "triangles": 79996,
+      "bytes": 1876312
+    },
+    "high:assets/exhibits/01/anomalocaris.glb": {
+      "sourceTriangles": 480992,
+      "triangles": 249997,
+      "bytes": 2686840
+    },
+    "low:assets/exhibits/01/opabinia.glb": {
+      "sourceTriangles": 344064,
+      "triangles": 343811,
+      "bytes": 1118224
+    },
+    "high:assets/exhibits/01/opabinia.glb": {
+      "sourceTriangles": 344064,
+      "triangles": 343811,
+      "bytes": 1118224
+    },
+    "low:assets/exhibits/01/anomalocaris-fossil.glb": {
+      "sourceTriangles": 4722100,
+      "triangles": 59984,
+      "bytes": 709968
+    },
+    "high:assets/exhibits/01/anomalocaris-fossil.glb": {
+      "sourceTriangles": 4722100,
+      "triangles": 199992,
+      "bytes": 1243452
+    },
+    "low:assets/exhibits/01/anomalocaris-wall-fossil.glb": {
+      "sourceTriangles": 2721150,
+      "triangles": 59994,
+      "bytes": 697220
+    },
+    "high:assets/exhibits/01/anomalocaris-wall-fossil.glb": {
+      "sourceTriangles": 2721150,
+      "triangles": 199993,
+      "bytes": 1186132
+    },
+    "low:assets/exhibits/01/trilobite-wall-fossil.glb": {
+      "sourceTriangles": 4842560,
+      "triangles": 59962,
+      "bytes": 833760
+    },
+    "high:assets/exhibits/01/trilobite-wall-fossil.glb": {
+      "sourceTriangles": 4842560,
+      "triangles": 199991,
+      "bytes": 1362136
+    },
+    "low:assets/exhibits/02/dunkleosteus-fossil.glb": {
+      "sourceTriangles": 4965436,
+      "triangles": 69996,
+      "bytes": 773744
+    },
+    "high:assets/exhibits/02/dunkleosteus-fossil.glb": {
+      "sourceTriangles": 4965436,
+      "triangles": 249999,
+      "bytes": 1470892
+    },
+    "low:assets/exhibits/03/arthropleura-wall-fossil.glb": {
+      "sourceTriangles": 1966454,
+      "triangles": 59997,
+      "bytes": 429420
+    },
+    "high:assets/exhibits/03/arthropleura-wall-fossil.glb": {
+      "sourceTriangles": 1966454,
+      "triangles": 199995,
+      "bytes": 886448
+    },
+    "low:assets/exhibits/03/meganeura-wall-fossil.glb": {
+      "sourceTriangles": 1978306,
+      "triangles": 59997,
+      "bytes": 480968
+    },
+    "high:assets/exhibits/03/meganeura-wall-fossil.glb": {
+      "sourceTriangles": 1978306,
+      "triangles": 199996,
+      "bytes": 952436
+    },
+    "low:assets/exhibits/03/coal-specimen.glb": {
+      "sourceTriangles": 981582,
+      "triangles": 50000,
+      "bytes": 260392
+    },
+    "high:assets/exhibits/03/coal-specimen.glb": {
+      "sourceTriangles": 981582,
+      "triangles": 150000,
+      "bytes": 589912
+    },
+    "low:assets/exhibits/03/fern-fossil.glb": {
+      "sourceTriangles": 817922,
+      "triangles": 58609,
+      "bytes": 457344
+    },
+    "high:assets/exhibits/03/fern-fossil.glb": {
+      "sourceTriangles": 817922,
+      "triangles": 199922,
+      "bytes": 1114068
+    },
+    "low:assets/exhibits/04/glossopteris-fossil.glb": {
+      "sourceTriangles": 4781036,
+      "triangles": 59988,
+      "bytes": 456340
+    },
+    "high:assets/exhibits/04/glossopteris-fossil.glb": {
+      "sourceTriangles": 4781036,
+      "triangles": 199994,
+      "bytes": 1003828
+    },
+    "low:assets/exhibits/05/early-dino-track.glb": {
+      "sourceTriangles": 1202466,
+      "triangles": 59160,
+      "bytes": 586816
+    },
+    "high:assets/exhibits/05/early-dino-track.glb": {
+      "sourceTriangles": 1202466,
+      "triangles": 198782,
+      "bytes": 1395328
+    },
+    "low:assets/exhibits/06/archaeopteryx-fossil.glb": {
+      "sourceTriangles": 922922,
+      "triangles": 75647,
+      "bytes": 631188,
+      "converted": "specGloss->metalRough"
+    },
+    "high:assets/exhibits/06/archaeopteryx-fossil.glb": {
+      "sourceTriangles": 922922,
+      "triangles": 198266,
+      "bytes": 1757320,
+      "converted": "specGloss->metalRough"
+    },
+    "low:assets/exhibits/07/trex-tooth.glb": {
+      "sourceTriangles": 767632,
+      "triangles": 39290,
+      "bytes": 273868
+    },
+    "high:assets/exhibits/07/trex-tooth.glb": {
+      "sourceTriangles": 767632,
+      "triangles": 149787,
+      "bytes": 900948
+    },
+    "low:assets/exhibits/09/kpg-layer.glb": {
+      "sourceTriangles": 4959124,
+      "triangles": 59984,
+      "bytes": 884276
+    },
+    "high:assets/exhibits/09/kpg-layer.glb": {
+      "sourceTriangles": 4959124,
+      "triangles": 199996,
+      "bytes": 1419416
     }
   }
 }
