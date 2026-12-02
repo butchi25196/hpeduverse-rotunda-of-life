@@ -6,6 +6,8 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const num = (n) => String(n).padStart(2, '0');
 const L = () => window.rotundaLearning;
+import { TREX_PARTS, TREX_SKELETON } from '../data/rewards.js';
+import { runAssembly, legacyState } from './LegacyAssembly.js';
 
 export const LEARNING_TABS = [
   ['journey', 'Hành trình khám phá'], ['science', 'Kiến thức khoa học'], ['fieldbook', 'Sổ giám định cổ sinh'],
@@ -111,17 +113,22 @@ const museumView = {
   },
   legacy(d) {
     return `<p class="hp-lead">Mỗi không gian đạt sổ giám định trao một hiện vật kỹ thuật số và một mảnh xương T. rex. Đã thu thập ${d.completed}/12.</p>
-      <ol class="hp-ledger">${d.rewards.map((name, i) => `<li class="hp-ledger-row${d.saved[i] ? ' is-done' : ''}"><span class="hp-acc">${num(i)}</span>
+      <ol class="hp-ledger">${d.rewards.map((name, i) => `<li class="hp-ledger-row${d.saved[i] ? ' is-done' : ''}"><span class="hp-acc">${num(i)}</span><img class="hp-ledger-thumb${d.saved[i] ? '' : ' is-locked'}" src="${TREX_PARTS[i].img}" alt="" aria-hidden="true" loading="lazy">
       <div class="hp-ledger-main"><b>${esc(name)}</b><small>Mảnh ${num(i + 1)} · ${esc(d.partLabels[i])}</small></div>
       ${d.saved[i] ? status('ok', 'Đã thu thập') : status('todo', 'Chưa mở khóa')}
       ${d.saved[i] ? `<button type="button" class="hp-row-btn" data-reward="${i}">Xem</button>` : `<button type="button" class="hp-row-btn" data-quiz="${i}">Mở sổ</button>`}</li>`).join('')}</ol>`;
   },
   trex(d) {
-    return `<div class="hp-split"><figure class="hp-plate">${L().act.skeletonSvg()}<figcaption>Sơ đồ minh họa 12 nhóm xương. Mảnh sáng là mảnh đã mở khóa.</figcaption></figure>
-      <div><p class="hp-lead">Đã ghép ${d.completed}/12 nhóm xương.</p>${bar(d.completed, 12, `${d.completed} trên 12 nhóm xương`)}
-      <ol class="hp-parts">${d.partLabels.map((p, i) => `<li class="${d.saved[i] ? 'is-done' : ''}"><span class="hp-acc">${num(i + 1)}</span>${esc(p)}</li>`).join('')}</ol>
-      <p class="hp-meta-line">Kho đã có assets/rewards/trex-skeleton-grouped.glb nhưng tệp chưa tách thành 12 nhóm PART_01–PART_12, nên chưa thể ghép từng mảnh trong 3D. Cần bản tách nhóm trước khi thay sơ đồ này. ${PHASE[3]}</p>
-      <div class="hp-actions"><button type="button" class="primary" data-museum3d>Vào phòng trưng bày 3D</button><button type="button" data-trexglb>Nạp GLB T. rex 12 nhóm</button></div></div></div>`;
+    const st = legacyState(), have = TREX_PARTS.filter((p) => d.saved[p.room]).length, ready = have === 12;
+    const card = (p) => { const on = !!d.saved[p.room]; return `<li class="hp-part${on ? ' is-on' : ''}"><figure><img src="${p.img}" alt="${on ? esc(`Mảnh ${num(p.n)}: ${p.label}`) : ''}" loading="lazy" ${on ? '' : 'aria-hidden="true"'}></figure>
+      <span class="hp-acc">${num(p.n)}</span><b>${esc(p.label)}</b><small>${on ? 'Đã mở khóa' : `Đạt giám định không gian ${num(p.room)}`}</small></li>`; };
+    const action = st.reconstructed
+      ? '<button type="button" class="primary" data-museum3d>Xem bộ xương trên bệ trung tâm</button>'
+      : `<button type="button" class="primary" data-assemble ${ready ? '' : 'disabled aria-disabled="true"'}>Phục dựng T. rex</button>${ready ? '' : `<small class="hp-meta-line">Mở khóa đủ 12 mảnh để phục dựng (còn ${12 - have}).</small>`}`;
+    return `<p class="hp-lead">${st.reconstructed ? 'Bộ xương T. rex đã được phục dựng và trưng bày trong Bảo tàng của tôi.' : `Đã mở khóa ${have}/12 cụm xương. Mỗi cụm mở khi bạn đạt từ 8/10 bài giám định của không gian tương ứng.`}</p>${bar(have, 12, `${have} trên 12 cụm xương`)}
+      <ol class="hp-parts-grid">${TREX_PARTS.map(card).join('')}</ol>
+      <div class="hp-actions">${action}<button type="button" data-museum3d-secondary>Vào Bảo tàng của tôi</button></div>
+      <p class="hp-meta-line">Ảnh 12 cụm xương là hình minh họa, không phải ảnh chụp mẫu vật. Bộ xương 3D hoàn chỉnh: ${esc(TREX_SKELETON)} (mô hình phục dựng).</p>`;
   },
   achievements(d) {
     const seen = Object.keys(d.seen).filter((k) => d.seen[k]).length;
@@ -167,7 +174,13 @@ function wire(root, redraw) {
   root.querySelectorAll('[data-species]').forEach((b) => { b.onclick = () => a.species(b.dataset.species); });
   root.querySelectorAll('[data-reward]').forEach((b) => { b.onclick = () => a.reward(+b.dataset.reward); });
   root.querySelector('[data-museum3d]')?.addEventListener('click', () => a.museum3D());
-  root.querySelector('[data-trexglb]')?.addEventListener('click', () => a.trexGlb());
+  root.querySelector('[data-museum3d-secondary]')?.addEventListener('click', () => a.museum3D());
+  root.querySelector('[data-assemble]')?.addEventListener('click', (e) => {
+    if (e.currentTarget.disabled) return;
+    const tier = Number(document.getElementById('quality')?.value) >= 1 ? 'high' : 'low';
+    L().close();
+    runAssembly({ saved: L().data().saved, tier, onDone: () => a.museum3D() });
+  });
   root.querySelector('[data-cert]')?.addEventListener('click', () => a.certificate());
 }
 

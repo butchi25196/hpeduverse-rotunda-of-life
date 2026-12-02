@@ -13,7 +13,8 @@ const f = (n) => +n.toFixed(2);
 export const HALL_K = 44 / (HALL.wallInner + HALL.wallThick);
 
 /** Khung phòng: rộng 2R, sâu R (apse) + D (thân phòng) + 1,2 m hành lang, cùng một tỉ lệ cho x và z. */
-export function galleryFrame({ R, D }) {
+export function galleryFrame({ R, D, rect = false }) {
+  if (rect) { const k = Math.min(104 / (2 * R), 104 / (2 * D + 1.2)); return { k, ox: C, oy: C - 0.6 * k }; } // My Museum: hình chữ nhật ±R × ±D
   const w = 2 * R, h = R + D + 1.2, k = Math.min(104 / w, 104 / h);
   return { k, ox: C, oy: C - ((D + 1.2 - R) * k) / 2 };
 }
@@ -86,4 +87,14 @@ export function galleryPlanSvg({ R, D }, obstacles = []) {
   const obs = obstacles.filter((o) => Math.abs(o.x) < R - 0.2).map((o) => `<rect x="${X(o.x - o.rx)}" y="${Y(o.z - o.rz)}" width="${f(2 * o.rx * k)}" height="${f(2 * o.rz * k)}" rx="${f(Math.min(o.rx, o.rz) * k * 0.35)}" class="hp-map-obstacle"/>`).join('');
   const door = `<g class="mapdoor hp-map-door is-gate" data-map="0" role="button" tabindex="0" aria-label="Cổng ra — về sảnh" transform="translate(${X(0)} ${f(+Y(D) + 4)})"><title>Cổng ra — về sảnh</title><rect x="${f(-aw * k)}" y="-3.2" width="${f(2 * aw * k)}" height="6.4" rx="1"/><text text-anchor="middle" y="2.1">RA</text></g>`;
   return `<path d="M${X(-R)} ${Y(D)} V${Y(0)} A${f(R * k)} ${f(R * k)} 0 0 1 ${X(R)} ${Y(0)} V${Y(D)} Z" class="hp-map-floor"/><path d="${outline}" class="hp-map-wall-line" stroke-width="${f(Math.max(1.2, 0.55 * k))}"/>` + obs + door;
+}
+
+/** Mặt bằng My Museum (hình chữ nhật ±W × ±D, cổng ra ở +z), cùng tỉ lệ đều; tủ/bệ từ navObstacles. */
+export function museumPlanSvg({ R: W, D }, obstacles = [], marks = []) {
+  const { k, ox, oy } = galleryFrame({ R: W, D, rect: true });
+  const X = (x) => f(ox + x * k), Y = (z) => f(oy + z * k), aw = 1.9;
+  const obs = obstacles.map((o) => `<rect x="${X(o.x - o.rx)}" y="${Y(o.z - o.rz)}" width="${f(2 * o.rx * k)}" height="${f(2 * o.rz * k)}" rx=".6" class="hp-map-obstacle${o.tag ? ' is-' + o.tag : ''}"/>`).join('');
+  const m = marks.map((p) => `<circle cx="${X(p.x)}" cy="${Y(p.z)}" r="2.2" class="hp-map-memento is-${p.state}"><title>${p.label}</title></circle>`).join('');
+  const door = `<g class="mapdoor hp-map-door is-gate" data-map="0" role="button" tabindex="0" aria-label="Cổng ra — về sảnh Rotunda" transform="translate(${X(0)} ${f(+Y(D) + 4)})"><title>Cổng ra — về sảnh Rotunda</title><rect x="${f(-aw * k)}" y="-3.2" width="${f(2 * aw * k)}" height="6.4" rx="1"/><text text-anchor="middle" y="2.1">RA</text></g>`;
+  return `<rect x="${X(-W)}" y="${Y(-D)}" width="${f(2 * W * k)}" height="${f(2 * D * k)}" class="hp-map-floor"/><path d="M${X(-aw)} ${Y(D)} H${X(-W)} V${Y(-D)} H${X(W)} V${Y(D)} H${X(aw)}" class="hp-map-wall-line" stroke-width="1.4"/>` + obs + m + door;
 }
