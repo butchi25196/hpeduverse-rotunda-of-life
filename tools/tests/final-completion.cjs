@@ -40,14 +40,13 @@ const { chromium } = require('playwright');
   T('Âm thanh: 36 SFX đăng ký, đủ đường dẫn manifest', a.registered === 36 && a.inManifest === 36, { registered: a.registered, inManifest: a.inManifest, phase1: a.phase1 });
   T('Âm thanh: mở khoá sau thao tác, nhạc nền duy nhất bgm-rotunda-of-life.mp3 phát lặp', a.unlocked && a.bgm && /bgm-rotunda-of-life\.mp3$/.test(a.bgm.url) && a.bgm.loop && !a.bgm.paused, a.bgm);
   T('Âm thanh: mặc định Master 80 / BGM 25 / UI 60 / Narration 100 / Env 35', JSON.stringify([a.prefs.master, a.prefs.bgm, a.prefs.ui, a.prefs.narration, a.prefs.env]) === '[0.8,0.25,0.6,1,0.35]', a.prefs);
-  T('Âm thanh: vào bảo tàng phát enter-museum, không kèm click chung', a.log.some((l) => l.id === 'enter-museum') && !a.log.some((l) => l.id === 'click'), a.log.map((l) => l.id).join(','));
-  await p.waitForFunction(() => window.rotundaAudio().loaded >= 15, null, { timeout: 30000 }).catch(() => {});
-  a = await p.evaluate(() => window.rotundaAudio());
-  T('Âm thanh: SFX Phase 1 giải mã được', a.loaded >= 21 && !Object.keys(a.errors).length, { loaded: a.loaded, errors: a.errors });
+  // 02/12 đợt 2: UI SFX tắt toàn bộ (chờ bộ mới); nhạc nền có reverb không gian lớn.
+  T('UI SFX đã tắt: vào bảo tàng/thao tác không phát hiệu ứng giao diện, không tải file SFX', a.uiSfx === 'off' && a.log.length === 0 && a.loaded === 0 && a.suppressed > 0, { uiSfx: a.uiSfx, suppressed: a.suppressed, log: a.log.length, loaded: a.loaded });
+  T('Nhạc nền có reverb sảnh lớn (ConvolverNode, RT60 ≥ 2.5 s)', a.reverb && a.reverb.rt60 >= 2.5 && a.reverb.wet > 0 && a.reverb.irSeconds >= 2.5, a.reverb);
   const t0 = a.bgm.time;
   await room(4);
   let a2 = await p.evaluate(() => window.rotundaAudio());
-  T('BGM không khởi động lại khi chuyển phòng/màn tải (thời gian tiếp tục tăng)', a2.bgm.time >= t0 && !a2.bgm.paused && a2.log.some((l) => l.id === 'enter-room'), { before: t0, after: a2.bgm.time });
+  T('BGM không khởi động lại khi chuyển phòng/màn tải (thời gian tiếp tục tăng)', a2.bgm.time >= t0 && !a2.bgm.paused && a2.bgm.restarts === 0, { before: t0, after: a2.bgm.time });
   // Thuyết minh -> duck
   // Thuyết minh dạng audio (V5 phát file thuyết minh bằng new Audio): dùng tạm một file SFX dài làm nguồn thuyết minh.
   const duck = await p.evaluate(async () => {
@@ -72,9 +71,10 @@ const { chromium } = require('playwright');
   // Thiết lập lưu
   await p.evaluate(() => { document.getElementById('settingsToggle').click(); });
   await p.waitForTimeout(300);
-  await p.evaluate(() => { const i = document.getElementById('vol-bgm'); i.value = '40'; i.dispatchEvent(new Event('input')); const m = document.getElementById('prefHoverSfx'); m.click(); });
+  await p.evaluate(() => { const i = document.getElementById('vol-bgm'); i.value = '40'; i.dispatchEvent(new Event('input')); });
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('rotunda-audio-v1')));
-  T('Thiết lập âm thanh: thanh trượt + tắt hover được lưu', saved.bgm === 0.4 && saved.hover === false, saved);
+  const uiGone = await p.evaluate(() => !document.getElementById('vol-ui') && !document.getElementById('prefHoverSfx'));
+  T('Thiết lập âm thanh: thanh trượt được lưu; không còn mục UI SFX/hover', saved.bgm === 0.4 && uiGone, { saved, uiGone });
   await p.evaluate(() => document.getElementById('audioReset').click());
   const rs = await p.evaluate(() => ({ s: JSON.parse(localStorage.getItem('rotunda-audio-v1')), ui: document.getElementById('vol-bgm').value }));
   T('Thiết lập âm thanh: khôi phục mặc định', rs.s.bgm === 0.25 && rs.s.hover === true && rs.ui === '25', rs);
@@ -95,7 +95,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => document.querySelector('#roomMenu [data-go="0"]').click()); await p.waitForTimeout(300); await waitLoad(); await p.waitForTimeout(600);
   T('Menu chọn phòng: quay lại sảnh', (await p.evaluate(() => window.rotundaDiagnostics().zone)) === 0);
   a = await p.evaluate(() => window.rotundaAudio());
-  T('Âm thanh: mở/đóng lớp phủ, chọn phòng, về sảnh có SFX', ['panel-open', 'panel-close', 'enter-room'].every((id) => a.log.some((l) => l.id === id)), a.log.map((l) => l.id).join(','));
+  T('Không có UI SFX khi mở/đóng lớp phủ, chọn phòng, về sảnh', a.log.length === 0 && a.suppressed > 0, { log: a.log.map((l) => l.id), suppressed: a.suppressed });
 
   // --- 3.1 Cổng chính / 2.1 bộ xương / 6.2–6.3 ánh sáng
   const h = await p.evaluate(() => window.rotundaHall());
@@ -103,9 +103,29 @@ const { chromium } = require('playwright');
   T('Cổng chính phóng đều, lớn hơn cổng phòng (≥ ×1.25), còn khoảng hở với architrave và chân cột', g.scale >= 1.25 && g.ratio.w === g.ratio.h && g.mainGate.clearArchitrave > 0 && g.mainGate.clearColumnBase > 0, { room: g.roomGate, main: g.mainGate, limitedBy: g.limitedBy, max: [g.maxByArchitrave, g.maxByColumns] });
   T('Cửa chính GLB phóng cùng hệ số (không méo)', Math.abs(h.door.size[0] / h.door.sizeRoomScale[0] - g.scale) < 0.02 && Math.abs(h.door.size[1] / h.door.sizeRoomScale[1] - g.scale) < 0.02, h.door);
   T('Bộ xương: phóng một lần, không xuyên mái (giới hạn đo được)', h.skeleton?.final?.applied >= 1 && h.skeleton.final.applied <= h.skeleton.final.requested, h.skeleton?.final);
-  T('Đèn hắt sàn floor-uplight.glb đặt thật + nguồn sáng thật lên bộ xương', h.uplights?.fixtures >= 13 && h.lightLayers?.uplight >= 1, { uplights: h.uplights, layers: h.lightLayers });
-  T('Chùm sáng nhìn thấy: 1 draw call cho đèn rọi + đèn hắt', h.lightLayers?.beams?.real >= 3 && h.lightLayers.beams.fake === 12 && h.lightLayers.beams.drawCalls === 1, h.lightLayers?.beams);
-  T('Mái vòm không còn hoa (patera hình học), khối vuông đầu cột có phù điêu mới', h.ornament?.domeRosettes === 0 && h.ornament.domePaterae > 0 && h.ornament.ressaut?.count === 12, { domeRosettes: h.ornament?.domeRosettes, paterae: h.ornament?.domePaterae, ressaut: h.ornament?.ressaut });
+  T('Đèn sàn quanh bệ: 8 cụm floor-uplight.glb trên bệ, đầu đèn hướng tâm, chùm ngóc 19.3° theo trục kính, có nguồn sáng thật', h.floorLights?.fixtures === 8 && h.floorLights.onPlinth && Math.abs(h.floorLights.elevationDeg - 19.3) < 0.2 && h.floorLights.realLights >= 4 && !h.uplights, h.floorLights);
+  T('Chùm sáng nhìn thấy: 1 draw call cho đèn rọi ray + 8 đèn sàn', h.lightLayers?.beams?.rail >= 2 && h.lightLayers.beams.floor === 8 && h.lightLayers.beams.drawCalls === 1, h.lightLayers?.beams);
+  T('Ô mái vòm không còn hoa văn (không patera, không hoa); khối đầu cột giữ phù điêu', h.ornament?.domeRosettes === 0 && h.ornament.domePaterae === 0 && h.ornament.ressaut?.count === 12, { domeRosettes: h.ornament?.domeRosettes, paterae: h.ornament?.domePaterae, ressaut: h.ornament?.ressaut });
+  T('Dải nối mái vòm dùng texture dome-frieze khi có file (chưa có thì giữ vòng lá, không lỗi tải)', ['applied', 'missing'].includes(h.domeFrieze?.state), h.domeFrieze);
+  T('Trụ lớn: thân procedural, astragal không loe quá đáy đầu cột, chân thân khớp chân cột; vật liệu trắng sứ', h.column?.shaftKind === 'procedural-lathe' && h.column.shaftProfile.astragalOuter <= h.column.shaftProfile.rCap + 1e-3 && Math.abs(h.column.shaftProfile.rBottom - h.column.shaftProfile.r0 / 0.985) < 1e-3 && (await p.evaluate(() => window.rotundaColumnMaterials?.())) === 'porcelain', h.column?.shaftProfile);
+
+  // --- Công tắc ánh sáng (02/12 đợt 2): đo độ sáng trung bình khung hình thật
+  const lum = async () => { const b64 = (await p.screenshot({ type: 'png' })).toString('base64'); return p.evaluate(async (src) => {
+    const im = new Image(); im.src = 'data:image/png;base64,' + src; await im.decode();
+    const c = document.createElement('canvas'); c.width = 320; c.height = 180; const g = c.getContext('2d'); g.drawImage(im, 0, 0, 320, 180);
+    const d = g.getImageData(0, 40, 320, 100).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += 0.2126 * d[i] + 0.7152 * d[i + 1] + 0.0722 * d[i + 2]; return +(s / (d.length / 4)).toFixed(1);
+  }, b64); };
+  await p.evaluate(() => window.rotundaSetPose({ x: 0, z: 12.5, yaw: 0, pitch: 0.05 })); await p.waitForTimeout(2500);
+  const L0 = await lum();
+  await p.keyboard.press('l'); await p.waitForTimeout(2500);
+  const L1 = await lum(), sw1 = await p.evaluate(() => ({ sw: window.rotundaLights(), lights: window.rotundaHall().lightLayers.switch, btn: document.getElementById('spotsToggle').getAttribute('aria-pressed') }));
+  await p.keyboard.press('l'); await p.keyboard.press('o'); await p.waitForTimeout(2500);
+  const L2 = await lum(), sw2 = await p.evaluate(() => ({ sw: window.rotundaLights(), lid: window.rotundaHall().lightSwitch }));
+  await p.keyboard.press('o'); await p.waitForTimeout(2500);
+  const L3 = await lum();
+  T('Tắt đèn chiếu (L): toàn bộ đèn rọi/đèn sàn/chùm tắt, khung hình tối rõ (≥ 12 %)', !sw1.sw.spots && sw1.btn === 'false' && L1 < L0 * 0.88, { on: L0, off: L1, ratio: +(L1 / L0).toFixed(2), sw1 });
+  T('Đóng giếng trời (O): nắp oculus đóng, ánh sáng trời + môi trường giảm, khung hình tối rõ (≥ 12 %)', !sw2.sw.skylight && L2 < L0 * 0.88, { open: L0, closed: L2, ratio: +(L2 / L0).toFixed(2) });
+  T('Bật lại đèn + mở giếng trời: độ sáng trở về như ban đầu', Math.abs(L3 - L0) < L0 * 0.04, { before: L0, after: L3 });
 
   // --- 3.3 Nhìn xuyên
   await p.waitForFunction(() => window.rotundaHall().seeThrough?.hall >= 11, null, { timeout: 60000 }).catch(() => {});
@@ -140,7 +160,7 @@ const { chromium } = require('playwright');
   T('Không có lỗi JS chưa xử lý', errs.length === 0, errs.join(' | '));
 
   const out = process.env.S ? `${process.env.S}/final-completion-results.json` : null;
-  if (out) require('fs').writeFileSync(out, JSON.stringify({ results, gate: h.gate, skeleton: h.skeleton, uplights: h.uplights, lightLayers: h.lightLayers, seeThrough: st, painting: gal.painting, audio: await p.evaluate(() => window.rotundaAudio()) }, null, 1));
+  if (out) require('fs').writeFileSync(out, JSON.stringify({ results, gate: h.gate, skeleton: h.skeleton, floorLights: h.floorLights, lightLayers: h.lightLayers, seeThrough: st, painting: gal.painting, audio: await p.evaluate(() => window.rotundaAudio()) }, null, 1));
   console.log(`${results.filter((r) => r.pass).length}/${results.length} PASS`);
   await b.close();
 })();

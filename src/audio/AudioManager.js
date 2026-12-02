@@ -4,6 +4,8 @@
 // • Chính sách autoplay: không phát gì trước thao tác đầu tiên của người dùng; AudioContext mở khoá ở pointerdown/keydown đầu tiên.
 // • 36 UI SFX (assets/audio/ui, manifest SFX-*): đăng ký đủ; Phase 1 gắn sự kiện thật, SFX của chức năng Phase 2/3 chỉ phát khi
 //   chức năng đó phát sinh sự kiện (feature tồn tại). Click chung KHÔNG phát chồng lên SFX chuyên biệt (data-sfx / selector riêng).
+// • 02/12 đợt 2: TẮT TOÀN BỘ UI SFX theo yêu cầu (sẽ thay bộ âm thanh khác). Hạ tầng (bus UI, móc sự kiện, danh mục) giữ lại
+//   để gắn bộ mới; UI_SFX_ENABLED = false -> không tải, không phát. BGM có reverb không gian lớn (ConvolverNode, IR tổng hợp).
 // • Thiết lập lưu ở localStorage 'rotunda-audio-v1' (không đụng key học tập rotunda-learning-*).
 import { assets } from '../core/AssetManager.js';
 
@@ -11,6 +13,31 @@ const PREF_KEY = 'rotunda-audio-v1';
 export const AUDIO_DEFAULTS = Object.freeze({ master: 0.8, bgm: 0.25, ui: 0.6, narration: 1, env: 0.35, muted: false, hover: true });
 const HOVER_COOLDOWN_MS = 110;
 const DUCK = 0.3; // BGM còn 30 % khi có thuyết minh
+/** UI SFX: tắt hoàn toàn (02/12 đợt 2) — bật lại khi có bộ âm thanh mới. */
+export const UI_SFX_ENABLED = false;
+/** Reverb nhạc nền: sảnh đá lớn kiểu bảo tàng (RT60 ≈ 3.4 s, pre-delay 28 ms, tắt dần tần cao). */
+export const BGM_REVERB = Object.freeze({ rt60: 3.4, preDelay: 0.028, dry: 0.74, wet: 0.46, damping: 0.55 });
+
+/** Đáp ứng xung (IR) tổng hợp cho không gian lớn: nhiễu stereo giải tương quan × đường bao suy giảm mũ, phản xạ sớm thưa,
+ *  lọc thông thấp tăng dần theo thời gian (đá/thạch cao hấp thụ tần cao). Không cần file IR. */
+function hallImpulse(ctx, { rt60, preDelay, damping }) {
+  const sr = ctx.sampleRate, len = Math.ceil(sr * (rt60 + preDelay + 0.2)), ir = ctx.createBuffer(2, len, sr);
+  const k = Math.log(1000) / rt60; // -60 dB sau rt60
+  let seed = 1234567;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296 * 2 - 1; };
+  for (let ch = 0; ch < 2; ch++) {
+    const d = ir.getChannelData(ch); let lp = 0;
+    const early = [0.011, 0.019, 0.027, 0.041, 0.053, 0.067].map((t) => t + ch * 0.0037);
+    for (let i = 0; i < len; i++) {
+      const t = i / sr - preDelay; if (t < 0) continue;
+      const a = Math.min(1, 0.4 + 0.6 * (1 - damping * Math.min(1, t / rt60))); // hệ số lọc giảm dần -> tối dần
+      lp += a * (rnd() - lp);
+      d[i] = lp * Math.exp(-k * t) * (t < 0.08 ? t / 0.08 : 1) * 0.6;
+    }
+    for (const t of early) { const i = Math.round((t + preDelay) * sr); if (i < len) d[i] += (ch ? -0.38 : 0.42) * Math.exp(-k * t); }
+  }
+  return ir;
+}
 
 /**
  * Danh mục 36 SFX. phase: 1 = gắn sự kiện Phase 1; 3 = chức năng Phase 3 (Sổ giám định, Legacy of Life, My Museum…):
@@ -93,7 +120,7 @@ class AudioManager {
     this.unlocked = true;
     this.apply();
     // Tải trước SFX Phase 1 (nhỏ), các SFX khác tải khi cần.
-    for (const s of SFX_REGISTRY) if (s.phase === 1) this.#buffer(s.id);
+    if (UI_SFX_ENABLED) for (const s of SFX_REGISTRY) if (s.phase === 1) this.#buffer(s.id);
     this.startBgm();
   }
 
@@ -103,7 +130,15 @@ class AudioManager {
     const url = assets.byId?.get('AU-BGM')?.path || 'assets/audio/music/bgm-rotunda-of-life.mp3';
     const a = new Audio(); a.src = url; a.loop = true; a.preload = 'auto'; a.crossOrigin = 'anonymous';
     a.dataset.rotundaBgm = '1';
-    try { this.ctx.createMediaElementSource(a).connect(this.bus.bgm); } catch { /* fallback: âm lượng phần tử */ a.volume = this.prefs.bgm * this.prefs.master; }
+    try {
+      // Nguồn -> khô (dry) + vang (ConvolverNode, IR sảnh lớn) -> bus BGM. Âm lượng/duck vẫn điều khiển ở bus BGM.
+      const src = this.ctx.createMediaElementSource(a), R = BGM_REVERB;
+      const dry = this.ctx.createGain(), wet = this.ctx.createGain(), conv = this.ctx.createConvolver();
+      dry.gain.value = R.dry; wet.gain.value = R.wet; conv.buffer = hallImpulse(this.ctx, R);
+      src.connect(dry).connect(this.bus.bgm);
+      src.connect(conv).connect(wet).connect(this.bus.bgm);
+      this.reverb = { type: 'convolver (IR tổng hợp)', ...R, irSeconds: +conv.buffer.duration.toFixed(2) };
+    } catch { /* fallback: âm lượng phần tử, không vang */ a.volume = this.prefs.bgm * this.prefs.master; this.reverb = null; }
     this.bgm = a; this.bgmUrl = url;
     a.addEventListener('playing', () => { this.bgmState = 'playing'; });
     a.addEventListener('pause', () => { this.bgmState = this.film ? 'paused-film' : 'paused'; });
@@ -112,6 +147,7 @@ class AudioManager {
 
   #resumeBgm() {
     if (!this.bgm || this.film > 0) return;
+    if (this.ctx?.state === 'suspended') this.ctx.resume();
     const p = this.bgm.play(); p?.catch?.(() => { this.bgmState = 'blocked'; });
   }
 
@@ -150,6 +186,7 @@ class AudioManager {
   play(id, { cooldown = 0, volume = 1 } = {}) {
     const reg = SFX_REGISTRY.find((s) => s.id === id);
     if (!reg) return false;
+    if (!UI_SFX_ENABLED) { this.suppressed = (this.suppressed || 0) + 1; return false; } // UI SFX đã tắt (02/12 đợt 2)
     const now = performance.now();
     if (cooldown && now - (this.last.get(id) || 0) < cooldown) return false;
     if (!this.unlocked) return false; // chính sách autoplay: chưa có thao tác người dùng -> im lặng
@@ -272,6 +309,7 @@ class AudioManager {
   report() {
     const reg = SFX_REGISTRY.map((s) => ({ id: s.id, phase: s.phase, path: assets.byId?.get(s.asset)?.path || null, loaded: this.buffers.has(s.id), played: this.counts.get(s.id) || 0 }));
     return {
+      uiSfx: UI_SFX_ENABLED ? 'on' : 'off', suppressed: this.suppressed || 0, reverb: this.reverb || null,
       unlocked: this.unlocked, ctx: this.ctx?.state || 'none', prefs: { ...this.prefs }, registered: reg.length, phase1: reg.filter((r) => r.phase === 1).length,
       inManifest: reg.filter((r) => r.path).length, loaded: reg.filter((r) => r.loaded).length, errors: this.errors || {},
       bgm: this.bgm ? { url: this.bgmUrl, state: this.bgmState, paused: this.bgm.paused, time: +this.bgm.currentTime.toFixed(2), loop: this.bgm.loop, restarts: this.restarts, ducked: this.narr > 0, film: this.film } : null,

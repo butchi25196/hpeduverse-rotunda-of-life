@@ -1,5 +1,6 @@
 import { assets } from '../core/AssetManager.js';
-import { audio, AUDIO_DEFAULTS } from '../audio/AudioManager.js';
+import { audio, AUDIO_DEFAULTS, UI_SFX_ENABLED } from '../audio/AudioManager.js';
+import { lightSwitch } from '../lighting/LightSwitch.js';
 // Khung giao diện "3D FIRST – UI ON DEMAND" (Phase 1, Immersive Heritage Editorial UI).
 // Không gian 3D chiếm toàn viewport; Navigation Menu, Hồ sơ phòng và Thiết lập là ngăn kéo phủ lên (overlay) — mở khi cần,
 // không đổi kích thước khung 3D. Chỉ DI CHUYỂN và NHÓM LẠI các phần tử V5 sẵn có (giữ nguyên id, handler, dữ liệu, key lưu),
@@ -16,6 +17,8 @@ const ICON = {
   shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   map: '<path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
   chevron: '<path d="M7 10l5 5 5-5"/>',
+  spot: '<path d="M8 4h8l-2 7h-4z"/><path d="M10 11l-4 9M14 11l4 9M12 11v9"/>',
+  sky: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2"/>',
   rooms: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
 };
 const svg = (name) => `<svg class="hp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`;
@@ -90,6 +93,17 @@ export function initHud() {
   if (light) body.append(row('Ánh sáng', 'Giếng trời + đèn, hoặc đèn trưng bày.', light));
   const check = (id, on) => { const c = el('input', { type: 'checkbox', id, class: 'hp-switch', role: 'switch' }); c.checked = !!on; return c; };
   const metricChk = check('prefMetric', prefs.metric), mapChk = check('prefMap', prefs.map), labelChk = check('prefLabels', prefs.labels);
+  const spotChk = check('prefSpots', lightSwitch.state.spots), skyChk = check('prefSkylight', lightSwitch.state.skylight);
+  spotChk.onchange = () => lightSwitch.set({ spots: spotChk.checked });
+  skyChk.onchange = () => lightSwitch.set({ skylight: skyChk.checked });
+  body.append(row('Đèn chiếu', 'Bật/tắt toàn bộ đèn rọi, đèn sàn, dải hắt và chùm sáng (phím L).', spotChk));
+  body.append(row('Giếng trời', 'Mở để ánh sáng trời chiếu qua oculus / trần kính; đóng để che (phím O).', skyChk));
+  const syncLights = (sw) => {
+    spotChk.checked = sw.spots; skyChk.checked = sw.skylight;
+    spotBtn.setAttribute('aria-pressed', String(sw.spots)); skyBtn.setAttribute('aria-pressed', String(sw.skylight));
+    spotBtn.title = `Đèn chiếu: ${sw.spots ? 'đang bật' : 'đang tắt'} (L)`; skyBtn.title = `Giếng trời: ${sw.skylight ? 'đang mở' : 'đang đóng'} (O)`;
+    spotBtn.classList.toggle('is-off', !sw.spots); skyBtn.classList.toggle('is-off', !sw.skylight);
+  };
   body.append(row('Bản đồ bảo tàng', 'Hiện bản đồ thu nhỏ ở góc màn hình.', mapChk));
   body.append(row('Nhãn trong không gian', 'Hiện lại toàn bộ nhãn nổi (mặc định tắt; dùng thẻ ngữ cảnh ở cuối màn hình).', labelChk));
   // ---------- Âm thanh (10.4): một AudioManager, 5 bus; lưu 'rotunda-audio-v1' ----------
@@ -102,10 +116,11 @@ export function initHud() {
     inp.oninput = () => { audio.set(key, Number(inp.value) / 100); sync(); };
     r.sync = sync; sync(); return r;
   };
-  const sliders = [['master', 'Tổng'], ['bgm', 'Nhạc nền'], ['ui', 'Hiệu ứng giao diện'], ['narration', 'Thuyết minh'], ['env', 'Môi trường']].map(([k, l]) => slider(k, l));
+  const sliders = [['master', 'Tổng'], ['bgm', 'Nhạc nền'], ['ui', 'Hiệu ứng giao diện'], ['narration', 'Thuyết minh'], ['env', 'Môi trường']].filter(([k]) => k !== 'ui' || UI_SFX_ENABLED).map(([k, l]) => slider(k, l));
   aud.append(...sliders);
   const muteChk = check('prefMute', audio.prefs.muted), hoverChk = check('prefHoverSfx', audio.prefs.hover);
-  aud.append(row('Tắt toàn bộ âm thanh', 'Giữ nguyên mức âm lượng đã chỉnh.', muteChk), row('Âm thanh khi rê chuột', 'Tiếng gõ nhẹ khi rê lên nút (có giãn cách).', hoverChk));
+  aud.append(row('Tắt toàn bộ âm thanh', 'Giữ nguyên mức âm lượng đã chỉnh.', muteChk));
+  if (UI_SFX_ENABLED) aud.append(row('Âm thanh khi rê chuột', 'Tiếng gõ nhẹ khi rê lên nút (có giãn cách).', hoverChk)); // UI SFX tắt (02/12 đợt 2)
   const resetAud = el('button', { type: 'button', class: 'hp-btn-ghost', id: 'audioReset' }, 'Khôi phục mặc định');
   const syncAudio = () => { sliders.forEach((s) => s.sync()); muteChk.checked = !!audio.prefs.muted; hoverChk.checked = !!audio.prefs.hover; };
   muteChk.onchange = () => audio.set('muted', muteChk.checked); hoverChk.onchange = () => audio.set('hover', hoverChk.checked);
@@ -117,7 +132,7 @@ export function initHud() {
   const sys = el('div', { class: 'hp-set-row hp-set-sys' }, '<div><b>Trạng thái đồ hoạ</b></div>');
   if (engine) { engine.classList.add('hp-engine'); sys.append(engine); }
   body.append(sys);
-  body.append(el('div', { class: 'hp-keys' }, '<h3 class="hp-group-title">Điều khiển</h3><dl><dt>Click sàn</dt><dd>Đi đến điểm đã chọn</dd><dt>W A S D · mũi tên</dt><dd>Di chuyển</dd><dt>Kéo chuột</dt><dd>Nhìn quanh</dd><dt>E</dt><dd>Tương tác với điểm đang nhìn</dd><dt>M</dt><dd>Mở menu chọn phòng</dd><dt>F3</dt><dd>Thông số kỹ thuật</dd><dt>Esc</dt><dd>Đóng bảng đang mở</dd></dl>'));
+  body.append(el('div', { class: 'hp-keys' }, '<h3 class="hp-group-title">Điều khiển</h3><dl><dt>Click sàn</dt><dd>Đi đến điểm đã chọn</dd><dt>W A S D · mũi tên</dt><dd>Di chuyển</dd><dt>Kéo chuột</dt><dd>Nhìn quanh</dd><dt>E</dt><dd>Tương tác với điểm đang nhìn</dd><dt>M</dt><dd>Mở menu chọn phòng</dd><dt>L</dt><dd>Bật/tắt đèn chiếu</dd><dt>O</dt><dd>Mở/đóng giếng trời</dd><dt>F3</dt><dd>Thông số kỹ thuật</dd><dt>Esc</dt><dd>Đóng bảng đang mở</dd></dl>'));
   set.append(body);
   room.after(set);
 
@@ -134,7 +149,13 @@ export function initHud() {
   const fsBtn = el('button', { type: 'button', id: 'fullscreenToggle', class: 'hp-icon-btn', title: 'Toàn màn hình', 'aria-label': 'Toàn màn hình', 'aria-pressed': 'false' }, svg('expand'));
   const nativeFs = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen); // không hỗ trợ -> chế độ toàn khung nhìn (ẩn HUD)
   const roomsBtn = el('button', { type: 'button', id: 'roomsToggle', class: 'hp-icon-btn', 'aria-controls': 'roomMenu', 'aria-expanded': 'false', title: 'Chọn phòng (M)', 'aria-label': 'Chọn phòng', 'aria-keyshortcuts': 'M' }, svg('rooms'));
-  tools.append(roomsBtn, roomBtn, setBtn, fsBtn);
+  // Công tắc ánh sáng (02/12 đợt 2): đèn chiếu (L) và giếng trời (O) — trạng thái dùng chung sảnh + phòng.
+  const spotBtn = el('button', { type: 'button', id: 'spotsToggle', class: 'hp-icon-btn hp-light-btn', title: 'Đèn chiếu (L)', 'aria-label': 'Đèn chiếu', 'aria-keyshortcuts': 'L' }, svg('spot'));
+  const skyBtn = el('button', { type: 'button', id: 'skylightToggle', class: 'hp-icon-btn hp-light-btn', title: 'Giếng trời (O)', 'aria-label': 'Giếng trời', 'aria-keyshortcuts': 'O' }, svg('sky'));
+  spotBtn.onclick = () => lightSwitch.toggle('spots');
+  skyBtn.onclick = () => lightSwitch.toggle('skylight');
+  tools.append(spotBtn, skyBtn, roomsBtn, roomBtn, setBtn, fsBtn);
+  syncLights(lightSwitch.state); lightSwitch.on(syncLights);
   right.append(tools); if (metric) right.append(metric);
   top.prepend(left); top.append(right);
   header.hidden = true; header.classList.add('hp-legacy-header');
@@ -201,6 +222,8 @@ export function initHud() {
     if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
     if ((e.key === 'm' || e.key === 'M') && !blockedUi()) { e.preventDefault(); show('rooms'); }
     if (e.key === 'F3') { e.preventDefault(); debug.toggle(); }
+    if ((e.key === 'l' || e.key === 'L') && !blockedUi()) { e.preventDefault(); lightSwitch.toggle('spots'); }
+    if ((e.key === 'o' || e.key === 'O') && !blockedUi()) { e.preventDefault(); lightSwitch.toggle('skylight'); }
   });
   const blockedUi = () => $('dialog')?.classList.contains('open') || document.querySelector('#loadingScreen.open, #lobby.open') || ($('mainMenu') && !$('mainMenu').hidden);
   const debug = buildDebugPanel(stage);

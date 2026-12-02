@@ -419,3 +419,20 @@ Nguyên tắc: không khởi động lại dự án, không sang Phase 2, không
 Giới hạn còn lại: file `HPEduVerse_UI_Sound_Effects_ElevenLabs.xlsx` không có trong repo nên SFX gán theo tên file. `loading-ready` không kêu ở lần tải đầu (trình duyệt chặn âm thanh trước thao tác), các lần chuyển cảnh sau vẫn kêu. Nhìn xuyên là ảnh chụp một lần, nên người/vật chuyển động phía bên kia không hiện.
 
 **READY FOR FINAL USER ACCEPTANCE**
+
+## 15. Chỉnh sửa sảnh đợt 2 (02/12/2026, sau nghiệm thu thử)
+
+| Yêu cầu | Đã làm | File |
+|---|---|---|
+| Bỏ đèn sàn hiện tại ở sảnh | Bỏ đèn hắt trên bệ + 12 đèn chân cột và chùm của chúng. | `RotundaHall.js`, `LightingRig.js` |
+| Đèn sàn mới quanh bệ hoá thạch | Phân tích `floor-uplight.glb` (giải nén Draco, dò vùng emissive của mặt kính): đầu đèn chiếu về +z, ngóc **19.3°**, tâm kính (0, −0.105, −0.327). 8 cụm trên mặt bệ (r 6.55 m, cao 0.5 m), quay để đầu đèn **hướng tâm**; SpotLight + chùm nhìn thấy đi đúng trục pháp tuyến mặt kính nên dải sáng khớp độ nghiêng cụm đèn. Nguồn sáng thật: Low 4 (xen kẽ), High 8. | `RotundaHall.#loadFloorLights`, `LightingRig.setFloorLights` |
+| Bật/tắt toàn bộ đèn chiếu | Công tắc chung `src/lighting/LightSwitch.js` (lưu `rotunda-lights-v1`). Nút trên thanh công cụ, mục Thiết lập, phím **L**. Tắt: đèn rọi ray, đèn hắt mái, đèn sàn, dải cove, chùm sáng, kính đèn, đèn tường; trong phòng tắt toàn bộ spot + chùm. Độ sáng khung hình đo được: sảnh −14 %, phòng 07 −18 %. | `LightSwitch.js`, `HudShell.js`, `LightingRig.js`, `v5-app.js`, `GalleryDressing.js` |
+| Giếng trời đóng/mở | Phím **O** / nút / Thiết lập. Đóng: nắp che oculus, tắt ánh sáng trời, nền còn 30 %, phản xạ môi trường còn 28 %; phòng: trần kính tối, ánh sáng trời giảm. Sảnh −39 %, phòng −28 %; tắt cả hai: sảnh −61 %. | như trên + `scaleEnvironment` |
+| Bỏ hoa văn trên ô mái vòm | Bỏ patera + núm đồng trong 140 ô coffer; ô chỉ còn các bậc lõm. | `RotundaHall.#buildOrnaments` |
+| Dải nối mái vòm dùng `assets/textures/ornament/dome-frieze` | Đã dựng dải texture bám mặt cầu (chân vòm → viền đồng), lặp theo tỉ lệ ảnh. **File chưa có trong repo**: manifest TX-19 `available:false`, cảnh giữ vòng lá cũ, không phát sinh lỗi tải. Khi có file: đặt đúng đường dẫn, đổi `available`. | `RotundaHall.#buildDomeFrieze`, `config/assets-manifest.json` |
+| Trụ lớn biến dạng ở đỉnh thân | Thân GLB có vòng cổ méo và loe 0.48 m, rộng hơn đáy đầu cột 0.45 m. Thay bằng thân tiện procedural: đáy khớp đỉnh chân cột (0.43 m), entasis thu còn 92 %, 24 rãnh khía, cổ cột + astragal tròn (0.437 m), cavetto loe khớp đúng đáy đầu cột (0.451 m). Dùng chung cho cột trong phòng. | `ColumnFactory.shaftLathe` |
+| Trụ lớn màu trắng sứ | Chân, thân, đầu cột: trắng sứ `#f8f7f3`, men bóng (roughness ≈ 0.22–0.24), giữ normal map hoa văn. | `ColumnFactory.#makeMaterials` |
+| Bỏ toàn bộ UI SFX | `UI_SFX_ENABLED = false`: không tải, không phát; ẩn thanh "Hiệu ứng giao diện" và mục âm hover. Hạ tầng giữ lại để gắn bộ mới. | `AudioManager.js`, `HudShell.js` |
+| Reverb nhạc nền | ConvolverNode với đáp ứng xung tổng hợp kiểu sảnh đá lớn: RT60 3.4 s, pre-delay 28 ms, tắt dần tần cao; khô 0.74 / vang 0.46. Duck, dừng khi phim, không khởi động lại vẫn giữ. | `AudioManager.js` |
+
+Kiểm thử (SwiftShader): Final Completion **39/39** (thêm đèn sàn, công tắc đo độ sáng thật, giếng trời, mái vòm, cột, reverb, UI SFX tắt), chức năng V5 **27/27**, HUD **18/18**, Final Delta **18/18**. Ảnh `docs/screenshots/phase-1/60…69`. Sảnh Low nay có 9 nguồn sáng (thêm 4 đèn sàn thật). **FPS trên UHD 620/730 thật: NOT TESTED**; nghe reverb trên loa thật: NOT TESTED.

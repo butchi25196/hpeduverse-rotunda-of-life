@@ -9,12 +9,13 @@ import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 import { assets } from '../core/AssetManager.js';
 import { material, scaledMaterial } from '../materials/MaterialLibrary.js';
 import { LightingRig, LIGHT_PRESETS, kelvin } from '../lighting/LightingRig.js';
+import { lightSwitch, scaleEnvironment } from '../lighting/LightSwitch.js';
 import { HALL, HALL_SPEC, BAY, TAU } from './hallConfig.js';
 import { captureView, onView, passage, seeThroughInfo } from '../architecture/SeeThrough.js';
 import { bend, bendMatrix, wallBayGeometry, flatBox, flatStrip, entablatureProfile, stringCourseProfile, latheRing, cofferedDome, stanchionGeometry, ropeGeometry, contactShadowTexture } from './HallArchitecture.js';
 import { columnFactory } from '../architecture/ColumnFactory.js';
 import { createDoorSets } from '../architecture/DoorFactory.js';
-import { applyCove, friezeTextures, FRIEZE_TILES, rosetteGeometry, ammoniteGeometry, pateraGeometry, ressautPanelGeometry, eggDartGeometry, acanthusLeafGeometry, Batch, ringFrame, thinRing } from './HallOrnament.js';
+import { applyCove, setCove, friezeTextures, FRIEZE_TILES, rosetteGeometry, ammoniteGeometry, pateraGeometry, ressautPanelGeometry, eggDartGeometry, acanthusLeafGeometry, Batch, ringFrame, thinRing } from './HallOrnament.js';
 
 export { HALL_SPEC };
 
@@ -117,8 +118,12 @@ function placeGLB(root, normalize, matrices, { castShadow = false, materialFor =
 
 function preciseBox(root) { return new THREE.Box3().setFromObject(root, true); }
 
-/** Hướng đặt floor-uplight.glb (đo bounds: đầu đèn ở +y, thân lệch −z). */
-const UPLIGHT_FIX = { scale: 1, orient: new THREE.Matrix4() };
+/**
+ * Hình học floor-uplight.glb (đo 02/12 trên lưới đã giải nén Draco; gốc node quay −90°X rồi +90°X = đơn vị):
+ * cao 1.09 đv (y −1 → 0.09), chân đế tâm (0, −1, −0.5); mặt kính (vùng emissive) tâm (0, −0.105, −0.327), bán kính 0.158,
+ * pháp tuyến (0, 0.330, 0.944) -> đầu đèn chiếu về +z và NGÓC LÊN 19.3°. Chùm sáng lập trình dùng đúng trục này.
+ */
+const FLOOR_LIGHT = { foot: new THREE.Vector3(0, -1, -0.5), lens: new THREE.Vector3(0, -0.105, -0.327), normal: new THREE.Vector3(0, 0.3298, 0.944).normalize(), units: 1.09, bounds: [-1, 0.09] };
 
 /** Khung nhìn hành lang phía phòng (cửa ra trong phòng: rộng 4.8, chân vòm 3.0) — dùng chung khi chụp sảnh. */
 export const HALL_VIEW = { halfW: 2.33, yBottom: -2.2, yTop: 5.27 - 2.2, d: 2.27, size: [0, 512] };
@@ -153,6 +158,7 @@ export class RotundaHall {
     this.loaded = []; this.failed = [];
     this.lighting = new LightingRig(tier);
     this.root.add(this.lighting.group);
+    this.offSwitch = lightSwitch.on((sw) => this.#applySwitch(sw));
     this.env = null;
     this.attached = false;
     this.saved = null;
@@ -179,6 +185,7 @@ export class RotundaHall {
     this.#buildPassages();
     this.#buildEntablature();
     this.#buildDome();
+    this.#applySwitch();
     this.#buildOrnaments();
     this.#buildMurals();
     this.#buildPlinth();
@@ -191,12 +198,13 @@ export class RotundaHall {
       this.#job('AR-03', () => this.#loadDoor()),
       this.#job('AR-07', () => this.#loadSconces()),
       this.#job('AR-08', () => this.#loadTrackSpots()),
-      this.#job('AR-06', () => this.#loadUplights()),
+      this.#job('AR-06', () => this.#loadFloorLights()),
       this.#job('SK-01', () => this.#loadSkeleton()),
       this.#job('LT-01', () => this.#loadEnvironment()),
     ];
     this.building = Promise.allSettled(jobs).then(() => {
       this.#coveAll();
+      this.#applySwitch();
       this.#scheduleCaptures();
       this.#status(this.failed.length ? `Sảnh: ${this.loaded.length} tài nguyên, ${this.failed.length} lỗi` : `Sảnh: đã nạp ${this.loaded.length} tài nguyên`);
       return this;
@@ -383,6 +391,13 @@ export class RotundaHall {
     this.ownedGeometries.add(sky.geometry); this.ownedMaterials.add(sky.material);
     sky.position.y = D.info.oculusY + 1.2; sky.name = 'oculus-sky';
     g.add(sky);
+    // Nắp giếng trời (02/12 đợt 2): đóng -> che kín oculus (mặt dưới thạch cao, gờ đồng), tắt ánh sáng trời.
+    const lidMat = new THREE.MeshStandardMaterial({ name: 'hall:oculus-lid', color: 0xd9d2c4, roughness: 0.8, metalness: 0, side: THREE.DoubleSide });
+    applyCove(lidMat); this.ownedMaterials.add(lidMat);
+    const lid = this.#own(new THREE.Mesh(new THREE.CircleGeometry(HALL.dome.oculus + 0.35, 64).rotateX(Math.PI / 2), lidMat));
+    lid.position.y = D.info.oculusY + 0.35; lid.name = 'oculus-lid'; lid.visible = false;
+    g.add(lid);
+    this.oculus = { sky, lid };
     this.root.add(g);
     this.domeInfo = { kind: 'procedural', ...D.info, triangles: Math.round(D.info.triangles + D.bands.index.count / 3 + D.rings.index.count / 3 + D.oculusRim.index.count / 3) };
   }
@@ -432,27 +447,12 @@ export class RotundaHall {
       leavesBack.push(mul(ringFrame(a + Math.PI / nLeaf, D.radius - 0.012, D.base + 0.03), new THREE.Matrix4().makeScale(0.78, 1.22, 0.7)));
     }
     const leafW = (TAU * D.radius) / nLeaf * 1.02;
-    stoneB.add(acanthusLeafGeometry(leafW, 1.1, q), leaves);
-    stoneB.add(acanthusLeafGeometry(leafW, 1.1, q), leavesBack);
-    // 4b) Patera hình học giữa mỗi ô coffer (vòng đồng tâm + núm đồng; bỏ hoa trang trí theo yêu cầu 02/12), nhỏ dần lên đỉnh.
-    {
-      const C = new THREE.Vector3(0, D.base, 0), up = new THREE.Vector3(0, 1, 0), dT = TAU / D.columns, rowsN = D.rows.length - 1;
-      const domeRos = [];
-      for (let r = 0; r < rowsN; r++) {
-        const pc = (D.rows[r] + D.rows[r + 1]) / 2, sc = 1 - 0.45 * (r / (rowsN - 1));
-        const depth = D.depths[D.depths.length - 1] * sc, rr = D.radius + depth - 0.01;
-        const floorW = (dT * D.radius * Math.cos(pc) - 2 * D.rib) * (1 - D.insets[D.insets.length - 1]);
-        const s = Math.min(floorW, (D.rows[r + 1] - D.rows[r]) * D.radius * (1 - D.insets[D.insets.length - 1])) * 0.36;
-        for (let c = 0; c < D.columns; c++) {
-          const tc = (c + 0.5) * dT, P = new THREE.Vector3(rr * Math.cos(pc) * Math.sin(tc), D.base + rr * Math.sin(pc), rr * Math.cos(pc) * Math.cos(tc));
-          const m = new THREE.Matrix4().lookAt(C, P, up).setPosition(P).multiply(new THREE.Matrix4().makeScale(s, s, s));
-          domeRos.push(m);
-          boss.push(m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.1).scale(new THREE.Vector3(0.26, 0.26, 0.3))));
-        }
-      }
-      stoneB.add(pateraGeometry(1, q * 0.6), domeRos);
-      this.domeRosettes = 0; this.domePaterae = domeRos.length;
-    }
+    // Vòng lá là mesh RIÊNG: khi có texture dải nối mái vòm (dome-frieze) thì ẩn vòng lá, hiện dải texture.
+    const leafB = new Batch();
+    leafB.add(acanthusLeafGeometry(leafW, 1.1, q), leaves);
+    leafB.add(acanthusLeafGeometry(leafW, 1.1, q), leavesBack);
+    // 4b) 02/12 đợt 2: BỎ toàn bộ hoa văn trong ô coffer (patera + núm đồng) theo yêu cầu — ô coffer chỉ còn các bậc lõm.
+    this.domeRosettes = 0; this.domePaterae = 0;
     // 5) Viền đồng mảnh (tiết chế): chân frieze, hạt chỉ trên đỉnh vòm cổng, trên vòng lá chân vòm; núm hoa thị.
     const yLeafTop = D.base + 1.42;
     brassB.add(thinRing(R - prof.friezeFace - 0.012, y0 + 0.39 + 0.013, 0.013), [new THREE.Matrix4()]);
@@ -468,13 +468,44 @@ export class RotundaHall {
     // Gờ chỉ liên tục trên đỉnh vòm cổng (cùng vật liệu đá entablature).
     const sc = this.#own(new THREE.Mesh(latheRing(stringCourseProfile(), 360, HALL.wallInner, this.#gateGap()), applyCove(scaledMaterial('column-stone', 1, 1))));
     sc.name = 'string-course'; sc.receiveShadow = true;
-    this.root.add(orn, br, sc);
+    const leafMesh = this.#own(new THREE.Mesh(leafB.build(), ivory)); leafMesh.name = 'dome-base-acanthus'; leafMesh.receiveShadow = true;
+    this.root.add(orn, br, sc, leafMesh);
+    this.#buildDomeFrieze(leafMesh, yLeafTop);
     const tri = (m) => m.geometry.attributes.position.count / 3 + (m.geometry.index ? 0 : 0);
     this.ornamentInfo = {
-      drawCalls: 3, rosettes: ros.length, ressautPanels: panels.length, ammonites: amm.length, eggs: eggs.length, leaves: leaves.length + leavesBack.length,
+      drawCalls: 4, rosettes: ros.length, ressautPanels: panels.length, ammonites: amm.length, eggs: eggs.length, leaves: leaves.length + leavesBack.length,
       brassRings: 3, triangles: Math.round(tri(orn) + tri(br) + sc.geometry.index.count / 3),
-      cove: 'shader (3 dải đèn vòng lập trình, không thêm nguồn sáng)', domeRosettes: this.domeRosettes, domePaterae: this.domePaterae, ressaut: this.ressautOrnament,
+      cove: 'shader (3 dải đèn vòng lập trình, không thêm nguồn sáng)', domeRosettes: this.domeRosettes, domePaterae: this.domePaterae, domeFrieze: this.domeFriezeInfo, ressaut: this.ressautOrnament,
     };
+  }
+
+  /**
+   * Dải nối mái vòm – kiến trúc bên dưới (02/12 đợt 2): dải texture `dome-frieze` (manifest TX-19) bám mặt cầu từ chân vòm
+   * lên viền đồng. Chỉ dựng khi texture có thật (manifest không đánh dấu available:false và ảnh nạp được); nếu chưa có,
+   * giữ vòng lá acanthus procedural hiện tại. Lặp ngang theo tỉ lệ ảnh để hoa văn không bị kéo giãn.
+   */
+  #buildDomeFrieze(leafMesh, yTop) {
+    const D = HALL.dome, id = 'TX-19';
+    this.domeFriezeInfo = { id, state: 'pending' };
+    const entry = assets.byId.get(id);
+    if (!entry || entry.available === false) { this.domeFriezeInfo = { id, state: 'missing', fallback: 'acanthus procedural' }; return; }
+    assets.texture(id).then((t0) => {
+      if (this.disposed) return;
+      const a0 = Math.asin(0.02 / D.radius), a1 = Math.asin((yTop - D.base - 0.02) / D.radius), r = D.radius - 0.015, seg = 12;
+      const pts = [];
+      for (let i = 0; i <= seg; i++) { const a = a0 + (a1 - a0) * (i / seg); pts.push(new THREE.Vector2(r * Math.cos(a), D.base + r * Math.sin(a))); }
+      const geo = new THREE.LatheGeometry(pts, 512);
+      const img = t0.image, aspect = img?.width && img?.height ? img.width / img.height : 4;
+      const bandH = (a1 - a0) * r, repeat = Math.max(1, Math.round((TAU * r) / (bandH * aspect)));
+      const t = t0.clone(); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(repeat, 1); t.needsUpdate = true;
+      this.ownedTextures.add(t);
+      const mat = applyCove(new THREE.MeshStandardMaterial({ name: 'hall:dome-frieze', map: t, color: 0xffffff, roughness: 0.72, metalness: 0, envMapIntensity: 0.6, side: THREE.DoubleSide }));
+      this.ownedMaterials.add(mat);
+      const band = this.#own(new THREE.Mesh(geo, mat)); band.name = 'dome-frieze'; band.receiveShadow = true;
+      this.root.add(band);
+      leafMesh.visible = false;
+      this.domeFriezeInfo = { id, state: 'applied', path: entry.path, size: [img?.width, img?.height], repeat, bandHeight: +bandH.toFixed(2) };
+    }).catch((e) => { this.domeFriezeInfo = { id, state: 'failed', error: e.message, fallback: 'acanthus procedural' }; });
   }
 
   #buildMurals() {
@@ -838,7 +869,7 @@ export class RotundaHall {
       const materialFor = (o) => {
         if (!/Cylinder\.010/.test(o.name)) return o.material;
         // Kính chụp đèn: phát sáng trang trí (không chiếu sáng cảnh).
-        if (!glassMat.has(o.material)) { const m = o.material.clone(); m.emissive.set(0xffc98a); m.emissiveIntensity = 0.9; glassMat.set(o.material, m); this.ownedMaterials.add(m); }
+        if (!glassMat.has(o.material)) { const m = o.material.clone(); m.emissive.set(0xffc98a); m.emissiveIntensity = lightSwitch.state.spots ? 0.9 : 0; glassMat.set(o.material, m); this.ownedMaterials.add(m); (this.sconceGlass ||= []).push(m); }
         return glassMat.get(o.material);
       };
       const inst = instanceGLB(g.scene, N, mats, { materialFor });
@@ -847,31 +878,36 @@ export class RotundaHall {
     })();
   }
 
-  /** Đèn hắt sàn (floor-uplight.glb, mục 6.2): trên bệ hắt lên bộ xương (nguồn sáng thật theo preset) + trước chân 12 cột
-   *  (chỉ chùm sáng giả, không thêm nguồn sáng — giữ ngân sách đèn cho UHD 620). */
-  #loadUplights() {
+  /**
+   * Đèn sàn quanh bệ hoá thạch (02/12 đợt 2; thay đèn hắt cũ trên bệ + 12 đèn chân cột): N cụm floor-uplight.glb trên mặt bệ,
+   * mỗi cụm quay để đầu đèn HƯỚNG TÂM bệ; nguồn sáng + chùm nhìn thấy đi đúng trục mặt kính (ngóc 19.3°) của cụm đèn.
+   */
+  #loadFloorLights() {
     return (async () => {
+      const F = LIGHT_PRESETS.hall.floor;
       const g = await assets.gltf('AR-06', { tier: this.tier });
-      const box = preciseBox(g.scene), size = box.getSize(new THREE.Vector3()), c = box.getCenter(new THREE.Vector3());
-      const s = 0.42 / Math.max(size.x, size.z, 1e-3) * UPLIGHT_FIX.scale;
-      const N = mul(UPLIGHT_FIX.orient, S(s), T(-c.x, -box.min.y, -c.z));
-      const mats = [], beams = [];
-      for (const up of LIGHT_PRESETS.hall.uplights) {
-        if (up.high && this.tier !== 'high') continue;
-        const a = Math.atan2(up.to[0] - up.from[0], up.to[2] - up.from[2]);
-        mats.push(mul(T(up.from[0], HALL.plinth.top, up.from[2]), RY(a)));
+      const box = preciseBox(g.scene);
+      if (Math.abs(box.min.y - FLOOR_LIGHT.bounds[0]) > 0.02 || Math.abs(box.max.y - FLOOR_LIGHT.bounds[1]) > 0.02) console.warn('[RotundaHall] floor-uplight.glb khác số đo, kiểm tra lại hướng đầu đèn', box);
+      const s = F.height / FLOOR_LIGHT.units;
+      const N = mul(S(s), T(-FLOOR_LIGHT.foot.x, -FLOOR_LIGHT.foot.y, -FLOOR_LIGHT.foot.z));
+      const mats = [], fixtures = [];
+      for (let i = 0; i < F.count; i++) {
+        const phi = ((i + 0.5) / F.count) * TAU; // lệch nửa ô: không chắn trục cổng chính
+        const P = new THREE.Vector3(Math.sin(phi) * F.radius, HALL.plinth.top, Math.cos(phi) * F.radius);
+        const M = mul(T(P.x, P.y, P.z), RY(phi + Math.PI)); // +z cục bộ (hướng đầu đèn) -> hướng về tâm
+        mats.push(M);
+        const lens = FLOOR_LIGHT.lens.clone().sub(FLOOR_LIGHT.foot).multiplyScalar(s).applyMatrix4(M);
+        const dir = FLOOR_LIGHT.normal.clone().transformDirection(M);
+        fixtures.push({ pos: lens.addScaledVector(dir, 0.01), dir });
       }
-      for (let i = 0; i < 12; i++) {
-        const b = (i + 0.5) * BAY, r0 = HALL.columnRadius - 1.05;
-        const P = new THREE.Vector3(Math.sin(b) * r0, 0, Math.cos(b) * r0);
-        mats.push(mul(T(P.x, 0, P.z), RY(b)));
-        const r1 = HALL.columnRadius - 0.35;
-        beams.push({ from: [P.x, 0.18, P.z], to: [Math.sin(b) * r1, 8.6, Math.cos(b) * r1], radius: 0.62, color: kelvin(3200), gain: 0.55 });
-      }
-      const inst = instanceGLB(g.scene, N, mats, { materialFor: (o) => o.material });
-      inst.name = 'floor-uplights'; this.root.add(inst);
-      this.lighting.setColumnUplights(beams);
-      this.uplightInfo = { fixtures: mats.length, onPlinth: mats.length - 12, atColumns: 12, scale: +s.toFixed(3), triangles: g.userData.triangles, realLights: this.lighting.layers.uplight };
+      this.floorLensMats = [];
+      const inst = instanceGLB(g.scene, N, mats, { materialFor: (o) => {
+        const m = o.material.clone(); m.emissiveIntensity = 2.2; this.ownedMaterials.add(m); this.floorLensMats.push(m); return m;
+      } });
+      inst.name = 'floor-lights'; this.root.add(inst);
+      this.lighting.setFloorLights(fixtures);
+      this.#applySwitch();
+      this.floorLightInfo = { fixtures: mats.length, radius: F.radius, onPlinth: true, aim: 'tâm bệ', scale: +s.toFixed(3), triangles: g.userData.triangles, ...this.lighting.floorInfo };
     })();
   }
 
@@ -1044,7 +1080,17 @@ export class RotundaHall {
     }
   }
 
-  setLightingMode(mode) { this.lighting.setMode(mode); }
+  setLightingMode(mode) { this.lighting.setMode(mode); this.#applySwitch(); }
+
+  /** Công tắc đèn chiếu / giếng trời (src/lighting/LightSwitch.js) áp lên sảnh: nguồn sáng, chùm, dải cove, kính đèn sàn, nắp oculus. */
+  #applySwitch(sw = lightSwitch.state) {
+    this.lighting.setSwitch(sw);
+    setCove(4300, sw.spots ? [2.4, 1.25, 1.7] : [0, 0, 0]);
+    for (const m of this.floorLensMats || []) m.emissiveIntensity = sw.spots ? 2.2 : 0;
+    for (const m of this.sconceGlass || []) m.emissiveIntensity = sw.spots ? 0.9 : 0; // đèn tường cũng tắt
+    if (this.oculus) { this.oculus.sky.visible = sw.skylight; this.oculus.lid.visible = !sw.skylight; }
+    scaleEnvironment(this.root, sw);
+  }
 
   /** Đối tượng proxy gần nhất trúng tia (kind: 'skeleton' | 'plinth'). */
   pick(raycaster) {
@@ -1062,11 +1108,12 @@ export class RotundaHall {
     return {
       tier: this.tier, jobs: this.jobTotal, loaded: [...this.loaded], failed: [...this.failed],
       dome: this.domeInfo, arch: this.archInfo, column: this.columnInfo, entablature: this.entablatureInfo, ornament: this.ornamentInfo, door: this.doorInfo, gate: this.#gateReport(), seeThrough: { ...seeThroughInfo(), passages: this.passages?.map((p) => p.source()) }, roomDoors: this.roomDoorInfo, sconce: this.sconceInfo, skeleton: this.skeletonInfo,
-      lights: this.lighting.activeLightCount, lightLayers: this.lighting.layers, uplights: this.uplightInfo, placeholders: [...this.placeholders.keys()],
+      lights: this.lighting.activeLightCount, lightLayers: this.lighting.layers, floorLights: this.floorLightInfo, lightSwitch: lightSwitch.state, domeFrieze: this.domeFriezeInfo, placeholders: [...this.placeholders.keys()],
     };
   }
 
   dispose() {
+    this.offSwitch?.();
     this.disposed = true; clearTimeout(this.captureTimer); this.passages?.forEach((p) => p.off());
     this.detach();
     this.ownedGeometries.forEach((g) => g.dispose());

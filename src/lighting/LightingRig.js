@@ -1,6 +1,6 @@
 // Hệ chiếu sáng lập trình cho sảnh Rotunda (độc lập với mesh đèn GLB — GLB chỉ là hình dáng).
 // Đơn vị vật lý của three r160 (useLegacyLights = false): SpotLight tính bằng candela, decay 2.
-// Low: Hemisphere + 1 Directional (giếng trời) + 2 SpotLight + 1 hắt mái. High: thêm 2 SpotLight + 1 hắt dưới + 1 bóng đổ.
+// Low: Hemisphere + 1 Directional (giếng trời) + 2 SpotLight + 1 hắt mái + 4 đèn sàn quanh bệ. High: thêm 2 SpotLight + 4 đèn sàn + 1 bóng đổ.
 import * as THREE from 'three';
 import { createBeams, beamRadius } from './LightBeams.js';
 
@@ -17,8 +17,8 @@ export function kelvin(k) {
 
 export const LIGHT_PRESETS = {
   // Phase 1: bớt ngả vàng — nền 4800K, đèn rọi hiện vật 3900–4300K, giếng trời 5600K; vật liệu đá được tint trung hoà.
-  // Low: Hemisphere + giếng trời + 2 đèn rọi từ trên xuống + 1 đèn hắt mái vòm = 5 nguồn, không bóng động.
-  // High: thêm 2 đèn rọi + 1 đèn hắt từ dưới bệ lên bộ xương + 1 bóng đổ (giếng trời) = 8 nguồn.
+  // Low: Hemisphere + giếng trời + 2 đèn rọi từ trên xuống + 1 đèn hắt mái vòm + 4 đèn sàn quanh bệ = 9 nguồn, không bóng động.
+  // High: thêm 2 đèn rọi + 4 đèn sàn + 1 bóng đổ (giếng trời) = 15 nguồn.
   hall: {
     exposure: 1.0,
     // Final Delta — phân tầng: môi trường thấp hơn, nhấn hiện vật mạnh hơn, kiến trúc do dải hắt (shader cove) đảm nhận.
@@ -33,11 +33,12 @@ export const LIGHT_PRESETS = {
     ],
     // Đèn hắt sáng mái vòm: từ trên đỉnh bộ xương chiếu lên làm nổi gờ bậc coffer.
     domeWash: { from: [0, 12.5, 0], to: [0, 30, 0], cd: 460, k: 5000, angle: 1.15 },
-    // Đèn hắt sàn (02/12): đặt trên mặt bệ, hắt lên bộ xương. Low: 1 đèn; High: 2 đèn đối xứng. Ấm hơn đèn rọi để tách lớp.
-    uplights: [
-      { from: [0, 0.68, 3.75], to: [0, 12, -0.5], cd: 380, k: 3400 },
-      { from: [0, 0.68, -3.75], to: [0, 12, 0.5], cd: 300, k: 3400, high: true },
-    ],
+    // Đèn sàn quanh bệ hoá thạch (02/12 đợt 2, thay đèn hắt cũ): 8 cụm floor-uplight.glb trên mặt bệ, đầu đèn hướng tâm.
+    // Hướng chiếu = pháp tuyến mặt kính đo trên GLB (ngóc 19.3°) -> chùm sáng khớp đúng độ nghiêng cụm đèn.
+    // Nguồn sáng thật: Low 4 (xen kẽ), High 8; các cụm còn lại chỉ có kính phát sáng + chùm nhìn thấy.
+    floor: { count: 8, radius: 6.55, height: 0.5, cd: 1300, k: 3300, angle: 0.42, penumbra: 0.75, distance: 18, real: { low: 4, high: 8 }, beamLength: 7.5 },
+    // Giếng trời đóng: ánh sáng trời qua oculus tắt, nền (hemi) còn 30 %.
+    skylightClosed: { sky: 0, hemi: 0.3 },
     // Chùm sáng nhìn thấy (additive, không phải nguồn sáng): độ đậm theo preset.
     beams: { low: 0.6, high: 0.7 },
   },
@@ -64,13 +65,14 @@ export class LightingRig {
       this.sky.shadow.normalBias = 0.04;
     }
     this.spots = [];
+    this.switch = { spots: true, skylight: true };
   }
 
   /** fixtures: vị trí thế giới của đầu đèn rọi theo bay (mảng 12 Vector3). */
   placeSpots(fixtures) {
     const P = LIGHT_PRESETS.hall;
-    for (const s of this.spots) this.group.remove(s, s.target);
-    this.spots = [];
+    for (const s of this.spots.filter((x) => !x.userData.floor)) this.group.remove(s, s.target);
+    this.spots = this.spots.filter((x) => x.userData.floor);
     for (const key of P.keys) {
       if (key.high && this.tier !== 'high') continue;
       const l = new THREE.SpotLight(kelvin(key.k), key.cd, 45, 0.2, 0.55, 2);
@@ -88,50 +90,78 @@ export class LightingRig {
       this.group.add(d, d.target);
       this.spots.push(d);
     }
-    for (const up of P.uplights) {
-      if (up.high && this.tier !== 'high') continue;
-      const u = new THREE.SpotLight(kelvin(up.k), up.cd, 16, 0.5, 0.85, 2);
-      u.position.set(...up.from);
-      u.target.position.set(...up.to);
-      u.userData.cd = up.cd; u.userData.uplight = true;
-      this.group.add(u, u.target);
-      this.spots.push(u);
-    }
     this.#buildBeams();
+    this.#apply();
   }
 
-  /** Chùm sáng cho đèn rọi ray (xuống) + đèn hắt sàn (lên) + extra (chùm giả của đèn hắt chân cột, không chiếu sáng). */
+  /**
+   * Đèn sàn quanh bệ: fixtures = [{pos, dir}] (vị trí tâm mặt kính và hướng chiếu, toạ độ thế giới).
+   * Tạo SpotLight thật cho một phần cụm (theo tier), mọi cụm đều có chùm nhìn thấy theo đúng hướng đầu đèn.
+   */
+  setFloorLights(fixtures) {
+    const F = LIGHT_PRESETS.hall.floor;
+    for (const s of this.spots.filter((x) => x.userData.floor)) this.group.remove(s, s.target);
+    this.spots = this.spots.filter((x) => !x.userData.floor);
+    const nReal = F.real[this.tier] ?? F.real.low, step = Math.max(1, Math.round(fixtures.length / nReal));
+    const beams = [];
+    fixtures.forEach((f, i) => {
+      const to = f.pos.clone().addScaledVector(f.dir, F.beamLength);
+      if (i % step === 0 && this.spots.filter((x) => x.userData.floor).length < nReal) {
+        const l = new THREE.SpotLight(kelvin(F.k), F.cd, F.distance, F.angle, F.penumbra, 2);
+        l.position.copy(f.pos); l.target.position.copy(f.pos.clone().addScaledVector(f.dir, 10));
+        l.userData.cd = F.cd; l.userData.floor = true;
+        this.group.add(l, l.target);
+        this.spots.push(l);
+      }
+      beams.push({ from: f.pos.clone(), to, radius: beamRadius(F.angle, F.beamLength, 0.62), color: kelvin(F.k), gain: 0.5 });
+    });
+    this.extraBeams = beams;
+    this.floorInfo = { fixtures: fixtures.length, realLights: this.spots.filter((x) => x.userData.floor).length, elevationDeg: +(Math.asin(fixtures[0]?.dir.y ?? 0) * 180 / Math.PI).toFixed(1) };
+    this.#buildBeams();
+    this.#apply();
+  }
+
+  /** Chùm sáng: đèn rọi ray (xuống) + chùm của mọi cụm đèn sàn (theo hướng đầu đèn). */
   #buildBeams(extra = this.extraBeams || []) {
     const P = LIGHT_PRESETS.hall;
     if (this.beams) { this.group.remove(this.beams); this.beams.geometry.dispose(); this.beams.material.dispose(); }
     const list = [];
     for (const s of this.spots) {
-      if (s.userData.wash) continue;
-      const L = s.position.distanceTo(s.target.position) * (s.userData.uplight ? 0.85 : 0.9);
+      if (s.userData.wash || s.userData.floor) continue;
+      const L = s.position.distanceTo(s.target.position) * 0.9;
       const to = s.target.position.clone().sub(s.position).setLength(L).add(s.position);
-      list.push({ from: s.position, to, radius: beamRadius(s.angle, L, s.userData.uplight ? 0.55 : 0.8), color: s.color, gain: s.userData.uplight ? 0.4 : 1 });
+      list.push({ from: s.position, to, radius: beamRadius(s.angle, L, 0.8), color: s.color, gain: 1 });
     }
     list.push(...extra);
     this.beams = createBeams(list, { strength: P.beams[this.tier] ?? P.beams.low, name: 'hall-beams' });
+    this.beams.visible = this.switch.spots;
     this.group.add(this.beams);
-    this.beamInfo = { real: list.length - extra.length, fake: extra.length, strength: this.beams.material.uniforms.strength.value, drawCalls: 1 };
+    this.beamInfo = { rail: list.length - extra.length, floor: extra.length, strength: this.beams.material.uniforms.strength.value, drawCalls: 1 };
   }
-
-  /** Chùm giả của đèn hắt sàn chân cột (fixture GLB): chỉ hình ảnh, không thêm nguồn sáng. */
-  setColumnUplights(beams) { this.extraBeams = beams; if (this.spots.length) this.#buildBeams(); }
 
   /** 'hybrid' = giếng trời + đèn; 'gallery' = giảm giếng trời, tăng đèn rọi (nút V5 "Giếng trời + đèn"). */
   setMode(mode) {
-    const P = LIGHT_PRESETS.hall;
     this.mode = mode === 'gallery' ? 'gallery' : 'hybrid';
-    this.hemi.intensity = P.hemi.intensity[this.mode];
-    this.sky.intensity = P.sky.intensity[this.mode];
-    for (const s of this.spots) s.intensity = s.userData.cd * (this.mode === 'gallery' && !s.userData.wash ? 1.35 : 1);
+    this.#apply();
+  }
+
+  /** Công tắc: { spots: bật/tắt toàn bộ đèn chiếu, skylight: giếng trời mở/đóng }. */
+  setSwitch(sw) {
+    this.switch = { ...this.switch, ...sw };
+    this.#apply();
+  }
+
+  #apply() {
+    const P = LIGHT_PRESETS.hall, on = this.switch.spots, open = this.switch.skylight;
+    this.hemi.intensity = P.hemi.intensity[this.mode] * (open ? 1 : P.skylightClosed.hemi);
+    this.sky.intensity = open ? P.sky.intensity[this.mode] : P.skylightClosed.sky;
+    for (const s of this.spots) s.intensity = on ? s.userData.cd * (this.mode === 'gallery' && !s.userData.wash ? 1.35 : 1) : 0;
+    if (this.beams) this.beams.visible = on;
   }
 
   get activeLightCount() { return 2 + this.spots.length; }
 
   get layers() {
-    return { ambient: ['hemi', 'sky'], accent: this.spots.filter((s) => !s.userData.wash && !s.userData.uplight).length, architectural: 'domeWash + cove shader + chùm hắt chân cột', uplight: this.spots.filter((s) => s.userData.uplight).length, beams: this.beamInfo };
+    return { ambient: ['hemi', 'sky'], accent: this.spots.filter((s) => !s.userData.wash && !s.userData.floor).length, architectural: 'domeWash + cove shader', floor: this.floorInfo || null, beams: this.beamInfo, switch: { ...this.switch } };
   }
 }
