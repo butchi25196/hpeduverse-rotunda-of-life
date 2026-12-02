@@ -21,6 +21,20 @@ const ICON = {
   spot: '<path d="M8 4h8l-2 7h-4z"/><path d="M10 11l-4 9M14 11l4 9M12 11v9"/>',
   sky: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2"/>',
   rooms: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
+  // Bộ biểu tượng HUD (Master Directive mục 8): nét 1,6 px, màu theo currentColor (kem trên nền navy, viền đồng), không emoji.
+  home: '<path d="M4 11.5L12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/>',
+  walk: '<circle cx="12" cy="12" r="2.2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M10 5l2-2 2 2M10 19l2 2 2-2M5 10l-2 2 2 2M19 10l2 2-2 2"/>',
+  mouse: '<rect x="7" y="3.5" width="10" height="17" rx="5"/><path d="M12 3.5v6M7 9.5h10"/>',
+  recenter: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
+  narrate: '<path d="M5 5.5h9.5a3 3 0 013 3V19l-3.2-2.4H5z"/><path d="M9 9.5l3.5 2.2L9 13.9z"/>',
+  prev: '<path d="M14.5 6l-6 6 6 6"/>',
+  next: '<path d="M9.5 6l6 6-6 6"/>',
+  speaker: '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4 4 0 010 6M18 6.5a7.5 7.5 0 010 11"/>',
+  notebook: '<path d="M6 3.5h11a1.5 1.5 0 011.5 1.5v14a1.5 1.5 0 01-1.5 1.5H6z"/><path d="M6 3.5v17M9.5 8h6M9.5 11.5h6M9.5 15h3.5"/>',
+  help: '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 114.2 1.8c-.9.7-1.8 1.2-1.8 2.6M12 16.8v.01"/>',
+  exit: '<path d="M14 4.5h4.5v15H14"/><path d="M10.5 8l-4 4 4 4M6.5 12h9"/>',
+  rail: '<path d="M14.5 6l-6 6 6 6"/><path d="M19 5v14"/>',
+  bone: '<path d="M7.5 6.2a2 2 0 10-2.9 2.6 2 2 0 102.2 2.6l5.8 5.8a2 2 0 102.6 2.2 2 2 0 102.6-2.9 2 2 0 10-2.2-2.6l-5.8-5.8a2 2 0 10-2.3-1.9z"/>',
 };
 const svg = (name) => `<svg class="hp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`;
 
@@ -116,7 +130,11 @@ export function initHud() {
   const body = el('div', { class: 'hp-settings' });
   const row = (label, hint, control) => { const r = el('div', { class: 'hp-set-row' }, `<div><b>${label}</b>${hint ? `<small>${hint}</small>` : ''}</div>`); r.append(control); return r; };
   const quality = $('quality');
-  if (quality) { quality.classList.add('hp-select'); body.append(row('Chất lượng đồ hoạ', 'Thấp cho máy UHD 620; Vừa/Cao khi máy còn dư FPS.', quality)); }
+  if (quality) {
+    quality.classList.add('hp-select'); body.append(row('Chất lượng đồ hoạ', 'Thấp cho máy UHD 620; Vừa/Cao khi máy còn dư FPS.', quality));
+    const syncTier = () => document.body.classList.toggle('hp-tier-low', +quality.value <= 0.7); // Low: tắt blur HUD
+    quality.addEventListener('change', syncTier); syncTier();
+  }
   const light = $('lightBtn');
   if (light) body.append(row('Ánh sáng', 'Giếng trời + đèn, hoặc đèn trưng bày.', light));
   const check = (id, on) => { const c = el('input', { type: 'checkbox', id, class: 'hp-switch', role: 'switch' }); c.checked = !!on; return c; };
@@ -129,7 +147,7 @@ export function initHud() {
   const syncLights = (sw) => {
     spotChk.checked = sw.spots; skyChk.checked = sw.skylight;
     spotBtn.setAttribute('aria-pressed', String(sw.spots)); skyBtn.setAttribute('aria-pressed', String(sw.skylight));
-    spotBtn.title = `Đèn chiếu: ${sw.spots ? 'đang bật' : 'đang tắt'} (L)`; skyBtn.title = `Giếng trời: ${sw.skylight ? 'đang mở' : 'đang đóng'} (O)`;
+    spotBtn.dataset.tip = `Đèn chiếu: ${sw.spots ? 'đang bật' : 'đang tắt'} (L)`; skyBtn.dataset.tip = `Giếng trời: ${sw.skylight ? 'đang mở' : 'đang đóng'} (O)`;
     spotBtn.classList.toggle('is-off', !sw.spots); skyBtn.classList.toggle('is-off', !sw.skylight);
   };
   body.append(row('Bản đồ bảo tàng', 'Hiện bản đồ thu nhỏ ở góc màn hình.', mapChk));
@@ -183,10 +201,11 @@ export function initHud() {
   const skyBtn = el('button', { type: 'button', id: 'skylightToggle', class: 'hp-icon-btn hp-light-btn', title: 'Giếng trời (O)', 'aria-label': 'Giếng trời', 'aria-keyshortcuts': 'O' }, svg('sky'));
   spotBtn.onclick = () => lightSwitch.toggle('spots');
   skyBtn.onclick = () => lightSwitch.toggle('skylight');
-  tools.append(spotBtn, skyBtn, roomsBtn, roomBtn, setBtn, fsBtn);
   syncLights(lightSwitch.state); lightSwitch.on(syncLights);
-  right.append(tools); if (metric) right.append(metric);
+  if (metric) right.append(metric);
   top.prepend(left); top.append(right);
+  // ---------- Thanh công cụ trái (Master Directive mục 9): biểu tượng + tên truy cập + tooltip, thu gọn được ----------
+  const rail = buildRail(stage, prefs, { roomsBtn, roomBtn, spotBtn, skyBtn, setBtn, fsBtn }, tools);
   header.hidden = true; header.classList.add('hp-legacy-header');
 
   // ---------- Bản đồ bảo tàng: thu gọn được ----------
@@ -210,8 +229,13 @@ export function initHud() {
     if (prev) { prev.setAttribute('aria-label', 'Điểm dừng trước'); prev.title = 'Điểm dừng trước'; }
     if (next) { next.setAttribute('aria-label', 'Điểm dừng tiếp theo'); next.title = 'Điểm dừng tiếp theo'; }
     const reset = $('resetBtn'); if (reset) reset.title = 'Về vị trí đứng ban đầu của không gian';
-    ctl.append(grp('Không gian', ['homeBtn', 'scaleExit']), grp('Di chuyển', ['freeBtn', 'lockBtn', 'resetBtn']), grp('Thuyết minh', ['prevBtn', 'guideBtn', 'nextBtn', 'readBtn']));
+    rail.add('Không gian', [[$('homeBtn'), 'home', 'Về sảnh trung tâm']], 0);
+    rail.add('Di chuyển', [[$('freeBtn'), 'walk', 'Khám phá tự do'], [$('lockBtn'), 'mouse', 'Điều khiển chuột FPS (Esc để trả chuột)'], [$('resetBtn'), 'recenter', 'Về vị trí đứng ban đầu']], 1);
+    rail.add('Thuyết minh', [[$('guideBtn'), 'narrate', 'Tham quan có thuyết minh'], [prev, 'prev', 'Điểm dừng trước'], [next, 'next', 'Điểm dừng tiếp theo'], [listen, 'speaker', 'Đọc to lời thuyết minh']], 2);
+    const sx = $('scaleExit'); if (sx) { sx.classList.add('hp-scale-exit'); stage.append(sx); } // lối thoát so sánh tỉ lệ = hành động ngữ cảnh duy nhất khi hiện
+    ctl.classList.add('hp-ctl-empty'); void grp;
   }
+  buildCorners(stage);
 
   // ---------- Hành vi mở/đóng ----------
   const scrim = el('div', { class: 'hp-scrim', hidden: true });
@@ -292,7 +316,7 @@ export function initHud() {
   const syncFs = () => {
     const on = !!document.fullscreenElement || pseudoFs;
     fsBtn.innerHTML = svg(on ? 'shrink' : 'expand'); fsBtn.setAttribute('aria-pressed', String(on));
-    fsBtn.title = on ? 'Thoát toàn màn hình' : 'Toàn màn hình'; fsBtn.setAttribute('aria-label', fsBtn.title);
+    fsBtn.dataset.tip = on ? 'Thoát toàn màn hình' : 'Toàn màn hình'; fsBtn.setAttribute('aria-label', fsBtn.dataset.tip);
     fsState.changes++;
   };
   const fsState = { changes: 0, native: nativeFs };
@@ -345,6 +369,103 @@ export function initHud() {
   });
 
   window.rotundaHud = () => ({ debug: debug.visible(), roomMenu: rooms.info(), open, prefs: { ...prefs }, fullscreen: !!document.fullscreenElement, viewportFs: pseudoFs, fsNative: nativeFs, fsChanges: fsState.changes, context: ctx.hidden ? null : { kind: ctx.querySelector('.hp-context-kind').textContent, title: ctx.querySelector('.hp-context-title').textContent } });
+}
+
+/**
+ * Thanh công cụ trái (mục 9). Nút V5 giữ nguyên id + handler; chỉ đổi hình thức sang biểu tượng. Chữ V5 gốc vẫn nằm trong
+ * <span class="hp-vh"> (đọc được, kiểm thử tìm được); tên truy cập = aria-label mô tả; tooltip = data-tip (hover + focus).
+ */
+function buildRail(stage, prefs, b, oldToolbar) {
+  const rail = el('nav', { id: 'hudRail', class: 'hp-rail', 'aria-label': 'Thanh công cụ' });
+  const toggle = el('button', { type: 'button', id: 'railToggle', class: 'hp-icon-btn hp-rail-toggle', 'aria-controls': 'hudRailItems', 'aria-label': 'Thu gọn thanh công cụ', 'data-tip': 'Thu gọn thanh công cụ' }, svg('rail'));
+  const items = el('div', { id: 'hudRailItems', class: 'hp-rail-items', role: 'toolbar', 'aria-orientation': 'vertical', 'aria-label': 'Công cụ tham quan' });
+  rail.append(toggle, items); stage.append(rail);
+  oldToolbar?.remove();
+  const sections = [];
+  const section = (i, name) => {
+    if (!sections[i]) { sections[i] = el('div', { class: 'hp-rail-group', role: 'group', 'aria-label': name }); }
+    items.replaceChildren(...sections.filter(Boolean)); return sections[i];
+  };
+  const iconify = (btn, icon, label) => {
+    if (!btn) return;
+    btn.classList.add('hp-icon-btn', 'hp-rail-btn');
+    if (btn.title && !btn.dataset.tip) btn.dataset.tip = btn.title;
+    if (!btn.dataset.tip) btn.dataset.tip = label;
+    btn.removeAttribute('title');
+    btn.setAttribute('aria-label', label);
+    if (btn.querySelector('svg.hp-icon')) return;
+    const render = () => {
+      const raw = btn.textContent.replace(/^[^\p{L}\p{N}]+/u, '').trim();
+      btn.innerHTML = `${svg(icon)}<span class="hp-vh">${raw || label}</span>`;
+    };
+    render();
+    // V5 có thể ghi lại textContent (vd. nút chuột FPS) -> vẽ lại biểu tượng, giữ chữ mới trong nhãn ẩn.
+    new MutationObserver(() => { if (!btn.querySelector('svg.hp-icon')) render(); }).observe(btn, { childList: true, characterData: true, subtree: true });
+  };
+  const add = (name, list, i) => {
+    const g = section(i, name);
+    for (const [btn, icon, label] of list) {
+      if (!btn) continue;
+      iconify(btn, icon, label);
+      if (icon === 'prev' || icon === 'next') { // điểm dừng trước/sau: bay ra cạnh nút thuyết minh, chỉ hiện khi đang thuyết minh
+        let fly = g.querySelector('.hp-rail-fly');
+        if (!fly) { fly = el('div', { class: 'hp-rail-fly', role: 'group', 'aria-label': 'Điểm dừng thuyết minh' }); const gb = g.querySelector('#guideBtn'); if (gb) gb.after(fly); else g.append(fly); }
+        fly.append(btn); continue;
+      }
+      g.append(btn);
+    }
+  };
+  add('Không gian', [[b.roomsBtn, 'rooms', 'Chọn phòng'], [b.roomBtn, 'info', 'Hồ sơ phòng']], 0);
+  add('Hiển thị', [[b.spotBtn, 'spot', 'Đèn chiếu'], [b.skyBtn, 'sky', 'Giếng trời'], [b.setBtn, 'settings', 'Thiết lập'], [b.fsBtn, 'expand', 'Toàn màn hình']], 3);
+  const apply = () => {
+    const c = !!prefs.railCollapsed;
+    rail.classList.toggle('collapsed', c); items.inert = c;
+    toggle.setAttribute('aria-expanded', String(!c));
+    const t = c ? 'Mở thanh công cụ' : 'Thu gọn thanh công cụ'; toggle.setAttribute('aria-label', t); toggle.dataset.tip = t;
+  };
+  if (prefs.railCollapsed === undefined) prefs.railCollapsed = innerWidth < 760;
+  toggle.onclick = () => { prefs.railCollapsed = !prefs.railCollapsed; savePrefs(prefs); apply(); };
+  apply();
+  // Đang thuyết minh -> hiện nút điểm dừng trước/sau (theo lớp .active mà V5 đặt cho #guideBtn).
+  const gb = $('guideBtn');
+  if (gb) new MutationObserver(() => document.body.classList.toggle('hp-guiding', gb.classList.contains('active'))).observe(gb, { attributes: true, attributeFilter: ['class'] });
+  return { el: rail, add };
+}
+
+/** Góc dưới trái: tiến độ; góc dưới phải: sổ tay + trợ giúp. Lời nhắc "khám phá tự do" tự ẩn sau vài giây. */
+function buildCorners(stage) {
+  const prog = el('button', { type: 'button', id: 'hudProgress', class: 'hp-progress-chip', 'aria-label': 'Tiến độ Legacy of Life', 'data-tip': 'Mở Legacy of Life' },
+    `${svg('bone')}<span class="hp-progress-text"><b>Legacy of Life</b><small id="hudProgressText">0/12 mảnh xương</small></span><span class="hp-progress-bar" aria-hidden="true"><i></i></span>`);
+  prog.onclick = () => openMuseum('legacy');
+  const help = el('div', { class: 'hp-corner-right', role: 'group', 'aria-label': 'Sổ tay và trợ giúp' });
+  const book = el('button', { type: 'button', id: 'hudNotebook', class: 'hp-icon-btn hp-corner-btn', 'aria-label': 'Sổ giám định cổ sinh', 'data-tip': 'Sổ giám định cổ sinh' }, `${svg('notebook')}<span>Sổ tay</span>`);
+  const hlp = el('button', { type: 'button', id: 'hudHelp', class: 'hp-icon-btn', 'aria-label': 'Trợ giúp điều khiển', 'data-tip': 'Trợ giúp điều khiển', 'aria-keyshortcuts': 'H' }, svg('help'));
+  book.onclick = () => openLearning('fieldbook');
+  hlp.onclick = () => window.rotundaLearning?.dialog('Trợ giúp điều khiển', document.querySelector('.hp-keys')?.outerHTML || '');
+  help.append(book, hlp);
+  stage.append(prog, help);
+  const sub = stage.querySelector('.subtitle');
+  let key = '', at = 0;
+  const tick = () => {
+    const d = window.rotundaLearning?.data?.();
+    if (d) {
+      const n = d.completed ?? Object.values(d.saved || {}).filter(Boolean).length;
+      const t = `${n}/12 mảnh xương`;
+      const txt = $('hudProgressText'); if (txt && txt.textContent !== t) { txt.textContent = t; prog.setAttribute('aria-label', `Tiến độ Legacy of Life: ${t}`); prog.querySelector('.hp-progress-bar i').style.width = `${(n / 12) * 100}%`; }
+    }
+    if (sub) {
+      const k = sub.textContent + '|' + (window.rotundaDiagnostics?.().zone ?? '');
+      const hidden = document.querySelector('#loadingScreen.open, #lobby.open') || ($('mainMenu') && !$('mainMenu').hidden);
+      if (k !== key || hidden) { key = k; at = performance.now(); } // đếm lại khi vào cảnh / đổi lời nhắc
+      const guiding = document.body.classList.contains('hp-guiding');
+      sub.classList.toggle('hp-faded', !guiding && performance.now() - at > 7000);
+    }
+  };
+  setInterval(tick, 600); tick();
+  document.addEventListener('keydown', (e) => {
+    if ((e.key === 'h' || e.key === 'H') && !e.ctrlKey && !e.metaKey && !e.altKey && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')
+      && !$('dialog')?.classList.contains('open') && !document.querySelector('#loadingScreen.open, #lobby.open')) { e.preventDefault(); hlp.click(); }
+  });
 }
 
 /** Lưới 12 không gian (sảnh + 11 phòng). Dữ liệu đọc từ danh sách phòng V5 (#roomList [data-room]) — cùng nguồn, cùng handler. */
