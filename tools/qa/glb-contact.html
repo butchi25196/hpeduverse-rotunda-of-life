@@ -1,0 +1,22 @@
+<!doctype html><meta charset="utf-8"><title>GLB contact sheet</title>
+<!-- QA Phase 2 (chỉ đọc): xem từng GLB độc lập, chuẩn hoá theo bbox, 3 góc nhìn (trước +z, cạnh +x, trên). Dùng: serve thư mục repo,
+     mở tools/qa/glb-contact.html?f=assets/a.glb,assets/b.glb&tier=low -->
+<style>body{margin:0;background:#2b2a27;color:#eee;font:12px system-ui}#g{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.c{position:relative}.c b{position:absolute;left:6px;top:4px;text-shadow:0 1px 2px #000}canvas{width:100%;display:block}</style>
+<div id="g"></div>
+<script type="importmap">{"imports":{"three":"/node_modules/three/build/three.module.js","three/addons/":"/node_modules/three/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';import {DRACOLoader} from 'three/addons/loaders/DRACOLoader.js';import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+const q=new URLSearchParams(location.search),files=(q.get('f')||'').split(',').filter(Boolean),tier=q.get('tier');
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.setSize(360,300);r.outputColorSpace=THREE.SRGBColorSpace;r.toneMapping=THREE.ACESFilmicToneMapping;
+const pm=new THREE.PMREMGenerator(r),env=pm.fromScene(new RoomEnvironment(),.04).texture;
+const L=new GLTFLoader().setDRACOLoader(new DRACOLoader().setDecoderPath('/node_modules/three/examples/jsm/libs/draco/gltf/')).setMeshoptDecoder(MeshoptDecoder);
+window.done=false;
+for(const f of files){const url=tier?f.replace(/^assets\//,`assets-derived/${tier}/`):f;let g;try{g=await L.loadAsync('/'+url)}catch(e){try{g=await L.loadAsync('/'+f)}catch(e2){const d=document.createElement('div');d.textContent=f+' ERROR '+e2.message;document.getElementById('g').append(d);continue}}
+ const s=new THREE.Scene();s.background=new THREE.Color('#5a574f');s.environment=env;s.add(new THREE.HemisphereLight(0xffffff,0x444444,1.2));const dl=new THREE.DirectionalLight(0xffffff,2);dl.position.set(2,4,3);s.add(dl);
+ const o=g.scene;o.updateMatrixWorld(true);let sk=false;o.traverse(x=>{if(x.isSkinnedMesh){sk=true;x.skeleton.update();x.frustumCulled=false}});const b=new THREE.Box3().setFromObject(o,sk),c=b.getCenter(new THREE.Vector3()),sz=b.getSize(new THREE.Vector3()),m=Math.max(sz.x,sz.y,sz.z);o.position.sub(c);const w=new THREE.Group();w.add(o);w.scale.setScalar(2/m);s.add(w);
+ // lưới sàn tại đáy, mũi tên +z (đỏ) để đọc hướng
+ const gy=-sz.y/m;const grid=new THREE.GridHelper(3,6,0x999999,0x777777);grid.position.y=gy;s.add(grid);s.add(new THREE.ArrowHelper(new THREE.Vector3(0,0,1),new THREE.Vector3(0,gy,0),1.4,0xff3030));
+ for(const [n,pos] of [['trước (+z)',[0,.2,3.2]],['cạnh (+x)',[3.2,.2,0]],['trên',[0,3.4,.01]]]){const cam=new THREE.PerspectiveCamera(40,360/300,.01,50);cam.position.set(...pos);cam.lookAt(0,0,0);r.render(s,cam);const cv=document.createElement('canvas');cv.width=360;cv.height=300;cv.getContext('2d').drawImage(r.domElement,0,0);const d=document.createElement('div');d.className='c';d.append(cv);const t=document.createElement('b');t.textContent=f.split('/').slice(-2).join('/')+' · '+n+' · '+sz.toArray().map(v=>+v.toFixed(2)).join('×');d.append(t);document.getElementById('g').append(d);}
+}
+window.done=true;
+</script>
