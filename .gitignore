@@ -3,3 +3,4 @@ dist/
 asset-audit.json
 .vite/
 test-results/
+__pycache__/
