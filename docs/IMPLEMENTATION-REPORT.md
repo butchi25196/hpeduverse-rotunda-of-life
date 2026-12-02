@@ -363,3 +363,59 @@ Nguyên tắc: không làm lại hoa văn, Web UI nền tảng hay shader cove �
 | 15 | Nghiệm thu: build, test, báo cáo, ảnh | PASS; FPS trên UHD 620/730 thật: NOT TESTED |
 
 **READY FOR USER ACCEPTANCE** — mọi mục đã xử lý và kiểm chứng trong SwiftShader; riêng FPS trên máy UHD thật cần anh/chị đo lại.
+
+## 14. Final Completion, Refinement & QA (02/12/2026)
+
+Nguyên tắc: không khởi động lại dự án, không sang Phase 2, không merge PR #1. Không tạo Manager/Factory/Renderer/Design System trùng lặp: cổng chính dùng lại `DoorFactory` + `bayMatrix`, cột dùng lại `ColumnFactory`, ánh sáng mở rộng `LightingRig`, UI dùng token `theme.css`. `AudioManager` là hệ âm thanh đầu tiên của dự án (trước đó không có).
+
+### 14.1 Thay đổi chính
+| Phần | File | Nội dung |
+|---|---|---|
+| Bộ xương | `hallConfig.js` (`skeleton.final`, `clearance`), `RotundaHall.#fitScale` | Yêu cầu ×1.5, nhân đúng một lần qua `#fitScale`. Đo được: ×1.5 xuyên mái vòm (chạm vòm tại r 9.0 m, y 23.1 m). Anh Nghĩa chọn **×1.04 = mức tối đa** còn chừa 1 m dưới mái: kích thước 21.59 → 22.46 m, đỉnh 22.2 → 23.06 m. Bệ giữ nguyên. |
+| Cọc chắn | `RotundaHall.#buildPlinth` | Đồng thau bóng hơn (`0xffd36a`, roughness .09, clearcoat .85, envMapIntensity 2.1), nhung đỏ tươi hơn (`0xb3122c`, sheen `0xff5a6e`), không emissive. |
+| Cổng chính | `hallConfig.gate.scale`, `RotundaHall.#gateMatrix/#gateGap/#measureGate` | Yêu cầu ≈×1.5 "nếu kiến trúc cho phép". Đo: ×1.5 xuyên architrave (−1.25 m). Giới hạn đo được: ×1.31 (architrave), ×1.35 (cột). Chọn **×1.28**: vòm 5.51×7.00 → 7.05×8.96 m, khoảng mở 2.66×6.03 → 3.40×7.72 m, cửa 2.66×3.34 → 3.40×4.28 m (cùng hệ số, không méo). Khoảng mở tường, chỉ tường, gờ đồng đều chừa đúng lỗ; bảng thương hiệu vào ô bán nguyệt. Cổng 11 phòng giữ nguyên. |
+| Nhìn xuyên hai chiều | `src/architecture/SeeThrough.js` (mới), `RotundaHall.#buildPassages/#scheduleCaptures`, `GalleryDressing.js`, `v5-app.js` | Một renderer: chụp MỘT lần cảnh thật (render-to-texture HalfFloat, chiếu lệch trục khớp đúng vách) rồi dán lên vách cuối hành lang ngắn sau cửa. Sảnh: chụp 11 tầm nhìn khi rảnh (350 ms/ảnh). Phòng: chụp khi phòng dựng xong. Trước khi có ảnh, cổng hiện ảnh dự phòng. Bộ nhớ đo được ≈ 22 MB GPU cho 14 ảnh. |
+| Cột | `ColumnFactory` (không đổi) | Kiểm tra lại: astragal 0.111 m so với chuẩn 0.123 m → không phình (test final-delta). |
+| Đầu cột | `HallOrnament.ressautPanelGeometry` | Khối vuông trên đầu cột: phù điêu ammonite + pano bolection + chuỗi hạt (12 khối). |
+| Mái vòm | `HallOrnament.pateraGeometry`, `RotundaHall` | Bỏ 140 hoa hồng; thay bằng patera hình học tiện tròn; màu thạch cao `0xf3eee4`, gờ `0xede5d5` hài hoà với tường. |
+| Panorama phòng | `GalleryDressing.js` | Phủ trọn vách cong π rad, chạm hai đầu, ray mạ vàng chạy hết cung; cắt ảnh ≥ 0.72 để độ giãn ≤ 1.71. |
+| Ánh sáng | `LightingRig.js`, `src/lighting/LightBeams.js` (mới) | Phân lớp ambient / accent / architectural / uplight. `floor-uplight.glb` (AR-06) đặt thật: 1 trên bệ + 12 chân cột; chỉ 1 nguồn sáng thật (đèn bệ), 12 đèn chân cột là chùm giả. Chùm sáng nhìn thấy: 1 InstancedMesh cộng sáng = 1 draw call cho 15 chùm. Phòng giữ 4 lớp + chùm nhấn hiện vật. Sảnh Low: 6 nguồn sáng; phòng: 7. |
+| Sảnh chờ | `index.html` (`#bootCover`), `src/ui/Lobby.js` | Khung hình đầu chỉ logo + "Đang tải và cập nhật tài nguyên…", sổ tay ẩn đến khi tải xong. Sách đóng trùng đúng khung trang phải của sổ tay mở (565×735 px), không nhảy scale. Giữ tiến độ thật. |
+| Menu chọn phòng | `HudShell.buildRoomMenu`, `theme.css` | Nút và phím **M**: lớp phủ 12 thẻ (sảnh + 11 phòng), điều khiển bàn phím (mũi tên + Enter, Esc), focus phòng hiện tại; dùng lại `#roomList` và màn tải. |
+| Âm thanh | `src/audio/AudioManager.js` (mới), `main.js`, `HudShell.js` | Bus master/bgm/ui/narration/env. 36 SFX trong `SFX_REGISTRY` (21 dùng ở Phase 1), đường dẫn khớp manifest. BGM duy nhất `assets/audio/music/bgm-rotunda-of-life.mp3`: lặp, không khởi động lại khi đổi phòng, giảm còn 30 % khi thuyết minh, tạm dừng khi phát phim và phát tiếp đúng vị trí, chỉ bắt đầu sau thao tác đầu tiên. Thiết lập: Master 80 / BGM 25 / UI 60 / Thuyết minh 100 / Môi trường 35, tắt tiếng, bật/tắt âm hover, khôi phục mặc định, lưu `rotunda-audio-v1`. |
+| Toàn màn hình | `HudShell.js`, `theme.css` | Fullscreen API thật; nếu bị chặn thì chuyển sang toàn khung nhìn (`hp-viewport-fs`). Giữ camera, không dựng lại cảnh, nhạc không khởi động lại. |
+| Hiệu năng | `v5-app.js rotundaPerf`, `HudShell.buildDebugPanel` | Bảng **F3**: FPS, frame time, draw call, tam giác, DPR, độ phân giải 3D, render scale, preset, số nguồn sáng, không gian. |
+| Skill | `.claude/skills/ui-ux-pro-max/` (mới), `.claude/skills/web-design-guidelines/command.md` | Cài từ github.com/nextlevelbuilder/ui-ux-pro-max-skill (MIT, chỉ file văn bản, có `SOURCE.md`). Tải `command.md` từ vercel-labs/web-interface-guidelines và lưu cục bộ. |
+| Manifest | `config/assets-manifest.json` | Thêm AR-06 `floor-uplight`, AU-BGM và 36 mục `SFX-<tên>`: tổng 186 mục, 115 có sẵn. |
+
+### 14.2 Kiểm thử (bản build, Chromium headless + SwiftShader)
+- `tools/tests/final-completion.cjs` (mới) **34/34 PASS**: khung hình đầu, sách đóng khớp, tiến độ thật, autoplay policy, 36 SFX, BGM (lặp, không khởi động lại, duck, dừng/tiếp tục khi phim), thiết lập âm thanh (lưu, khôi phục, tắt tiếng), menu chọn phòng (chuột + bàn phím), tỉ lệ cổng, cửa không méo, bộ xương không xuyên mái, đèn hắt sàn, chùm sáng, mái vòm, đầu cột, nhìn xuyên hai chiều, panorama, toàn màn hình, F3, không lỗi JS. Kết quả: `final-completion-results.json`.
+- Hồi quy: chức năng V5 **27/27 PASS**, HUD **18/18 PASS**, Final Delta **18/18 PASS**. Riêng test chức năng mục "Menu sách hiển thị khi mở" nay chờ `html.booted` thay vì 1 s cố định, vì sổ tay cố ý chỉ hiện sau khi tải xong (yêu cầu mới).
+- Số đo SwiftShader (CPU, không phản ánh GPU thật): sảnh Low 59 draw call, ≈ 1.03 triệu tam giác, render scale 0.82, FPS 3.4. **Chưa đo trên Intel UHD 620 / UHD 730 thật.**
+
+### 14.3 Ảnh nghiệm thu (`docs/screenshots/phase-1/40…50`)
+40 khung hình đầu · 41 sổ tay mở · 42 bộ xương ×1.04 · 43 cổng chính ×1.28 · 44 mái vòm patera · 45 nhìn xuyên cổng phòng + đèn hắt chân cột · 46 menu chọn phòng · 47 panorama phủ trọn vách cong · 48 từ phòng 07 nhìn ra sảnh · 49 bảng F3 · 50 thiết lập âm thanh.
+
+### 14.4 Trạng thái từng mục
+| # | Mục | Trạng thái |
+|---|---|---|
+| 1 | Bộ xương ×1.5 | PARTIAL: áp dụng ×1.04 (mức tối đa đo được, anh Nghĩa đã duyệt); ×1.5 xuyên mái |
+| 2 | Cọc chắn đồng + nhung | PASS |
+| 3 | Cổng chính ≈×1.5 | PARTIAL: ×1.28 (giới hạn architrave ×1.31); cổng phòng giữ nguyên |
+| 4 | Nhìn xuyên sảnh ⇄ phòng | PASS (ảnh chụp tĩnh, không phải cảnh sống) |
+| 5 | Cột không phình | PASS |
+| 6 | Phù điêu khối đầu cột | PASS |
+| 7 | Mái vòm bỏ hoa, hài hoà màu | PASS |
+| 8 | Panorama phủ trọn vách cong | PASS (giãn ngang ≤ 1.71) |
+| 9 | Chân thực phòng | PASS (hiện vật GLB vẫn thuộc Phase 2) |
+| 10 | Menu chọn phòng | PASS |
+| 11 | Ánh sáng phân lớp + đèn hắt sàn + chùm sáng | PASS (render); độ đậm chùm trên màn hình thật: NOT TESTED |
+| 12 | Sảnh chờ + sách | PASS |
+| 13 | UI premium + skill | PASS (đã cài cả hai skill) |
+| 14 | Âm thanh toàn cục | PASS (headless); nghe thật trên loa: NOT TESTED |
+| 15 | Toàn màn hình | PASS (headless); trên trình duyệt thật: NOT TESTED |
+| 16 | Hiệu năng + F3 + kiểm thử | PASS cho test và F3; FPS trên UHD 620/730: NOT TESTED |
+
+Giới hạn còn lại: file `HPEduVerse_UI_Sound_Effects_ElevenLabs.xlsx` không có trong repo nên SFX gán theo tên file. `loading-ready` không kêu ở lần tải đầu (trình duyệt chặn âm thanh trước thao tác), các lần chuyển cảnh sau vẫn kêu. Nhìn xuyên là ảnh chụp một lần, nên người/vật chuyển động phía bên kia không hiện.
+
+**READY FOR FINAL USER ACCEPTANCE**
