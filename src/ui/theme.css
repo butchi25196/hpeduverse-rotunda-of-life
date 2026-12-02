@@ -377,49 +377,37 @@ body.hp-immersive:not(.hp-show-labels) #hotspots .hotspot { pointer-events: none
 .lobby-steps li.warn em { color: #ffb59c; }
 .lobby-skip { margin-top: 8px; background: transparent !important; border: 1px solid #c8a34e88 !important; color: var(--brass-light) !important; border-radius: 10px; padding: 8px 14px; }
 .lobby-skip:hover, .lobby-skip:focus-visible { background: #c8a34e22 !important; }
-/* Sách đóng: bìa da nâu sẫm, viền mạ vàng, huy chương khủng long dập nổi; gáy và mép giấy. */
-.lobby-book { grid-area: 1 / 1; position: relative; width: min(340px, 64vw); aspect-ratio: 3 / 4; transform-style: preserve-3d;
-  opacity: 0; transform: translateY(18px) rotateX(8deg) scale(.96); transition: opacity .5s ease, transform .7s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
-.lb-pages { position: absolute; inset: 6px 4px 6px 10px; border-radius: 3px 6px 6px 3px; background: repeating-linear-gradient(0deg, #efe1c0 0 2px, #d9c69f 2px 3px); box-shadow: 0 26px 60px #000a; }
-.lb-spine { position: absolute; left: -10px; top: 0; bottom: 0; width: 16px; border-radius: 6px 0 0 6px; background: linear-gradient(90deg, #2a170e, #5a3522 55%, #3a2214); }
-.lb-cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d; transition: transform 1.2s cubic-bezier(.45,.05,.2,1); }
-.lb-front, .lb-inside { position: absolute; inset: 0; border-radius: 4px 10px 10px 4px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.lb-front { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 26px 22px; color: #e8c97c;
-  background: radial-gradient(ellipse at 40% 30%, #6e4329 0%, #4c2c1a 55%, #331b10 100%), #4c2c1a;
-  box-shadow: inset 0 0 0 1px #00000066, inset 0 0 40px #00000088, inset 8px 0 14px -6px #0009; }
-.lb-front::after { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: .35;
-  background: repeating-radial-gradient(circle at 30% 20%, #ffffff08 0 1px, transparent 1px 3px), repeating-radial-gradient(circle at 70% 80%, #00000014 0 1px, transparent 1px 4px); }
-.lb-frame { position: absolute; inset: 12px; border: 2px solid #c9a65599; border-radius: 3px 7px 7px 3px; box-shadow: inset 0 0 0 4px #00000022, inset 0 0 0 5px #c9a65544; }
-.lb-title-top { font: 600 8.5px/1 var(--font-ui); letter-spacing: 2px; color: #d9b768cc; }
-.lb-dino { width: 76%; height: auto; overflow: visible; }
-.lb-ring { fill: none; stroke: #c9a655; stroke-width: 1.6; opacity: .85; }
-.lb-ring-hi { fill: #00000018; stroke: #00000055; stroke-width: 3.2; }
-.lb-hi { fill: #c08a5a; opacity: .85; }
-.lb-lo { fill: #160b05; opacity: .9; }
-.lb-face { fill: #56311d; }
-.lb-title { font: 400 26px/1.05 var(--font-display); text-align: center; color: #ecd08a; text-shadow: 0 1px 0 #00000099, 0 -1px 0 #ffffff22; }
-.lb-sub { font: italic 12px/1.2 var(--font-display); color: #d8bd80cc; }
-.lb-inside { transform: rotateY(180deg); background: linear-gradient(90deg, #e9d8b1, #f3e7cc); box-shadow: inset -12px 0 22px -10px #0006; }
-.lobby-stage[data-state="book"] .lobby-loading, .lobby-stage[data-state="opening"] .lobby-loading { opacity: 0; transform: translateY(-10px); pointer-events: none; }
-.lobby-stage[data-state="book"] .lobby-book, .lobby-stage[data-state="opening"] .lobby-book { opacity: 1; transform: none; }
-.lobby-stage[data-state="opening"] .lb-cover { transform: rotateY(-168deg); }
-.lobby-stage[data-state="opening"] .lobby-book { transform: none; }
-/* 7.2: sách đóng trùng khung trang phải của sổ tay mở; không scale/dịch khi mở. */
-.lobby-book.fitted { transform: none; transition: opacity .5s ease; }
-.lobby-book.fitted .lb-title { font-size: clamp(26px, 3.4vw, 46px); }
-.lobby-book.fitted .lb-dino { width: min(76%, 360px); }
-.lobby.reveal { background: transparent; transition: opacity .45s ease, background .9s ease; }
-.lobby.reveal::before { opacity: 0; transition: opacity .6s ease; }
-.lobby.reveal .lb-cover { transform: rotateY(-180deg); }
+/* Cuốn sách sảnh chờ (02/12): bìa da T. rex thật (book-cover.webp), mở CENTER-OUT SYMMETRIC bằng MỘT tiến trình --p.
+   --p 0 -> 1: bìa lật -180° quanh gáy (trái) + khối sách dịch phải --w/2 => trải sách nở đều từ tâm, tâm đứng yên.
+   Hai mặt lộ ra khi mở chỉ là giấy trơn; nội dung sổ tay (#mainMenu) ẩn + inert tới BOOK_OPEN. */
+.lobby-book { --p: 0; --w: 340px; grid-area: 1 / 1; position: relative; width: min(340px, 64vw); aspect-ratio: 3 / 4; transform-style: preserve-3d;
+  opacity: 0; pointer-events: none; transition: opacity .45s ease;
+  transform: translateX(calc(var(--p) * var(--w) / 2)); }
+.lb-pages { position: absolute; inset: 0; border-radius: 3px 8px 8px 3px;
+  background: linear-gradient(90deg, #0000002e, transparent 9%), url(../../assets/ui/parchment.webp) center/cover, var(--parchment);
+  box-shadow: 0 28px 70px #000b, inset -3px 0 0 #d9c69f, inset -5px 0 0 #efe1c0, inset -6px 0 0 #b9a47e; }
+.lb-spine { position: absolute; left: -9px; top: 0; bottom: 0; width: 12px; border-radius: 6px 0 0 6px;
+  background: url(../../assets/ui/book-leather.webp) center/cover, #3a2214; box-shadow: inset 0 0 6px #000a;
+  transform: translateZ(-1px); opacity: calc(1 - var(--p)); }
+.lb-cover { position: absolute; inset: 0; transform-origin: left center; transform-style: preserve-3d;
+  transform: rotateY(calc(var(--p) * -180deg)); }
+.lb-front, .lb-inside { position: absolute; inset: 0; border-radius: 3px 8px 8px 3px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
+/* Bìa: giữ đúng tỉ lệ ảnh (contain), không kéo giãn/cắt; khe hở (nếu có) là cùng da thuộc. */
+.lb-front { background: url(../../assets/ui/book-leather.webp) center/cover, #4a2c1b; box-shadow: inset 0 0 0 1px #0007, inset 10px 0 16px -8px #000a; }
+.lb-cover-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; user-select: none; -webkit-user-drag: none; }
+.lobby-book.no-cover .lb-cover-img { display: none; }
+/* Mặt trong bìa (trang trái khi mở): giấy trơn, KHÔNG nội dung; quay 180° nên không lộ ảnh bìa ngược. */
+.lb-inside { transform: rotateY(180deg); background: linear-gradient(270deg, #0000002e, transparent 9%), url(../../assets/ui/parchment.webp) center/cover, var(--parchment); }
+.lobby-stage[data-state="book"] .lobby-loading, .lobby-stage[data-state="opening"] .lobby-loading { opacity: 0; transform: translateY(-10px); pointer-events: none; visibility: hidden; transition: opacity .35s ease, transform .35s ease, visibility 0s .35s; }
+.lobby-stage[data-state="book"] .lobby-book, .lobby-stage[data-state="opening"] .lobby-book { opacity: 1; }
+.lobby-book.fitted { aspect-ratio: auto; }
+.lobby-book.single { transform: none; }
+.lobby-book.single .lb-cover { transform: rotateY(calc(var(--p) * -100deg)); opacity: calc(1 - var(--p)); }
+.lobby.reveal { background: transparent; transition: opacity .45s ease, background .45s ease; }
+.lobby.reveal::before { opacity: 0; transition: opacity .45s ease; }
 @media (prefers-reduced-motion: reduce) {
-  .lobby-book, .lb-cover, .lobby-loading, .lobby { transition-duration: .01s !important; }
-  .lobby-stage[data-state="opening"] .lb-cover { transform: none; }
+  .lobby-book, .lobby-loading, .lobby { transition-duration: .01s !important; }
 }
-.lb-page-in { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 24px; text-align: center; color: var(--parchment-ink); }
-.lb-page-in img { width: 62%; height: auto; opacity: .9; }
-.lb-page-in span { font: 600 8.5px/1 var(--font-ui); letter-spacing: 2px; color: #7a5b38; margin-top: 10px; }
-.lb-page-in b { font: 400 22px/1.1 var(--font-display); color: #4a331f; }
-.lb-page-in i { font: italic 12px/1.2 var(--font-display); color: #7a5b38; }
 /* Final Delta (mục 4): ảnh minh hoạ trong sổ tay = ảnh chụp sảnh hiện tại (thay ảnh V5 cũ), sepia nhẹ cho khớp trang giấy. */
 .bookPlate .menuArt { background-image: url('./img/menu-hall.jpg') !important; background-size: cover !important; background-position: center 40% !important; filter: sepia(.35) contrast(.95) saturate(.9) !important; }
 /* ---------- Phase 1 hoàn thiện (5.3): menu chọn phòng — lớp phủ giữa màn hình, cùng ngôn ngữ ngăn kéo/sổ tay ---------- */

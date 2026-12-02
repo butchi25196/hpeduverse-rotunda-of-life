@@ -631,11 +631,10 @@
       "priority": "P1",
       "format": "WebP",
       "path": "assets/textures/ornament/dome-frieze.webp",
-      "reportedStatus": "Thiếu — người dùng chỉ định 02/12, chưa có file trong repo",
-      "available": false,
+      "reportedStatus": "Đã có (người dùng bổ sung 02/12)",
       "source": null,
       "license": null,
-      "notes": "Dải texture tại chỗ tiếp xúc mái vòm – entablature (RotundaHall.#buildDomeFrieze). Khi có file: đặt đúng đường dẫn, đổi available thành true (hoặc xoá trường). Tên/định dạng khác thì sửa path."
+      "notes": "Dải texture tại chỗ tiếp xúc mái vòm – entablature (RotundaHall.#buildDomeFrieze). Chỉ có basecolor (2172×724, WebP); chưa có normal/roughness — khi có, đặt cùng thư mục với tên dome-frieze-normal.png / dome-frieze-roughness.png."
     },
     {
       "id": "MU-P01",

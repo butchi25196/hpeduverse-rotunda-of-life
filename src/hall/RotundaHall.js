@@ -487,24 +487,30 @@ export class RotundaHall {
   #buildDomeFrieze(leafMesh, yTop) {
     const D = HALL.dome, id = 'TX-19';
     this.domeFriezeInfo = { id, state: 'pending' };
-    const entry = assets.byId.get(id);
-    if (!entry || entry.available === false) { this.domeFriezeInfo = { id, state: 'missing', fallback: 'acanthus procedural' }; return; }
-    assets.texture(id).then((t0) => {
+    let entry = null;
+    assets.ready.then(() => {
+      entry = assets.byId.get(id);
+      if (!entry || entry.available === false) { this.domeFriezeInfo = { id, state: 'missing', fallback: 'acanthus procedural' }; return null; }
+      return assets.texture(id);
+    }).then((t0) => {
+      if (!t0) return;
       if (this.disposed) return;
       const a0 = Math.asin(0.02 / D.radius), a1 = Math.asin((yTop - D.base - 0.02) / D.radius), r = D.radius - 0.015, seg = 12;
       const pts = [];
       for (let i = 0; i <= seg; i++) { const a = a0 + (a1 - a0) * (i / seg); pts.push(new THREE.Vector2(r * Math.cos(a), D.base + r * Math.sin(a))); }
       const geo = new THREE.LatheGeometry(pts, 512);
       const img = t0.image, aspect = img?.width && img?.height ? img.width / img.height : 4;
-      const bandH = (a1 - a0) * r, repeat = Math.max(1, Math.round((TAU * r) / (bandH * aspect)));
-      const t = t0.clone(); t.wrapS = THREE.RepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(repeat, 1); t.needsUpdate = true;
+      // Ảnh 2172×724 không liền mép tuyệt đối (lệch mép trái/phải ~4× lệch giữa hai cột liền kề) -> lặp GƯƠNG theo chiều ngang
+      // với số lần CHẴN: mọi mối nối là ảnh soi chính nó (hoạ tiết palmette đối xứng nên không đổi nghĩa), không lật dọc.
+      const bandH = (a1 - a0) * r, repeat = Math.max(2, 2 * Math.round((TAU * r) / (bandH * aspect) / 2));
+      const t = t0.clone(); t.wrapS = THREE.MirroredRepeatWrapping; t.wrapT = THREE.ClampToEdgeWrapping; t.repeat.set(repeat, 1); t.needsUpdate = true;
       this.ownedTextures.add(t);
       const mat = applyCove(new THREE.MeshStandardMaterial({ name: 'hall:dome-frieze', map: t, color: 0xffffff, roughness: 0.72, metalness: 0, envMapIntensity: 0.6, side: THREE.DoubleSide }));
       this.ownedMaterials.add(mat);
       const band = this.#own(new THREE.Mesh(geo, mat)); band.name = 'dome-frieze'; band.receiveShadow = true;
       this.root.add(band);
       leafMesh.visible = false;
-      this.domeFriezeInfo = { id, state: 'applied', path: entry.path, size: [img?.width, img?.height], repeat, bandHeight: +bandH.toFixed(2) };
+      this.domeFriezeInfo = { id, state: 'applied', path: entry.path, size: [img?.width, img?.height], repeat, wrap: 'mirrored-even', bandHeight: +bandH.toFixed(2), bandFrom: +(D.base + 0.02).toFixed(2), bandTo: +(yTop - 0.02).toFixed(2), replaced: 'vòng lá acanthus chân vòm', maps: ['basecolor'] };
     }).catch((e) => { this.domeFriezeInfo = { id, state: 'failed', error: e.message, fallback: 'acanthus procedural' }; });
   }
 
@@ -683,9 +689,12 @@ export class RotundaHall {
     for (let k = 0; k < posts; k++) { const t = k / posts * TAU; pm.setMatrixAt(k, T(Rx * Math.cos(t), 0, Rz * Math.sin(t))); }
     pm.computeBoundingSphere(); pm.name = 'stanchions'; g.add(pm);
     // Nhung đỏ tươi (02/12: tươi hơn nhưng vẫn sang, không emissive): sheen (ánh lông nhung ở mép) + vân TX-13; võng catenary tự nhiên giữa các trụ.
-    const velvet = new THREE.MeshPhysicalMaterial({ name: 'hall:velvet', color: 0xb3122c, roughness: 0.8, metalness: 0, sheen: 1, sheenColor: new THREE.Color(0xff5a6e), sheenRoughness: 0.42, envMapIntensity: 0.4 });
+    // 02/12 (sách & UI): TX-13 là ảnh XÁM tối (trung bình 46/255 ≈ 0.03 tuyến tính) -> dùng làm map nhân màu khiến dây thành
+    // đỏ đô gần đen. Nay: màu đỏ tươi đặt trực tiếp, TX-13 chỉ làm bump (vân sợi nhung); nhám cao + sheen -> không bóng nhựa.
+    const velvet = new THREE.MeshPhysicalMaterial({ name: 'hall:velvet', color: 0xd01530, roughness: 0.88, metalness: 0, sheen: 1, sheenColor: new THREE.Color(0xff6a78), sheenRoughness: 0.5, envMapIntensity: 0.35 });
     this.ownedMaterials.add(velvet);
-    assets.texture('TX-13').then((t0) => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 1); t.needsUpdate = true; this.ownedTextures.add(t); velvet.map = t; velvet.color.set(0xd2182f); velvet.needsUpdate = true; }).catch(() => {});
+    assets.texture('TX-13', { color: false }).then((t0) => { const t = t0.clone(); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(8, 1); t.needsUpdate = true; this.ownedTextures.add(t); velvet.bumpMap = t; velvet.bumpScale = 0.6; velvet.needsUpdate = true; }).catch(() => {});
+    this.velvetInfo = { color: '#d01530', map: null, bump: 'TX-13', roughness: 0.88, sheen: '#ff6a78', emissive: false };
     const rope = this.#own(new THREE.Mesh(ropeGeometry(Rx, Rz, posts, h - 0.075, 0.17, 0.028), velvet));
     rope.name = 'velvet-rope'; g.add(rope);
     // Bóng tiếp xúc giả dưới bộ xương (decal trên mặt bệ) — thay bóng động ở Low.
@@ -1108,7 +1117,7 @@ export class RotundaHall {
     return {
       tier: this.tier, jobs: this.jobTotal, loaded: [...this.loaded], failed: [...this.failed],
       dome: this.domeInfo, arch: this.archInfo, column: this.columnInfo, entablature: this.entablatureInfo, ornament: this.ornamentInfo, door: this.doorInfo, gate: this.#gateReport(), seeThrough: { ...seeThroughInfo(), passages: this.passages?.map((p) => p.source()) }, roomDoors: this.roomDoorInfo, sconce: this.sconceInfo, skeleton: this.skeletonInfo,
-      lights: this.lighting.activeLightCount, lightLayers: this.lighting.layers, floorLights: this.floorLightInfo, lightSwitch: lightSwitch.state, domeFrieze: this.domeFriezeInfo, placeholders: [...this.placeholders.keys()],
+      lights: this.lighting.activeLightCount, lightLayers: this.lighting.layers, floorLights: this.floorLightInfo, velvet: this.velvetInfo, lightSwitch: lightSwitch.state, domeFrieze: this.domeFriezeInfo, placeholders: [...this.placeholders.keys()],
     };
   }
 

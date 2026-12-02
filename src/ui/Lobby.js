@@ -2,18 +2,25 @@
 // Trạng thái 1 — ĐANG TẢI: logo HPEduVerse + "Đang tải và cập nhật tài nguyên…" + thanh tiến độ theo các bước THẬT
 //   (ảnh nhận diện, manifest tài nguyên, phông chữ, bộ dựng Three.js, GLB kiến trúc sảnh). Không có tiến độ giả:
 //   mỗi bước chỉ hoàn tất khi Promise/trạng thái tương ứng hoàn tất; bước lỗi được ghi rõ và vẫn cho đi tiếp.
-// Trạng thái 2 — ĐÃ TẢI: cuốn sách da đóng, bìa dập nổi khủng long chân thằn lằn, tự mở bìa (CSS 3D, một transform)
-//   rồi nhường chỗ cho sổ tay khảo cổ đang mở (#mainMenu của V5). prefers-reduced-motion: chỉ chuyển mờ.
+// Trạng thái sách (02/12, sửa lỗi trang trái hiện sớm) — MỘT nguồn trạng thái `phase`:
+//   BOOT → LOADING → BOOK_CLOSED → BOOK_OPENING → BOOK_OPEN (ERROR nếu không dựng được sách).
+//   • BOOK_CLOSED: bìa da T. rex (assets/ui/book-cover.webp, giữ tỉ lệ, không cắt) ở CHÍNH GIỮA, cỡ = một trang khi mở.
+//   • BOOK_OPENING: CENTER-OUT SYMMETRIC — một tiến trình duy nhất p ∈ [0,1] (custom property --p, Web Animations API):
+//     bìa lật −180° quanh gáy sang trái, đồng thời khối sách dịch phải w/2 -> sách nở đều từ tâm ra hai bên, tâm đứng yên.
+//     Hai trang chỉ là giấy trơn (mặt trong bìa + ruột sách); nội dung sổ tay (#mainMenu) vẫn ẩn và `inert`.
+//   • BOOK_OPEN: chỉ khi animation.finished (hoặc bị huỷ -> hoàn tất ngay) -> hiện #mainMenu bên dưới, sách giấy trơn mờ dần
+//     -> nội dung HAI trang hiện cùng lúc; tương tác bật sau transitionend.
+//   Nguyên nhân lỗi cũ: setTimeout(320 ms) thêm `booted` khi bìa mới lật ~1/4 -> #mainMenu (cả trang trái có nội dung)
+//   hiện ra sau bìa đang quét; trang phải bị sách đóng che lâu hơn -> trang trái lộ trước.
 import { assets } from '../core/AssetManager.js';
 
 const LOGO = 'brand/01_Logo_PNG_Trong_Suot/HPEduVerse_Horizontal_White_Coral_Transparent.png';
 const HALL_CAP_MS = 30000;   // trần chờ GLB sảnh (máy yếu vẫn vào được menu; màn hình tải khi vào sảnh tiếp tục theo dõi)
 const CONTINUE_AFTER_MS = 8000;
 
-// Brachiosaurus nhìn nghiêng (đường bao đơn giản hoá cho dập nổi; không phải dữ liệu khoa học).
-const DINO = 'M6 94C28 90 50 84 66 78C74 66 92 58 112 56C120 54 126 50 132 44C138 34 142 22 148 14C151 10 158 8 164 11C167 13 166 17 161 18C156 19 153 20 151 24C147 34 144 46 142 60C141 66 140 70 140 76L142 116L132 116L129 86C120 88 108 89 98 88L97 116L87 116L84 90C78 90 72 90 66 89C46 92 26 95 6 94Z';
+const COVER = 'assets/ui/book-cover.webp'; // bìa da chạm khắc hộp sọ T. rex (người dùng cung cấp, 1086×1448)
+const OPEN_MS = 1500;
 
-const sfx = (id) => dispatchEvent(new CustomEvent('rotunda:sfx', { detail: { id } }));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const timeout = (p, ms, label) => Promise.race([p, sleep(ms).then(() => { throw new Error(`${label}: quá ${Math.round(ms / 1000)} s`); })]);
 
@@ -36,20 +43,9 @@ function markup() {
       <button type="button" class="lobby-skip" hidden>Tiếp tục với tài nguyên đã có →</button>
     </div>
     <div class="lobby-book" aria-hidden="true">
-      <div class="lb-pages"><div class="lb-page-in"><img src="brand/01_Logo_PNG_Trong_Suot/HPEduVerse_Horizontal_Navy_Transparent.png" alt=""><span>EX LIBRIS · NHẬT KÝ KHẢO CỔ</span><b>The Rotunda of Life</b><i>Mười một cánh cổng thời gian</i></div></div>
+      <div class="lb-pages"></div>
       <div class="lb-cover">
-        <div class="lb-front">
-          <div class="lb-frame"></div>
-          <div class="lb-title-top">HPEDUVERSE · NHẬT KÝ KHẢO CỔ</div>
-          <svg class="lb-dino" viewBox="0 0 172 124" role="img" aria-label="Khủng long dập nổi">
-            <circle cx="86" cy="66" r="60" class="lb-ring-hi"/><circle cx="86" cy="66" r="60" class="lb-ring"/>
-            <path d="${DINO}" transform="translate(-0.9,-0.9)" class="lb-hi"/>
-            <path d="${DINO}" transform="translate(1.3,1.4)" class="lb-lo"/>
-            <path d="${DINO}" class="lb-face"/>
-          </svg>
-          <div class="lb-title">The Rotunda<br>of Life</div>
-          <div class="lb-sub">Bảo tàng Sự sống Tiền sử</div>
-        </div>
+        <div class="lb-front"><img class="lb-cover-img" src="${COVER}" alt="" decoding="async"></div>
         <div class="lb-inside"></div>
       </div>
       <div class="lb-spine"></div>
@@ -66,8 +62,22 @@ export function initLobby() {
   const stage = el.querySelector('.lobby-stage'), bar = el.querySelector('.lobby-bar'), fill = bar.querySelector('i');
   const msg = el.querySelector('.lobby-msg'), list = el.querySelector('.lobby-steps'), skip = el.querySelector('.lobby-skip');
   const t0 = performance.now();
-  const state = { state: 'loading', history: [{ state: 'loading', t: 0 }], steps: [], startedAt: Date.now(), ms: 0, skipped: false };
-  const setState = (v) => { state.state = v; state.history.push({ state: v, t: Math.round(performance.now() - t0) }); if (v !== 'done') stage.dataset.state = v; };
+  let registered = false;
+  try { CSS.registerProperty({ name: '--p', syntax: '<number>', inherits: true, initialValue: '0' }); registered = true; }
+  catch (e) { registered = /already/i.test(e?.message || '') || e?.name === 'InvalidModificationError'; }
+  const coverReady = decode(COVER).catch(() => { el.querySelector('.lobby-book').classList.add('no-cover'); });
+  const state = { state: 'loading', phase: 'LOADING', history: [{ state: 'loading', t: 0 }], phases: [{ phase: 'BOOT', t: 0 }, { phase: 'LOADING', t: 0 }], steps: [], startedAt: Date.now(), ms: 0, skipped: false };
+  // `state` giữ tên cũ (loading/book/opening/done) cho test cũ; `phase` là nguồn trạng thái mới của cuốn sách.
+  const LEGACY = { LOADING: 'loading', BOOK_CLOSED: 'book', BOOK_OPENING: 'opening' }; // 'done' chỉ khi tương tác đã bật (finishOpen)
+  const setPhase = (ph, extra) => {
+    const t = Math.round(performance.now() - t0);
+    state.phase = ph; state.phases.push({ phase: ph, t, ...(extra || {}) });
+    const legacy = LEGACY[ph];
+    if (legacy && legacy !== state.state) { state.state = legacy; state.history.push({ state: legacy, t }); }
+    stage.dataset.phase = ph; if (legacy) stage.dataset.state = legacy;
+  };
+  const menu = document.getElementById('mainMenu');
+  if (menu) menu.inert = true; // nội dung sổ tay không nhận focus/click cho tới BOOK_OPEN
   window.rotundaLobby = () => JSON.parse(JSON.stringify(state));
 
   const steps = [
@@ -106,40 +116,85 @@ export function initLobby() {
     clearTimeout(skipTimer);
     state.ms = Math.round(performance.now() - t0);
     msg.textContent = skipped ? 'Tiếp tục — tài nguyên còn lại sẽ nạp khi vào sảnh.' : 'Đã sẵn sàng.';
-    if (!skipped) sfx('loading-ready'); // chỉ khi tải xong THẬT (phát được nếu người dùng đã thao tác — autoplay policy)
     await openBook();
   });
 
-  /** 7.2: sách đóng lấy ĐÚNG khung trang phải của sổ tay mở (#mainMenu .fieldBook) — bìa lật quanh gáy sang trang trái,
-   *  rồi sổ tay thật hiện ra tại cùng vị trí, cùng kích thước: không nhảy scale. */
-  function fitBookToFieldBook() {
-    const fb = document.querySelector('#mainMenu .fieldBook'), book = el.querySelector('.lobby-book');
-    if (!fb || !book) return null;
+  /** Hình học: trải sách mở = khung #mainMenu .fieldBook; sách đóng = MỘT trang (w = nửa trải, cao bằng nhau), tâm ở tâm trải. */
+  const book = el.querySelector('.lobby-book');
+  function fitBook() {
+    const fb = document.querySelector('#mainMenu .fieldBook');
+    if (!fb) return null;
     const r = fb.getBoundingClientRect();
     if (r.width < 40 || r.height < 40) return null;
     const one = getComputedStyle(fb).gridTemplateColumns.split(' ').length < 2; // màn hẹp: sổ 1 cột
-    const w = one ? r.width : r.width / 2, x = one ? r.left : r.left + r.width / 2;
-    // .lobby-stage có perspective -> là khối chứa của phần tử con: quy toạ độ màn hình về toạ độ stage.
-    const sr = stage.getBoundingClientRect();
-    Object.assign(book.style, { position: 'absolute', left: `${x - sr.left}px`, top: `${r.top - sr.top}px`, width: `${w}px`, height: `${r.height}px`, aspectRatio: 'auto', gridArea: 'auto' });
-    book.classList.add('fitted');
-    state.bookRect = { closed: [Math.round(x), Math.round(r.top), Math.round(w), Math.round(r.height)], openPage: [Math.round(r.left + (one ? 0 : r.width / 2)), Math.round(r.top), Math.round(one ? r.width : r.width / 2), Math.round(r.height)] };
+    const w = one ? r.width : r.width / 2, cx = r.left + r.width / 2;
+    const sr = stage.getBoundingClientRect(); // .lobby-stage có perspective -> toạ độ theo stage
+    Object.assign(book.style, { position: 'absolute', left: `${cx - w / 2 - sr.left}px`, top: `${r.top - sr.top}px`, width: `${w}px`, height: `${r.height}px`, aspectRatio: 'auto', gridArea: 'auto' });
+    book.style.setProperty('--w', `${w}px`);
+    book.classList.add('fitted'); book.classList.toggle('single', one);
+    state.bookRect = { closed: [Math.round(cx - w / 2), Math.round(r.top), Math.round(w), Math.round(r.height)], openPage: [Math.round(one ? r.left : cx), Math.round(r.top), Math.round(w), Math.round(r.height)], spread: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)], single: one };
     return state.bookRect;
+  }
+  const onResize = () => { if (state.phase === 'BOOK_CLOSED' || state.phase === 'BOOK_OPENING') fitBook(); };
+  addEventListener('resize', onResize);
+
+  /** Một tiến trình p cho toàn bộ cuốn sách (không có bộ đếm riêng cho từng trang). */
+  function runOpening(reduce) {
+    book.style.setProperty('--p', '0');
+    if (reduce) { book.style.setProperty('--p', '1'); return Promise.resolve('reduced-motion'); }
+    if (registered && book.animate) {
+      const anim = book.animate([{ '--p': 0 }, { '--p': 1 }], { duration: OPEN_MS, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'forwards' });
+      state.animation = 'waapi';
+      window.rotundaLobbyAnim = anim; // cho kiểm thử từng frame (pause/currentTime)
+      return anim.finished.then(() => { book.style.setProperty('--p', '1'); anim.cancel(); return 'finished'; }, () => { book.style.setProperty('--p', '1'); return 'cancelled'; });
+    }
+    // Trình duyệt chưa hỗ trợ @property: cùng một đồng hồ rAF.
+    state.animation = 'raf';
+    return new Promise((ok) => {
+      const a = performance.now(), ease = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+      const tick = (now) => { const t = Math.min(1, (now - a) / OPEN_MS); book.style.setProperty('--p', ease(t).toFixed(4)); if (t < 1) requestAnimationFrame(tick); else ok('finished'); };
+      requestAnimationFrame(tick);
+    });
   }
 
   async function openBook() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    fitBookToFieldBook();
-    setState('book');
-    await sleep(reduce ? 250 : 900);
-    setState('opening'); sfx('book-open');
-    // sổ tay thật hiện dần phía sau bìa đang lật (bắt đầu khi bìa đã rời mép, ~1/4 hành trình)
-    setTimeout(() => { document.documentElement.classList.add('booted'); el.classList.add('reveal'); }, reduce ? 0 : 320);
-    await sleep(reduce ? 150 : 1250);
-    el.classList.add('leaving');
-    await sleep(reduce ? 200 : 450);
-    el.classList.remove('open'); el.hidden = true; setState('done'); sfx('page-turn');
-    document.getElementById('enterBtn')?.focus({ preventScroll: true });
+    const fit = fitBook();
+    if (!fit) { // ERROR: không có sổ tay để khớp -> vào thẳng sổ tay, không khoá giao diện
+      setPhase('ERROR', { reason: 'không đo được #mainMenu .fieldBook' });
+      return finishOpen(true);
+    }
+    await coverReady;
+    setPhase('BOOK_CLOSED');
+    await sleep(reduce ? 200 : 850); // thời gian NGẮM bìa đóng (không dùng để che lỗi hiển thị)
+    setPhase('BOOK_OPENING');
+    // Lưới an toàn: tab bị ẩn/throttle -> vẫn kết thúc (không khoá vĩnh viễn); kết quả ghi rõ.
+    const how = await Promise.race([runOpening(reduce), sleep(OPEN_MS + 4000).then(() => 'watchdog')]);
+    book.style.setProperty('--p', '1');
+    setPhase('BOOK_OPEN', { by: how });
+    return finishOpen(false);
+  }
+
+  /** BOOK_OPEN: sổ tay thật hiện bên dưới trải giấy trơn; trải giấy mờ dần -> nội dung hai trang hiện ĐỒNG THỜI. */
+  function finishOpen(error) {
+    document.documentElement.classList.add('booted');
+    el.classList.add('reveal');
+    return new Promise((ok) => {
+      let done = false;
+      const end = () => {
+        if (done) return; done = true;
+        removeEventListener('resize', onResize);
+        el.classList.remove('open'); el.hidden = true;
+        if (menu) menu.inert = false; // tương tác chỉ bật khi nội dung đã hiện đủ
+        if (state.state !== 'done') { state.state = 'done'; state.history.push({ state: 'done', t: Math.round(performance.now() - t0) }); }
+        state.interactiveAt = Math.round(performance.now() - t0);
+        document.getElementById('enterBtn')?.focus({ preventScroll: true });
+        ok();
+      };
+      el.addEventListener('transitionend', (e) => { if (e.target === el && e.propertyName === 'opacity') end(); });
+      requestAnimationFrame(() => el.classList.add('leaving'));
+      setTimeout(end, error ? 50 : 1200); // lưới an toàn nếu transitionend không tới (reduced-motion: .01s)
+    });
   }
 }
 
