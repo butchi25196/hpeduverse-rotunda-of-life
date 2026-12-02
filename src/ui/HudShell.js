@@ -1,6 +1,7 @@
 import { assets } from '../core/AssetManager.js';
 import { audio, AUDIO_DEFAULTS, UI_SFX_ENABLED } from '../audio/AudioManager.js';
 import { lightSwitch } from '../lighting/LightSwitch.js';
+import { LEARNING_TABS, MUSEUM_TABS, openLearning, openMuseum, openPlan, openRecords, confirmReset } from './LearningHub.js';
 // Khung giao diện "3D FIRST – UI ON DEMAND" (Phase 1, Immersive Heritage Editorial UI).
 // Không gian 3D chiếm toàn viewport; Navigation Menu, Hồ sơ phòng và Thiết lập là ngăn kéo phủ lên (overlay) — mở khi cần,
 // không đổi kích thước khung 3D. Chỉ DI CHUYỂN và NHÓM LẠI các phần tử V5 sẵn có (giữ nguyên id, handler, dữ liệu, key lưu),
@@ -69,7 +70,34 @@ export function initHud() {
     for (const id of ids) { const b = $(id); if (b) { b.classList.add('hp-nav-action'); g.append(b); } }
     return g;
   };
-  nav.append(group('Học tập & di sản', ['dexBtn', 'collectionBtn']), group('Tài nguyên', ['assetsBtn']));
+  // Bốn nhóm cấp cao (02/12 đợt 3): Khám phá · Học tập · Bảo tàng của tôi · Thiết lập. Nút V5 giữ id + handler.
+  const act = (id, text, extra = {}) => el('button', { type: 'button', id, class: 'hp-nav-action', ...extra }, text);
+  const relabel = (id, text) => { const b = $(id); if (b) { const keepCount = b.querySelector('#count'); b.textContent = text; if (keepCount) { b.append(' '); keepCount.classList.add('hp-count'); b.append(keepCount); } } return b; };
+  relabel('dexBtn', 'PaleoDex: hồ sơ sự sống'); relabel('collectionBtn', 'Legacy of Life'); relabel('assetsBtn', 'Kho tài nguyên');
+  const exploreG = group('Khám phá', []);
+  exploreG.append(act('navRooms', 'Chọn phòng', { 'data-drawer': 'rooms', 'aria-keyshortcuts': 'M' }), act('navPlan', 'Bản đồ bảo tàng'), act('navRoomInfo', 'Hồ sơ phòng hiện tại', { 'data-drawer': 'room' }), act('navRecords', 'Hồ sơ hiện vật'));
+  const dexB = $('dexBtn'); if (dexB) { dexB.classList.add('hp-nav-action'); exploreG.append(dexB); }
+  exploreG.append(act('navHall', 'Về sảnh trung tâm'));
+  // Danh sách 12 không gian của V5 (#roomList) thu vào một mục mở rộng để menu ngắn gọn.
+  const roomsList = el('details', { class: 'hp-nav-rooms' }, '<summary>Danh sách 12 không gian</summary>');
+  for (const n of [...nav.children]) if (n.id === 'roomList' || (n.tagName === 'H2' || (n.classList.contains('eyebrow') && !n.closest('.hp-drawer-head')))) roomsList.append(n);
+  exploreG.append(roomsList);
+  const learnG = group('Học tập', []);
+  for (const [k, t] of LEARNING_TABS) learnG.append(act(`navLearn-${k}`, t));
+  for (const n of [...nav.children]) if (n.classList.contains('sectionlabel') || n.classList.contains('progress') || n.id === 'progressLabel') { n.classList.add('hp-nav-progress'); learnG.append(n); }
+  const myG = group('Bảo tàng của tôi', []);
+  for (const [k, t] of MUSEUM_TABS) { if (k === 'legacy') { const c = $('collectionBtn'); if (c) { c.classList.add('hp-nav-action'); myG.append(c); continue; } } myG.append(act(`navMy-${k}`, t)); }
+  myG.append(act('navMuseum3D', 'Phòng trưng bày 3D'));
+  const setG = group('Thiết lập', []);
+  setG.append(act('navSettings', 'Âm thanh, ánh sáng, hiển thị', { 'data-drawer': 'settings' }));
+  const assetsB = $('assetsBtn'); if (assetsB) { assetsB.classList.add('hp-nav-action'); setG.append(assetsB); }
+  setG.append(act('navReset', 'Đặt lại tiến độ'));
+  nav.append(exploreG, learnG, myG, setG);
+  for (const [k] of LEARNING_TABS) $(`navLearn-${k}`).onclick = () => openLearning(k);
+  for (const [k] of MUSEUM_TABS) { const b = $(`navMy-${k}`); if (b) b.onclick = () => openMuseum(k); }
+  $('navPlan').onclick = openPlan; $('navRecords').onclick = openRecords; $('navReset').onclick = confirmReset;
+  $('navHall').onclick = () => $('homeBtn')?.click();
+  $('navMuseum3D').onclick = () => window.rotundaLearning?.act.museum3D();
   const foot = el('footer', { class: 'hp-nav-foot' });
   const exit = $('exitBtn'); if (exit) { exit.classList.add('hp-nav-exit'); foot.append(exit); }
   nav.append(foot);
@@ -134,7 +162,8 @@ export function initHud() {
   body.append(sys);
   body.append(el('div', { class: 'hp-keys' }, '<h3 class="hp-group-title">Điều khiển</h3><dl><dt>Click sàn</dt><dd>Đi đến điểm đã chọn</dd><dt>W A S D · mũi tên</dt><dd>Di chuyển</dd><dt>Kéo chuột</dt><dd>Nhìn quanh</dd><dt>E</dt><dd>Tương tác với điểm đang nhìn</dd><dt>M</dt><dd>Mở menu chọn phòng</dd><dt>L</dt><dd>Bật/tắt đèn chiếu</dd><dt>O</dt><dd>Mở/đóng giếng trời</dd><dt>F3</dt><dd>Thông số kỹ thuật</dd><dt>Esc</dt><dd>Đóng bảng đang mở</dd></dl>'));
   set.append(body);
-  room.after(set);
+  // Ngăn Thiết lập nằm ở <body> (không trong .layout cố định) để mở được cả trên sổ tay (#mainMenu z 45).
+  document.body.append(set);
 
   // ---------- HUD trên cùng: trái = menu + vị trí; phải = hồ sơ phòng, thiết lập, toàn màn hình ----------
   const label = top.querySelector('.label:not(.metric)');
@@ -186,7 +215,8 @@ export function initHud() {
 
   // ---------- Hành vi mở/đóng ----------
   const scrim = el('div', { class: 'hp-scrim', hidden: true });
-  document.body.append(scrim);
+  // Lớp mờ phải nằm CÙNG ngữ cảnh xếp lớp với ngăn trái (.layout là position:fixed) — nếu ở <body> nó che mất menu.
+  (nav.parentElement || document.body).append(scrim);
   // ---------- Menu chọn phòng (5.3): lớp phủ lưới 12 không gian, mở được ở sảnh và trong phòng (nút ▦ hoặc phím M) ----------
   const rooms = buildRoomMenu();
   document.body.append(rooms.el);
@@ -210,7 +240,11 @@ export function initHud() {
   navBtn.onclick = () => show('nav'); roomBtn.onclick = () => show('room'); setBtn.onclick = () => show('settings');
   navHead.b.onclick = () => close(); roomHead.b.onclick = () => close(); setHead.b.onclick = () => close(); scrim.onclick = () => close();
   // Chọn phòng / mở PaleoDex / Di sản từ menu -> tự đóng menu để trả không gian 3D.
-  nav.addEventListener('click', (e) => { if (e.target.closest('button') && !e.target.closest('.hp-drawer-head')) setTimeout(() => close(), 0); });
+  nav.addEventListener('click', (e) => {
+    const b = e.target.closest('button'); if (!b || b.closest('.hp-drawer-head')) return;
+    if (b.dataset.drawer) { setTimeout(() => show(b.dataset.drawer), 0); return; } // chuyển thẳng sang ngăn/lớp phủ khác
+    setTimeout(() => close(), 0);
+  });
   // Bấm vào không gian 3D đóng ngăn kéo (không chặn thao tác).
   stage.addEventListener('pointerdown', (e) => { if (open && e.target.tagName === 'CANVAS') close(false); }, true);
   document.addEventListener('keydown', (e) => {

@@ -285,3 +285,17 @@ if(modelsLoading&&supplied.size)steps.push({label:'Nạp GLB hiện vật đã c
 steps.push({label:'Biên dịch shader · khung hình đầu',run:()=>new Promise(res=>requestAnimationFrame(()=>{try{engine?.render?.(0)}catch{}requestAnimationFrame(()=>res())}))});
 runLoading({...o,steps,lock:()=>{modal=true;keys.clear();cancelWalk()},unlock:()=>{modal=$('dialog').classList.contains('open');if(!modal&&!menuOpen)focusView()}});}}
 try{try{engine=createRaw()}catch{engine=createSoftware();quality=.82;$('quality').value='0.82'}$('engineStatus').textContent=engine.kind;rebuild();showMenu();requestAnimationFrame(loop);activateThree();}catch(e){$('engineStatus').textContent='Lỗi kết xuất';$('subtitleText').textContent=e.message;console.error(e)}
+
+// Phase 1 · Học tập & Bảo tàng của tôi (02/12 đợt 3): cầu nối CHỈ ĐỌC dữ liệu tiến độ thật + gọi lại đúng các hàm V5 sẵn có
+// (không nhân bản logic, không đổi key lưu). Ghi thêm phòng gần nhất ('rotunda-session-v1') cho "Tiếp tục tham quan".
+{const SESSION_KEY='rotunda-session-v1',prevSwitch=switchRoom,prevMenu=showMenu;
+switchRoom=function(id){prevSwitch(id);if(sceneMode==='gallery')try{localStorage.setItem(SESSION_KEY,JSON.stringify({zone:id,at:Date.now()}))}catch{}};
+showMenu=function(){const r=prevMenu();dispatchEvent(new CustomEvent('rotunda:menu'));return r};
+const lastZone=()=>{try{const s=JSON.parse(localStorage.getItem(SESSION_KEY)||'null');return Number.isInteger(s?.zone)&&s.zone>=0&&s.zone<=11?s.zone:null}catch{return null}};
+window.rotundaLearning={
+  data:()=>({saved:{...saved},seen:{...seen},best:{...best},videoRead:{...videoRead},videos:{...videos},completed:completed(),zone,sceneMode,menuOpen,lastZone:lastZone(),
+    rooms,species,rewards,partLabels,fossilIds:[...fossilIds],bank:Object.fromEntries(Object.entries(banks).map(([k,v])=>[k,v.length])),supplied:[...supplied.keys()]}),
+  dialog:(t,h)=>openDialog(t,h),close:()=>closeDialog(),
+  act:{enter:(i=0)=>enter(i),room:(i)=>menuOpen?enter(i):switchRoom(i),hall:()=>menuOpen?enter(0):switchRoom(0),dex:()=>dex(),species:(id)=>{const s=species.find(x=>x.id===id);if(s)showSpecies(s)},
+    quiz:(i)=>startQuiz(i),video:(i)=>{if(menuOpen)enter(i);else if(zone!==i)switchRoom(i);if(i>0)setTimeout(()=>showVideo(),0)},museum3D:()=>{if(menuOpen){menuOpen=false;$('mainMenu').hidden=true}goMuseum()},
+    reward:(i)=>rewardDetail(i),certificate:()=>certificate(),trexGlb:()=>pickModel('trex-skeleton-grouped'),assets:()=>showAssets(),skeletonSvg:()=>skeletonSvg()}};}

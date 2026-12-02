@@ -4,11 +4,14 @@ import './ui/theme.css';
 import './legacy/v5-app.js';
 import { initHud } from './ui/HudShell.js';
 import { initLobby } from './ui/Lobby.js';
+import { initLearningHub } from './ui/LearningHub.js';
 import { audio } from './audio/AudioManager.js';
 
 // Khung 3D FIRST – UI ON DEMAND: nhóm lại các phần tử V5 (sau khi V5 đã gắn handler theo id).
 // Âm thanh toàn cục (một AudioManager): mở khoá ở thao tác đầu tiên theo chính sách autoplay.
 audio.init();
 initHud();
+// Bốn nhóm Khám phá · Học tập · Bảo tàng của tôi · Thiết lập (sổ tay + Bảo tàng của tôi).
+initLearningHub();
 // Sảnh chờ khởi động: tải thật -> sách đóng dập nổi tự mở -> sổ tay khảo cổ (#mainMenu).
 initLobby();
