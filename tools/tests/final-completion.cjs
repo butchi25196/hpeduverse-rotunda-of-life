@@ -38,11 +38,13 @@ const { chromium } = require('playwright');
   await p.waitForFunction(() => window.rotundaHall?.() && (window.rotundaHall().loaded.length + window.rotundaHall().failed.length) >= window.rotundaHall().jobs, null, { timeout: 600000 });
   await p.waitForFunction(() => window.rotundaAudio().bgm && !window.rotundaAudio().bgm.paused, null, { timeout: 20000 }).catch(() => {});
   let a = await p.evaluate(() => window.rotundaAudio());
-  T('Âm thanh: 36 SFX đăng ký, đủ đường dẫn manifest', a.registered === 36 && a.inManifest === 36, { registered: a.registered, inManifest: a.inManifest, phase1: a.phase1 });
+  // Master Directive 02/12 (mục 13): đúng 10 SFX chính thức SFX-01…10 (assets/audio/ui/sfx-*.mp3); bộ 36 SFX cũ không khôi phục.
+  T('Âm thanh: 10 SFX chính thức đăng ký, đủ trong manifest', a.registered === 10 && a.inManifest === 10 && a.sfx.every((x) => /^assets\/audio\/ui\/sfx-[a-z-]+\.mp3$/.test(x.path)), { registered: a.registered, inManifest: a.inManifest });
   T('Âm thanh: mở khoá sau thao tác, nhạc nền duy nhất bgm-rotunda-of-life.mp3 phát lặp', a.unlocked && a.bgm && /bgm-rotunda-of-life\.mp3$/.test(a.bgm.url) && a.bgm.loop && !a.bgm.paused, a.bgm);
   T('Âm thanh: mặc định Master 80 / BGM 25 / UI 60 / Narration 100 / Env 35', JSON.stringify([a.prefs.master, a.prefs.bgm, a.prefs.ui, a.prefs.narration, a.prefs.env]) === '[0.8,0.25,0.6,1,0.35]', a.prefs);
-  // 02/12 đợt 2: UI SFX tắt toàn bộ (chờ bộ mới); nhạc nền có reverb không gian lớn.
-  T('UI SFX đã tắt: vào bảo tàng/thao tác không phát hiệu ứng giao diện, không tải file SFX', a.uiSfx === 'off' && a.log.length === 0 && a.loaded === 0 && a.suppressed > 0, { uiSfx: a.uiSfx, suppressed: a.suppressed, log: a.log.length, loaded: a.loaded });
+  // Chỉ âm thuộc bộ chính thức được phát; sự kiện không có âm chính thức (rê chuột, vào bảo tàng, đi lại…) im lặng.
+  const OFFICIAL = ['click', 'panel-open', 'panel-close', 'answer-correct', 'answer-incorrect', 'fieldbook-stamp', 'reward-unlock', 'completion', 'achievement', 'trex-assembly'];
+  T('UI SFX: chỉ phát âm trong bộ 10 SFX chính thức, sự kiện không thuộc bộ im lặng', a.uiSfx === 'on' && a.log.every((l) => OFFICIAL.includes(l.id)) && a.suppressed > 0 && a.silent.includes('hover'), { uiSfx: a.uiSfx, suppressed: a.suppressed, log: a.log.map((l) => l.id) });
   T('Nhạc nền có reverb sảnh lớn (ConvolverNode, RT60 ≥ 2.5 s)', a.reverb && a.reverb.rt60 >= 2.5 && a.reverb.wet > 0 && a.reverb.irSeconds >= 2.5, a.reverb);
   const t0 = a.bgm.time;
   await room(4);
@@ -74,8 +76,8 @@ const { chromium } = require('playwright');
   await p.waitForTimeout(300);
   await p.evaluate(() => { const i = document.getElementById('vol-bgm'); i.value = '40'; i.dispatchEvent(new Event('input')); });
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('rotunda-audio-v1')));
-  const uiGone = await p.evaluate(() => !document.getElementById('vol-ui') && !document.getElementById('prefHoverSfx'));
-  T('Thiết lập âm thanh: thanh trượt được lưu; không còn mục UI SFX/hover', saved.bgm === 0.4 && uiGone, { saved, uiGone });
+  const uiRow = await p.evaluate(() => ({ ui: !!document.getElementById('vol-ui'), hover: !!document.getElementById('prefHoverSfx') }));
+  T('Thiết lập âm thanh: thanh trượt được lưu; có mục Hiệu ứng giao diện, không có mục âm rê chuột', saved.bgm === 0.4 && uiRow.ui && !uiRow.hover, { saved, uiRow });
   await p.evaluate(() => document.getElementById('audioReset').click());
   const rs = await p.evaluate(() => ({ s: JSON.parse(localStorage.getItem('rotunda-audio-v1')), ui: document.getElementById('vol-bgm').value }));
   T('Thiết lập âm thanh: khôi phục mặc định', rs.s.bgm === 0.25 && rs.s.hover === true && rs.ui === '25', rs);
@@ -96,7 +98,7 @@ const { chromium } = require('playwright');
   await p.evaluate(() => document.querySelector('#roomMenu [data-go="0"]').click()); await p.waitForTimeout(300); await waitLoad(); await p.waitForTimeout(600);
   T('Menu chọn phòng: quay lại sảnh', (await p.evaluate(() => window.rotundaDiagnostics().zone)) === 0);
   a = await p.evaluate(() => window.rotundaAudio());
-  T('Không có UI SFX khi mở/đóng lớp phủ, chọn phòng, về sảnh', a.log.length === 0 && a.suppressed > 0, { log: a.log.map((l) => l.id), suppressed: a.suppressed });
+  T('Mở/đóng lớp phủ, chọn phòng, về sảnh: chỉ âm chính thức (click/panel-open/panel-close)', a.log.length > 0 && a.log.every((l) => ['click', 'panel-open', 'panel-close'].includes(l.id)), { log: a.log.map((l) => l.id), suppressed: a.suppressed });
 
   // --- 3.1 Cổng chính / 2.1 bộ xương / 6.2–6.3 ánh sáng
   const h = await p.evaluate(() => window.rotundaHall());

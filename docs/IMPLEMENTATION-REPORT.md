@@ -515,3 +515,104 @@ Tất cả chạy trên bản build hiện tại (SwiftShader):
 - Duyệt mắt sổ tay, menu và hai hộp thoại Học tập / Bảo tàng của tôi.
 
 **Trạng thái: chưa ghi READY FOR FINAL USER ACCEPTANCE.** Lý do: nhiệm vụ 10 và 11 mới đạt một phần (thiếu file đối chiếu, chưa đo trên máy thật).
+
+## 17. Master Implementation Directive (02/12/2026) — WP-A → WP-F
+
+**Trạng thái tổng: PARTIAL IMPLEMENTATION — PENDING ASSETS · PENDING HARDWARE VERIFICATION.**
+Phần kỹ thuật khả thi đã triển khai và kiểm thử (SwiftShader). Chưa đủ điều kiện READY: còn thiếu tài nguyên bắt buộc (phim, thuyết minh, một số GLB), chưa đo trên Intel UHD 620 thật, giao diện mới chưa được người dùng duyệt bằng mắt.
+
+Commit theo nhóm: `e3da6f4` WP-A (đo GLB) · `cee5b0f` WP-B (bản đồ) · `fd958f3` WP-C · `c683703` WP-E · `d9b6ffd` WP-D · `40a8e56` WP-B (HUD) · `13ac671` WP-A (Excel) · commit WP-F (báo cáo, test).
+
+### 17.1 Trạng thái theo mục
+
+| Mục | Trạng thái | Căn cứ |
+|---|---|---|
+| §2 Master Checklist | PASS | `tools/sync-master-checklist.py` đối chiếu 305 mục, ghi F/O/S qua XML (giữ 3 dropdown, 4 vùng CF, 2 merge, 9 sheet, ID); LibreOffice tính lại Tổng quan khớp: Chưa thu thập 99 · Đã thu thập 16 · Đã tích hợp 121 · Cần kiểm kê 0 · Cần sửa 3 · Tạm hoãn 48 · Không cần 18. Workbook 32 mục của đợt trước không có trong repo nên không đối chiếu được. |
+| §3 32 GLB mới | PARTIAL | 31/32 nạp và hiển thị trong phòng (Low/High dẫn xuất cho file nặng; skinned mesh xử lý riêng). `archaeopteryx-fossil.glb` **Cần sửa**: không texture/UV, specular-glossiness → tấm trắng; tủ ghi "chờ xuất lại". Kiểm tra khoa học (giải phẫu, giấy phép) NOT VERIFIED — cần chuyên môn/nguồn. |
+| §4 Sảnh + 11 phòng | PARTIAL | Hiện vật có file đều được đặt (bảng 17.3). Vị trí thiếu file giữ bệ/tủ trống có nhãn. Tranh cổng 09/10 không nạp vì tên đuôi kép `.webp.webp` (Cần sửa, không tự đổi tên file người dùng). Dome-frieze, dây nhung: giữ như đợt trước (PASS ở baseline), không sửa thêm. |
+| §5 Phòng 11 | PASS (kỹ thuật) / NOT VERIFIED (khoa học) | Erectus và sapiens toàn thân trên bệ chính; hộp sọ + chân dung trên bệ đá (GLB đã có giá gỗ riêng, không thêm giá trùng); nhãn "chuỗi so sánh, không phải đường thẳng tổ tiên", "phục dựng"; `human-reference` chỉ ở studio tỉ lệ. |
+| §6 Bản đồ | PASS | Mặt bằng vẽ từ `hallConfig.js` (bệ tròn r 7,2 m, lan can r 8,0 m, 11 cổng + cổng chính theo góc thật); đối chiếu ảnh từ trên xuống `docs/qa/map/hall-topdown.jpg` ↔ `hall-map.jpg`. Phòng và My Museum vẽ từ cùng dữ liệu va chạm. |
+| §7 Minimap | PASS | Mũi tên vị trí + hướng; test 0/90/180/270° (`docs/qa/map/minimap-0-90-180-270.jpg`); thu gọn được; đổi mặt bằng khi chuyển phòng; cổng đã giám định / đã ghé / chưa ghé. |
+| §8 Bộ biểu tượng | PASS (kỹ thuật) / chờ duyệt mắt | SVG nét 1,6 px theo currentColor (kem/đồng), không emoji; mỗi nút có aria-label + tooltip (hover và focus bàn phím). Một bộ duy nhất trong `HudShell.js`. |
+| §9 HUD | PASS (kỹ thuật) / chờ duyệt mắt | Trên trái tên không gian · trên phải bản đồ · trái thanh biểu tượng thu gọn được · dưới trái tiến độ Legacy · dưới phải Sổ giám định + Trợ giúp (H) · dưới giữa chỉ thẻ hành động ngữ cảnh; lời nhắc tự do mờ sau 7 s. `Overlays.js`: trả focus về nút mở, giữ Tab, Esc, chặn click xuyên. Low tắt blur. Không chồng lấn ở 1366/1600/1920 (test). Ảnh trước/sau `docs/qa/hud/`. |
+| §10 My Museum | PASS (kỹ thuật) / chờ duyệt mắt | Cổng aedicule 3D trong sảnh ở 345° (giữa cổng chính và cổng 11, ngoài lan can, không chắn cổng/lối đi): bậc, cột ColumnFactory, cửa DoorFactory, bảng tên. Vào bằng đi bộ, click, thẻ ngữ cảnh, bản đồ, menu. Phòng gallery chữ nhật 28×34 m (chọn chữ nhật vì 12 tủ xếp chữ U theo thứ tự 00→11 và vách Legacy ở cuối trục nhìn): bệ T. rex trung tâm, 12 tủ kỷ vật (chưa mở / đã trưng bày / chờ mô hình), vách Legacy 6×2, bảng Thành tựu và Chứng nhận. Ra về đúng trước cổng. |
+| §11 Legacy of Life | PASS | 12 ảnh `assets/rewards/trex-parts/` (mảnh i ↔ không gian i−1); bài giám định 10/16 câu, đạt ≥ 8, không thưởng trùng; nút phục dựng chỉ bật ở 12/12; hiệu ứng 7 s (giảm chuyển động 0,6 s, có nút bỏ qua), SFX `trex-assembly`; nạp `assets/exhibits/07/trex-skeleton.glb`; chỉ lưu `rotunda-legacy-v1` khi tải thành công; lỗi → thử lại, không mất mảnh. Grouped GLB: NOT REQUIRED. |
+| §12 Học tập | PASS | Giữ 4 nhóm/6 mục; kết quả giám định có lời giải từng câu, "Đề mới", liên kết My Museum; test hồi quy book-ui/final-completion đạt. Dữ liệu khoa học mới (6 loài bổ sung) gắn cờ chờ duyệt, không có nguồn tự tạo. |
+| §13.1 Phim | BLOCKED (thiếu file) | Trình phát `FilmPlayer.js`: kiểm tra HEAD khi mở, `preload="none"`, trạng thái tải/lỗi; chưa có `assets/videos/*.mp4` → báo "chưa có phim", không phát video giả; ô YouTube V5 giữ nguyên. Đường dẫn có file đã kiểm bằng clip thử tạm trong `dist/` (đã xoá). |
+| §13.2 Thuyết minh | BLOCKED (chờ duyệt kịch bản) | Chưa thu âm theo yêu cầu "chỉ sau khi kịch bản được duyệt"; đọc giọng máy V5 vẫn hoạt động. |
+| §13.3 Âm thanh | PASS | Một BGM; 10 SFX chính thức ở `assets/audio/ui/` (checklist ghi `assets/audio/sfx/`, không di chuyển file). Sự kiện cũ ánh xạ vào bộ 10 hoặc im lặng; bộ 36 SFX cũ không khôi phục. Kết quả giám định: đúng/sai → đóng dấu → mở khoá/hoàn thành. |
+| §14 Hiệu năng | PARTIAL / Hardware Verification: **PENDING** | Đo SwiftShader (bảng 17.4). F3 bổ sung texture/geometry, shader program, bộ nhớ JS. Chưa tối ưu thêm `arch.glb` (sảnh Low vẫn 108 draw call, 1,84 triệu tam giác); hướng dẫn đo máy thật: `docs/HARDWARE-VERIFICATION.md`. |
+| §15 Khoa học & AI | PARTIAL | Nhãn loại hiện vật (hóa thạch / bản sao / phục dựng / dấu vết…), Dimetrodon không ghi là khủng long, dấu chân là hóa thạch dấu vết, thiên thạch "mẫu đại diện". Ghi nhận công cụ AI: `docs/AI-USAGE.md`. Nguồn/giấy phép từng GLB: NOT VERIFIED. |
+| §16 Test | PASS | 127/127 test cũ + 23 test mới (bảng 17.5). |
+
+### 17.2 Tài nguyên (WP-A)
+
+- Kiểm kê: `docs/asset-audit/INVENTORY.md` (thiếu thật 99, chờ chuyển 2, cần sửa 3, đề nghị tài nguyên P0/P1 kèm prompt, yêu cầu kỹ thuật, tiêu chí nghiệm thu, phương án thay thế), `docs/asset-audit/master-audit.json` (căn cứ từng dòng).
+- Bằng chứng GLB: `docs/asset-audit/glb-inspection.json` (71 GLB: tam giác, vật liệu, texture, UV, normal), `assets-derived/derive-report.json` (Low/High), contact sheet 3 góc nhìn `docs/asset-audit/contact/` (trang QA `tools/qa/glb-contact.html`).
+- Chờ chuyển vào repo (người dùng đã chuẩn bị): `assets/rewards/04-dimetrodon-skull.glb`, `assets/textures/acoustic/basecolor.webp`.
+- Cần sửa: `archaeopteryx-fossil.glb` (xuất lại có texture, metal/rough), `assets/murals/09-portal.webp.webp`, `10-portal.webp.webp` (đổi tên bỏ đuôi kép).
+
+### 17.3 Hiện vật đã đặt trong 11 phòng (Low, đo bằng `rotundaExhibits()`)
+
+| Phòng | GLB đã nạp | Draw call / tam giác |
+|---|---|---|
+| 01 | anomalocaris, trilobite, hallucigenia, opabinia, anomalocaris-fossil, 2 mẫu treo tường | 78 / 586k |
+| 02 | dunkleosteus, tiktaalik, acanthostega, dunkleosteus-fossil | 71 / 362k |
+| 03 | arthropleura, meganeura, lepidodendron, fern-fossil, coal-specimen, lepidodendron-fossil, 2 mẫu treo tường | 98 / 580k |
+| 04 | dimetrodon-skeleton, dimetrodon, lystrosaurus, edaphosaurus, inostrancevia, glossopteris-fossil | 75 / 504k |
+| 05 | plateosaurus-skeleton, plateosaurus, coelophysis, early-dino-track | 71 / 384k |
+| 06 | brachiosaurus-skeleton, brachiosaurus, stegosaurus, ceratosaurus, archaeopteryx (archaeopteryx-fossil chờ xuất lại) | 78 / 367k |
+| 07 | trex-skeleton, trex, triceratops, ankylosaurus, trex-tooth | 75 / 363k |
+| 08 | mosasaurus-skeleton, ammonite | 71 / 572k |
+| 09 | meteorite (mẫu đại diện), kpg-layer | 123 / 539k |
+| 10 | mammoth-skeleton, mammoth, mammoth-tusk | 71 / 280k |
+| 11 | homo-erectus, homo-sapiens, hominin-skull, 2 chân dung, stone-tool | 73 / 560k |
+
+Ảnh: `docs/qa/rooms/` (sảnh + 11 phòng), `docs/qa/my-museum/` (cổng, bên trong, tủ, vách Legacy 12/12 và 3/12, hiệu ứng phục dựng, lỗi tải, bộ xương trên bệ, quay về sảnh).
+
+### 17.4 Hiệu năng (SwiftShader, CPU — không phải FPS GPU thật)
+
+Thiết bị đo: container Linux, Chromium headless + SwiftShader, cửa sổ 1600×900, đứng yên 4 s rồi đo 3 s; 12/12 mảnh và T. rex đã phục dựng (trường hợp nặng nhất của My Museum).
+
+| Cảnh | Preset | Render | Draw call | Tam giác | Texture | Program | ms/khung (SwiftShader) |
+|---|---|---|---|---|---|---|---|
+| Sảnh | Thấp | 992×558 | 108 | 1.839.248 | 88 | 57 | 613 |
+| Sảnh | Vừa (mặc định) | 1312×738 | 108 | 1.839.248 | 87 | 57 | 838 |
+| Sảnh | Cao | 1600×900 | 108 | 4.488.015 | 94 | 74 | 1563 |
+| Phòng 07 | Thấp | 992×558 | 71 | 358.342 | 107 | 90 | 215 |
+| Phòng 07 | Vừa | 1312×738 | 71 | 358.342 | 107 | 90 | 328 |
+| Phòng 07 | Cao | 1600×900 | 71 | 577.836 | 115 | 107 | 396 |
+| My Museum | Thấp | 992×558 | 55 | 630.139 | 131 | 89 | 201 |
+| My Museum | Vừa | 1312×738 | 55 | 630.139 | 131 | 89 | 273 |
+| My Museum | Cao | 1600×900 | 55 | 1.161.583 | 139 | 106 | 417 |
+
+Preset có tác dụng thật: render scale (0,62 / 0,82 / 1,0), bản GLB Low/High, số đèn sảnh (9 → 15 ở Cao), blur HUD tắt ở Thấp. Bộ nhớ JS 73 MB (Thấp/Vừa), 159 MB (Cao). GLB dùng chung qua cache AssetManager; rời cảnh giải phóng file cảnh mới không dùng (`assets.release`). Sảnh vẫn là cảnh nặng nhất; nếu UHD 620 dưới 30 FPS ở Thấp, bước tiếp theo là bản Low riêng cho `arch.glb` (≈ 44 % tam giác sảnh).
+
+### 17.5 Kết quả test (bản build, SwiftShader)
+
+| Bộ test | Kết quả |
+|---|---|
+| `tools/tests/book-ui.cjs` | 25/25 |
+| `tools/tests/final-completion.cjs` | 39/39 (4 test sửa theo quyết định mới, xem dưới) |
+| `tools/tests/final-delta.cjs` | 18/18 |
+| `tools/tests/hud.cjs` | 18/18 |
+| func (bộ chức năng V5) | 27/27 |
+| `tools/tests/master-directive.cjs` (mới) | 23/23 |
+
+Bốn test của `final-completion` khẳng định quyết định cũ "tắt toàn bộ UI SFX, 36 SFX đăng ký". Master Directive mục 13.3 thay quyết định đó bằng bộ 10 SFX chính thức, nên test được viết lại để kiểm hành vi mới: đúng 10 SFX có trong manifest, chỉ âm thuộc bộ chính thức được phát, sự kiện ngoài bộ (rê chuột, đi lại…) im lặng, mục âm rê chuột không còn trong Thiết lập. Không test nào bị nới để che lỗi.
+
+### 17.6 Vấn đề còn mở và blocker
+
+1. Phim 01–11 và 48+ file thuyết minh chưa có (thuyết minh chờ duyệt kịch bản).
+2. `archaeopteryx-fossil.glb` cần xuất lại; tranh cổng 09/10 cần đổi tên.
+3. Hardware Verification: PENDING (UHD 620).
+4. Duyệt bằng mắt: HUD mới, bộ biểu tượng, My Museum.
+5. Kiểm chứng khoa học và giấy phép từng GLB (NOT VERIFIED).
+6. Ảnh chụp từ trên cao trong phòng đôi khi có một tam giác tối trên sàn ở góc nhìn y 7,5 m (chỉ thấy khi đặt camera trên cao); chưa xác định nguyên nhân.
+
+### 17.7 Đề xuất bước tiếp theo
+
+1. Người dùng duyệt ảnh `docs/qa/` và chạy `docs/HARDWARE-VERIFICATION.md` trên máy UHD 620.
+2. Chép 2 file đang chờ, xuất lại archaeopteryx-fossil, đổi tên 2 tranh cổng → chạy lại `python3 tools/sync-master-checklist.py`.
+3. Duyệt kịch bản thuyết minh 00–11 rồi thu âm MP3 + VTT; đưa phim Flow vào `assets/videos/`.
+4. Nếu sảnh dưới 30 FPS: làm bản Low riêng cho `arch.glb` (giữ silhouette, kích thước cổng, collider).

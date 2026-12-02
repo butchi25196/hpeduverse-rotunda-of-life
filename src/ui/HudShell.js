@@ -524,6 +524,7 @@ function buildDebugPanel(stage) {
   const draw = () => {
     const p = window.rotundaPerf?.() || {};
     const rows = [['FPS', fps.toFixed(1)], ['Khung hình', `${ft.toFixed(1)} ms`], ['Draw call', p.calls ?? '–'], ['Tam giác', p.triangles != null ? p.triangles.toLocaleString('vi-VN') : '–'],
+      ['Texture / geometry', p.textures != null ? `${p.textures} / ${p.geometries}` : '–'], ['Shader program', p.programs ?? '–'], ['Bộ nhớ JS', performance.memory ? `${(performance.memory.usedJSHeapSize / 1048576).toFixed(0)} MB` : '–'],
       ['DPR thiết bị', p.dpr ?? window.devicePixelRatio], ['Render scale', p.renderScale ?? p.pixelRatio ?? '–'], ['Độ phân giải 3D', p.size ? `${p.size[0]}×${p.size[1]}` : '–'], ['Khung CSS', p.cssSize ? `${p.cssSize[0]}×${p.cssSize[1]}` : '–'],
       ['Preset đồ hoạ', p.tier ?? '–'], ['Nguồn sáng', p.lights ?? '–'], ['Không gian', p.zone === 0 ? 'Sảnh' : p.zone != null ? `Phòng ${String(p.zone).padStart(2, '0')}` : '–']];
     box.innerHTML = `<h3>Thông số · F3</h3><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;

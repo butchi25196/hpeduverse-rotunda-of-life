@@ -44,8 +44,11 @@ export function runAssembly({ saved, tier = 'low', onDone = () => {}, loader } =
   addEventListener('keydown', onKey, true);
   const attempt = () => (loader ? loader() : assets.gltf(TREX_SKELETON, { tier }));
   return new Promise((resolve) => {
+    let first = true;
     const go = () => {
-      status.textContent = 'Đang ghép 12 cụm xương và tải bộ xương hoàn chỉnh…'; actions.innerHTML = '';
+      status.textContent = 'Đang ghép 12 cụm xương và tải bộ xương hoàn chỉnh…';
+      if (!first) actions.innerHTML = ''; // lần đầu giữ nút "Bỏ qua hiệu ứng" trong suốt hiệu ứng
+      first = false;
       Promise.allSettled([attempt(), waited]).then(([res]) => {
         if (res.status === 'fulfilled') {
           saveLegacy({ reconstructed: true, at: new Date().toISOString(), model: TREX_SKELETON });

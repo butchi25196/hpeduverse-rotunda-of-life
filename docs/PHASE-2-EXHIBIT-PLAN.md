@@ -1,6 +1,13 @@
 # Phương án bố trí hiện vật — sảnh và 11 phòng (kế hoạch cho Phase 2)
 
-Lập ngày 02/12/2026, trong Phase 1. **Chỉ là phương án, chưa triển khai hiện vật mới.** Bảng chi tiết (toạ độ, file, trạng thái, thứ tự tuyến) ở sheet `04 Bố trí 12 không gian` của `docs/HPEduVerse_Resource_Collection_Phase2.xlsx`. File đó được tạo lại bằng `python3 tools/build-resource-workbook.py`.
+Lập ngày 02/12/2026, trong Phase 1. **Phương án ban đầu; trạng thái triển khai ở mục ngay dưới.** Bảng chi tiết (toạ độ, file, trạng thái, thứ tự tuyến) ở sheet `04 Bố trí 12 không gian` của `docs/HPEduVerse_Resource_Collection_Phase2.xlsx`. File đó được tạo lại bằng `python3 tools/build-resource-workbook.py`.
+
+## Trạng thái triển khai (cập nhật 02/12/2026, Master Directive WP-C/WP-D)
+
+- **Đã triển khai:** 34 GLB trong kho tự nạp vào 11 phòng qua `REPO_MODELS` (`src/data/exhibits.js`), bản Low/High dẫn xuất; nhãn loại (hóa thạch / bản sao / phục dựng / dấu vết / đá / tượng bán thân / công cụ) lấy từ `kindLabel`; bệ có bục nâng cho mẫu nhỏ; phòng 11 đặt hộp sọ và chân dung trên bệ đá (mô hình đã có giá gỗ riêng), ghi rõ là chuỗi so sánh, không phải đường thẳng tổ tiên; `human-reference.glb` chỉ ở studio tỉ lệ.
+- **My Museum** (`src/museum/MyMuseum.js`): cổng 3D trong sảnh ở 345°, phòng 28×34 m, bệ T. rex trung tâm, 12 tủ kỷ vật, vách Legacy 6×2.
+- **Còn trống vì chưa có file:** xem `docs/asset-audit/INVENTORY.md` (danh sách thiếu thật, chờ chuyển, cần sửa và đề nghị tài nguyên). Vị trí trống giữ bệ/tủ với nhãn "chờ mô hình", không dựng nội dung giả.
+- `archaeopteryx-fossil.glb` không nạp (không texture/UV, specular-glossiness) cho đến khi được xuất lại.
 
 ## Nguyên tắc chung
 
