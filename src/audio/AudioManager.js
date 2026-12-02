@@ -1,0 +1,284 @@
+// Global AudioManager DUY NHẤT (Phase 1 hoàn thiện, mục 10). Một AudioContext, 5 bus: Master → BGM / UI SFX / Narration / Environment.
+// • BGM: chỉ assets/audio/music/bgm-rotunda-of-life.mp3 (manifest AU-BGM), lặp, KHÔNG khởi động lại khi đổi phòng/mở UI/màn tải;
+//   giảm (duck) khi có thuyết minh (TTS hoặc audio thuyết minh của V5), TẠM DỪNG khi phát phim (video) rồi phát tiếp đúng vị trí.
+// • Chính sách autoplay: không phát gì trước thao tác đầu tiên của người dùng; AudioContext mở khoá ở pointerdown/keydown đầu tiên.
+// • 36 UI SFX (assets/audio/ui, manifest SFX-*): đăng ký đủ; Phase 1 gắn sự kiện thật, SFX của chức năng Phase 2/3 chỉ phát khi
+//   chức năng đó phát sinh sự kiện (feature tồn tại). Click chung KHÔNG phát chồng lên SFX chuyên biệt (data-sfx / selector riêng).
+// • Thiết lập lưu ở localStorage 'rotunda-audio-v1' (không đụng key học tập rotunda-learning-*).
+import { assets } from '../core/AssetManager.js';
+
+const PREF_KEY = 'rotunda-audio-v1';
+export const AUDIO_DEFAULTS = Object.freeze({ master: 0.8, bgm: 0.25, ui: 0.6, narration: 1, env: 0.35, muted: false, hover: true });
+const HOVER_COOLDOWN_MS = 110;
+const DUCK = 0.3; // BGM còn 30 % khi có thuyết minh
+
+/**
+ * Danh mục 36 SFX. phase: 1 = gắn sự kiện Phase 1; 3 = chức năng Phase 3 (Sổ giám định, Legacy of Life, My Museum…):
+ * đăng ký sẵn, chỉ phát khi sự kiện của chức năng đó xảy ra. trigger mô tả nơi phát (để báo cáo/kiểm thử).
+ */
+export const SFX_REGISTRY = [
+  ['click', 1, 'Nút bấm thông thường (uỷ quyền, không chồng SFX riêng)'],
+  ['hover', 1, 'Rê chuột lên nút (cooldown 110 ms, tắt được)'],
+  ['confirm', 1, 'Nút chính/xác nhận (.primary, nút Tiếp tục ở màn tải)'],
+  ['back', 1, 'Đóng/quay lại (nút ×, Esc đóng lớp phủ)'],
+  ['panel-open', 1, 'Mở Navigation / Hồ sơ phòng / Thiết lập / menu chọn phòng / hộp thoại'],
+  ['panel-close', 1, 'Đóng các lớp phủ trên'],
+  ['toggle-on', 1, 'Bật công tắc thiết lập'],
+  ['toggle-off', 1, 'Tắt công tắc thiết lập'],
+  ['disabled', 1, 'Bấm vào nút đang bị khoá'],
+  ['loading-ready', 1, 'Tải xong THẬT (sảnh chờ hoàn tất các bước; màn chuyển cảnh đóng do sẵn sàng)'],
+  ['book-open', 1, 'Bìa sổ tay khảo cổ mở (sảnh chờ)'],
+  ['page-turn', 1, 'Lật trang: trang sổ tay hiện ra; điểm dừng thuyết minh trước/sau'],
+  ['fieldbook-open', 1, 'Trở về sổ tay khảo cổ (menu V5) từ bảo tàng'],
+  ['enter-museum', 1, 'Bước vào bảo tàng'],
+  ['enter-room', 1, 'Vào phòng (cửa, thẻ ngữ cảnh, menu chọn phòng)'],
+  ['return-hall', 1, 'Trở về sảnh'],
+  ['move-target', 1, 'Click-to-move hợp lệ (có đường đi)'],
+  ['inspect', 1, 'Tương tác hiện vật (thẻ ngữ cảnh E / click hiện vật)'],
+  ['notification', 1, 'Thông báo toast (cooldown 4 s)'],
+  ['film-open', 1, 'Mở thước phim tư liệu (video)'],
+  ['film-close', 1, 'Đóng thước phim'],
+  ['book-close', 3, 'Đóng sổ (dành cho Sổ giám định — Phase 3)'],
+  ['bookmark', 2, 'Đánh dấu trang/điểm dừng (Phase 2)'],
+  ['compare', 2, 'So sánh mẫu vật (Phase 2)'],
+  ['answer-select', 3, 'Chọn đáp án trong Sổ giám định (.answer)'],
+  ['submit', 3, 'Nộp bài giám định'],
+  ['answer-correct', 3, 'Đáp án đúng'],
+  ['answer-incorrect', 3, 'Đáp án sai'],
+  ['pass', 3, 'Đạt bài giám định'],
+  ['retry', 3, 'Làm lại'],
+  ['artifact-unlock', 3, 'Mở khoá hiện vật (Legacy of Life)'],
+  ['bone-piece-unlock', 3, 'Mở khoá mảnh xương'],
+  ['collection-open', 3, 'Mở bộ sưu tập / My Museum'],
+  ['collection-complete', 3, 'Hoàn thành bộ sưu tập'],
+  ['milestone', 3, 'Cột mốc hành trình'],
+  ['certificate', 3, 'Chứng nhận'],
+].map(([id, phase, trigger]) => ({ id, phase, trigger, asset: `SFX-${id}` }));
+
+function loadPrefs() { try { return { ...AUDIO_DEFAULTS, ...JSON.parse(localStorage.getItem(PREF_KEY) || '{}') }; } catch { return { ...AUDIO_DEFAULTS }; } }
+
+class AudioManager {
+  constructor() {
+    if (AudioManager.instance) return AudioManager.instance; // không bao giờ có hai AudioManager
+    AudioManager.instance = this;
+    this.prefs = loadPrefs();
+    this.ctx = null; this.bus = null; this.unlocked = false;
+    this.buffers = new Map(); this.loading = new Map();
+    this.counts = new Map(); this.last = new Map();
+    this.bgm = null; this.bgmState = 'idle'; this.film = 0; this.narr = 0; this.restarts = 0;
+    this.log = [];
+  }
+
+  // ---------- Khởi động / mở khoá ----------
+  init() {
+    if (this.inited || typeof window === 'undefined') return this;
+    this.inited = true;
+    const unlock = () => this.unlock();
+    addEventListener('pointerdown', unlock, { capture: true, passive: true });
+    addEventListener('keydown', unlock, { capture: true });
+    this.#hookMedia(); this.#hookSpeech(); this.#hookDom();
+    addEventListener('rotunda:sfx', (e) => this.play(e.detail?.id, e.detail));
+    window.rotundaAudio = () => this.report();
+    return this;
+  }
+
+  unlock() {
+    if (this.unlocked) { if (this.ctx?.state === 'suspended') this.ctx.resume(); return; }
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    this.ctx = new AC();
+    const g = (dest) => { const n = this.ctx.createGain(); n.connect(dest); return n; };
+    const master = g(this.ctx.destination);
+    this.bus = { master, bgm: g(master), ui: g(master), narration: g(master), env: g(master) };
+    this.unlocked = true;
+    this.apply();
+    // Tải trước SFX Phase 1 (nhỏ), các SFX khác tải khi cần.
+    for (const s of SFX_REGISTRY) if (s.phase === 1) this.#buffer(s.id);
+    this.startBgm();
+  }
+
+  // ---------- BGM ----------
+  startBgm() {
+    if (!this.unlocked || this.bgm) return;
+    const url = assets.byId?.get('AU-BGM')?.path || 'assets/audio/music/bgm-rotunda-of-life.mp3';
+    const a = new Audio(); a.src = url; a.loop = true; a.preload = 'auto'; a.crossOrigin = 'anonymous';
+    a.dataset.rotundaBgm = '1';
+    try { this.ctx.createMediaElementSource(a).connect(this.bus.bgm); } catch { /* fallback: âm lượng phần tử */ a.volume = this.prefs.bgm * this.prefs.master; }
+    this.bgm = a; this.bgmUrl = url;
+    a.addEventListener('playing', () => { this.bgmState = 'playing'; });
+    a.addEventListener('pause', () => { this.bgmState = this.film ? 'paused-film' : 'paused'; });
+    this.#resumeBgm();
+  }
+
+  #resumeBgm() {
+    if (!this.bgm || this.film > 0) return;
+    const p = this.bgm.play(); p?.catch?.(() => { this.bgmState = 'blocked'; });
+  }
+
+  // ---------- Âm lượng ----------
+  apply() {
+    const P = this.prefs, t = this.ctx?.currentTime ?? 0;
+    if (!this.bus) return;
+    const set = (n, v, tc = 0.06) => n.gain.setTargetAtTime(v, t, tc);
+    set(this.bus.master, P.muted ? 0 : P.master);
+    set(this.bus.bgm, P.bgm * (this.narr > 0 ? DUCK : 1), this.narr > 0 ? 0.12 : 0.35);
+    set(this.bus.ui, P.ui); set(this.bus.narration, P.narration); set(this.bus.env, P.env);
+  }
+
+  set(key, value) {
+    if (!(key in AUDIO_DEFAULTS)) return;
+    this.prefs[key] = typeof AUDIO_DEFAULTS[key] === 'boolean' ? !!value : Math.max(0, Math.min(1, Number(value)));
+    this.#save(); this.apply();
+  }
+
+  reset() { this.prefs = { ...AUDIO_DEFAULTS }; this.#save(); this.apply(); }
+  #save() { try { localStorage.setItem(PREF_KEY, JSON.stringify(this.prefs)); } catch { /* chế độ riêng tư */ } }
+
+  // ---------- SFX ----------
+  #buffer(id) {
+    if (this.buffers.has(id)) return Promise.resolve(this.buffers.get(id));
+    if (this.loading.has(id)) return this.loading.get(id);
+    const url = assets.byId?.get(`SFX-${id}`)?.path || `assets/audio/ui/ui-${id}.mp3`;
+    const job = fetch(url).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
+      .then((b) => this.ctx.decodeAudioData(b)).then((buf) => { this.buffers.set(id, buf); return buf; })
+      .catch((e) => { this.loading.delete(id); this.errors = { ...(this.errors || {}), [id]: e.message }; return null; });
+    this.loading.set(id, job);
+    return job;
+  }
+
+  /** Phát một SFX đã đăng ký. Trả false nếu bị chặn (chưa mở khoá, tắt tiếng, cooldown, không đăng ký). */
+  play(id, { cooldown = 0, volume = 1 } = {}) {
+    const reg = SFX_REGISTRY.find((s) => s.id === id);
+    if (!reg) return false;
+    const now = performance.now();
+    if (cooldown && now - (this.last.get(id) || 0) < cooldown) return false;
+    if (!this.unlocked) return false; // chính sách autoplay: chưa có thao tác người dùng -> im lặng
+    if (id === 'hover' && !this.prefs.hover) return false;
+    this.last.set(id, now);
+    this.counts.set(id, (this.counts.get(id) || 0) + 1);
+    this.log.push({ id, t: Math.round(now) }); if (this.log.length > 60) this.log.shift();
+    if (this.prefs.muted) return true;
+    this.#buffer(id).then((buf) => {
+      if (!buf) return;
+      const src = this.ctx.createBufferSource(); src.buffer = buf;
+      const g = this.ctx.createGain(); g.gain.value = volume;
+      src.connect(g).connect(this.bus.ui); src.start();
+    });
+    return true;
+  }
+
+  // ---------- Phim & thuyết minh ----------
+  #hookMedia() {
+    const self = this, origPlay = HTMLMediaElement.prototype.play;
+    HTMLMediaElement.prototype.play = function (...a) {
+      if (!this.dataset?.rotundaBgm) self.#mediaStart(this);
+      return origPlay.apply(this, a);
+    };
+  }
+
+  #mediaStart(el) {
+    if (el.__rotundaTracked) return;
+    el.__rotundaTracked = true;
+    const isFilm = el.tagName === 'VIDEO';
+    const begin = () => {
+      if (el.__rotundaActive) return; el.__rotundaActive = true;
+      if (isFilm) { this.film++; this.bgm?.pause(); this.play('film-open'); } else { this.narr++; this.apply(); el.volume = this.prefs.muted ? 0 : Math.min(1, this.prefs.master * this.prefs.narration); }
+    };
+    const end = () => {
+      if (!el.__rotundaActive) return; el.__rotundaActive = false;
+      if (isFilm) { this.film = Math.max(0, this.film - 1); if (!this.film) this.#resumeBgm(); } else { this.narr = Math.max(0, this.narr - 1); this.apply(); }
+    };
+    el.addEventListener('playing', begin); el.addEventListener('pause', end); el.addEventListener('ended', end); el.addEventListener('emptied', end);
+    // Phần tử bị gỡ khỏi DOM (đóng hộp thoại) mà không phát sự kiện pause.
+    if (isFilm) { const mo = new MutationObserver(() => { if (!el.isConnected) { end(); mo.disconnect(); } }); mo.observe(document.body, { childList: true, subtree: true }); }
+    begin();
+  }
+
+  #hookSpeech() {
+    const ss = window.speechSynthesis;
+    if (!ss) return;
+    const orig = ss.speak.bind(ss), self = this;
+    ss.speak = (u) => {
+      try { u.volume = Math.max(0, Math.min(1, (self.prefs.muted ? 0 : self.prefs.master) * self.prefs.narration)); } catch { /* chỉ đọc */ }
+      let done = false; const fin = () => { if (done) return; done = true; self.narr = Math.max(0, self.narr - 1); self.apply(); };
+      u.addEventListener('end', fin); u.addEventListener('error', fin);
+      self.narr++; self.apply();
+      return orig(u);
+    };
+    const cancel = ss.cancel.bind(ss);
+    ss.cancel = () => { cancel(); if (self.narr) { self.narr = 0; self.apply(); } };
+  }
+
+  // ---------- Ánh xạ sự kiện giao diện ----------
+  #hookDom() {
+    const special = [
+      ['#enterBtn', 'enter-museum'], ['[data-sfx]', null], ['.hp-room-card', 'enter-room'], ['#prevBtn, #nextBtn', 'page-turn'],
+      ['.close, .hp-drawer-head button, .hp-roommenu-head button, #closeDialog', 'back'], ['.answer', 'answer-select'],
+      ['#collectionBtn, #menuMuseum', 'collection-open'], ['.hp-context-go', 'inspect'], ['.hp-switch, input[type=checkbox], input[type=range]', 'none'],
+      ['#navToggle, #roomToggle, #settingsToggle, #roomsToggle', 'none'], // âm mở/đóng do panel-open/close phát
+      ['.primary, .lobby-skip, #loadingScreen button', 'confirm'],
+    ];
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest?.('button, [role=button], a[href], .hp-room-card');
+      if (!b || b.disabled) return;
+      for (const [sel, id] of special) {
+        if (!b.matches(sel)) continue;
+        const sid = id ?? b.dataset.sfx;
+        if (sid && sid !== 'none') this.play(sid, { cooldown: 60 });
+        if (sid === 'enter-room') this.suppressZone = performance.now();
+        return; // đã có SFX riêng (hoặc cố ý im lặng) -> không phát click chung
+      }
+      this.play('click', { cooldown: 40 });
+    }, true);
+    document.addEventListener('pointerdown', (e) => { const b = e.target.closest?.('button'); if (b?.disabled) this.play('disabled', { cooldown: 300 }); }, true);
+    document.addEventListener('pointerover', (e) => {
+      const b = e.target.closest?.('button:not([disabled]), .hp-room-card'); if (!b || b.contains(e.relatedTarget)) return;
+      this.play('hover', { cooldown: HOVER_COOLDOWN_MS, volume: 0.7 });
+    }, true);
+    document.addEventListener('change', (e) => { const c = e.target; if (c?.type === 'checkbox' && c.closest('#settingsDrawer')) this.play(c.checked ? 'toggle-on' : 'toggle-off'); }, true);
+    const dialog = () => document.getElementById('dialog');
+    let dlgOpen = false, zone = null, menuShown = null, walk = false, toastText = '', loadOpen = false;
+    const poll = () => {
+      const d = dialog(), on = !!d?.classList.contains('open');
+      if (on !== dlgOpen) {
+        const film = !!d?.querySelector('video');
+        if (on) this.play(performance.now() - (this.lastCanvasDown || 0) < 400 ? 'inspect' : 'panel-open', { cooldown: 120 });
+        else this.play(this.hadFilm ? 'film-close' : 'panel-close', { cooldown: 120 });
+        this.hadFilm = on && film; dlgOpen = on;
+      } else if (on && d.querySelector('video')) this.hadFilm = true;
+      const z = window.rotundaDiagnostics?.().zone;
+      if (z != null && zone != null && z !== zone && performance.now() - (this.suppressZone || 0) > 1500) this.play(z === 0 ? 'return-hall' : 'enter-room');
+      if (z != null) zone = z;
+      const mm = document.getElementById('mainMenu'), shown = !!mm && !mm.hidden && !document.querySelector('#lobby.open');
+      if (menuShown === false && shown) this.play('fieldbook-open');
+      menuShown = shown;
+      const ws = document.getElementById('walkStatus'), w = !!ws && !ws.hidden;
+      if (w && !walk) this.play('move-target', { cooldown: 250 });
+      walk = w;
+      const t = document.getElementById('toast'), tt = t?.classList.contains('show') ? t.textContent : '';
+      if (tt && tt !== toastText && !document.querySelector('#loadingScreen.open')) this.play('notification', { cooldown: 4000, volume: 0.6 });
+      toastText = tt;
+      const ls = document.querySelector('#loadingScreen'), lo = !!ls?.classList.contains('open');
+      if (loadOpen && !lo && !this.loadSkipped) this.play('loading-ready', { cooldown: 800 });
+      if (!lo) this.loadSkipped = false;
+      loadOpen = lo;
+    };
+    setInterval(poll, 120);
+    document.addEventListener('click', (e) => { if (e.target.closest?.('#loadingScreen button')) this.loadSkipped = true; }, true);
+    document.addEventListener('pointerdown', (e) => { if (e.target.tagName === 'CANVAS') this.lastCanvasDown = performance.now(); }, true);
+    addEventListener('rotunda:panel', (e) => this.play(e.detail?.open ? 'panel-open' : 'panel-close', { cooldown: 80 }));
+  }
+
+  report() {
+    const reg = SFX_REGISTRY.map((s) => ({ id: s.id, phase: s.phase, path: assets.byId?.get(s.asset)?.path || null, loaded: this.buffers.has(s.id), played: this.counts.get(s.id) || 0 }));
+    return {
+      unlocked: this.unlocked, ctx: this.ctx?.state || 'none', prefs: { ...this.prefs }, registered: reg.length, phase1: reg.filter((r) => r.phase === 1).length,
+      inManifest: reg.filter((r) => r.path).length, loaded: reg.filter((r) => r.loaded).length, errors: this.errors || {},
+      bgm: this.bgm ? { url: this.bgmUrl, state: this.bgmState, paused: this.bgm.paused, time: +this.bgm.currentTime.toFixed(2), loop: this.bgm.loop, restarts: this.restarts, ducked: this.narr > 0, film: this.film } : null,
+      buses: this.bus ? Object.fromEntries(Object.entries(this.bus).map(([k, n]) => [k, +n.gain.value.toFixed(3)])) : null,
+      log: this.log.slice(-25), sfx: reg,
+    };
+  }
+}
+
+export const audio = new AudioManager();

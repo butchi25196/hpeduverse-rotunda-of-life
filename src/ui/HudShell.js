@@ -1,4 +1,5 @@
 import { assets } from '../core/AssetManager.js';
+import { audio, AUDIO_DEFAULTS } from '../audio/AudioManager.js';
 // Khung giao diện "3D FIRST – UI ON DEMAND" (Phase 1, Immersive Heritage Editorial UI).
 // Không gian 3D chiếm toàn viewport; Navigation Menu, Hồ sơ phòng và Thiết lập là ngăn kéo phủ lên (overlay) — mở khi cần,
 // không đổi kích thước khung 3D. Chỉ DI CHUYỂN và NHÓM LẠI các phần tử V5 sẵn có (giữ nguyên id, handler, dữ liệu, key lưu),
@@ -91,6 +92,26 @@ export function initHud() {
   const metricChk = check('prefMetric', prefs.metric), mapChk = check('prefMap', prefs.map), labelChk = check('prefLabels', prefs.labels);
   body.append(row('Bản đồ bảo tàng', 'Hiện bản đồ thu nhỏ ở góc màn hình.', mapChk));
   body.append(row('Nhãn trong không gian', 'Hiện lại toàn bộ nhãn nổi (mặc định tắt; dùng thẻ ngữ cảnh ở cuối màn hình).', labelChk));
+  // ---------- Âm thanh (10.4): một AudioManager, 5 bus; lưu 'rotunda-audio-v1' ----------
+  const aud = el('section', { class: 'hp-audio', 'aria-label': 'Âm thanh' }, '<h3 class="hp-group-title">Âm thanh</h3>');
+  const slider = (key, label) => {
+    const id = `vol-${key}`, r = el('div', { class: 'hp-vol' });
+    r.innerHTML = `<label for="${id}">${label}</label><input type="range" id="${id}" min="0" max="100" step="5" class="hp-range"><output for="${id}"></output>`;
+    const inp = r.querySelector('input'), out = r.querySelector('output');
+    const sync = () => { const v = Math.round(audio.prefs[key] * 100); inp.value = String(v); out.textContent = `${v}%`; inp.setAttribute('aria-valuetext', `${v}%`); };
+    inp.oninput = () => { audio.set(key, Number(inp.value) / 100); sync(); };
+    r.sync = sync; sync(); return r;
+  };
+  const sliders = [['master', 'Tổng'], ['bgm', 'Nhạc nền'], ['ui', 'Hiệu ứng giao diện'], ['narration', 'Thuyết minh'], ['env', 'Môi trường']].map(([k, l]) => slider(k, l));
+  aud.append(...sliders);
+  const muteChk = check('prefMute', audio.prefs.muted), hoverChk = check('prefHoverSfx', audio.prefs.hover);
+  aud.append(row('Tắt toàn bộ âm thanh', 'Giữ nguyên mức âm lượng đã chỉnh.', muteChk), row('Âm thanh khi rê chuột', 'Tiếng gõ nhẹ khi rê lên nút (có giãn cách).', hoverChk));
+  const resetAud = el('button', { type: 'button', class: 'hp-btn-ghost', id: 'audioReset' }, 'Khôi phục mặc định');
+  const syncAudio = () => { sliders.forEach((s) => s.sync()); muteChk.checked = !!audio.prefs.muted; hoverChk.checked = !!audio.prefs.hover; };
+  muteChk.onchange = () => audio.set('muted', muteChk.checked); hoverChk.onchange = () => audio.set('hover', hoverChk.checked);
+  resetAud.onclick = () => { audio.reset(); syncAudio(); };
+  aud.append(resetAud, el('p', { class: 'hp-audio-note' }, `Mặc định: Tổng ${AUDIO_DEFAULTS.master * 100}% · Nhạc nền ${AUDIO_DEFAULTS.bgm * 100}% · Giao diện ${AUDIO_DEFAULTS.ui * 100}% · Thuyết minh ${AUDIO_DEFAULTS.narration * 100}% · Môi trường ${AUDIO_DEFAULTS.env * 100}%. Âm thanh bắt đầu sau thao tác đầu tiên của bạn (chính sách trình duyệt).`));
+  body.append(aud);
   body.append(row('Thông số hiệu năng', 'FPS và số tam giác (dành cho giáo viên/kỹ thuật).', metricChk));
   const engine = $('engineStatus');
   const sys = el('div', { class: 'hp-set-row hp-set-sys' }, '<div><b>Trạng thái đồ hoạ</b></div>');
@@ -111,7 +132,7 @@ export function initHud() {
   const roomBtn = el('button', { type: 'button', id: 'roomToggle', class: 'hp-icon-btn', 'aria-controls': 'roomDrawer', 'aria-expanded': 'false', title: 'Hồ sơ phòng', 'aria-label': 'Hồ sơ phòng' }, svg('info'));
   const setBtn = el('button', { type: 'button', id: 'settingsToggle', class: 'hp-icon-btn', 'aria-controls': 'settingsDrawer', 'aria-expanded': 'false', title: 'Thiết lập', 'aria-label': 'Thiết lập' }, svg('settings'));
   const fsBtn = el('button', { type: 'button', id: 'fullscreenToggle', class: 'hp-icon-btn', title: 'Toàn màn hình', 'aria-label': 'Toàn màn hình', 'aria-pressed': 'false' }, svg('expand'));
-  if (!document.fullscreenEnabled) fsBtn.hidden = true;
+  const nativeFs = !!(document.fullscreenEnabled && document.documentElement.requestFullscreen); // không hỗ trợ -> chế độ toàn khung nhìn (ẩn HUD)
   const roomsBtn = el('button', { type: 'button', id: 'roomsToggle', class: 'hp-icon-btn', 'aria-controls': 'roomMenu', 'aria-expanded': 'false', title: 'Chọn phòng (M)', 'aria-label': 'Chọn phòng', 'aria-keyshortcuts': 'M' }, svg('rooms'));
   tools.append(roomsBtn, roomBtn, setBtn, fsBtn);
   right.append(tools); if (metric) right.append(metric);
@@ -149,7 +170,7 @@ export function initHud() {
   const rooms = buildRoomMenu();
   document.body.append(rooms.el);
   const drawers = { nav: [nav, navBtn], room: [room, roomBtn], settings: [set, setBtn], rooms: [rooms.el, roomsBtn] };
-  let open = null;
+  let open = null, lastOpen = null;
   const focusView = () => { const c = $('threeview') || $('view'); try { c?.focus({ preventScroll: true }); } catch { /* bỏ qua */ } };
   const apply = () => {
     for (const [k, [d, b]] of Object.entries(drawers)) {
@@ -158,6 +179,7 @@ export function initHud() {
       b.setAttribute('aria-expanded', String(on)); b.classList.toggle('active', on);
     }
     scrim.hidden = open !== 'nav' && open !== 'rooms';
+    if (open !== lastOpen) { dispatchEvent(new CustomEvent('rotunda:panel', { detail: { open: !!open, which: open || lastOpen } })); lastOpen = open; }
     if (open === 'rooms') rooms.refresh();
     document.body.dataset.drawer = open || '';
   };
@@ -199,14 +221,25 @@ export function initHud() {
   applyPrefs();
 
   // Toàn màn hình (chỉ một vị trí: thanh công cụ trên phải)
+  // Native Fullscreen API trên <html>: không reload cảnh, không đổi camera, không chạm nhạc nền; khung 3D tự đổi cỡ
+  // theo clientWidth/Height ở vòng render V5 (không cần dựng lại). Không hỗ trợ/bị từ chối -> toàn khung nhìn (ẩn HUD, Esc để thoát).
+  let pseudoFs = false;
+  const setPseudo = (on) => { pseudoFs = on; document.body.classList.toggle('hp-viewport-fs', on); syncFs(); dispatchEvent(new Event('resize')); };
   fsBtn.onclick = async () => {
-    try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); } catch { /* trình duyệt từ chối */ }
+    if (pseudoFs) return setPseudo(false);
+    if (!nativeFs) return setPseudo(true);
+    try { if (document.fullscreenElement) await document.exitFullscreen(); else await document.documentElement.requestFullscreen({ navigationUI: 'hide' }); }
+    catch { setPseudo(true); }
   };
-  document.addEventListener('fullscreenchange', () => {
-    const on = !!document.fullscreenElement;
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && pseudoFs) { setPseudo(false); e.stopPropagation(); } }, true);
+  const syncFs = () => {
+    const on = !!document.fullscreenElement || pseudoFs;
     fsBtn.innerHTML = svg(on ? 'shrink' : 'expand'); fsBtn.setAttribute('aria-pressed', String(on));
     fsBtn.title = on ? 'Thoát toàn màn hình' : 'Toàn màn hình'; fsBtn.setAttribute('aria-label', fsBtn.title);
-  });
+    fsState.changes++;
+  };
+  const fsState = { changes: 0, native: nativeFs };
+  document.addEventListener('fullscreenchange', syncFs);
 
   // Final Delta (mục 12): không còn nhãn nổi trong cảnh 3D. Một THẺ NGỮ CẢNH duy nhất cho điểm tương tác gần tâm nhìn
   // (trong tầm vài mét) — giữ nguyên hành động của hotspot V5 (mở hiện vật, vào/ra phòng, thước phim, sổ giám định).
@@ -254,7 +287,7 @@ export function initHud() {
     if ((e.key === 'e' || e.key === 'E') && !e.ctrlKey && !e.metaKey && !e.altKey && !ctx.hidden && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) { e.preventDefault(); activate(); }
   });
 
-  window.rotundaHud = () => ({ debug: debug.visible(), roomMenu: rooms.info(), open, prefs: { ...prefs }, fullscreen: !!document.fullscreenElement, context: ctx.hidden ? null : { kind: ctx.querySelector('.hp-context-kind').textContent, title: ctx.querySelector('.hp-context-title').textContent } });
+  window.rotundaHud = () => ({ debug: debug.visible(), roomMenu: rooms.info(), open, prefs: { ...prefs }, fullscreen: !!document.fullscreenElement, viewportFs: pseudoFs, fsNative: nativeFs, fsChanges: fsState.changes, context: ctx.hidden ? null : { kind: ctx.querySelector('.hp-context-kind').textContent, title: ctx.querySelector('.hp-context-title').textContent } });
 }
 
 /** Lưới 12 không gian (sảnh + 11 phòng). Dữ liệu đọc từ danh sách phòng V5 (#roomList [data-room]) — cùng nguồn, cùng handler. */

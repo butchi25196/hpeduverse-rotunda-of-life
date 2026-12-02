@@ -13,6 +13,7 @@ const CONTINUE_AFTER_MS = 8000;
 // Brachiosaurus nhìn nghiêng (đường bao đơn giản hoá cho dập nổi; không phải dữ liệu khoa học).
 const DINO = 'M6 94C28 90 50 84 66 78C74 66 92 58 112 56C120 54 126 50 132 44C138 34 142 22 148 14C151 10 158 8 164 11C167 13 166 17 161 18C156 19 153 20 151 24C147 34 144 46 142 60C141 66 140 70 140 76L142 116L132 116L129 86C120 88 108 89 98 88L97 116L87 116L84 90C78 90 72 90 66 89C46 92 26 95 6 94Z';
 
+const sfx = (id) => dispatchEvent(new CustomEvent('rotunda:sfx', { detail: { id } }));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const timeout = (p, ms, label) => Promise.race([p, sleep(ms).then(() => { throw new Error(`${label}: quá ${Math.round(ms / 1000)} s`); })]);
 
@@ -105,6 +106,7 @@ export function initLobby() {
     clearTimeout(skipTimer);
     state.ms = Math.round(performance.now() - t0);
     msg.textContent = skipped ? 'Tiếp tục — tài nguyên còn lại sẽ nạp khi vào sảnh.' : 'Đã sẵn sàng.';
+    if (!skipped) sfx('loading-ready'); // chỉ khi tải xong THẬT (phát được nếu người dùng đã thao tác — autoplay policy)
     await openBook();
   });
 
@@ -130,13 +132,13 @@ export function initLobby() {
     fitBookToFieldBook();
     setState('book');
     await sleep(reduce ? 250 : 900);
-    setState('opening');
+    setState('opening'); sfx('book-open');
     // sổ tay thật hiện dần phía sau bìa đang lật (bắt đầu khi bìa đã rời mép, ~1/4 hành trình)
     setTimeout(() => { document.documentElement.classList.add('booted'); el.classList.add('reveal'); }, reduce ? 0 : 320);
     await sleep(reduce ? 150 : 1250);
     el.classList.add('leaving');
     await sleep(reduce ? 200 : 450);
-    el.classList.remove('open'); el.hidden = true; setState('done');
+    el.classList.remove('open'); el.hidden = true; setState('done'); sfx('page-turn');
     document.getElementById('enterBtn')?.focus({ preventScroll: true });
   }
 }
