@@ -631,3 +631,26 @@ body .hp-specimen.is-seen small { color: var(--stamp-ok); }
 }
 #navDrawer .hp-nav-progress.sectionlabel { display: none; } /* tiêu đề trùng với mục "Tiến độ học tập" */
 .hp-stamp-phase { vertical-align: 1px; }
+
+/* ===== Phase 2 · WP-B: bản đồ đo từ scene + mũi tên hướng nhìn (MuseumMap.js) ===== */
+#mapSvg .hp-map-floor { fill: #1a2b40; }
+#mapSvg .hp-map-walk { fill: none; stroke: #c8a34e33; stroke-width: .6; stroke-dasharray: 1.5 2.5; }
+#mapSvg .hp-map-wall { fill: none; stroke: #b99a62; stroke-linecap: butt; }
+#mapSvg .hp-map-wall-line { fill: none; stroke: #b99a62; stroke-linejoin: round; }
+#mapSvg .hp-map-col { fill: #e9dcc0; }
+#mapSvg .hp-map-plinth { fill: #c8a34e40; stroke: #d8bd84; stroke-width: .8; }
+#mapSvg .hp-map-rail { fill: none; stroke: #9e3b2e; stroke-width: .7; stroke-dasharray: 1.2 1.2; }
+#mapSvg .hp-map-obstacle { fill: #b99a62; fill-opacity: .55; stroke: #d8bd84; stroke-width: .35; }
+#mapSvg .hp-map-door { cursor: pointer; }
+#mapSvg .hp-map-door circle, #mapSvg .hp-map-door rect { fill: #24364d; stroke: #c8a34e; stroke-width: .7; }
+#mapSvg .hp-map-door text { fill: #f3e7cf; font: 700 5.4px/1 var(--font-ui, system-ui); pointer-events: none; }
+#mapSvg .hp-map-door.is-gate circle, #mapSvg .hp-map-door.is-gate rect { fill: #c8a34e; }
+#mapSvg .hp-map-door.is-gate text { fill: #1b1a16; }
+#mapSvg .hp-map-door.is-visited circle { fill: #3a4f6a; }
+#mapSvg .hp-map-door.is-done circle { fill: #4d7a5a; stroke: #b8dcc0; }
+#mapSvg .hp-map-door:hover circle, #mapSvg .hp-map-door:focus-visible circle, #mapSvg .hp-map-door:hover rect, #mapSvg .hp-map-door:focus-visible rect { stroke: #fff; stroke-width: 1.1; }
+#mapSvg .hp-map-door:focus { outline: none; }
+#mapSvg .hp-map-poi { cursor: pointer; }
+#mapSvg .hp-map-poi rect { fill: #ff6036; stroke: #ffd3c4; stroke-width: .5; }
+#mapSvg .hp-map-arrow path { fill: #ff6036; stroke: #fff4e6; stroke-width: .8; stroke-linejoin: round; }
+#mapSvg .hp-map-arrow-halo { fill: #ff603633; }
