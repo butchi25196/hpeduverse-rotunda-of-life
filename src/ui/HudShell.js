@@ -1,5 +1,5 @@
 import { assets } from '../core/AssetManager.js';
-import { audio, AUDIO_DEFAULTS, UI_SFX_ENABLED } from '../audio/AudioManager.js';
+import { audio, AUDIO_DEFAULTS, UI_SFX_ENABLED, officialSfx } from '../audio/AudioManager.js';
 import { lightSwitch } from '../lighting/LightSwitch.js';
 import { LEARNING_TABS, MUSEUM_TABS, openLearning, openMuseum, openPlan, openRecords, confirmReset } from './LearningHub.js';
 // Khung giao diện "3D FIRST – UI ON DEMAND" (Phase 1, Immersive Heritage Editorial UI).
@@ -148,7 +148,7 @@ export function initHud() {
   aud.append(...sliders);
   const muteChk = check('prefMute', audio.prefs.muted), hoverChk = check('prefHoverSfx', audio.prefs.hover);
   aud.append(row('Tắt toàn bộ âm thanh', 'Giữ nguyên mức âm lượng đã chỉnh.', muteChk));
-  if (UI_SFX_ENABLED) aud.append(row('Âm thanh khi rê chuột', 'Tiếng gõ nhẹ khi rê lên nút (có giãn cách).', hoverChk)); // UI SFX tắt (02/12 đợt 2)
+  if (officialSfx('hover')) aud.append(row('Âm thanh khi rê chuột', 'Tiếng gõ nhẹ khi rê lên nút (có giãn cách).', hoverChk)); // bộ 10 SFX chính thức không có âm rê chuột -> ẩn tuỳ chọn
   const resetAud = el('button', { type: 'button', class: 'hp-btn-ghost', id: 'audioReset' }, 'Khôi phục mặc định');
   const syncAudio = () => { sliders.forEach((s) => s.sync()); muteChk.checked = !!audio.prefs.muted; hoverChk.checked = !!audio.prefs.hover; };
   muteChk.onchange = () => audio.set('muted', muteChk.checked); hoverChk.onchange = () => audio.set('hover', hoverChk.checked);

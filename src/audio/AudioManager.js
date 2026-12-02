@@ -4,8 +4,8 @@
 // • Chính sách autoplay: không phát gì trước thao tác đầu tiên của người dùng; AudioContext mở khoá ở pointerdown/keydown đầu tiên.
 // • 36 UI SFX (assets/audio/ui, manifest SFX-*): đăng ký đủ; Phase 1 gắn sự kiện thật, SFX của chức năng Phase 2/3 chỉ phát khi
 //   chức năng đó phát sinh sự kiện (feature tồn tại). Click chung KHÔNG phát chồng lên SFX chuyên biệt (data-sfx / selector riêng).
-// • 02/12 đợt 2: TẮT TOÀN BỘ UI SFX theo yêu cầu (sẽ thay bộ âm thanh khác). Hạ tầng (bus UI, móc sự kiện, danh mục) giữ lại
-//   để gắn bộ mới; UI_SFX_ENABLED = false -> không tải, không phát. BGM có reverb không gian lớn (ConvolverNode, IR tổng hợp).
+// • 02/12 đợt 2: tắt bộ 36 SFX cũ. Master Directive 02/12: bật bộ 10 SFX chính thức (OFFICIAL_SFX, assets/audio/ui/sfx-*.mp3);
+//   sự kiện cũ ánh xạ qua SFX_ALIAS, sự kiện không có âm chính thức thì im lặng. BGM có reverb không gian lớn (ConvolverNode, IR tổng hợp).
 // • Thiết lập lưu ở localStorage 'rotunda-audio-v1' (không đụng key học tập rotunda-learning-*).
 import { assets } from '../core/AssetManager.js';
 
@@ -13,8 +13,38 @@ const PREF_KEY = 'rotunda-audio-v1';
 export const AUDIO_DEFAULTS = Object.freeze({ master: 0.8, bgm: 0.25, ui: 0.6, narration: 1, env: 0.35, muted: false, hover: true });
 const HOVER_COOLDOWN_MS = 110;
 const DUCK = 0.3; // BGM còn 30 % khi có thuyết minh
-/** UI SFX: tắt hoàn toàn (02/12 đợt 2) — bật lại khi có bộ âm thanh mới. */
-export const UI_SFX_ENABLED = false;
+/** UI SFX: bật lại cho ĐÚNG bộ 10 SFX chính thức (Master Directive 02/12, mục 13). Bộ 36 SFX cũ không khôi phục. */
+export const UI_SFX_ENABLED = true;
+
+/** 10 SFX chính thức (manifest SFX-01..10). File thật nằm ở assets/audio/ui/ — không di chuyển. */
+export const OFFICIAL_SFX = Object.freeze({
+  click: 'assets/audio/ui/sfx-click.mp3',
+  'panel-open': 'assets/audio/ui/sfx-panel-open.mp3',
+  'panel-close': 'assets/audio/ui/sfx-panel-close.mp3',
+  'answer-correct': 'assets/audio/ui/sfx-answer-correct.mp3',
+  'answer-incorrect': 'assets/audio/ui/sfx-answer-incorrect.mp3',
+  'fieldbook-stamp': 'assets/audio/ui/sfx-fieldbook-stamp.mp3',
+  'reward-unlock': 'assets/audio/ui/sfx-reward-unlock.mp3',
+  completion: 'assets/audio/ui/sfx-completion.mp3',
+  achievement: 'assets/audio/ui/sfx-achievement.mp3',
+  'trex-assembly': 'assets/audio/ui/sfx-trex-assembly.mp3',
+});
+
+/**
+ * Sự kiện giao diện cũ -> SFX chính thức. null = im lặng có chủ đích (rê chuột, bật/tắt, đi lại, toast, chuyển cảnh…
+ * không có âm trong bộ mới, tránh lặp và gây ồn).
+ */
+export const SFX_ALIAS = Object.freeze({
+  confirm: 'click', 'answer-select': 'click', submit: 'click', inspect: 'click', retry: 'click',
+  back: 'panel-close', 'book-close': 'panel-close', 'film-close': 'panel-close',
+  'book-open': 'panel-open', 'fieldbook-open': 'panel-open', 'film-open': 'panel-open', 'collection-open': 'panel-open',
+  pass: 'fieldbook-stamp', 'artifact-unlock': 'reward-unlock', 'bone-piece-unlock': 'reward-unlock',
+  'collection-complete': 'completion', milestone: 'achievement', certificate: 'achievement',
+  hover: null, 'toggle-on': null, 'toggle-off': null, disabled: null, 'loading-ready': null, 'page-turn': null,
+  'enter-museum': null, 'enter-room': null, 'return-hall': null, 'move-target': null, notification: null, bookmark: null, compare: null,
+});
+/** id bất kỳ -> id chính thức (hoặc null nếu im lặng / không đăng ký). */
+export const officialSfx = (id) => (id in OFFICIAL_SFX ? id : SFX_ALIAS[id] ?? null);
 /** Reverb nhạc nền: sảnh đá lớn kiểu bảo tàng (RT60 ≈ 3.4 s, pre-delay 28 ms, tắt dần tần cao). */
 export const BGM_REVERB = Object.freeze({ rt60: 3.4, preDelay: 0.028, dry: 0.74, wet: 0.46, damping: 0.55 });
 
@@ -120,7 +150,7 @@ class AudioManager {
     this.unlocked = true;
     this.apply();
     // Tải trước SFX Phase 1 (nhỏ), các SFX khác tải khi cần.
-    if (UI_SFX_ENABLED) for (const s of SFX_REGISTRY) if (s.phase === 1) this.#buffer(s.id);
+    if (UI_SFX_ENABLED) for (const id of ['click', 'panel-open', 'panel-close']) this.#buffer(id); // 3 âm hay dùng; 7 âm còn lại tải khi cần
     this.startBgm();
   }
 
@@ -174,7 +204,8 @@ class AudioManager {
   #buffer(id) {
     if (this.buffers.has(id)) return Promise.resolve(this.buffers.get(id));
     if (this.loading.has(id)) return this.loading.get(id);
-    const url = assets.byId?.get(`SFX-${id}`)?.path || `assets/audio/ui/ui-${id}.mp3`;
+    const url = OFFICIAL_SFX[id];
+    if (!url) return Promise.resolve(null);
     const job = fetch(url).then((r) => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.arrayBuffer(); })
       .then((b) => this.ctx.decodeAudioData(b)).then((buf) => { this.buffers.set(id, buf); return buf; })
       .catch((e) => { this.loading.delete(id); this.errors = { ...(this.errors || {}), [id]: e.message }; return null; });
@@ -184,16 +215,14 @@ class AudioManager {
 
   /** Phát một SFX đã đăng ký. Trả false nếu bị chặn (chưa mở khoá, tắt tiếng, cooldown, không đăng ký). */
   play(id, { cooldown = 0, volume = 1 } = {}) {
-    const reg = SFX_REGISTRY.find((s) => s.id === id);
-    if (!reg) return false;
-    if (!UI_SFX_ENABLED) { this.suppressed = (this.suppressed || 0) + 1; return false; } // UI SFX đã tắt (02/12 đợt 2)
+    const req = id; id = officialSfx(id);
+    if (!UI_SFX_ENABLED || !id) { this.suppressed = (this.suppressed || 0) + 1; return false; } // không thuộc bộ 10 SFX chính thức -> im lặng
     const now = performance.now();
     if (cooldown && now - (this.last.get(id) || 0) < cooldown) return false;
     if (!this.unlocked) return false; // chính sách autoplay: chưa có thao tác người dùng -> im lặng
-    if (id === 'hover' && !this.prefs.hover) return false;
     this.last.set(id, now);
     this.counts.set(id, (this.counts.get(id) || 0) + 1);
-    this.log.push({ id, t: Math.round(now) }); if (this.log.length > 60) this.log.shift();
+    this.log.push({ id, from: req === id ? undefined : req, t: Math.round(now) }); if (this.log.length > 60) this.log.shift();
     if (this.prefs.muted) return true;
     this.#buffer(id).then((buf) => {
       if (!buf) return;
@@ -307,11 +336,11 @@ class AudioManager {
   }
 
   report() {
-    const reg = SFX_REGISTRY.map((s) => ({ id: s.id, phase: s.phase, path: assets.byId?.get(s.asset)?.path || null, loaded: this.buffers.has(s.id), played: this.counts.get(s.id) || 0 }));
+    const reg = Object.entries(OFFICIAL_SFX).map(([id, path]) => ({ id, path, asset: assets.byPath?.get(path)?.id || null, aliases: Object.keys(SFX_ALIAS).filter((k) => SFX_ALIAS[k] === id), loaded: this.buffers.has(id), played: this.counts.get(id) || 0 }));
     return {
       uiSfx: UI_SFX_ENABLED ? 'on' : 'off', suppressed: this.suppressed || 0, reverb: this.reverb || null,
-      unlocked: this.unlocked, ctx: this.ctx?.state || 'none', prefs: { ...this.prefs }, registered: reg.length, phase1: reg.filter((r) => r.phase === 1).length,
-      inManifest: reg.filter((r) => r.path).length, loaded: reg.filter((r) => r.loaded).length, errors: this.errors || {},
+      unlocked: this.unlocked, ctx: this.ctx?.state || 'none', prefs: { ...this.prefs }, registered: reg.length, silent: Object.keys(SFX_ALIAS).filter((k) => SFX_ALIAS[k] === null),
+      inManifest: reg.filter((r) => r.asset).length, loaded: reg.filter((r) => r.loaded).length, errors: this.errors || {},
       bgm: this.bgm ? { url: this.bgmUrl, state: this.bgmState, paused: this.bgm.paused, time: +this.bgm.currentTime.toFixed(2), loop: this.bgm.loop, restarts: this.restarts, ducked: this.narr > 0, film: this.film } : null,
       buses: this.bus ? Object.fromEntries(Object.entries(this.bus).map(([k, n]) => [k, +n.gain.value.toFixed(3)])) : null,
       log: this.log.slice(-25), sfx: reg,
