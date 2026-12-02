@@ -422,3 +422,37 @@ body.hp-immersive:not(.hp-show-labels) #hotspots .hotspot { pointer-events: none
 .lb-page-in i { font: italic 12px/1.2 var(--font-display); color: #7a5b38; }
 /* Final Delta (mục 4): ảnh minh hoạ trong sổ tay = ảnh chụp sảnh hiện tại (thay ảnh V5 cũ), sepia nhẹ cho khớp trang giấy. */
 .bookPlate .menuArt { background-image: url('./img/menu-hall.jpg') !important; background-size: cover !important; background-position: center 40% !important; filter: sepia(.35) contrast(.95) saturate(.9) !important; }
+/* ---------- Phase 1 hoàn thiện (5.3): menu chọn phòng — lớp phủ giữa màn hình, cùng ngôn ngữ ngăn kéo/sổ tay ---------- */
+body[data-drawer="rooms"] .hp-scrim { background: #040b15b8; }
+.hp-roommenu { position: fixed; z-index: 33; left: 50%; top: 50%; width: min(1080px, calc(100vw - 32px)); max-height: min(760px, calc(100vh - 32px));
+  display: flex; flex-direction: column; transform: translate(-50%, -48%) scale(.985); opacity: 0; visibility: hidden;
+  background: linear-gradient(180deg, #0c1a2efa, #08131ffa); color: var(--museum-ink); border: 1px solid #c8a34e55; border-radius: var(--radius-l);
+  box-shadow: 0 30px 90px #000c, inset 0 1px 0 #ffffff0d; transition: opacity .22s var(--ease), transform .26s var(--ease), visibility 0s linear .26s; }
+.hp-roommenu.open { opacity: 1; visibility: visible; transform: translate(-50%, -50%); transition: opacity .22s var(--ease), transform .26s var(--ease), visibility 0s; }
+.hp-roommenu-head { display: flex; align-items: center; gap: 16px; padding: 18px 20px 14px 24px; border-bottom: 1px solid #c8a34e33; }
+.hp-roommenu-head > div { flex: 1; min-width: 0; }
+.hp-roommenu-hint { margin: 0; font: 12px/1.4 var(--font-ui); color: var(--museum-muted); }
+.hp-roommenu-hint kbd, .hp-debug kbd { font: 600 11px/1 var(--font-ui); padding: 3px 6px; margin: 0 2px; border-radius: 5px; border: 1px solid #c8a34e66; color: var(--brass-light); background: #ffffff08; }
+.hp-roommenu-grid { list-style: none; margin: 0; padding: 18px 20px 22px; display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; overflow: auto; }
+.hp-room-card { position: relative; display: grid; grid-template-rows: 96px auto; width: 100%; padding: 0 !important; overflow: hidden; text-align: left;
+  border: 1px solid #ffffff1f !important; border-radius: var(--radius-m) !important; background: #0f1f35 !important; color: inherit; cursor: pointer;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease; }
+.hp-room-card:hover, .hp-room-card:focus-visible { border-color: var(--brass) !important; transform: translateY(-2px); box-shadow: 0 12px 28px #0008; outline: none; }
+.hp-room-card:focus-visible { box-shadow: 0 0 0 3px #c8a34e88, 0 12px 28px #0008; }
+.hp-room-thumb { display: block; background: #1b2c44 center / cover no-repeat; filter: saturate(.85) contrast(.95); }
+.hp-room-card::after { content: ''; position: absolute; inset: 0 0 auto 0; height: 96px; background: linear-gradient(180deg, transparent 45%, #0f1f35); pointer-events: none; }
+.hp-room-num { position: absolute; z-index: 1; top: 8px; left: 10px; font: 600 11px/1 var(--font-ui); letter-spacing: 1.5px; color: #fff3da; background: #0b2b4dcc; border: 1px solid #c8a34e77; border-radius: 999px; padding: 5px 9px; }
+.hp-room-text { display: flex; flex-direction: column; gap: 3px; padding: 8px 12px 12px; }
+.hp-room-text b { font: 400 16px/1.25 var(--font-display); color: #fbf1de; }
+.hp-room-text small { font: 12px/1.35 var(--font-ui); color: var(--museum-muted); }
+.hp-room-badge { position: absolute; z-index: 1; top: 8px; right: 10px; font: 600 10.5px/1 var(--font-ui); font-style: normal; padding: 5px 8px; border-radius: 999px; background: var(--hp-coral); color: #fff; }
+.hp-room-badge.ok { background: #2f6b4fd9; }
+.hp-room-card.current { border-color: var(--hp-coral) !important; }
+@media (max-width: 640px) { .hp-roommenu-hint { display: none; } .hp-roommenu-grid { grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px; } .hp-room-card { grid-template-rows: 70px auto; } .hp-room-card::after { height: 70px; } }
+@media (prefers-reduced-motion: reduce) { .hp-roommenu, .hp-room-card { transition: none; } }
+/* ---------- Bảng F3 (12): thông số kỹ thuật, không phụ thuộc render scale 3D (DOM sắc nét) ---------- */
+.hp-debug { position: absolute; z-index: 30; left: 16px; top: 72px; min-width: 230px; padding: 10px 14px 12px; border-radius: var(--radius-m); background: #06101ce6; border: 1px solid #c8a34e44; color: #e8eef5; font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; pointer-events: none; }
+.hp-debug[hidden] { display: none; }
+.hp-debug h3 { margin: 0 0 6px; font: 600 10.5px/1 var(--font-ui); letter-spacing: 1.6px; text-transform: uppercase; color: var(--brass-light); }
+.hp-debug dl { display: grid; grid-template-columns: auto auto; gap: 1px 14px; margin: 0; }
+.hp-debug dt { color: #9fb0c4; } .hp-debug dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; }

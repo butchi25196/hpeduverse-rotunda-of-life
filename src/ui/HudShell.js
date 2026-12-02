@@ -1,3 +1,4 @@
+import { assets } from '../core/AssetManager.js';
 // Khung giao diện "3D FIRST – UI ON DEMAND" (Phase 1, Immersive Heritage Editorial UI).
 // Không gian 3D chiếm toàn viewport; Navigation Menu, Hồ sơ phòng và Thiết lập là ngăn kéo phủ lên (overlay) — mở khi cần,
 // không đổi kích thước khung 3D. Chỉ DI CHUYỂN và NHÓM LẠI các phần tử V5 sẵn có (giữ nguyên id, handler, dữ liệu, key lưu),
@@ -14,6 +15,7 @@ const ICON = {
   shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   map: '<path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
   chevron: '<path d="M7 10l5 5 5-5"/>',
+  rooms: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
 };
 const svg = (name) => `<svg class="hp-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">${ICON[name]}</svg>`;
 
@@ -94,7 +96,7 @@ export function initHud() {
   const sys = el('div', { class: 'hp-set-row hp-set-sys' }, '<div><b>Trạng thái đồ hoạ</b></div>');
   if (engine) { engine.classList.add('hp-engine'); sys.append(engine); }
   body.append(sys);
-  body.append(el('div', { class: 'hp-keys' }, '<h3 class="hp-group-title">Điều khiển</h3><dl><dt>Click sàn</dt><dd>Đi đến điểm đã chọn</dd><dt>W A S D · mũi tên</dt><dd>Di chuyển</dd><dt>Kéo chuột</dt><dd>Nhìn quanh</dd><dt>Esc</dt><dd>Đóng bảng đang mở</dd></dl>'));
+  body.append(el('div', { class: 'hp-keys' }, '<h3 class="hp-group-title">Điều khiển</h3><dl><dt>Click sàn</dt><dd>Đi đến điểm đã chọn</dd><dt>W A S D · mũi tên</dt><dd>Di chuyển</dd><dt>Kéo chuột</dt><dd>Nhìn quanh</dd><dt>E</dt><dd>Tương tác với điểm đang nhìn</dd><dt>M</dt><dd>Mở menu chọn phòng</dd><dt>F3</dt><dd>Thông số kỹ thuật</dd><dt>Esc</dt><dd>Đóng bảng đang mở</dd></dl>'));
   set.append(body);
   room.after(set);
 
@@ -110,7 +112,8 @@ export function initHud() {
   const setBtn = el('button', { type: 'button', id: 'settingsToggle', class: 'hp-icon-btn', 'aria-controls': 'settingsDrawer', 'aria-expanded': 'false', title: 'Thiết lập', 'aria-label': 'Thiết lập' }, svg('settings'));
   const fsBtn = el('button', { type: 'button', id: 'fullscreenToggle', class: 'hp-icon-btn', title: 'Toàn màn hình', 'aria-label': 'Toàn màn hình', 'aria-pressed': 'false' }, svg('expand'));
   if (!document.fullscreenEnabled) fsBtn.hidden = true;
-  tools.append(roomBtn, setBtn, fsBtn);
+  const roomsBtn = el('button', { type: 'button', id: 'roomsToggle', class: 'hp-icon-btn', 'aria-controls': 'roomMenu', 'aria-expanded': 'false', title: 'Chọn phòng (M)', 'aria-label': 'Chọn phòng', 'aria-keyshortcuts': 'M' }, svg('rooms'));
+  tools.append(roomsBtn, roomBtn, setBtn, fsBtn);
   right.append(tools); if (metric) right.append(metric);
   top.prepend(left); top.append(right);
   header.hidden = true; header.classList.add('hp-legacy-header');
@@ -142,7 +145,10 @@ export function initHud() {
   // ---------- Hành vi mở/đóng ----------
   const scrim = el('div', { class: 'hp-scrim', hidden: true });
   document.body.append(scrim);
-  const drawers = { nav: [nav, navBtn], room: [room, roomBtn], settings: [set, setBtn] };
+  // ---------- Menu chọn phòng (5.3): lớp phủ lưới 12 không gian, mở được ở sảnh và trong phòng (nút ▦ hoặc phím M) ----------
+  const rooms = buildRoomMenu();
+  document.body.append(rooms.el);
+  const drawers = { nav: [nav, navBtn], room: [room, roomBtn], settings: [set, setBtn], rooms: [rooms.el, roomsBtn] };
   let open = null;
   const focusView = () => { const c = $('threeview') || $('view'); try { c?.focus({ preventScroll: true }); } catch { /* bỏ qua */ } };
   const apply = () => {
@@ -151,11 +157,13 @@ export function initHud() {
       d.classList.toggle('open', on); d.inert = !on; d.setAttribute('aria-hidden', String(!on));
       b.setAttribute('aria-expanded', String(on)); b.classList.toggle('active', on);
     }
-    scrim.hidden = open !== 'nav';
+    scrim.hidden = open !== 'nav' && open !== 'rooms';
+    if (open === 'rooms') rooms.refresh();
     document.body.dataset.drawer = open || '';
   };
-  const show = (k) => { open = open === k ? null : k; apply(); if (open) drawers[open][0].querySelector('.hp-drawer-head button')?.focus({ preventScroll: true }); else focusView(); };
+  const show = (k) => { open = open === k ? null : k; apply(); if (open === 'rooms') rooms.focusCurrent(); else if (open) drawers[open][0].querySelector('.hp-drawer-head button')?.focus({ preventScroll: true }); else focusView(); };
   const close = (refocus = true) => { if (!open) return false; open = null; apply(); if (refocus && !$('dialog')?.classList.contains('open')) focusView(); return true; };
+  roomsBtn.onclick = () => show('rooms'); rooms.onClose = () => close(); rooms.onPick = () => close(false);
   navBtn.onclick = () => show('nav'); roomBtn.onclick = () => show('room'); setBtn.onclick = () => show('settings');
   navHead.b.onclick = () => close(); roomHead.b.onclick = () => close(); setHead.b.onclick = () => close(); scrim.onclick = () => close();
   // Chọn phòng / mở PaleoDex / Di sản từ menu -> tự đóng menu để trả không gian 3D.
@@ -167,6 +175,13 @@ export function initHud() {
     if ($('dialog')?.classList.contains('open') || document.querySelector('#loadingScreen.open')) return;
     if (close()) { e.stopPropagation(); }
   }, true);
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) return;
+    if ((e.key === 'm' || e.key === 'M') && !blockedUi()) { e.preventDefault(); show('rooms'); }
+    if (e.key === 'F3') { e.preventDefault(); debug.toggle(); }
+  });
+  const blockedUi = () => $('dialog')?.classList.contains('open') || document.querySelector('#loadingScreen.open, #lobby.open') || ($('mainMenu') && !$('mainMenu').hidden);
+  const debug = buildDebugPanel(stage);
   apply();
 
   // Tuỳ chọn hiển thị
@@ -239,5 +254,72 @@ export function initHud() {
     if ((e.key === 'e' || e.key === 'E') && !e.ctrlKey && !e.metaKey && !e.altKey && !ctx.hidden && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName || '')) { e.preventDefault(); activate(); }
   });
 
-  window.rotundaHud = () => ({ open, prefs: { ...prefs }, fullscreen: !!document.fullscreenElement, context: ctx.hidden ? null : { kind: ctx.querySelector('.hp-context-kind').textContent, title: ctx.querySelector('.hp-context-title').textContent } });
+  window.rotundaHud = () => ({ debug: debug.visible(), roomMenu: rooms.info(), open, prefs: { ...prefs }, fullscreen: !!document.fullscreenElement, context: ctx.hidden ? null : { kind: ctx.querySelector('.hp-context-kind').textContent, title: ctx.querySelector('.hp-context-title').textContent } });
+}
+
+/** Lưới 12 không gian (sảnh + 11 phòng). Dữ liệu đọc từ danh sách phòng V5 (#roomList [data-room]) — cùng nguồn, cùng handler. */
+function buildRoomMenu() {
+  const wrap = el('section', { id: 'roomMenu', class: 'hp-roommenu', role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'roomMenuTitle' });
+  wrap.innerHTML = `<header class="hp-roommenu-head"><div><div class="hp-kicker">Mục lục hành trình</div><h2 id="roomMenuTitle" class="hp-drawer-title">Chọn không gian</h2></div>
+    <p class="hp-roommenu-hint"><kbd>←</kbd><kbd>→</kbd><kbd>↑</kbd><kbd>↓</kbd> chọn · <kbd>Enter</kbd> đi tới · <kbd>Esc</kbd> đóng</p>
+    <button type="button" class="hp-icon-btn" aria-label="Đóng">${svg('close')}</button></header><ol class="hp-roommenu-grid" role="list"></ol>`;
+  const grid = wrap.querySelector('ol');
+  const api = { el: wrap, onClose: null, onPick: null };
+  wrap.querySelector('.hp-roommenu-head button').onclick = () => api.onClose?.();
+  const thumb = (n) => {
+    if (!n) return new URL('./img/menu-hall.jpg', import.meta.url).href;
+    const id = String(n).padStart(2, '0'), rec = assets.byId?.get(`MU-${id}`);
+    return rec?.path || '';
+  };
+  const cards = () => [...grid.querySelectorAll('button')];
+  api.refresh = () => {
+    const src = [...document.querySelectorAll('#roomList [data-room]')];
+    grid.innerHTML = '';
+    for (const b of src) {
+      const n = Number(b.dataset.room), title = b.querySelector('b')?.textContent || '', sub = b.querySelector('small')?.textContent || '';
+      const cur = b.classList.contains('active'), done = /✓/.test(b.textContent);
+      const li = el('li');
+      const c = el('button', { type: 'button', class: `hp-room-card${cur ? ' current' : ''}${done ? ' done' : ''}`, 'data-go': String(n), 'aria-current': cur ? 'location' : 'false' });
+      const url = thumb(n);
+      c.innerHTML = `<span class="hp-room-thumb"${url ? ` style="background-image:url('${url}')"` : ''}></span><span class="hp-room-num">${n ? String(n).padStart(2, '0') : 'Sảnh'}</span>
+        <span class="hp-room-text"><b>${title}</b><small>${sub}</small></span>${cur ? '<em class="hp-room-badge">Đang ở đây</em>' : done ? '<em class="hp-room-badge ok">✓ Đã giám định</em>' : ''}`;
+      c.setAttribute('aria-label', `${n ? 'Phòng ' + String(n).padStart(2, '0') : 'Sảnh'}: ${title}${cur ? ' (đang ở đây)' : ''}${done ? ', đã giám định' : ''}`);
+      c.onclick = () => { api.onPick?.(); if (!cur) document.querySelector(`#roomList [data-room="${n}"]`)?.click(); };
+      li.append(c); grid.append(li);
+    }
+  };
+  api.focusCurrent = () => { (grid.querySelector('.current') || cards()[0])?.focus({ preventScroll: true }); };
+  // Bắt ở pha capture trên document: phím mũi tên/Enter thuộc menu khi menu mở (không để điều khiển đi bộ V5 nuốt mất).
+  document.addEventListener('keydown', (e) => {
+    if (!wrap.classList.contains('open')) return;
+    if (/^(Arrow|Home$|End$|Enter$| $)/.test(e.key) || /^[wasdWASD]$/.test(e.key)) e.stopImmediatePropagation();
+    if (e.key === 'Enter' || e.key === ' ') { if (document.activeElement?.closest?.('.hp-room-card')) { e.preventDefault(); document.activeElement.click(); } return; }
+    const list = cards(), i = list.indexOf(document.activeElement); if (i < 0) return;
+    const cols = Math.max(1, Math.round(grid.clientWidth / (list[0].getBoundingClientRect().width || 1)));
+    const to = { ArrowRight: i + 1, ArrowLeft: i - 1, ArrowDown: i + cols, ArrowUp: i - cols, Home: 0, End: list.length - 1 }[e.key];
+    if (to == null) return;
+    e.preventDefault(); list[Math.max(0, Math.min(list.length - 1, to))].focus();
+  }, true);
+  api.info = () => ({ open: wrap.classList.contains('open'), cards: cards().length, current: grid.querySelector('.current')?.dataset.go ?? null });
+  return api;
+}
+
+/** Bảng gỡ lỗi F3 (12): FPS, thời gian khung hình, draw call, tam giác, DPR, độ phân giải render, render scale, preset, số đèn. */
+function buildDebugPanel(stage) {
+  const box = el('aside', { id: 'hpDebug', class: 'hp-debug', 'aria-label': 'Thông số kỹ thuật (F3)', hidden: true });
+  stage.append(box);
+  let on = false, last = performance.now(), frames = 0, fps = 0, ft = 0, raf = 0, iv = 0;
+  const loop = (t) => { frames++; const dt = t - last; if (dt >= 500) { fps = (frames * 1000) / dt; ft = dt / frames; frames = 0; last = t; } raf = requestAnimationFrame(loop); };
+  const draw = () => {
+    const p = window.rotundaPerf?.() || {};
+    const rows = [['FPS', fps.toFixed(1)], ['Khung hình', `${ft.toFixed(1)} ms`], ['Draw call', p.calls ?? '–'], ['Tam giác', p.triangles != null ? p.triangles.toLocaleString('vi-VN') : '–'],
+      ['DPR thiết bị', p.dpr ?? window.devicePixelRatio], ['Render scale', p.renderScale ?? p.pixelRatio ?? '–'], ['Độ phân giải 3D', p.size ? `${p.size[0]}×${p.size[1]}` : '–'], ['Khung CSS', p.cssSize ? `${p.cssSize[0]}×${p.cssSize[1]}` : '–'],
+      ['Preset đồ hoạ', p.tier ?? '–'], ['Nguồn sáng', p.lights ?? '–'], ['Không gian', p.zone === 0 ? 'Sảnh' : p.zone != null ? `Phòng ${String(p.zone).padStart(2, '0')}` : '–']];
+    box.innerHTML = `<h3>Thông số · F3</h3><dl>${rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join('')}</dl>`;
+    box.dataset.fps = fps.toFixed(1);
+  };
+  return {
+    toggle() { on = !on; box.hidden = !on; if (on) { last = performance.now(); frames = 0; raf = requestAnimationFrame(loop); iv = setInterval(draw, 500); draw(); } else { cancelAnimationFrame(raf); clearInterval(iv); } },
+    visible: () => on,
+  };
 }
