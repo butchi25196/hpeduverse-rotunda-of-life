@@ -260,5 +260,13 @@ export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCur
     const shoot = () => { if (!isCurrent()) return; try { see(`room:${zone}`, { eye: new THREE.Vector3(0, 2.2, D - 1.2), dir: new THREE.Vector3(0, 0, -1), halfW: 1.48, yBottom: -2.2, yTop: 4.23, d: 3.39, size: [0, 512] }); info.seeThrough.roomCaptured = true; } catch (e) { info.seeThrough.error = e.message; } };
     done.then(() => { setTimeout(shoot, 1200); setTimeout(shoot, 6000); });
   }
-  return { lights, info, ready: done, dispose: offView };
+  // Công tắc (02/12 đợt 2): đèn chiếu tắt -> ẩn chùm; giếng trời (laylight) đóng -> kính trần tối hẳn.
+  // Cường độ nguồn sáng/ánh sáng trời do V5 setLighting áp theo cùng trạng thái.
+  const setSwitch = (sw) => {
+    beams.visible = !!sw.spots;
+    layMat.emissiveIntensity = sw.skylight ? 0.5 : 0.02;
+    layMat.color.set(sw.skylight ? 0xf6efe2 : 0x6d665c);
+    info.switch = { ...sw };
+  };
+  return { lights, info, ready: done, dispose: offView, setSwitch };
 }

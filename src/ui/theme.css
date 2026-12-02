@@ -470,3 +470,8 @@ body[data-drawer="rooms"] .hp-scrim { background: #040b15b8; }
 /* Toàn khung nhìn khi trình duyệt không hỗ trợ Fullscreen API: ẩn HUD phụ, giữ nút thoát. */
 body.hp-viewport-fs .map, body.hp-viewport-fs .controls, body.hp-viewport-fs .hp-top-left, body.hp-viewport-fs .hp-context, body.hp-viewport-fs .hint { display: none !important; }
 body.hp-viewport-fs .hp-toolbar > :not(#fullscreenToggle) { display: none !important; }
+
+/* Công tắc ánh sáng (02/12 đợt 2): nút sáng = đang bật/mở; gạch chéo mờ = đang tắt/đóng. */
+.hp-light-btn[aria-pressed="true"] { color: var(--brass, #d7b469); }
+.hp-light-btn.is-off { opacity: .62; position: relative; }
+.hp-light-btn.is-off::after { content: ""; position: absolute; left: 22%; right: 22%; top: 50%; height: 2px; background: currentColor; transform: rotate(-40deg); border-radius: 2px; }

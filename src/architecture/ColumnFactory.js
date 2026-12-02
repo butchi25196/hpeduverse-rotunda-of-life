@@ -13,7 +13,6 @@
 import * as THREE from 'three';
 import { mergeGeometries, mergeVertices } from 'three/addons/utils/BufferGeometryUtils.js';
 import { assets } from '../core/AssetManager.js';
-import { material } from '../materials/MaterialLibrary.js';
 
 export const COLUMN_SOURCES = {
   modular: 'assets/architecture/column-modular.glb', // chỉ tồn tại dạng dẫn xuất (assets-derived/<tier>/...)
@@ -26,7 +25,7 @@ export const COLUMN_SOURCES = {
 const PARTS = ['base', 'shaft', 'capital'];
 const SHAFT_TILE_METERS = 2.0;
 // Tỉ lệ (theo chiều dài thân gốc) của vành chân thân và cụm astragal đỉnh thân — không bị kéo dãn.
-const SHAFT_END_ZONES = [0.03, 0.075];
+const SHAFT_END_ZONES = [0.03, 0.075]; // (lịch sử: kéo từng đoạn thân GLB; nay thân là procedural, xem shaftLathe)
 
 /** Thuộc tính glTF lượng tử hoá (Int16/Int8 normalized) -> Float32 để biến đổi không mất chính xác. */
 function toFloat(attr) {
@@ -35,6 +34,62 @@ function toFloat(attr) {
   const get = [attr.getX, attr.getY, attr.getZ, attr.getW].map((f) => f.bind(attr)); // getX… tự giải chuẩn hoá (normalized)
   for (let i = 0; i < n; i++) for (let j = 0; j < k; j++) out[i * k + j] = get[j](i);
   return new THREE.BufferAttribute(out, k);
+}
+
+/** Bán kính lớn nhất của các đỉnh nằm trong dải [y, y+dy] (dy âm: dải phía dưới y). */
+function ringRadius(g, y, dy) {
+  const p = g.attributes.position, lo = Math.min(y, y + dy), hi = Math.max(y, y + dy);
+  let r = 0;
+  for (let i = 0; i < p.count; i++) { const v = p.getY(i); if (v >= lo && v <= hi) r = Math.max(r, Math.hypot(p.getX(i), p.getZ(i))); }
+  return r;
+}
+
+/**
+ * Thân cột tiện procedural (mét). Hệ toạ độ: trục Y, đáy thân tại y0, đỉnh (mặt nối đầu cột) tại y1.
+ * Hồ sơ: gờ chân (fillet + cavetto) -> thân có entasis (1/3 dưới thẳng, thu còn 92 %) -> cổ cột -> astragal tròn -> cavetto
+ * loe khớp rCap. 24 rãnh khía bán nguyệt, vuốt mờ ở hai đầu. Trả geometry có chỉ số (pháp tuyến tính sau).
+ */
+export function shaftLathe({ y0, y1, rBottom, rCap, segments = 144, flutes = 24 }) {
+  const H = y1 - y0, r0 = rBottom * 0.985, rT = r0 * 0.92;
+  const a = Math.min(0.055, H * 0.008 + 0.02); // bán kính bead astragal
+  const rows = [];
+  const push = (y, r, w = 0) => rows.push([y, r, w]);
+  // Chân: fillet thẳng + cavetto (cung 1/4) về r0.
+  push(y0, rBottom); push(y0 + 0.035, rBottom);
+  for (let i = 1; i <= 6; i++) { const t = i / 6, ang = t * Math.PI / 2; push(y0 + 0.035 + 0.11 * Math.sin(ang), r0 + (rBottom - r0) * Math.cos(ang)); }
+  // Thân: entasis; rãnh khía vuốt vào trong 0.22 m đầu và cuối.
+  const yb = y0 + 0.145, yNeck = y1 - (0.12 + 2 * a + 0.05), yt = yNeck - 0.06;
+  const body = segments > 160 ? 28 : 16;
+  for (let i = 0; i <= body; i++) {
+    const t = i / body, y = yb + (yt - yb) * t, u = (y - yb) / (yt - yb);
+    const r = u < 1 / 3 ? r0 : r0 - (r0 - rT) * ((u - 1 / 3) / (2 / 3)) ** 1.6;
+    const fade = Math.min(1, (y - yb) / 0.22, (yt - y) / 0.22);
+    push(y, r, Math.max(0, fade) ** 0.7);
+  }
+  // Cổ cột trơn, rồi astragal (bán nguyệt) + fillet.
+  push(yNeck, rT);
+  const yA = yNeck + 0.02;
+  push(yA, rT);
+  for (let i = 0; i <= 10; i++) { const ang = -Math.PI / 2 + (i / 10) * Math.PI; push(yA + a + a * Math.sin(ang), rT + a * Math.cos(ang) * 0.85); }
+  const yF = yA + 2 * a;
+  push(yF + 0.012, rT + 0.006);
+  // Cavetto loe từ cổ lên đúng bán kính đáy đầu cột.
+  const yc = yF + 0.012, hc = y1 - yc;
+  for (let i = 1; i <= 8; i++) { const t = i / 8; push(yc + hc * t, rT + 0.006 + (rCap - rT - 0.006) * (1 - Math.cos(t * Math.PI / 2))); }
+  const n = segments, P = [], idx = [];
+  const fl = (th) => { const ph = ((th / (2 * Math.PI)) * flutes) % 1, u = (ph - 0.5) / 0.41; return Math.abs(u) >= 1 ? 0 : Math.sqrt(1 - u * u); };
+  const depth = r0 * 0.05;
+  for (const [y, r, w] of rows) for (let j = 0; j < n; j++) { const th = (j / n) * 2 * Math.PI, rr = r - w * depth * fl(th); P.push(Math.cos(th) * rr, y, Math.sin(th) * rr); }
+  for (let i = 0; i < rows.length - 1; i++) for (let j = 0; j < n; j++) {
+    const A = i * n + j, B = i * n + (j + 1) % n, C = A + n, D = B + n;
+    idx.push(A, C, B, B, C, D);
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  g.userData.profile = { r0: +r0.toFixed(3), rTop: +rT.toFixed(3), astragalOuter: +(rT + a * 0.85).toFixed(3), rCap: +rCap.toFixed(3), rBottom: +rBottom.toFixed(3), flutes };
+  return g;
 }
 
 function bakedGeometry(mesh) {
@@ -95,6 +150,10 @@ export class ColumnFactory {
       shaftRadius: Math.max(sb.max.x - sb.min.x, sb.max.z - sb.min.z) / 2,
       baseHalf: Math.max(bb.max.x - bb.min.x, bb.max.z - bb.min.z) / 2,
       capitalHalf: Math.max(cb.max.x - cb.min.x, cb.max.z - cb.min.z) / 2,
+      // Bán kính mặt nối (đo trên hình học gốc): đáy đầu cột và đỉnh chân cột -> thân procedural khớp đúng hai mặt này.
+      capitalBottomR: ringRadius(geo.capital, cb.min.y - y0, 0.02 * (cb.max.y - cb.min.y)),
+      baseTopR: ringRadius(geo.base, bb.max.y - y0, -0.02 * (bb.max.y - bb.min.y)),
+      shaftBottomR: ringRadius(geo.shaft, sb.min.y - y0, 0.01 * (sb.max.y - sb.min.y)),
       // Khe/chồng giữa các bộ phận theo trục Y (đơn vị gốc): > 0 là hở, < 0 là chồng.
       joints: { baseShaft: +(sb.min.y - bb.max.y).toFixed(5), shaftCapital: +(cb.min.y - sb.max.y).toFixed(5) },
     };
@@ -112,22 +171,17 @@ export class ColumnFactory {
   }
 
   #makeMaterials(tripo) {
-    // Chân + đầu cột: giữ basecolor/normal/MR của GLB (chi tiết nổi), tint ngà ấm cho khớp đá sảnh; roughness đá mài (≈0.5).
+    // 02/12 đợt 2: TOÀN BỘ trụ lớn màu TRẮNG SỨ — bỏ basecolor ngà/đá, giữ normal map (chi tiết acanthus) của GLB;
+    // bề mặt men bóng (roughness thấp, phản xạ môi trường rõ) cho cả chân, thân, đầu cột -> một khối đồng nhất.
+    const PORCELAIN = 0xf8f7f3;
     const ornament = tripo.clone();
-    ornament.name = 'column:ornament';
-    ornament.color.set(0xf4e5cc);
-    ornament.roughness = 3.2; // nhân với kênh G của MR map (~0.16) -> ≈ 0.5
+    ornament.name = 'column:porcelain-ornament';
+    ornament.map = null;
+    ornament.color.set(PORCELAIN);
+    ornament.roughness = 1.5; // nhân với kênh G của MR map (~0.16) -> ≈ 0.24
     ornament.metalness = 0;
-    ornament.envMapIntensity = 0.6;
-    // Thân cột: đá ngà lặp liền mạch (TX-06) trên UV trụ theo mét -> không kéo giãn khi đổi chiều cao.
-    const shaft = material('column-stone').clone();
-    shaft.name = 'column:shaft';
-    shaft.roughness = 0.42; // phản xạ nhẹ làm nổi rãnh khía
-    shaft.envMapIntensity = 0.6;
-    const base = material('column-stone');
-    const sync = () => { if (base.map && shaft.map !== base.map) { shaft.map = base.map; shaft.color.set(0xd6d9e2) /* khớp tông basecolor xám × tint ngà của chân/đầu cột */; shaft.needsUpdate = true; } };
-    sync();
-    if (!base.map) assets.texture('TX-06').then(() => queueMicrotask(sync)).catch(() => {});
+    ornament.envMapIntensity = 1.0;
+    const shaft = new THREE.MeshStandardMaterial({ name: 'column:porcelain-shaft', color: PORCELAIN, roughness: 0.22, metalness: 0, envMapIntensity: 1.0 });
     return { ornament, shaft };
   }
 
@@ -158,18 +212,15 @@ export class ColumnFactory {
     cap.translate(0, -d.capital[0], 0).scale(s, s, s).translate(0, height - m.capitalHeight, 0);
     const ornament = mergeGeometries([base, cap].map((g) => this.#strip(g, ['position', 'normal', 'uv'])));
     base.dispose(); cap.dispose();
-    // Thân cột: hàn theo vị trí, kéo Y quanh đáy thân, tính lại pháp tuyến, sinh UV trụ theo mét.
-    let shaft = this.#strip(this.parts.shaft.clone(), ['position']);
-    shaft = mergeVertices(shaft, 1e-6);
-    // Kéo TỪNG ĐOẠN (Final Delta, sửa lỗi phình gần đỉnh): vành chân thân (apophyge) và vòng astragal/cổ cột ở đỉnh
-    // giữ nguyên tỉ lệ; chỉ đoạn thân trơn ở giữa được kéo dài. Trước đây kéo đều ×k làm vòng astragal (~0.2 m) phình thành ~0.5 m.
-    const y0 = d.shaft[0], L = d.shaft[1] - d.shaft[0];
-    const zb = SHAFT_END_ZONES[0] * L, zt = SHAFT_END_ZONES[1] * L, mid = L - zb - zt;
-    const kMid = (L * k - zb - zt) / mid; // đoạn giữa hấp thụ toàn bộ phần kéo dài
-    const remap = (t) => (t <= zb ? t : t >= L - zt ? t + (L * k - L) : zb + (t - zb) * kMid);
-    const p = shaft.attributes.position;
-    for (let i = 0; i < p.count; i++) p.setXYZ(i, p.getX(i) * s, (y0 + remap(p.getY(i) - y0)) * s, p.getZ(i) * s);
-    shaft.computeVertexNormals();
+    // Thân cột PROCEDURAL (02/12 đợt 2): thân GLB nguồn có vòng cổ (astragal) méo, lồi lõm và loe RỘNG HƠN đáy đầu cột
+    // (0.48 m so với 0.45 m) -> nhìn gần thấy chỗ tiếp giáp thân–đầu cột bị biến dạng. Thay bằng thân tiện tròn sạch:
+    // đáy khớp đúng đỉnh chân cột, entasis thu nhẹ, 24 rãnh khía (flute), cổ cột + astragal tròn, loe cavetto khớp ĐÚNG
+    // bán kính đáy đầu cột. Chân/đầu cột GLB giữ nguyên (scale đồng nhất).
+    let shaft = shaftLathe({
+      y0: d.shaft[0] * s, y1: height - m.capitalHeight, rBottom: d.baseTopR * s, rCap: d.capitalBottomR * s,
+      segments: this.tier === 'high' ? 240 : 120,
+    });
+    const profile = shaft.userData.profile;
     shaft = shaft.toNonIndexed();
     const pos = shaft.attributes.position, uv = new Float32Array(pos.count * 2);
     const R = d.shaftRadius * s, C = 2 * Math.PI * R;
@@ -184,7 +235,7 @@ export class ColumnFactory {
     }
     shaft.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
     for (const g of [ornament, shaft]) { g.computeBoundingBox(); g.computeBoundingSphere(); }
-    const out = { ornament, shaft, metrics: m, triangles: Math.round((ornament.index ? ornament.index.count : ornament.attributes.position.count) / 3 + shaft.attributes.position.count / 3) };
+    const out = { ornament, shaft, metrics: { ...m, shaftKind: 'procedural-lathe', shaftProfile: profile }, triangles: Math.round((ornament.index ? ornament.index.count : ornament.attributes.position.count) / 3 + shaft.attributes.position.count / 3) };
     this.cache.set(key, out);
     return out;
   }
@@ -261,4 +312,5 @@ export function astragalSpan(f, height) {
   for (let i = 0; i < p.count; i++) { const y = p.getY(i); if (y > mid && Math.hypot(p.getX(i), p.getZ(i)) > 0.95 * R) { lo = Math.min(lo, y); hi = Math.max(hi, y); } }
   return Number.isFinite(lo) ? +(hi - lo).toFixed(3) : 0;
 }
+if (typeof window !== 'undefined') window.rotundaColumnMaterials = (tier = 'low') => { const m = factories.get(tier)?.materials; return m && /porcelain/.test(m.ornament.name) && /porcelain/.test(m.shaft.name) && !m.ornament.map && !m.shaft.map ? 'porcelain' : null; };
 if (typeof window !== 'undefined') window.rotundaColumns = (tier = 'low') => { const f = factories.get(tier); if (!f?.parts) return null; shaftProfile(f); return { ...f.info(), profile: shaftProfile(f), astragal: [...f.cache.keys()].map((h) => ({ height: +h, stretch: f.metrics(+h).shaftStretch, astragalSpan: astragalSpan(f, +h), natural: +(0.0176 * f.scale).toFixed(3) })) }; };

@@ -1,7 +1,7 @@
 {
   "source": "checklist-v7.xlsx, 4 nhóm tài nguyên; trạng thái do người dùng đánh dấu, chưa kiểm tra file thực tế",
   "revision": "phase1-v5-v7+phase1-2026-12-01",
-  "count": 186,
+  "count": 187,
   "reportedAvailable": 115,
   "roadmap": {
     "P1": "Nền tảng · sảnh Rotunda · đồ hoạ, ánh sáng, vật liệu · UI/UX (design tokens, menu sách, HUD, màn hình tải) · điều khiển",
@@ -622,6 +622,20 @@
       "source": null,
       "license": null,
       "notes": "Chỉ bổ sung nếu GLB chưa có vật liệu phù hợp. Bộ map đồng bộ; normal OpenGL +Y; basecolor sRGB, data linear; medallion UV riêng. Chỉ lấy nếu GLB chưa có PBR phù hợp; không mua/tải trùng. Tên các map: textures/tile-vintage/normal.png; roughness.png; ao.png; metalness.png (nếu cần, cùng thư mục). AI chỉ tạo BaseColor."
+    },
+    {
+      "id": "TX-19",
+      "group": "Vật liệu và ánh sáng",
+      "location": "Sảnh",
+      "name": "Dải nối mái vòm (dome frieze)",
+      "priority": "P1",
+      "format": "WebP",
+      "path": "assets/textures/ornament/dome-frieze.webp",
+      "reportedStatus": "Thiếu — người dùng chỉ định 02/12, chưa có file trong repo",
+      "available": false,
+      "source": null,
+      "license": null,
+      "notes": "Dải texture tại chỗ tiếp xúc mái vòm – entablature (RotundaHall.#buildDomeFrieze). Khi có file: đặt đúng đường dẫn, đổi available thành true (hoặc xoá trường). Tên/định dạng khác thì sửa path."
     },
     {
       "id": "MU-P01",
