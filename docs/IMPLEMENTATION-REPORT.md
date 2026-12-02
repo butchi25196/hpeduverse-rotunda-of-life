@@ -436,3 +436,73 @@ Giới hạn còn lại: file `HPEduVerse_UI_Sound_Effects_ElevenLabs.xlsx` khô
 | Reverb nhạc nền | ConvolverNode với đáp ứng xung tổng hợp kiểu sảnh đá lớn: RT60 3.4 s, pre-delay 28 ms, tắt dần tần cao; khô 0.74 / vang 0.46. Duck, dừng khi phim, không khởi động lại vẫn giữ. | `AudioManager.js` |
 
 Kiểm thử (SwiftShader): Final Completion **39/39** (thêm đèn sàn, công tắc đo độ sáng thật, giếng trời, mái vòm, cột, reverb, UI SFX tắt), chức năng V5 **27/27**, HUD **18/18**, Final Delta **18/18**. Ảnh `docs/screenshots/phase-1/60…69`. Sảnh Low nay có 9 nguồn sáng (thêm 4 đèn sàn thật). **FPS trên UHD 620/730 thật: NOT TESTED**; nghe reverb trên loa thật: NOT TESTED.
+
+## 16. Sửa hiệu ứng mở sách, UI khảo cổ, QA và kế hoạch tài nguyên Phase 2 (02/12/2026, đợt 3)
+
+Phạm vi: chỉ Phase 1. Không merge PR #1, không chuyển sang Phase 2. Kiến trúc, ánh sáng và âm thanh của đợt 2 giữ nguyên.
+
+### 16.1 Bảng trạng thái 11 nhiệm vụ
+
+| # | Nhiệm vụ | Trạng thái | Bằng chứng |
+|---|---|---|---|
+| 01 | Sửa hiệu ứng mở sách | **PASS** | Một máy trạng thái `BOOT → LOADING → BOOK_CLOSED → BOOK_OPENING → BOOK_OPEN (+ERROR)`. Một timeline WAAPI trên biến `--p` điều khiển cả bìa (rotateY −180·p) và thân sách (dịch p·w/2), nên hai phần luôn đồng bộ. Kết thúc theo `anim.finished`, không dùng setTimeout cố định (chỉ có watchdog an toàn). Sổ tay `inert` và ẩn cho tới BOOK_OPEN. Đo ở 25/50/75/95 %: không lộ nội dung, không bấm xuyên (ảnh 70–75) |
+| 02 | Bìa T. rex | **PASS** | `assets/ui/book-cover.webp` (1086×1448), `object-fit: contain`, không lật, một ảnh, bỏ SVG khủng long cũ, không có âm thanh sách |
+| 03 | Dome-frieze | **PASS** | File thật là `assets/textures/ornament/dome-frieze.webp` (không phải thư mục). Thay vòng lá acanthus, lặp đối xứng 26 lần (số chẵn nên liền mạch), dải 10,32–11,70 m. Chỉ có basecolor, chưa có normal/roughness |
+| 04 | Dây nhung đỏ | **PASS** | `#d01530`, sheen, roughness 0,88, không emissive. TX-13 (xám) dùng làm bump thay vì nhân màu |
+| 05 | UI khảo cổ cao cấp | **PASS** (cần bạn duyệt mắt) | Ý tưởng "sổ đăng ký hiện vật": mã 00–11 trong khung đồng, con dấu trạng thái, mục lục có dòng dẫn chấm như sách in. Mở rộng token sẵn có trong `theme.css`, không tạo hệ thiết kế thứ hai |
+| 06 | Học tập | **PASS** | Bốn nhóm (Khám phá · Học tập · Bảo tàng của tôi · Thiết lập) có trong cả sổ tay và menu điều hướng. Sáu mục Học tập đọc tiến độ thật; mục chưa có nội dung ghi Phase 2/3 |
+| 07 | Bảo tàng của tôi | **PASS** | Bộ sưu tập (hồ sơ mẫu vật / phục dựng), Legacy of Life, phục dựng T. rex, thành tựu tính từ dữ liệu đã lưu, chứng nhận khóa tới 12/12. Không mở khóa giả |
+| 08 | QA | **PASS** (SwiftShader) | 17 kiểm tra ở 1366×768, 1600×900, 1920×1080. Sửa 2 lỗi P1 (16.3). Chưa thử trên máy thật |
+| 09 | Phương án bố trí | **PASS** (kế hoạch) | `docs/PHASE-2-EXHIBIT-PLAN.md` + sheet 04 của workbook. Chưa triển khai hiện vật |
+| 10 | Excel tài nguyên | **PARTIAL** | `docs/HPEduVerse_Resource_Collection_Phase2.xlsx` đủ 5 sheet. Không đối chiếu được `docs/HPEduVerse_Danh_muc_tai_nguyen_bo_sung.xlsx` vì file không có trong repository |
+| 11 | Hiệu năng và hồi quy | **PARTIAL** | Đã đo trên SwiftShader (16.4). **Chưa đo FPS trên Intel UHD 620 thật** |
+
+### 16.2 Thay đổi mã
+
+| Phần | File |
+|---|---|
+| Máy trạng thái sách, timeline `--p`, bìa | `src/ui/Lobby.js`, `src/ui/theme.css` (khối `.lobby-book`) |
+| Bốn nhóm, Học tập, Bảo tàng của tôi, bản đồ và chọn phòng, đặt lại tiến độ | `src/ui/LearningHub.js` (mới, chỉ là lớp hiển thị), `src/ui/HudShell.js` (menu điều hướng), `src/main.js` |
+| Cầu nối dữ liệu V5 chỉ đọc (`window.rotundaLearning`), lưu phòng gần nhất `rotunda-session-v1`, `window.rotundaSceneStats()` | `src/legacy/v5-app.js` (cuối tệp). Key `rotunda-learning-*` giữ nguyên |
+| Frieze, nhung | `src/hall/RotundaHall.js` |
+| Workbook + phương án | `tools/build-resource-workbook.py`, `docs/HPEduVerse_Resource_Collection_Phase2.xlsx`, `docs/PHASE-2-EXHIBIT-PLAN.md`, `config/assets-manifest.json` (ghi chú SK-02, MU-P09/P10, `phase2Collection`) |
+| Kiểm thử | `tools/tests/book-ui.cjs` (mới, 25 kiểm tra), `tools/tests/final-completion.cjs` (cập nhật điều kiện sách đóng ở giữa) |
+
+### 16.3 Lỗi tìm thấy khi QA
+
+| Mức | Lỗi | Xử lý |
+|---|---|---|
+| P1 | Lớp mờ của menu trái nằm ở `<body>` còn menu nằm trong `.layout` (position: fixed, ngữ cảnh xếp lớp riêng), nên lớp mờ che và chặn chuột trên toàn bộ menu điều hướng | Đặt lớp mờ cùng ngữ cảnh với menu |
+| P1 | Mở Thiết lập từ sổ tay: ngăn Thiết lập bị sổ tay (z 45) che | Ngăn Thiết lập chuyển ra `<body>`; khi mở trên sổ tay thì nâng lên trên |
+| P2 | Mục lục sổ tay bị tràn chữ ở "Bản đồ và chọn phòng" | Bỏ chú thích phụ |
+| P2 | Mô tả GLB T. rex sai ("chưa có trong kho") | Sửa: file có nhưng thiếu 12 node PART |
+| — | Phím M/L/O/W/↑/E khi đang mở hộp thoại | Đã kiểm: không tác động không gian 3D |
+| — | Esc, Tab và phím mũi tên trong tab, focus khi đóng | Đã kiểm: Esc đóng đúng lớp trên cùng; mũi tên đổi tab và giữ focus |
+
+### 16.4 Hiệu năng (SwiftShader, CPU — không phải số của GPU thật)
+
+Sảnh, chế độ Low, góc lối vào, 1600×900, render scale 0,82: **104 draw call, 1,93 triệu tam giác vẽ**, 51 shader program, 74 geometry, 86 texture. Số liệu lấy sau khi tải xong. Ở những khung hình đang chụp ảnh nhìn xuyên cổng, số đếm có thể gấp đôi vì `renderer.info` cộng dồn trong lúc chụp; đó là sai số đo, không phải chi phí mỗi khung.
+
+| Hạng mục | Số lượng |
+|---|---|
+| Mô hình đèn (chỉ hình dáng, không phát sáng) | 8 `floor-uplight.glb` quanh bệ, đèn rọi ray `track-spot.glb`, đèn tường `wall-sconce.glb` |
+| Nguồn sáng thật đang bật | 9 (hemi, trời, 2 accent, 4 đèn sàn thật cho 8 thân đèn, cùng domeWash) |
+| Nguồn đổ bóng | 1 (ánh sáng trời, shadow map 1024²) |
+| Chùm sáng thấy được | 1 draw call cho 10 chùm (2 ray + 8 sàn), additive, không thêm đèn |
+
+`window.rotundaSceneStats()` (mới) cho thấy tam giác của sảnh tập trung ở **12 vòm `arch.glb` (960 nghìn, 44 %)** và **28 cột (625 nghìn, 28 %)**. Nếu máy UHD 620 thật không đạt 30 FPS ở Low, bước đầu tiên nên làm là thêm bậc Low nhẹ hơn cho `arch.glb` (hiện 80 nghìn mỗi vòm) bằng `npm run derive-assets`, không đổi kiến trúc.
+
+### 16.5 Kiểm thử
+
+KẾT_QUẢ_KIỂM_THỬ
+
+Ảnh mới (chỉ phần đã thay đổi), `docs/screenshots/phase-1/`: 70 sách đóng, 71–74 đang mở 25/50/75/95 %, 75 sổ tay mở với mục lục bốn nhóm, 76 chứng nhận, 77 phục dựng T. rex, 78 Học tập, 79 menu điều hướng bốn nhóm.
+
+### 16.6 Việc cần bạn
+
+- Thu thập 3 mục P0 và 18 mục P1 trong sheet `02 Cần thu thập`. Mục P1 gồm cả bản xuất lại `trex-skeleton-grouped.glb` có 12 node PART. P2 và Tùy chọn có thể để sau.
+- Đặt `docs/HPEduVerse_Danh_muc_tai_nguyen_bo_sung.xlsx` vào repository nếu muốn đối chiếu thêm.
+- Đo FPS trên máy UHD 620 (F3) ở sảnh và phòng 07, chế độ Low.
+- Duyệt mắt sổ tay, menu và hai hộp thoại Học tập / Bảo tàng của tôi.
+
+**Trạng thái: chưa ghi READY FOR FINAL USER ACCEPTANCE.** Lý do: nhiệm vụ 10 và 11 mới đạt một phần (thiếu file đối chiếu, chưa đo trên máy thật).

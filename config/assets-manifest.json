@@ -1,6 +1,6 @@
 {
   "source": "checklist-v7.xlsx, 4 nhóm tài nguyên; trạng thái do người dùng đánh dấu, chưa kiểm tra file thực tế",
-  "revision": "phase1-v5-v7+phase1-2026-12-01",
+  "revision": "phase1-v5-v7+phase1-2026-12-01+phase1-2026-12-02c",
   "count": 187,
   "reportedAvailable": 115,
   "roadmap": {
@@ -751,7 +751,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Tái sử dụng/cắt bố cục từ panorama cùng phòng; không bắt buộc tạo ảnh riêng."
+      "notes": "Tái sử dụng/cắt bố cục từ panorama cùng phòng; không bắt buộc tạo ảnh riêng. [Kiểm kê 02/12 đợt 3: file thật mang đuôi .webp.webp, trùng byte với panorama; không tự đổi tên.]"
     },
     {
       "id": "MU-P10",
@@ -764,7 +764,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Tái sử dụng/cắt bố cục từ panorama cùng phòng; không bắt buộc tạo ảnh riêng."
+      "notes": "Tái sử dụng/cắt bố cục từ panorama cùng phòng; không bắt buộc tạo ảnh riêng. [Kiểm kê 02/12 đợt 3: file thật mang đuôi .webp.webp, trùng byte với panorama; không tự đổi tên.]"
     },
     {
       "id": "MU-P11",
@@ -933,7 +933,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "BẮT BUỘC cho Legacy of Life. Một GLB 12 node PART_01_PELVIS…PART_12_TAIL_DISTAL; bảo toàn tư thế/vật liệu; giá đỡ riêng. Có thể lấy cùng GLB nguồn SK-04 rồi tạo bản grouped, không tải hai mẫu khác nhau."
+      "notes": "BẮT BUỘC cho Legacy of Life. Một GLB 12 node PART_01_PELVIS…PART_12_TAIL_DISTAL; bảo toàn tư thế/vật liệu; giá đỡ riêng. Có thể lấy cùng GLB nguồn SK-04 rồi tạo bản grouped, không tải hai mẫu khác nhau. [Kiểm kê 02/12 đợt 3: file có 6 node/4 mesh, KHÔNG có 12 node PART_01–PART_12 → chưa ghép từng mảnh được; cần xuất lại, giữ tên file.]"
     },
     {
       "id": "M-05-coelophysis",
@@ -2443,5 +2443,11 @@
       "license": null,
       "notes": "Đăng ký trong src/audio/AudioManager.js (SFX_REGISTRY). Danh mục HPEduVerse_UI_Sound_Effects_ElevenLabs.xlsx không có trong repo — ánh xạ theo tên file."
     }
-  ]
+  ],
+  "phase2Collection": {
+    "workbook": "docs/HPEduVerse_Resource_Collection_Phase2.xlsx",
+    "generator": "tools/build-resource-workbook.py",
+    "exhibitPlan": "docs/PHASE-2-EXHIBIT-PLAN.md",
+    "missingReference": "docs/HPEduVerse_Danh_muc_tai_nguyen_bo_sung.xlsx (không có trong repository, chưa đối chiếu)"
+  }
 }

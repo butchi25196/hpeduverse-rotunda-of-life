@@ -27,7 +27,8 @@ const { chromium } = require('playwright');
   const lobby = await p.evaluate(() => window.rotundaLobby());
   const fb = await p.evaluate(() => { const r = document.querySelector('#mainMenu .fieldBook').getBoundingClientRect(); return [r.left, r.top, r.width, r.height].map(Math.round); });
   const br = lobby.bookRect;
-  T('Sách đóng cùng vị trí/kích thước trang phải của sổ tay mở (không nhảy scale)', br && Math.abs(br.closed[2] - fb[2] / 2) <= 2 && Math.abs(br.closed[3] - fb[3]) <= 2 && Math.abs(br.closed[0] - (fb[0] + fb[2] / 2)) <= 2, { bookRect: br, fieldBook: fb });
+  // 02/12 đợt 3: sách đóng đặt GIỮA màn hình (mở đối xứng từ tâm), cùng kích thước một trang; trang phải khi mở = nửa phải sổ tay.
+  T('Sách đóng: đúng kích thước một trang, nằm giữa sổ tay; trang phải khi mở trùng nửa phải (không nhảy scale)', br && Math.abs(br.closed[2] - fb[2] / 2) <= 2 && Math.abs(br.closed[3] - fb[3]) <= 2 && Math.abs(br.closed[0] - (fb[0] + fb[2] / 4)) <= 2 && Math.abs(br.openPage[0] - (fb[0] + fb[2] / 2)) <= 2, { bookRect: br, fieldBook: fb });
   T('Sảnh chờ: loading → book → opening → done, tiến độ thật', lobby.history.map((h) => h.state).join('→') === 'loading→book→opening→done' && lobby.steps.every((s) => s.ok), lobby.history.map((h) => `${h.state}@${h.t}`).join(' '));
   const pre = await p.evaluate(() => window.rotundaAudio());
   T('Âm thanh: không phát trước thao tác người dùng (autoplay policy)', !pre.unlocked && !pre.bgm, { unlocked: pre.unlocked, ctx: pre.ctx });

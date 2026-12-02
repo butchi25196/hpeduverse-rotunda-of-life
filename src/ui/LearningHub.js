@@ -120,7 +120,7 @@ const museumView = {
     return `<div class="hp-split"><figure class="hp-plate">${L().act.skeletonSvg()}<figcaption>Sơ đồ minh họa 12 nhóm xương. Mảnh sáng là mảnh đã mở khóa.</figcaption></figure>
       <div><p class="hp-lead">Đã ghép ${d.completed}/12 nhóm xương.</p>${bar(d.completed, 12, `${d.completed} trên 12 nhóm xương`)}
       <ol class="hp-parts">${d.partLabels.map((p, i) => `<li class="${d.saved[i] ? 'is-done' : ''}"><span class="hp-acc">${num(i + 1)}</span>${esc(p)}</li>`).join('')}</ol>
-      <p class="hp-meta-line">Mô hình GLB T. rex 12 nhóm chưa có trong kho; khi có, bộ xương 3D sẽ thay sơ đồ này. ${PHASE[2]}</p>
+      <p class="hp-meta-line">Kho đã có assets/rewards/trex-skeleton-grouped.glb nhưng tệp chưa tách thành 12 nhóm PART_01–PART_12, nên chưa thể ghép từng mảnh trong 3D. Cần bản tách nhóm trước khi thay sơ đồ này. ${PHASE[3]}</p>
       <div class="hp-actions"><button type="button" class="primary" data-museum3d>Vào phòng trưng bày 3D</button><button type="button" data-trexglb>Nạp GLB T. rex 12 nhóm</button></div></div></div>`;
   },
   achievements(d) {
