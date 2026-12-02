@@ -494,7 +494,16 @@ Sảnh, chế độ Low, góc lối vào, 1600×900, render scale 0,82: **104 dr
 
 ### 16.5 Kiểm thử
 
-KẾT_QUẢ_KIỂM_THỬ
+Tất cả chạy trên bản build hiện tại (SwiftShader):
+
+| Bộ kiểm thử | Kết quả |
+|---|---|
+| `tools/tests/book-ui.cjs` (mới) | **25/25 PASS**: từng frame sách, đồng bộ bìa và thân sách, giảm chuyển động, đổi kích thước giữa chừng, tải lại, mạng chậm, bìa, frieze, nhung, bốn nhóm, Học tập, Bảo tàng của tôi, phím khi có hộp thoại, menu điều hướng |
+| `tools/tests/final-completion.cjs` | **39/39 PASS** (điều kiện sách đóng cập nhật: nằm giữa thay vì đè lên trang phải) |
+| `tools/tests/final-delta.cjs` | **18/18 PASS** |
+| `tools/tests/hud.cjs` | **18/18 PASS** |
+| Kiểm thử chức năng V5 (27) | **27/27 PASS**. Lần chạy đầu 26/27: điều kiện cũ coi mọi key `rotunda*` khác `rotunda-learning-*` là lỗi, nên báo lỗi khi gặp key mới `rotunda-session-v1`. Đã sửa điều kiện: key V5 vẫn còn và chỉ thêm các key Phase 1 đã biết. Chạy lại đạt 27/27 |
+| QA nhiều độ phân giải (17) | **17/17 PASS** |
 
 Ảnh mới (chỉ phần đã thay đổi), `docs/screenshots/phase-1/`: 70 sách đóng, 71–74 đang mở 25/50/75/95 %, 75 sổ tay mở với mục lục bốn nhóm, 76 chứng nhận, 77 phục dựng T. rex, 78 Học tập, 79 menu điều hướng bốn nhóm.
 
