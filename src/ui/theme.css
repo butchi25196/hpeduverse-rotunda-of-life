@@ -403,7 +403,14 @@ body.hp-immersive:not(.hp-show-labels) #hotspots .hotspot { pointer-events: none
 .lobby-stage[data-state="book"] .lobby-loading, .lobby-stage[data-state="opening"] .lobby-loading { opacity: 0; transform: translateY(-10px); pointer-events: none; }
 .lobby-stage[data-state="book"] .lobby-book, .lobby-stage[data-state="opening"] .lobby-book { opacity: 1; transform: none; }
 .lobby-stage[data-state="opening"] .lb-cover { transform: rotateY(-168deg); }
-.lobby-stage[data-state="opening"] .lobby-book { transform: translateX(14%) scale(1.04); transition-duration: 1.2s; }
+.lobby-stage[data-state="opening"] .lobby-book { transform: none; }
+/* 7.2: sách đóng trùng khung trang phải của sổ tay mở; không scale/dịch khi mở. */
+.lobby-book.fitted { transform: none; transition: opacity .5s ease; }
+.lobby-book.fitted .lb-title { font-size: clamp(26px, 3.4vw, 46px); }
+.lobby-book.fitted .lb-dino { width: min(76%, 360px); }
+.lobby.reveal { background: transparent; transition: opacity .45s ease, background .9s ease; }
+.lobby.reveal::before { opacity: 0; transition: opacity .6s ease; }
+.lobby.reveal .lb-cover { transform: rotateY(-180deg); }
 @media (prefers-reduced-motion: reduce) {
   .lobby-book, .lb-cover, .lobby-loading, .lobby { transition-duration: .01s !important; }
   .lobby-stage[data-state="opening"] .lb-cover { transform: none; }

@@ -14,6 +14,7 @@ import { columnFactory } from '../architecture/ColumnFactory.js';
 import { assets } from '../core/AssetManager.js';
 import { createDoorSets } from '../architecture/DoorFactory.js';
 import { onView, passage } from '../architecture/SeeThrough.js';
+import { createBeams, beamRadius } from '../lighting/LightBeams.js';
 
 const HALL_GLIMPSE = new URL('../ui/img/menu-hall.jpg', import.meta.url).href;
 let hallGlimpse = null;
@@ -235,13 +236,22 @@ export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCur
   // Nhấn hiện vật chính: spot hẹp, trung tính ấm (≈ 4000 K), từ trần phía trước bệ.
   spot([main.x, H - 0.4, main.z + Math.min(8, H * 0.6)], [main.x, 1.2, main.z], 2400 * (H / 9.5) ** 2, 0.42, 0.55, 0xfff0dc, 'accent');
   // Hắt tường tranh (kiến trúc): một spot rộng chiếu xiên lên tranh phục dựng ở vách bán nguyệt.
-  spot([0, H - 0.5, -R * 0.05], [0, H * 0.5, -R + 0.4], 900 * (H / 9.5) ** 2, 0.62, 1, 0xfff6ea, 'architectural');
+  // 02/12: tranh giờ phủ trọn vách cong -> đèn hắt rộng hơn, mạnh hơn để hai đầu tranh không chìm.
+  spot([0, H - 0.5, -R * 0.05], [0, H * 0.5, -R + 0.4], 1250 * (H / 9.5) ** 2, 0.95, 1, 0xfff6ea, 'architectural');
   // Nhấn các bệ phụ (một spot rộng giữa phòng) + đèn cửa (phụ trợ).
   spot([0, H - 0.4, D * 0.45], [0, 0.6, D * 0.12], 900 * (H / 9.5) ** 2, 0.85, 0.8, 0xfff3e2, 'accent');
   // Hắt sáng tường cửa (kiến trúc) + đèn khung cửa (phụ trợ, nhỏ).
   const wd = Math.max(9, H * 0.7);
   spot([0, H - 0.5, D - wd], [0, H * 0.42, D], 420 * (wd / 9) ** 2, 0.95, 1, 0xfff4e6, 'architectural');
   spot([0, Math.min(H - 0.5, 7.5), D - 5], [0, 2.2, D - 0.3], 260, 0.5, 0.8, 0xffe9cc, 'auxiliary');
+  // Chùm sáng nhìn thấy cho 2 đèn nhấn hiện vật (1 draw call, không thêm nguồn sáng).
+  const beamList = lights.filter((l) => l.userData.layer === 'accent').map((l) => {
+    const L = l.position.distanceTo(l.target.position) * 0.92;
+    return { from: l.position.clone(), to: l.target.position.clone().sub(l.position).setLength(L).add(l.position), radius: beamRadius(l.angle, L, 0.7), color: l.color, gain: 1 };
+  });
+  const beams = createBeams(beamList, { strength: tier === 'high' ? 0.5 : 0.42, name: 'gallery-beams' });
+  root.add(beams);
+  info.beams = beamList.length;
   info.lights = lights.length;
   info.layers = lights.map((l) => l.userData.layer);
   const done = Promise.allSettled([ready, painting]).then(() => {});

@@ -61,6 +61,7 @@ export function initLobby() {
   if (document.getElementById('lobby')) return;
   const el = markup();
   document.body.append(el);
+  document.getElementById('bootCover')?.remove(); // màn tải tĩnh trong index.html (frame đầu) -> nhường cho sảnh chờ cùng giao diện
   const stage = el.querySelector('.lobby-stage'), bar = el.querySelector('.lobby-bar'), fill = bar.querySelector('i');
   const msg = el.querySelector('.lobby-msg'), list = el.querySelector('.lobby-steps'), skip = el.querySelector('.lobby-skip');
   const t0 = performance.now();
@@ -107,11 +108,31 @@ export function initLobby() {
     await openBook();
   });
 
+  /** 7.2: sách đóng lấy ĐÚNG khung trang phải của sổ tay mở (#mainMenu .fieldBook) — bìa lật quanh gáy sang trang trái,
+   *  rồi sổ tay thật hiện ra tại cùng vị trí, cùng kích thước: không nhảy scale. */
+  function fitBookToFieldBook() {
+    const fb = document.querySelector('#mainMenu .fieldBook'), book = el.querySelector('.lobby-book');
+    if (!fb || !book) return null;
+    const r = fb.getBoundingClientRect();
+    if (r.width < 40 || r.height < 40) return null;
+    const one = getComputedStyle(fb).gridTemplateColumns.split(' ').length < 2; // màn hẹp: sổ 1 cột
+    const w = one ? r.width : r.width / 2, x = one ? r.left : r.left + r.width / 2;
+    // .lobby-stage có perspective -> là khối chứa của phần tử con: quy toạ độ màn hình về toạ độ stage.
+    const sr = stage.getBoundingClientRect();
+    Object.assign(book.style, { position: 'absolute', left: `${x - sr.left}px`, top: `${r.top - sr.top}px`, width: `${w}px`, height: `${r.height}px`, aspectRatio: 'auto', gridArea: 'auto' });
+    book.classList.add('fitted');
+    state.bookRect = { closed: [Math.round(x), Math.round(r.top), Math.round(w), Math.round(r.height)], openPage: [Math.round(r.left + (one ? 0 : r.width / 2)), Math.round(r.top), Math.round(one ? r.width : r.width / 2), Math.round(r.height)] };
+    return state.bookRect;
+  }
+
   async function openBook() {
     const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    fitBookToFieldBook();
     setState('book');
     await sleep(reduce ? 250 : 900);
     setState('opening');
+    // sổ tay thật hiện dần phía sau bìa đang lật (bắt đầu khi bìa đã rời mép, ~1/4 hành trình)
+    setTimeout(() => { document.documentElement.classList.add('booted'); el.classList.add('reveal'); }, reduce ? 0 : 320);
     await sleep(reduce ? 150 : 1250);
     el.classList.add('leaving');
     await sleep(reduce ? 200 : 450);
