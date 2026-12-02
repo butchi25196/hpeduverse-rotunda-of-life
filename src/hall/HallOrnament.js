@@ -213,6 +213,44 @@ export function rosetteGeometry(R0, q = 1) {
   }, (th) => 0.84 + 0.16 * p1(th));
 }
 
+/** Patera hình học (không hoa lá — yêu cầu 02/12): các vòng đồng tâm bậc thang + dải gân mảnh, lõm tâm cho núm đồng. */
+export function pateraGeometry(R0, q = 1) {
+  const band = (rho, c, w) => Math.max(0, 1 - Math.abs(rho - c) / w);
+  return polarRelief(R0, Math.round(9 * q), Math.round(48 * q), (rho, th) => {
+    const bead = 0.16 * Math.sqrt(band(rho, 0.9, 0.08));
+    const step = rho < 0.82 ? 0.09 : 0;
+    const reed = rho > 0.5 && rho < 0.78 ? 0.035 * (0.5 + 0.5 * Math.cos(24 * th)) : 0;
+    const ring = 0.12 * Math.sqrt(band(rho, 0.44, 0.06));
+    const cup = rho < 0.3 ? 0.06 : 0;
+    return Math.max(bead, step + reed + ring, cup) + 0.01;
+  });
+}
+
+/** Khung panel chìm cho khối ressaut: gờ bolection hình chữ nhật (4 thanh) + chuỗi hạt chỉ dọc mép trong. Mặt trước theo +z. */
+export function ressautPanelGeometry(w, h, q = 1) {
+  const bar = 0.045, d = 0.035, parts = [];
+  const box = (bw, bh, x, y) => parts.push(new THREE.BoxGeometry(bw, bh, d).translate(x, y, d / 2));
+  box(w, bar, 0, h / 2 - bar / 2); box(w, bar, 0, -h / 2 + bar / 2);
+  box(bar, h - 2 * bar, -w / 2 + bar / 2, 0); box(bar, h - 2 * bar, w / 2 - bar / 2, 0);
+  const r = 0.014, iw = w - 2 * bar - 2.4 * r, ih = h - 2 * bar - 2.4 * r, pitch = 0.05;
+  const sph = () => new THREE.SphereGeometry(r, Math.max(5, Math.round(6 * q)), 4);
+  const beadAt = (x, y) => parts.push(sph().translate(x, y, r * 0.4));
+  const nx = Math.round(iw / pitch), ny = Math.round(ih / pitch);
+  for (let i = 0; i <= nx; i++) { const x = -iw / 2 + (i / nx) * iw; beadAt(x, ih / 2); beadAt(x, -ih / 2); }
+  for (let j = 1; j < ny; j++) { const y = -ih / 2 + (j / ny) * ih; beadAt(-iw / 2, y); beadAt(iw / 2, y); }
+  return mergeSimple(parts);
+}
+
+function mergeSimple(parts) {
+  const geos = parts.map((g) => (g.index ? g.toNonIndexed() : g));
+  let n = 0; for (const g of geos) n += g.attributes.position.count;
+  const P = new Float32Array(n * 3), N = new Float32Array(n * 3); let o = 0;
+  for (const g of geos) { P.set(g.attributes.position.array, o * 3); N.set(g.attributes.normal.array, o * 3); o += g.attributes.position.count; g.dispose(); }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute('position', new THREE.BufferAttribute(P, 3)); out.setAttribute('normal', new THREE.BufferAttribute(N, 3));
+  return out;
+}
+
 /** Ammonite cách điệu: vỏ xoắn phẳng (planispiral), mỗi vòng xoắn bo tròn, gân toả tia, rãnh khớp (suture). */
 export function ammoniteGeometry(R0, q = 1) {
   const W = 2.3, lnW = Math.log(W);
@@ -332,8 +370,10 @@ export function ringFrame(a, r, y = 0) {
 }
 
 /** Vòng half-round mảnh (viền đồng, hạt chỉ) — TorusGeometry nằm ngang, đủ mịn để không thấy cạnh gãy. */
-export function thinRing(r, y, tube, seg = 384) {
-  return new THREE.TorusGeometry(r, tube, 6, seg).rotateX(Math.PI / 2).translate(0, y, 0);
+export function thinRing(r, y, tube, seg = 384, gap = 0) {
+  // gap (rad): hở đối xứng quanh +Z (cổng chính). Torus bắt đầu từ +X; rotateY(β) trừ β khỏi góc.
+  if (!gap) return new THREE.TorusGeometry(r, tube, 6, seg).rotateX(Math.PI / 2).translate(0, y, 0);
+  return new THREE.TorusGeometry(r, tube, 6, seg, TAU - 2 * gap).rotateX(Math.PI / 2).rotateY(-(Math.PI / 2 + gap)).translate(0, y, 0);
 }
 
 export { BAY, TAU, HALL };

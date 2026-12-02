@@ -13,6 +13,21 @@ import { material, scaledMaterial } from '../materials/MaterialLibrary.js';
 import { columnFactory } from '../architecture/ColumnFactory.js';
 import { assets } from '../core/AssetManager.js';
 import { createDoorSets } from '../architecture/DoorFactory.js';
+import { onView, passage } from '../architecture/SeeThrough.js';
+
+const HALL_GLIMPSE = new URL('../ui/img/menu-hall.jpg', import.meta.url).href;
+let hallGlimpse = null;
+function hallGlimpseTexture() {
+  if (!hallGlimpse) {
+    hallGlimpse = new THREE.TextureLoader().load(HALL_GLIMPSE, (t) => {
+      // cắt giữa ảnh sảnh theo tỉ lệ vách (≈ 0.88) để không méo
+      const a = (2 * 2.33) / 5.27, ia = t.image.width / t.image.height;
+      t.repeat.set(Math.min(1, a / ia), 1); t.offset.set((1 - t.repeat.x) / 2, 0); t.needsUpdate = true;
+    });
+    hallGlimpse.colorSpace = THREE.SRGBColorSpace;
+  }
+  return hallGlimpse;
+}
 
 const keep = (m) => { m.userData.keep = true; return m; };
 // Hình học V5 có pháp tuyến tường minh nhưng thứ tự đỉnh không thống nhất; với DoubleSide three lật pháp tuyến theo
@@ -88,7 +103,7 @@ function curvedRail(R, y, profile, from, len) {
  * @param {{group:THREE.Group, zone:number, tier:'low'|'high', dim:{R:number,D:number,H:number}, dress:{columns:{x:number,z:number,h:number}[], plinths:{x:number,z:number,w:number,dep:number,main:boolean}[], cases:{x:number,z:number}[]}, isCurrent:()=>boolean}} o
  * @returns {{lights:THREE.Light[], info:object, ready:Promise<void>}}
  */
-export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCurrent }) {
+export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCurrent, see }) {
   const root = new THREE.Group(); root.name = 'gallery-dressing'; group.add(root);
   const gilt = galleryMaterial('gold'), bronze = galleryMaterial('bronze'), dark = galleryMaterial('dark-marble');
   const info = { columns: 0, doors: null, lights: 0, laylight: true };
@@ -137,25 +152,26 @@ export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCur
   info.painting = { id: `MU-${id}`, status: 'loading' };
   const painting = assets.texture(`MU-${id}`).then((tex) => {
     if (!isCurrent()) return;
-    const ph = Math.min(H * 0.52, 8.5), arc = (3 * ph) / (R - 0.35), y0 = Math.max(2.6, (H - ph) / 2 + 0.6);
-    const t = tex.clone(); t.wrapS = THREE.RepeatWrapping; t.repeat.x = -1; t.offset.x = 1; t.needsUpdate = true;
-    const pm = new THREE.MeshStandardMaterial({ name: 'gallery:painting', map: t, roughness: 0.62, side: THREE.BackSide, envMapIntensity: 0.2 });
-    const r0 = R - 0.35;
-    root.add(new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, ph, 64, 1, true, Math.PI - arc / 2, arc).translate(0, y0 + ph / 2, 0), pm));
-    // Khung cong nhiều bậc: nẹp ngang trên/dưới (lathe) + hai thanh đứng.
-    const a0 = Math.PI - arc / 2 - 0.012, al = arc + 0.024;
+    // Mục 5.1: tranh phủ TRỌN vách cong (nửa vòng π, từ tường bên này sang tường bên kia), nằm giữa hai nẹp vàng.
+    // Ảnh 3:1 lên dải cong dài hơn: cắt bớt trời/đất (giữ ≥ 72 % chiều cao ảnh) để độ kéo ngang ≤ ~1.35.
+    const r0 = R - 0.35, y0 = yb + 0.24, ph = (yt - 0.24) - y0, arcLen = Math.PI * r0, A = arcLen / ph;
+    const crop = Math.max(0.72, Math.min(1, (3 * 1.35) / A)), stretch = (A * crop) / 3;
+    const t = tex.clone(); t.wrapS = THREE.RepeatWrapping; t.repeat.set(-1, crop); t.offset.set(1, (1 - crop) / 2);
+    t.anisotropy = 8; t.needsUpdate = true;
+    const pm = new THREE.MeshStandardMaterial({ name: 'gallery:painting', map: t, roughness: 0.6, side: THREE.BackSide, envMapIntensity: 0.2 });
+    root.add(new THREE.Mesh(new THREE.CylinderGeometry(r0, r0, ph, 128, 1, true, Math.PI / 2, Math.PI).translate(0, y0 + ph / 2, 0), pm));
+    // Khung cong nhiều bậc chạy trọn cung: nẹp trên/dưới (lathe) + hai trụ đứng ở hai đầu (giáp tường bên).
+    const a0 = Math.PI / 2, al = Math.PI;
     const prof = [[0, 0], [0.05, 0], [0.05, 0.04], [0.14, 0.07], [0.2, 0.14], [0.16, 0.2], [0.16, 0.25], [0.04, 0.28], [0, 0.28]];
     root.add(new THREE.Mesh(curvedRail(r0 + 0.02, y0 + ph, prof, a0, al), gilt));
     root.add(new THREE.Mesh(curvedRail(r0 + 0.02, y0, prof.map(([a, b]) => [a, -b]).reverse(), a0, al), gilt));
     for (const s of [-1, 1]) {
-      const a = Math.PI + s * (arc / 2 + 0.006), cx = Math.sin(a) * (r0 - 0.06), cz = Math.cos(a) * (r0 - 0.06);
-      const post = new THREE.BoxGeometry(0.24, ph + 0.56, 0.18).rotateY(a).translate(cx, y0 + ph / 2, cz);
+      const post = new THREE.BoxGeometry(0.2, ph + 0.56, 0.3).translate(s * (r0 - 0.04), y0 + ph / 2, 0.12);
       root.add(new THREE.Mesh(post, gilt));
     }
-    root.add(new THREE.Mesh(new THREE.CylinderGeometry(r0 + 0.25, r0 + 0.25, ph + 0.7, 48, 1, true, a0 - 0.03, al + 0.06).translate(0, y0 + ph / 2, 0), keep(new THREE.MeshStandardMaterial({ name: 'gallery:frame-back', color: 0x3a2a20, roughness: 0.7, side: THREE.BackSide }))));
     // Dải tranh tạm V5 -> tường trát (giữ nguyên hình học, chỉ đổi vật liệu).
     group.traverse((o) => { if (o.isMesh && String(o.userData.v5id || '').startsWith('mural-')) o.material = galleryMaterial('wall-plaster'); });
-    info.painting = { id: `MU-${id}`, status: 'ok', size: [+(3 * ph).toFixed(2), +ph.toFixed(2)], y: +y0.toFixed(2) };
+    info.painting = { id: `MU-${id}`, status: 'ok', size: [+arcLen.toFixed(2), +ph.toFixed(2)], y: +y0.toFixed(2), coverage: { arcRad: +al.toFixed(4), fullApse: true, from: [+(-r0).toFixed(2), 0], to: [+r0.toFixed(2), 0] }, crop: +crop.toFixed(3), stretch: +stretch.toFixed(3) };
   }).catch((e) => { info.painting = { id: `MU-${id}`, status: 'missing', error: e.message }; });
 
   // --- Cửa ra: bộ cửa dùng chung (hệ cục bộ: mặt tường trong tại z = D − 0.275, +z cục bộ hướng vào phòng).
@@ -163,6 +179,16 @@ export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCur
   const doors = createDoorSets({ halfWidth: 2.4, spring: 3.0, wallThick: 0.55 }, [doorM], 'gallery-exit-door');
   root.add(doors);
   info.doors = doors.userData.door;
+  // Mục 3.3: hành lang ngắn sau cửa ra + vách hiện ảnh chụp thật của sảnh nhìn từ cổng này (chụp nền khi ở sảnh);
+  // chưa có ảnh thì dùng ảnh sảnh dựng sẵn. Không dựng sảnh song song: chỉ 1 mặt phẳng + 4 mặt hành lang.
+  // Hành lang V5 sẵn có sau cửa (sàn D+1.3, vách ±2.33, mái 5.27, tấm tối ở D+2.575): vách ảnh đặt ngay trước tấm tối.
+  const pass = passage({ halfW: 2.33, height: 5.27, depth: 2.27, fallback: hallGlimpseTexture() });
+  pass.group.applyMatrix4(new THREE.Matrix4().makeTranslation(0, 0, D + 0.275).multiply(new THREE.Matrix4().makeRotationY(Math.PI)));
+  root.add(pass.group);
+  info.seeThrough = { hallView: 'glimpse' };
+  let offView = null;
+  offView = onView(`hall:${zone}`, (t) => { if (!isCurrent()) { offView?.(); return; } pass.setTexture(t); info.seeThrough.hallView = 'captured'; });
+
   // Khung vòm cửa: archivolt đá ngà nhiều gờ + đá khoá đỉnh vòm + hai trụ áp tường có đế và mũ.
   const ivoryM = galleryMaterial('ivory'), zA = D - 0.32;
   const arcs = [[2.62, 0.09], [2.8, 0.06]].map(([r, t]) => new THREE.TorusGeometry(r, t, 10, 48, Math.PI).translate(0, 3.0, zA));
@@ -218,5 +244,11 @@ export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCur
   spot([0, Math.min(H - 0.5, 7.5), D - 5], [0, 2.2, D - 0.3], 260, 0.5, 0.8, 0xffe9cc, 'auxiliary');
   info.lights = lights.length;
   info.layers = lights.map((l) => l.userData.layer);
-  return { lights, info, ready: Promise.allSettled([ready, painting]).then(() => {}) };
+  const done = Promise.allSettled([ready, painting]).then(() => {});
+  // Chụp phòng từ cửa nhìn vào (cho vách hành lang sau cổng phòng ở sảnh): sau khi dựng xong, và lần nữa khi hiện vật GLB đã nạp.
+  if (see) {
+    const shoot = () => { if (!isCurrent()) return; try { see(`room:${zone}`, { eye: new THREE.Vector3(0, 2.2, D - 1.2), dir: new THREE.Vector3(0, 0, -1), halfW: 1.48, yBottom: -2.2, yTop: 4.23, d: 3.39, size: [0, 512] }); info.seeThrough.roomCaptured = true; } catch (e) { info.seeThrough.error = e.message; } };
+    done.then(() => { setTimeout(shoot, 1200); setTimeout(shoot, 6000); });
+  }
+  return { lights, info, ready: done, dispose: offView };
 }

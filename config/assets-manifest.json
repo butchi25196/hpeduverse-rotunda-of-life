@@ -1,8 +1,8 @@
 {
   "source": "checklist-v7.xlsx, 4 nhóm tài nguyên; trạng thái do người dùng đánh dấu, chưa kiểm tra file thực tế",
   "revision": "phase1-v5-v7+phase1-2026-12-01",
-  "count": 148,
-  "reportedAvailable": 77,
+  "count": 149,
+  "reportedAvailable": 78,
   "roadmap": {
     "P1": "Nền tảng · sảnh Rotunda · đồ hoạ, ánh sáng, vật liệu · UI/UX (design tokens, menu sách, HUD, màn hình tải) · điều khiển",
     "P2": "11 phòng trưng bày · hiện vật · PaleoDex · thước phim · âm thanh · tham quan có hướng dẫn",
@@ -128,6 +128,19 @@
       "source": null,
       "license": null,
       "notes": "Một mẫu đèn tường đồng cổ có thân, chụp và vật liệu tách. Mesh đèn không thay nguồn sáng Three.js. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ."
+    },
+    {
+      "id": "AR-06",
+      "group": "Kiến trúc GLB",
+      "location": "Sảnh",
+      "name": "Đèn hắt sàn (floor uplight)",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/architecture/floor-uplight.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": null,
+      "license": null,
+      "notes": "Có sẵn trong repo, bổ sung vào manifest 02/12 (Phase 1 hoàn thiện). Draco + WebP, ~1.3k tam giác. Chỉ là hình dáng: ánh sáng do SpotLight lập trình (bộ xương) + chùm sáng giả rẻ (cột)."
     },
     {
       "id": "AR-12",

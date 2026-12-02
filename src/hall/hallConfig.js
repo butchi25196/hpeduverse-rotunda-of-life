@@ -43,12 +43,15 @@ export const HALL = {
   // Bệ TRÒN chính giữa sảnh (Final Delta): bộ xương căn theo 4 chân vào tâm bệ.
   plinth: { rx: 7.2, rz: 7.2, top: 0.6 },
   rail: { rx: 8.0, rz: 8.0, h: 0.95, posts: 28 },
-  skeleton: { targetHeight: 12.0, maxHalfLen: 6.5, maxHalfWid: 2.45, enlarge: 1.8 },
+  skeleton: { targetHeight: 12.0, maxHalfLen: 6.5, maxHalfWid: 2.45, enlarge: 1.8, final: 1.5, clearance: 1.0 }, // final: yêu cầu ×1.5 (02/12), tự giới hạn để không xuyên mái/cột
   walkRadius: 15.3,
   mural: { w: 4.5, h: 1.5, y: 8.12, border: 0.12 }, // tỉ lệ 3:1 đúng ảnh 2172×724; ngay trên đỉnh vòm (7.0), dưới architrave (9.25)
   plaque: { w: 2.5, h: 0.42, y: 4.3 }, // biển tên treo trong lòng vòm, ngay dưới chân vòm
   // Ray đèn rọi ngay dưới mặt dưới corona (y 10.08), đèn treo ở tâm mỗi phân khu.
   track: { radius: 16.5, y: 10.06 },
+  // Cổng chính phóng ĐỀU so với cổng phòng (yêu cầu ~×1.5 "nếu kiến trúc cho phép"). Trần kiến trúc: đỉnh arch.glb phải nằm
+  // dưới đáy architrave (9.25 m) và chân vòm không chạm khối chân cột hai bên -> tối đa ≈ ×1.3; chọn ×1.28 (đỉnh 8.96 m).
+  gate: { scale: 1.28 },
   sconceTangent: 3.15,
   sconceY: 3.75,
 };
@@ -56,6 +59,7 @@ export const HALL = {
 /** Thông số dùng chung với logic V5 (click cổng, va chạm, bệ). */
 export const HALL_SPEC = {
   portal: { rad: HALL.archCenter, aw: HALL.openHalf - 0.03, sy: HALL.spring },
+  gate: { rad: HALL.wallInner - (HALL.archDepth * HALL.gate.scale / 2 - HALL.archEmbed), aw: HALL.openHalf * HALL.gate.scale - 0.03, sy: HALL.spring * HALL.gate.scale },
   walkRadius: HALL.walkRadius,
   plinth: { rx: HALL.rail.rx + 0.35, rz: HALL.rail.rz + 0.35 },
   skeletonLabel: { x: 0, y: 1.6, z: HALL.rail.rz + 0.55 },

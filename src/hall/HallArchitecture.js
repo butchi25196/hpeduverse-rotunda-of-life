@@ -59,8 +59,8 @@ class MeshBuilder {
  * Một phân khu tường (phẳng, chưa uốn): mặt trong có khoảng mở cuốn vòm (rộng 2·openHalf, chân vòm spring),
  * má cửa + mặt dưới cuốn (reveal) xuyên hết bề dày tường. UV theo mét.
  */
-export function wallBayGeometry({ top = HALL.wallTop } = {}) {
-  const R = HALL.wallInner, hw = (R * BAY) / 2, oh = HALL.openHalf, sp = HALL.spring, t = HALL.wallThick;
+export function wallBayGeometry({ top = HALL.wallTop, oh = HALL.openHalf, sp = HALL.spring } = {}) {
+  const R = HALL.wallInner, hw = (R * BAY) / 2, t = HALL.wallThick;
   const pos = [], uv = [], idx = [];
   const strip = (xa, xb, n, bottom) => {
     const base = pos.length / 3;
@@ -151,11 +151,12 @@ export function stringCourseProfile(y0 = HALL.archH) {
 }
 
 /** Quay profile (y, d) quanh trục Y với bán kính r = R − d. Pháp tuyến hướng vào tâm (FrontSide). */
-export function latheRing(polylines, segments = 192, R = HALL.wallInner) {
+export function latheRing(polylines, segments = 192, R = HALL.wallInner, gap = 0) {
   const parts = polylines.map((pl) => {
     const pts = pl.map(([y, d]) => new THREE.Vector2(R - d, y));
     // LatheGeometry hướng mặt ra ngoài khi profile đi lên -> đảo thứ tự để mặt nhìn vào tâm sảnh.
-    const geo = new THREE.LatheGeometry(pts.slice().reverse(), segments);
+    // gap (rad): chừa khoảng hở đối xứng quanh +Z (phân khu 0 — cổng chính phóng to cắt ngang gờ).
+    const geo = new THREE.LatheGeometry(pts.slice().reverse(), segments, gap, TAU - 2 * gap);
     // UV: u theo mét chu vi (bán kính trong), v theo mét dọc profile.
     const uv = geo.attributes.uv;
     let len = 0; const acc = [0];

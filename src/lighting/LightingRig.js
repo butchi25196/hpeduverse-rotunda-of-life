@@ -2,6 +2,7 @@
 // Đơn vị vật lý của three r160 (useLegacyLights = false): SpotLight tính bằng candela, decay 2.
 // Low: Hemisphere + 1 Directional (giếng trời) + 2 SpotLight + 1 hắt mái. High: thêm 2 SpotLight + 1 hắt dưới + 1 bóng đổ.
 import * as THREE from 'three';
+import { createBeams, beamRadius } from './LightBeams.js';
 
 /** Kelvin -> màu RGB tuyến tính gần đúng (Tanner Helland), dùng cho đèn. */
 export function kelvin(k) {
@@ -32,7 +33,13 @@ export const LIGHT_PRESETS = {
     ],
     // Đèn hắt sáng mái vòm: từ trên đỉnh bộ xương chiếu lên làm nổi gờ bậc coffer.
     domeWash: { from: [0, 12.5, 0], to: [0, 30, 0], cd: 460, k: 5000, angle: 1.15 },
-    uplight: { from: [0, 0.7, 3.75], to: [0, 12, -0.5], cd: 320, k: 3600, high: true },
+    // Đèn hắt sàn (02/12): đặt trên mặt bệ, hắt lên bộ xương. Low: 1 đèn; High: 2 đèn đối xứng. Ấm hơn đèn rọi để tách lớp.
+    uplights: [
+      { from: [0, 0.68, 3.75], to: [0, 12, -0.5], cd: 380, k: 3400 },
+      { from: [0, 0.68, -3.75], to: [0, 12, 0.5], cd: 300, k: 3400, high: true },
+    ],
+    // Chùm sáng nhìn thấy (additive, không phải nguồn sáng): độ đậm theo preset.
+    beams: { low: 0.035, high: 0.05 },
   },
 };
 
@@ -81,15 +88,37 @@ export class LightingRig {
       this.group.add(d, d.target);
       this.spots.push(d);
     }
-    if (P.uplight.high && this.tier === 'high') {
-      const u = new THREE.SpotLight(kelvin(P.uplight.k), P.uplight.cd, 14, 0.55, 0.8, 2);
-      u.position.set(...P.uplight.from);
-      u.target.position.set(...P.uplight.to);
-      u.userData.cd = P.uplight.cd;
+    for (const up of P.uplights) {
+      if (up.high && this.tier !== 'high') continue;
+      const u = new THREE.SpotLight(kelvin(up.k), up.cd, 16, 0.5, 0.85, 2);
+      u.position.set(...up.from);
+      u.target.position.set(...up.to);
+      u.userData.cd = up.cd; u.userData.uplight = true;
       this.group.add(u, u.target);
       this.spots.push(u);
     }
+    this.#buildBeams();
   }
+
+  /** Chùm sáng cho đèn rọi ray (xuống) + đèn hắt sàn (lên) + extra (chùm giả của đèn hắt chân cột, không chiếu sáng). */
+  #buildBeams(extra = this.extraBeams || []) {
+    const P = LIGHT_PRESETS.hall;
+    if (this.beams) { this.group.remove(this.beams); this.beams.geometry.dispose(); this.beams.material.dispose(); }
+    const list = [];
+    for (const s of this.spots) {
+      if (s.userData.wash) continue;
+      const L = s.position.distanceTo(s.target.position) * (s.userData.uplight ? 0.85 : 0.9);
+      const to = s.target.position.clone().sub(s.position).setLength(L).add(s.position);
+      list.push({ from: s.position, to, radius: beamRadius(s.angle, L, s.userData.uplight ? 0.55 : 0.8), color: s.color, gain: s.userData.uplight ? 0.8 : 1 });
+    }
+    list.push(...extra);
+    this.beams = createBeams(list, { strength: P.beams[this.tier] ?? P.beams.low, name: 'hall-beams' });
+    this.group.add(this.beams);
+    this.beamInfo = { real: list.length - extra.length, fake: extra.length, strength: this.beams.material.uniforms.strength.value, drawCalls: 1 };
+  }
+
+  /** Chùm giả của đèn hắt sàn chân cột (fixture GLB): chỉ hình ảnh, không thêm nguồn sáng. */
+  setColumnUplights(beams) { this.extraBeams = beams; if (this.spots.length) this.#buildBeams(); }
 
   /** 'hybrid' = giếng trời + đèn; 'gallery' = giảm giếng trời, tăng đèn rọi (nút V5 "Giếng trời + đèn"). */
   setMode(mode) {
@@ -101,4 +130,8 @@ export class LightingRig {
   }
 
   get activeLightCount() { return 2 + this.spots.length; }
+
+  get layers() {
+    return { ambient: ['hemi', 'sky'], accent: this.spots.filter((s) => !s.userData.wash && !s.userData.uplight).length, architectural: 'domeWash + cove shader + chùm hắt chân cột', uplight: this.spots.filter((s) => s.userData.uplight).length, beams: this.beamInfo };
+  }
 }
