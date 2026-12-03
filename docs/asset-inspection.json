@@ -457,6 +457,9 @@
       "meshes": 2,
       "primitives": 2,
       "triangles": 276,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 7,
       "materials": [
         {
           "name": "Spotlight",
@@ -512,7 +515,8 @@
         "EXT_texture_webp",
         "KHR_draco_mesh_compression"
       ],
-      "animations": 0
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
     },
     "assets/architecture/floor-uplight.glb": {
       "status": "ok",

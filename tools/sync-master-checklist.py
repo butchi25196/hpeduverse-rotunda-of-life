@@ -25,7 +25,7 @@ ALIAS = {
        ['click', 'panel-open', 'panel-close', 'answer-correct', 'answer-incorrect', 'fieldbook-stamp', 'reward-unlock', 'completion', 'trex-assembly', 'achievement']},
 }
 # File có trong repo nhưng tên sai (đuôi kép) — cần người dùng đổi tên hoặc xuất lại; không tự đổi tên file người dùng.
-MISNAMED = {'assets/murals/09-portal.webp': 'assets/murals/09-portal.webp.webp', 'assets/murals/10-portal.webp': 'assets/murals/10-portal.webp.webp'}
+MISNAMED = {}  # 03/12: 09/10-portal.webp.webp đã đổi tên trong repo (git mv, không ghi đè)
 # Quyết định mới (Master Directive 02/12/2026).
 DECISIONS = {
     'SK-02': ('Không cần', 'Master Directive mục 11: HỦY yêu cầu grouped GLB; Legacy of Life dùng 12 ảnh trex-parts + assets/exhibits/07/trex-skeleton.glb. File giữ nguyên, không dùng.'),
