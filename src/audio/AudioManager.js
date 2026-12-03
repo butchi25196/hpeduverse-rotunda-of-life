@@ -135,6 +135,8 @@ class AudioManager {
     addEventListener('keydown', unlock, { capture: true });
     this.#hookMedia(); this.#hookSpeech(); this.#hookDom();
     addEventListener('rotunda:sfx', (e) => this.play(e.detail?.id, e.detail));
+    // V2.0 mục 34/37: sự kiện đặc biệt (phục dựng T. rex) giảm BGM rồi khôi phục đúng mức cũ; không khởi động lại BGM.
+    addEventListener('rotunda:duck', (e) => { this.ducks = Math.max(0, (this.ducks || 0) + (e.detail?.on ? 1 : -1)); this.apply(); });
     window.rotundaAudio = () => this.report();
     return this;
   }
@@ -187,7 +189,8 @@ class AudioManager {
     if (!this.bus) return;
     const set = (n, v, tc = 0.06) => n.gain.setTargetAtTime(v, t, tc);
     set(this.bus.master, P.muted ? 0 : P.master);
-    set(this.bus.bgm, P.bgm * (this.narr > 0 ? DUCK : 1), this.narr > 0 ? 0.12 : 0.35);
+    const ducked = this.narr > 0 || (this.ducks || 0) > 0;
+    set(this.bus.bgm, P.bgm * (ducked ? DUCK : 1), ducked ? 0.12 : 0.35);
     set(this.bus.ui, P.ui); set(this.bus.narration, P.narration); set(this.bus.env, P.env);
   }
 
@@ -248,11 +251,13 @@ class AudioManager {
     const isFilm = el.tagName === 'VIDEO';
     const begin = () => {
       if (el.__rotundaActive) return; el.__rotundaActive = true;
-      if (isFilm) { this.film++; this.bgm?.pause(); this.play('film-open'); } else { this.narr++; this.apply(); el.volume = this.prefs.muted ? 0 : Math.min(1, this.prefs.master * this.prefs.narration); }
+      if (isFilm) { this.film++; this.bgm?.pause(); this.play('film-open'); }
+      else if (el.dataset?.rotundaMusic) { this.film++; this.bgm?.pause(); el.volume = this.prefs.muted ? 0 : Math.min(1, this.prefs.master * this.prefs.bgm * 2); } // nhạc người dùng nạp thay BGM, không phát chồng
+      else { this.narr++; this.apply(); el.volume = this.prefs.muted ? 0 : Math.min(1, this.prefs.master * this.prefs.narration); }
     };
     const end = () => {
       if (!el.__rotundaActive) return; el.__rotundaActive = false;
-      if (isFilm) { this.film = Math.max(0, this.film - 1); if (!this.film) this.#resumeBgm(); } else { this.narr = Math.max(0, this.narr - 1); this.apply(); }
+      if (isFilm || el.dataset?.rotundaMusic) { this.film = Math.max(0, this.film - 1); if (!this.film) this.#resumeBgm(); } else { this.narr = Math.max(0, this.narr - 1); this.apply(); }
     };
     el.addEventListener('playing', begin); el.addEventListener('pause', end); el.addEventListener('ended', end); el.addEventListener('emptied', end);
     // Phần tử bị gỡ khỏi DOM (đóng hộp thoại) mà không phát sự kiện pause.
@@ -341,7 +346,7 @@ class AudioManager {
       uiSfx: UI_SFX_ENABLED ? 'on' : 'off', suppressed: this.suppressed || 0, reverb: this.reverb || null,
       unlocked: this.unlocked, ctx: this.ctx?.state || 'none', prefs: { ...this.prefs }, registered: reg.length, silent: Object.keys(SFX_ALIAS).filter((k) => SFX_ALIAS[k] === null),
       inManifest: reg.filter((r) => r.asset).length, loaded: reg.filter((r) => r.loaded).length, errors: this.errors || {},
-      bgm: this.bgm ? { url: this.bgmUrl, state: this.bgmState, paused: this.bgm.paused, time: +this.bgm.currentTime.toFixed(2), loop: this.bgm.loop, restarts: this.restarts, ducked: this.narr > 0, film: this.film } : null,
+      bgm: this.bgm ? { url: this.bgmUrl, state: this.bgmState, paused: this.bgm.paused, time: +this.bgm.currentTime.toFixed(2), loop: this.bgm.loop, restarts: this.restarts, ducked: this.narr > 0 || (this.ducks || 0) > 0, ducks: this.ducks || 0, film: this.film } : null,
       buses: this.bus ? Object.fromEntries(Object.entries(this.bus).map(([k, n]) => [k, +n.gain.value.toFixed(3)])) : null,
       log: this.log.slice(-25), sfx: reg,
     };

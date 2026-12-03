@@ -15,6 +15,10 @@ function saveLegacy(s) { try { localStorage.setItem(LEGACY_KEY, JSON.stringify(s
 
 const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sfx = (id) => dispatchEvent(new CustomEvent('rotunda:sfx', { detail: { id } }));
+const duck = (on) => dispatchEvent(new CustomEvent('rotunda:duck', { detail: { on, by: 'legacy' } })); // giảm BGM trong lúc phục dựng
+let running = false;
+/** Trạng thái "assembling" của luồng Collecting → Ready → Assembling → Complete (src/data/rewards.js legacyPhase). */
+export const isAssembling = () => running;
 
 /**
  * Chạy hiệu ứng hội tụ và tải GLB. `saved` là đối tượng tiến độ (khoá 0..11). Trả về Promise<boolean> (true = đã phục dựng).
@@ -22,7 +26,8 @@ const sfx = (id) => dispatchEvent(new CustomEvent('rotunda:sfx', { detail: { id 
  */
 export function runAssembly({ saved, tier = 'low', onDone = () => {}, loader } = {}) {
   const have = TREX_PARTS.filter((p) => saved[p.room]).length;
-  if (have < 12) return Promise.resolve(false); // nút chỉ bật khi đủ 12/12; chặn thêm một lớp
+  if (have < 12 || running) return Promise.resolve(false); // nút chỉ bật khi đủ 12/12; không chạy chồng hai lần
+  running = true; duck(true);
   const prevFocus = document.activeElement;
   const ov = document.createElement('div');
   ov.className = 'hp-assembly'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'hpAsmTitle');
@@ -39,7 +44,7 @@ export function runAssembly({ saved, tier = 'low', onDone = () => {}, loader } =
   sfx('trex-assembly');
   let skip; const waited = new Promise((r) => { const t = setTimeout(r, dur); skip = () => { clearTimeout(t); ov.classList.add('is-skip'); r(); }; });
   ov.querySelector('[data-skip]').onclick = () => skip();
-  const close = () => { ov.remove(); removeEventListener('keydown', onKey, true); prevFocus?.focus?.(); };
+  const close = () => { if (!ov.isConnected) return; ov.remove(); removeEventListener('keydown', onKey, true); running = false; duck(false); prevFocus?.focus?.(); };
   const onKey = (e) => { if (e.key === 'Escape') { e.stopPropagation(); e.preventDefault(); close(); } else if (e.key === 'Tab') { const f = [...ov.querySelectorAll('button')]; if (!f.length) return; const i = f.indexOf(document.activeElement); if (e.shiftKey && i <= 0) { e.preventDefault(); f.at(-1).focus(); } else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); } } };
   addEventListener('keydown', onKey, true);
   const attempt = () => (loader ? loader() : assets.gltf(TREX_SKELETON, { tier }));
@@ -53,10 +58,10 @@ export function runAssembly({ saved, tier = 'low', onDone = () => {}, loader } =
         if (res.status === 'fulfilled') {
           saveLegacy({ reconstructed: true, at: new Date().toISOString(), model: TREX_SKELETON });
           ov.classList.add('is-done');
-          status.textContent = 'Đã phục dựng. Bộ xương được trưng bày trên bệ trung tâm của Bảo tàng của tôi.';
-          actions.innerHTML = '<button type="button" class="primary" data-view>Xem trong Bảo tàng của tôi</button><button type="button" data-close>Đóng</button>';
-          actions.querySelector('[data-view]').onclick = () => { close(); onDone(); };
-          actions.querySelector('[data-close]').onclick = close;
+          status.textContent = 'Đã phục dựng bộ xương T. rex. Bạn có thể xoay, phóng to và quan sát mô hình.';
+          actions.innerHTML = '<button type="button" class="primary" data-view>Quan sát bộ xương</button><button type="button" data-close>Đóng</button>';
+          actions.querySelector('[data-view]').onclick = () => { close(); import('./ModelViewer.js').then((m) => m.openModelViewer({ title: 'Tyrannosaurus rex · bộ xương phục dựng', modes: [{ key: 'skeleton', label: 'Bộ xương', path: TREX_SKELETON, kind: 'Mô hình bộ xương phục dựng' }], returnTo: onDone })); };
+          actions.querySelector('[data-close]').onclick = () => { close(); onDone(); };
           actions.querySelector('[data-view]').focus();
           sfx('achievement'); resolve(true);
         } else {

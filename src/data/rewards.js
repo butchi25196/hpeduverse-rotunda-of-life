@@ -16,3 +16,43 @@ export const TREX_SKELETON = 'assets/exhibits/07/trex-skeleton.glb';
  * tệp phù hợp (bản đồ dòng thời gian, hóa thạch Tiktaalik, hộp sọ Dimetrodon) hoặc tệp đang chờ xuất lại (phiến Archaeopteryx).
  */
 export const MEMENTO_MODELS = [null, 'trilobite', null, 'fern-fossil', null, 'early-dino-track', 'archaeopteryx-fossil', 'trex-tooth', 'ammonite', 'kpg-layer', 'mammoth-tusk', 'stone-tool'];
+
+// ---------------------------------------------------------------------------------------------
+// V2.0 mục 7/32/34/35 — MỘT nguồn quy tắc cho tiến độ và phần thưởng. Mọi giao diện (HUD, My Museum Web UI, phòng 3D,
+// Legacy of Life, chứng nhận) đọc từ đây + đối tượng `saved` (key 'rotunda-learning-v1-progress'); không lưu số đếm riêng.
+//   saved[i] = true  <=> hồ sơ giám định không gian i đạt (≥ 8/10) lần đầu  => kỷ vật i + mảnh xương i+1 mở khóa.
+// Giám định lại không trao lại; tham quan phòng KHÔNG tính là đạt.
+// ---------------------------------------------------------------------------------------------
+/** Số hồ sơ giám định đạt (0..12) — cũng là số kỷ vật và số mảnh xương đã mở khóa. */
+export const passedCount = (saved) => Array.from({ length: 12 }, (_, i) => i).filter((i) => saved?.[i]).length;
+
+/** Huy hiệu theo cột mốc 1, 3, 6, 9, 12 hồ sơ đạt (đặc tả Paleo Fieldbook đã thống nhất). */
+export const BADGES = [
+  { n: 1, id: 'badge-01', name: 'Nhà giám định tập sự', how: 'Đạt hồ sơ giám định đầu tiên.' },
+  { n: 3, id: 'badge-03', name: 'Người ghi chép thực địa', how: 'Đạt 3 hồ sơ giám định.' },
+  { n: 6, id: 'badge-06', name: 'Nửa dòng thời gian', how: 'Đạt 6 hồ sơ giám định.' },
+  { n: 9, id: 'badge-09', name: 'Nhà nghiên cứu cổ sinh', how: 'Đạt 9 hồ sơ giám định.' },
+  { n: 12, id: 'badge-12', name: 'Trọn vẹn dòng thời gian', how: 'Đạt cả 12 hồ sơ giám định.' },
+];
+export const badgesEarned = (n) => BADGES.filter((b) => n >= b.n);
+
+/**
+ * Trạng thái Legacy of Life (mục 34): collecting (< 12 mảnh) → ready (đủ 12, chưa phục dựng) → assembling (đang chạy)
+ * → complete (đã phục dựng, lưu ở 'rotunda-legacy-v1'). Phục dựng chỉ do người dùng bấm, không tự kích hoạt.
+ */
+export function legacyPhase(saved, legacy = {}, assembling = false) {
+  if (legacy?.reconstructed) return 'complete';
+  if (assembling) return 'assembling';
+  return passedCount(saved) >= 12 ? 'ready' : 'collecting';
+}
+
+/**
+ * Quy tắc chứng nhận ĐANG ÁP DỤNG (có từ V5, không tự thêm điều kiện): đạt 12/12 hồ sơ giám định.
+ * Phục dựng T. rex là bước trình diễn, KHÔNG phải điều kiện kiến thức — thiếu tài nguyên kỹ thuật không làm mất quyền nhận.
+ * Đề xuất bổ sung (chờ người dùng duyệt) ghi ở docs/IMPLEMENTATION-REPORT.md §18.
+ */
+export const CERTIFICATE_RULE = { passes: 12 };
+export function certificateStatus(saved) {
+  const n = passedCount(saved), missing = Array.from({ length: 12 }, (_, i) => i).filter((i) => !saved?.[i]);
+  return { eligible: n >= CERTIFICATE_RULE.passes, passed: n, missing };
+}

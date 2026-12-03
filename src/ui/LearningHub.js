@@ -6,15 +6,18 @@ const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 const num = (n) => String(n).padStart(2, '0');
 const L = () => window.rotundaLearning;
-import { TREX_PARTS, TREX_SKELETON } from '../data/rewards.js';
-import { runAssembly, legacyState } from './LegacyAssembly.js';
+import { TREX_PARTS, TREX_SKELETON, MEMENTO_MODELS, BADGES, badgesEarned, legacyPhase, certificateStatus, passedCount } from '../data/rewards.js';
+import { runAssembly, legacyState, isAssembling } from './LegacyAssembly.js';
+import { openModelViewer } from './ModelViewer.js';
 
 export const LEARNING_TABS = [
   ['journey', 'Hành trình khám phá'], ['science', 'Kiến thức khoa học'], ['fieldbook', 'Sổ giám định cổ sinh'],
   ['echoes', 'Thước phim quá khứ'], ['diary', 'Nhật ký khám phá'], ['progress', 'Tiến độ học tập'],
 ];
+// V2.0 mục 31: năm khu vực của My Museum (tổng quan · 12 kỷ vật · Legacy of Life · thành tựu · chứng nhận).
+// Danh mục hồ sơ hiện vật (trước đây là tab "Bộ sưu tập hiện vật") thuộc nhóm KHÁM PHÁ: openRecords().
 export const MUSEUM_TABS = [
-  ['collection', 'Bộ sưu tập hiện vật'], ['legacy', 'Legacy of Life'], ['trex', 'Phục dựng T. rex'],
+  ['overview', 'Tổng quan hành trình'], ['mementos', '12 kỷ vật khoa học'], ['legacy', 'Legacy of Life'],
   ['achievements', 'Thành tựu'], ['certificate', 'Chứng nhận'],
 ];
 
@@ -92,57 +95,73 @@ const learningView = {
 };
 
 // ---------------- BẢO TÀNG CỦA TÔI ----------------
-const ACHIEVEMENTS = [
-  ['first-record', 'Hồ sơ đầu tiên', 'Mở một hồ sơ hiện vật bất kỳ.', (d, seen) => seen >= 1],
-  ['first-pass', 'Nhà giám định tập sự', 'Đạt sổ giám định ở một không gian.', (d) => d.completed >= 1],
-  ['perfect', 'Không sai một câu', 'Đạt 10/10 trong một lượt giám định.', (d) => Object.values(d.best).some((b) => b >= 10)],
-  ['halfway', 'Nửa dòng thời gian', 'Hoàn tất 6 trên 12 không gian.', (d) => d.completed >= 6],
-  ['dex', 'Người lập danh mục', 'Mở toàn bộ hồ sơ trong PaleoDex.', (d, seen) => seen >= d.species.length],
-  ['all', 'Trọn vẹn dòng thời gian', 'Hoàn tất cả 12 không gian.', (d) => d.completed >= 12],
-];
+// Mọi số liệu tính từ `d.saved` (hồ sơ giám định đạt) qua src/data/rewards.js — cùng nguồn với HUD, phòng 3D và chứng nhận.
+const stamp = (on, yes, no) => (on ? status('ok', yes) : status('todo', no));
 const museumView = {
-  collection(d) {
-    const isRec = (s) => d.fossilIds.includes(s.id) || /-skeleton$/.test(s.id); // bộ xương trưng bày là mẫu vật (khung dựng), không phải phục dựng cơ thể
-    const rec = d.species.filter(isRec), life = d.species.filter((s) => !isRec(s));
-    const card = (s) => `<button type="button" class="hp-specimen${d.seen[s.id] ? ' is-seen' : ''}" data-species="${esc(s.id)}"${d.seen[s.id] ? '' : ' aria-describedby="hpUnseen"'}>
-      <span class="hp-acc">${num(s.room)}</span><b>${esc(s.name)}</b><small>${d.seen[s.id] ? 'Đã lập hồ sơ' : 'Chưa mở hồ sơ'}</small></button>`;
-    return `<p class="hp-lead">Danh mục hiện vật của bảo tàng, chia theo loại hồ sơ. Ô sáng là hồ sơ bạn đã mở. Mọi hiện vật hiện là mô hình hoặc hình minh họa kỹ thuật số; hóa thạch thật và bản đúc sẽ được ghi rõ khi có tài nguyên. ${PHASE[2]}</p>
-      <p id="hpUnseen" hidden>Chưa mở hồ sơ này</p>
-      <h3 class="hp-sub">Hồ sơ mẫu vật <small>${rec.filter((s) => d.seen[s.id]).length}/${rec.length}</small></h3><div class="hp-cabinet">${rec.map(card).join('')}</div>
-      <h3 class="hp-sub">Phục dựng sinh vật <small>${life.filter((s) => d.seen[s.id]).length}/${life.length}</small></h3><div class="hp-cabinet">${life.map(card).join('')}</div>`;
+  overview(d) {
+    const n = passedCount(d.saved), lg = legacyState(), phase = legacyPhase(d.saved, lg, isAssembling()), cert = certificateStatus(d.saved);
+    const badges = badgesEarned(n), next = Array.from({ length: 12 }, (_, i) => i).find((i) => !d.saved[i]);
+    const phaseText = { collecting: `Đang thu thập: ${n}/12 mảnh xương`, ready: 'Đủ 12 mảnh: sẵn sàng phục dựng', assembling: 'Đang phục dựng', complete: 'Đã phục dựng bộ xương T. rex' }[phase];
+    const todo = [];
+    if (n < 12) todo.push(`Đạt ${12 - n} hồ sơ giám định còn lại (từ 8/10): ${Array.from({ length: 12 }, (_, i) => i).filter((i) => !d.saved[i]).map(num).join(', ')}.`);
+    if (phase === 'ready') todo.push('Bấm "Phục dựng T. rex" trong mục Legacy of Life.');
+    if (!cert.eligible) todo.push(`Chứng nhận mở khi đạt 12/12 hồ sơ (hiện ${n}/12).`);
+    return `<p class="hp-lead">Hành trình: khám phá → học tập → giám định đạt 12/12 → hoàn thành bộ sưu tập → phục dựng T. rex → nhận chứng nhận.</p>
+      <dl class="hp-figures hp-figures-5">
+        <div><dt>Hồ sơ giám định đạt</dt><dd>${n}<small>/12</small></dd>${bar(n, 12)}</div>
+        <div><dt>Kỷ vật khoa học</dt><dd>${n}<small>/12</small></dd><small>Mở cùng hồ sơ đạt</small></div>
+        <div><dt>Mảnh xương T. rex</dt><dd>${n}<small>/12</small></dd><small>${esc(phaseText)}</small></div>
+        <div><dt>Huy hiệu</dt><dd>${badges.length}<small>/${BADGES.length}</small></dd><small>Cột mốc 1 · 3 · 6 · 9 · 12</small></div>
+        <div><dt>Chứng nhận</dt><dd class="hp-dd-word">${cert.eligible ? 'Đủ điều kiện' : 'Chưa đủ'}</dd><small>${cert.eligible ? 'Tạo trong mục Chứng nhận' : `Cần 12/12 hồ sơ đạt`}</small></div>
+      </dl>
+      ${todo.length ? `<h3 class="hp-sub">Còn lại</h3><ul class="hp-todo">${todo.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '<p class="hp-meta-line">Bạn đã hoàn thành mọi nhiệm vụ của hành trình.</p>'}
+      <div class="hp-actions">${next !== undefined ? `<button type="button" class="primary" data-quiz="${next}">Tiếp tục giám định · không gian ${num(next)}</button>` : ''}
+        <button type="button" data-continue>Tiếp tục khám phá</button><button type="button" data-museum3d-secondary>Phòng trưng bày 3D</button></div>
+      <p class="hp-meta-line">Tham quan phòng không được tính là đạt giám định. Tiến độ lưu trên thiết bị này.</p>`;
+  },
+  mementos(d) {
+    return `<p class="hp-lead">Mỗi hồ sơ giám định đạt lần đầu mở khóa một kỷ vật khoa học của không gian đó. Kỷ vật là hiện vật kỹ thuật số (mô hình hoặc hình minh họa), không phải hiện vật gốc.</p>
+      <ol class="hp-ledger hp-tray">${d.rewards.map((name, i) => { const on = !!d.saved[i], mid = MEMENTO_MODELS[i];
+        return `<li class="hp-ledger-row${on ? ' is-done' : ''}"><span class="hp-acc">${num(i)}</span>
+        <div class="hp-ledger-main"><b>${esc(name)}</b><small>${on ? (mid ? 'Có mô hình trưng bày' : 'Chờ tài nguyên 3D') : `Đạt giám định không gian ${num(i)} để mở`}</small></div>
+        ${stamp(on, 'Đã nhận', 'Chưa mở khóa')}
+        ${on ? `<button type="button" class="hp-row-btn" data-reward="${i}">Xem</button>` : `<button type="button" class="hp-row-btn" data-quiz="${i}">Mở sổ</button>`}</li>`; }).join('')}</ol>`;
   },
   legacy(d) {
-    return `<p class="hp-lead">Mỗi không gian đạt sổ giám định trao một hiện vật kỹ thuật số và một mảnh xương T. rex. Đã thu thập ${d.completed}/12.</p>
-      <ol class="hp-ledger">${d.rewards.map((name, i) => `<li class="hp-ledger-row${d.saved[i] ? ' is-done' : ''}"><span class="hp-acc">${num(i)}</span><img class="hp-ledger-thumb${d.saved[i] ? '' : ' is-locked'}" src="${TREX_PARTS[i].img}" alt="" aria-hidden="true" loading="lazy">
-      <div class="hp-ledger-main"><b>${esc(name)}</b><small>Mảnh ${num(i + 1)} · ${esc(d.partLabels[i])}</small></div>
-      ${d.saved[i] ? status('ok', 'Đã thu thập') : status('todo', 'Chưa mở khóa')}
-      ${d.saved[i] ? `<button type="button" class="hp-row-btn" data-reward="${i}">Xem</button>` : `<button type="button" class="hp-row-btn" data-quiz="${i}">Mở sổ</button>`}</li>`).join('')}</ol>`;
-  },
-  trex(d) {
-    const st = legacyState(), have = TREX_PARTS.filter((p) => d.saved[p.room]).length, ready = have === 12;
-    const card = (p) => { const on = !!d.saved[p.room]; return `<li class="hp-part${on ? ' is-on' : ''}"><figure><img src="${p.img}" alt="${on ? esc(`Mảnh ${num(p.n)}: ${p.label}`) : ''}" loading="lazy" ${on ? '' : 'aria-hidden="true"'}></figure>
+    const st = legacyState(), have = passedCount(d.saved), phase = legacyPhase(d.saved, st, isAssembling());
+    const card = (p) => { const on = !!d.saved[p.room]; return `<li class="hp-part${on ? ' is-on' : ''}"><figure>${on ? `<img src="${p.img}" alt="${esc(`Mảnh ${num(p.n)}: ${p.label}`)}" loading="lazy" data-part-img>` : '<span class="hp-part-lock" aria-hidden="true"></span>'}</figure>
       <span class="hp-acc">${num(p.n)}</span><b>${esc(p.label)}</b><small>${on ? 'Đã mở khóa' : `Đạt giám định không gian ${num(p.room)}`}</small></li>`; };
-    const action = st.reconstructed
-      ? '<button type="button" class="primary" data-museum3d>Xem bộ xương trên bệ trung tâm</button>'
-      : `<button type="button" class="primary" data-assemble ${ready ? '' : 'disabled aria-disabled="true"'}>Phục dựng T. rex</button>${ready ? '' : `<small class="hp-meta-line">Mở khóa đủ 12 mảnh để phục dựng (còn ${12 - have}).</small>`}`;
-    return `<p class="hp-lead">${st.reconstructed ? 'Bộ xương T. rex đã được phục dựng và trưng bày trong Bảo tàng của tôi.' : `Đã mở khóa ${have}/12 cụm xương. Mỗi cụm mở khi bạn đạt từ 8/10 bài giám định của không gian tương ứng.`}</p>${bar(have, 12, `${have} trên 12 cụm xương`)}
+    const action = phase === 'complete'
+      ? '<button type="button" class="primary" data-view-trex>Xem lại bộ xương T. rex</button>'
+      : `<button type="button" class="primary hp-assemble-btn" data-assemble ${phase === 'ready' ? '' : 'disabled aria-disabled="true"'}>PHỤC DỰNG T. REX</button>${phase === 'ready' ? '' : `<small class="hp-meta-line">Mở khóa đủ 12 mảnh để phục dựng (còn ${12 - have}).</small>`}`;
+    const label = { collecting: 'Đang thu thập', ready: 'Sẵn sàng phục dựng', assembling: 'Đang phục dựng', complete: 'Đã phục dựng' }[phase];
+    return `<p class="hp-lead">${phase === 'complete' ? 'Bộ xương T. rex đã được phục dựng từ 12 cụm xương bạn thu thập.' : `Đã mở khóa ${have}/12 cụm xương. Mỗi cụm mở khi bạn đạt từ 8/10 bài giám định của không gian tương ứng.`} ${status(phase === 'complete' ? 'ok' : 'todo', label)}</p>${bar(have, 12, `${have} trên 12 cụm xương`)}
       <ol class="hp-parts-grid">${TREX_PARTS.map(card).join('')}</ol>
-      <div class="hp-actions">${action}<button type="button" data-museum3d-secondary>Vào Bảo tàng của tôi</button></div>
-      <p class="hp-meta-line">Ảnh 12 cụm xương là hình minh họa, không phải ảnh chụp mẫu vật. Bộ xương 3D hoàn chỉnh: ${esc(TREX_SKELETON)} (mô hình phục dựng).</p>`;
+      <div class="hp-actions">${action}</div>
+      <p class="hp-meta-line">Ảnh 12 cụm xương là hình minh họa, không phải ảnh chụp mẫu vật. Phục dựng mang tính biểu tượng với bộ xương 3D hoàn chỉnh ${esc(TREX_SKELETON)} (mô hình phục dựng).</p>`;
   },
   achievements(d) {
-    const seen = Object.keys(d.seen).filter((k) => d.seen[k]).length;
-    return `<p class="hp-lead">Thành tựu tính trực tiếp từ tiến độ đã lưu, không mở khóa sẵn. Hệ thống thành tựu đầy đủ thuộc ${PHASE[3]}.</p>
-      <ul class="hp-cabinet hp-awards">${ACHIEVEMENTS.map(([id, t, how, test]) => { const on = test(d, seen); return `<li class="hp-award${on ? ' is-on' : ''}" data-award="${id}"><b>${esc(t)}</b><small>${esc(how)}</small>${on ? status('ok', 'Đạt') : status('todo', 'Chưa đạt')}</li>`; }).join('')}</ul>`;
+    const n = passedCount(d.saved);
+    return `<p class="hp-lead">Huy hiệu theo cột mốc số hồ sơ giám định đạt (1, 3, 6, 9, 12). Tính trực tiếp từ tiến độ đã lưu, không mở khóa sẵn.</p>
+      <ul class="hp-cabinet hp-awards">${BADGES.map((b) => { const on = n >= b.n; return `<li class="hp-award${on ? ' is-on' : ''}" data-award="${b.id}"><span class="hp-medal" aria-hidden="true">${b.n}</span><b>${esc(b.name)}</b><small>${esc(b.how)}</small>${stamp(on, 'Đạt', `${Math.min(n, b.n)}/${b.n}`)}</li>`; }).join('')}</ul>`;
   },
   certificate(d) {
-    const ok = d.completed >= 12;
-    return `<div class="hp-empty"><b>${ok ? 'Bạn đã đủ điều kiện nhận giấy chứng nhận' : 'Giấy chứng nhận chưa mở'}</b>
-      <p>${ok ? 'Điền họ tên và lớp để tạo giấy chứng nhận hoàn thành The Rotunda of Life.' : `Hoàn tất cả 12 không gian để nhận giấy chứng nhận. Hiện tại ${d.completed}/12.`}</p>${bar(d.completed, 12)}
-      <button type="button" class="primary" data-cert ${ok ? '' : 'disabled'}>Tạo giấy chứng nhận</button>
-      <p class="hp-meta-line">Mẫu giấy và mã xác thực chính thức thuộc ${PHASE[3]}.</p></div>`;
+    const c = certificateStatus(d.saved);
+    return `<div class="hp-empty hp-cert-intro"><b>${c.eligible ? 'Bạn đã đủ điều kiện nhận chứng nhận Nhà cổ sinh vật học HPEduVerse' : 'Chứng nhận chưa mở'}</b>
+      <p>${c.eligible ? 'Điền họ tên và lớp để tạo văn bản vinh danh; có thể in hoặc lưu PDF.' : `Điều kiện: đạt 12/12 hồ sơ giám định. Hiện ${c.passed}/12; còn thiếu không gian ${c.missing.map(num).join(', ')}.`}</p>${bar(c.passed, 12)}
+      <button type="button" class="primary" data-cert ${c.eligible ? '' : 'disabled'}>Tạo giấy chứng nhận</button>
+      <p class="hp-meta-line">Phục dựng T. rex không phải điều kiện kiến thức; thiếu tài nguyên trình diễn không làm mất quyền nhận chứng nhận.</p></div>`;
   },
 };
+/** Danh mục hồ sơ hiện vật (nhóm KHÁM PHÁ) — trước đây nằm trong My Museum. */
+function recordsView(d) {
+  const isRec = (s) => d.fossilIds.includes(s.id) || /-skeleton$/.test(s.id);
+  const rec = d.species.filter(isRec), life = d.species.filter((s) => !isRec(s));
+  const card = (s) => `<button type="button" class="hp-specimen${d.seen[s.id] ? ' is-seen' : ''}" data-species="${esc(s.id)}"><span class="hp-acc">${num(s.room)}</span><b>${esc(s.name)}</b><small>${d.seen[s.id] ? 'Đã lập hồ sơ' : 'Chưa mở hồ sơ'}</small></button>`;
+  return `<p class="hp-lead">Danh mục hiện vật của bảo tàng, chia theo loại hồ sơ. Mọi hiện vật là mô hình hoặc hình minh họa kỹ thuật số; hóa thạch thật và bản đúc sẽ được ghi rõ khi có tài nguyên.</p>
+    <h3 class="hp-sub">Hồ sơ mẫu vật <small>${rec.filter((s) => d.seen[s.id]).length}/${rec.length}</small></h3><div class="hp-cabinet">${rec.map(card).join('')}</div>
+    <h3 class="hp-sub">Phục dựng sinh vật <small>${life.filter((s) => d.seen[s.id]).length}/${life.length}</small></h3><div class="hp-cabinet">${life.map(card).join('')}</div>`;
+}
 
 function openTabbed(title, tabs, views, tab) {
   const api = L(); if (!api) return;
@@ -173,13 +192,15 @@ function wire(root, redraw) {
   root.querySelectorAll('[data-video]').forEach((b) => { b.onclick = () => a.video(+b.dataset.video); });
   root.querySelectorAll('[data-species]').forEach((b) => { b.onclick = () => a.species(b.dataset.species); });
   root.querySelectorAll('[data-reward]').forEach((b) => { b.onclick = () => a.reward(+b.dataset.reward); });
-  root.querySelector('[data-museum3d]')?.addEventListener('click', () => a.museum3D());
   root.querySelector('[data-museum3d-secondary]')?.addEventListener('click', () => a.museum3D());
+  root.querySelector('[data-continue]')?.addEventListener('click', () => { L().close(); const z = L().data().lastZone; if (L().data().menuOpen) a.enter(z ?? 0); });
+  root.querySelector('[data-view-trex]')?.addEventListener('click', () => openModelViewer({ title: 'Tyrannosaurus rex · bộ xương phục dựng', modes: [{ key: 'skeleton', label: 'Bộ xương', path: TREX_SKELETON, kind: 'Mô hình bộ xương phục dựng' }], returnTo: () => openMuseum('legacy') }));
+  root.querySelectorAll('[data-part-img]').forEach((img) => img.addEventListener('error', () => { const f = img.closest('figure'); if (f) f.innerHTML = '<span class="hp-part-missing">Thiếu ảnh</span>'; }, { once: true }));
   root.querySelector('[data-assemble]')?.addEventListener('click', (e) => {
     if (e.currentTarget.disabled) return;
     const tier = Number(document.getElementById('quality')?.value) >= 1 ? 'high' : 'low';
     L().close();
-    runAssembly({ saved: L().data().saved, tier, onDone: () => a.museum3D() });
+    runAssembly({ saved: L().data().saved, tier, onDone: () => openMuseum('legacy') });
   });
   root.querySelector('[data-cert]')?.addEventListener('click', () => a.certificate());
 }
@@ -205,7 +226,12 @@ export function openPlan() {
 }
 
 /** Hồ sơ hiện vật: các mẫu vật/hiện vật (khác PaleoDex = phục dựng sinh vật). */
-export const openRecords = () => openMuseum('collection');
+export function openRecords() {
+  const api = L(); if (!api) return;
+  api.dialog('Hồ sơ hiện vật', '');
+  const body = $('dialogContent'); body.innerHTML = recordsView(api.data()); body.closest('article')?.classList.add('hp-wide');
+  wire(body, () => {});
+}
 
 /** Mở ngăn Thiết lập — cả khi đang ở sổ tay (ngăn được nâng lên trên sổ). */
 export function openSettings() {
@@ -248,13 +274,13 @@ function bookIndex() {
   // Nút V5 giữ nguyên id + handler, chỉ chuyển vào mục lục.
   const li = (b) => { const x = document.createElement('li'); b.classList.add('hp-index-row'); b.innerHTML = `<span>${b.dataset.label}</span>`; x.append(b); return x; };
   if (dex) { dex.dataset.label = 'PaleoDex: hồ sơ sự sống'; idx.querySelector('[data-slot=explore]').append(li(dex)); }
-  if (museum) { museum.dataset.label = 'Phòng trưng bày 3D'; idx.querySelector('[data-slot=museum]').append(li(museum)); }
+  if (museum) museum.hidden = true; // V2.0 mục 30: phòng 3D chỉ mở từ bên trong My Museum (Tổng quan), không phải một mục điều hướng riêng
   if (assets) { assets.dataset.label = 'Kho tài nguyên'; idx.querySelector('[data-slot=settings]').append(li(assets)); }
   enter?.after(idx);
   $('menuLearn-journey').id = 'menuLearn'; // id ngắn cho kiểm thử
   idx.querySelectorAll('[id^=menuLearn]').forEach((b, i) => { b.onclick = () => openLearning(LEARNING_TABS[i][0]); });
   idx.querySelectorAll('[id^=menuMy-]').forEach((b) => { b.onclick = () => openMuseum(b.id.slice(7)); });
-  $('menuMy-collection').id = 'menuCollection';
+  $('menuMy-overview').id = 'menuMyMuseum';
   $('menuPlan').onclick = openPlan; $('menuRecords').onclick = openRecords;
   $('menuSettings').onclick = openSettings; $('menuReset').onclick = confirmReset;
   $('menuContinue').onclick = () => { const z = L()?.data().lastZone; L()?.act.enter(z ?? 0); };
