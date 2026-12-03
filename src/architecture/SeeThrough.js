@@ -39,12 +39,16 @@ export function captureView(renderer, scene, key, v) {
   cam.projectionMatrix.makePerspective(-v.halfW * k, v.halfW * k, v.yTop * k, v.yBottom * k, n, f);
   cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
   const prevRT = renderer.getRenderTarget(), prevAuto = renderer.info.autoReset;
-  renderer.info.autoReset = false; // không làm sai số đo draw call của khung hình chính
+  // Không làm sai số đo draw call của khung hình chính: lưu rồi khôi phục bộ đếm (V2.1: trước đây chỉ tắt autoReset nên lượt chụp
+  // CỘNG DỒN vào số của khung trước cho tới khung kế tiếp — đo giữa hai khung bị đội số).
+  const info = renderer.info.render, saved = { calls: info.calls, triangles: info.triangles, points: info.points, lines: info.lines };
+  renderer.info.autoReset = false;
   renderer.setRenderTarget(rec.rt);
   renderer.clear();
   renderer.render(scene, cam);
   renderer.setRenderTarget(prevRT);
   renderer.info.autoReset = prevAuto;
+  Object.assign(info, saved);
   rec.at = Date.now(); rec.ms = Math.round(performance.now() - t0);
   stats = { captures: stats.captures + 1, lastMs: rec.ms, totalMs: stats.totalMs + rec.ms };
   for (const fn of listeners.get(key) || []) fn(rec.rt.texture);
