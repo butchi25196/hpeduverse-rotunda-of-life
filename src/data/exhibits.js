@@ -56,6 +56,8 @@ export const REPO_MODELS = {
   edaphosaurus: { path: 'assets/exhibits/04/edaphosaurus.glb', kind: 'reconstruction' },
   inostrancevia: { path: 'assets/exhibits/04/inostrancevia.glb', kind: 'reconstruction' },
   'glossopteris-fossil': { path: 'assets/exhibits/04/glossopteris-fossil.glb', kind: 'cast' },
+  // V2.0 §36: Nghia bổ sung 03/12 (textured, 4,67 triệu tam giác — giữ nguyên, không giảm polygon). Tủ kính phòng 04 + kỷ vật không gian 04.
+  'dimetrodon-skull': { path: 'assets/rewards/04-dimetrodon-skull.glb', kind: 'cast', size: 0.9 },
   // 05 Tam Điệp
   'plateosaurus-skeleton': { path: 'assets/exhibits/05/plateosaurus-skeleton.glb', kind: 'skeleton' },
   plateosaurus: { path: 'assets/exhibits/05/plateosaurus.glb', kind: 'reconstruction' },
@@ -164,6 +166,7 @@ export const kindLabel = (id) => KIND_LABEL[REPO_MODELS[id]?.kind] || null;
 /** Liên kết bổ sung không suy ra được từ quy ước tên id (-skeleton, -fossil, -wall-fossil, -bust). */
 const SPECIES_EXTRA = {
   trex: [['tooth', 'trex-tooth']],
+  dimetrodon: [['skull', 'dimetrodon-skull']],
   'homo-erectus': [['skull', 'hominin-skull']],
   'homo-sapiens': [['skull', 'hominin-skull']],
   mammoth: [['tusk', 'mammoth-tusk']],

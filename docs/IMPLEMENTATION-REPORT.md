@@ -619,7 +619,7 @@ Bốn test của `final-completion` khẳng định quyết định cũ "tắt t
 
 ## 18. Master Directive V2.0 (03/12/2026) — WP-G → WP-L
 
-**Trạng thái tổng: PARTIAL IMPLEMENTATION — PENDING ASSETS.** Phần mã của V2.0 đã triển khai và kiểm thử (SwiftShader); chờ Nghia nghiệm thu bằng mắt. Còn thiếu tài nguyên (narration MP3 chờ duyệt kịch bản, 11 phim, `04-dimetrodon-skull.glb`, texture tiêu âm, Archaeopteryx fossil xuất lại).
+**Trạng thái tổng: PARTIAL IMPLEMENTATION — PENDING ASSETS.** Phần mã của V2.0 đã triển khai và kiểm thử (SwiftShader); chờ Nghia nghiệm thu bằng mắt. Còn thiếu tài nguyên (narration MP3 chờ duyệt kịch bản, 11 phim, texture tiêu âm, Archaeopteryx fossil xuất lại). `04-dimetrodon-skull.glb` đã có và đã tích hợp.
 **Hiệu năng: PENDING HARDWARE VERIFICATION — DEFERRED BY USER FOR THIS SESSION.** Không cắt polygon, texture, chất lượng vật liệu hay tắt đèn để đổi hiệu năng.
 
 Commit theo nhóm (PR #1, nhánh `phase-1a/rotunda-hall`): WP-H đèn · WP-I PaleoDex · WP-J + §III My Museum · WP-G giao diện · WP-K/L tài nguyên + ảnh trước · WP-H hiện vật + sảnh 00 · WP-L test + báo cáo.
@@ -650,7 +650,7 @@ Không tạo Manager, Factory, Renderer hay Design System mới.
 | Bản đồ | IMPLEMENTED | Bản vẽ kiến trúc trên giấy cũ; chú giải Bạn / Cổng / Đã ghé / Đã đạt; cổng đã ghé = viền nét đứt + chấm, đã đạt = dấu ✓ (không chỉ màu) và tên truy cập "— đã đạt hồ sơ"; thu gọn được; 4 tủ tiêu bản sảnh hiện trên bản đồ và bấm được; không có điểm My Museum. |
 | WP-H Kích thước hiện vật | IMPLEMENTED — chờ duyệt mắt | Bảng 18.C. Chỉnh riêng từng hiện vật, không dùng hệ số chung; Brachiosaurus sảnh giữ ×1.8. |
 | WP-H Sảnh 00 | IMPLEMENTED | 4 tủ kính tiêu bản tiêu biểu theo dòng thời gian quanh sảnh: Bọ ba thùy (giữa cổng 01–02), Dấu chân khủng long sơ khai (04–05), Cúc đá (07–08), Dãy hộp sọ người (10–11). Bán kính 12,6 m (ngoài lan can 8 m, trong lối đi 15,3 m), quay mặt vào tâm, có vật cản, đèn tủ thật, điểm tương tác mở hồ sơ. Không thêm bộ xương lớn. |
-| WP-H Phòng 03 / 04 / 11 | 03 IMPLEMENTED · 04 PARTIAL · 11 PASS | 03: hai cây Lepidodendron làm nền rừng than đá (6,4 m và 4,8 m) ở hai góc sau, trên luống đất; sinh vật nhỏ phóng to trên bục phía trước. 04: Lystrosaurus 1 → 1,5 m, Glossopteris trong tủ 0,5 → 0,85 m; dùng đủ 6 GLB có thật; thiếu `dimetrodon-wall-fossil` và sọ Dimetrodon nên khung tường trái vẫn trống có nhãn. 11: dùng đủ 6 GLB (2 toàn thân, 2 chân dung, dãy hộp sọ, công cụ đá). |
+| WP-H Phòng 03 / 04 / 11 | 03 IMPLEMENTED · 04 PARTIAL · 11 PASS | 03: hai cây Lepidodendron làm nền rừng than đá (6,4 m và 4,8 m) ở hai góc sau, trên luống đất; sinh vật nhỏ phóng to trên bục phía trước. 04: Lystrosaurus 1 → 1,5 m, Glossopteris trong tủ 0,5 → 0,85 m, thêm tủ hộp sọ Dimetrodon (GLB mới); dùng đủ 7 GLB có thật; thiếu `dimetrodon-wall-fossil` nên khung tường trái vẫn trống có nhãn. 11: dùng đủ 6 GLB (2 toàn thân, 2 chân dung, dãy hộp sọ, công cụ đá). |
 | WP-H Đèn (§20–22) | IMPLEMENTED — chờ duyệt mắt | Bảng 18.D. |
 | WP-I PaleoDex | IMPLEMENTED | Mặc định mô hình phục dựng sinh vật; chế độ khác (bộ xương, hóa thạch, răng, ngà, hộp sọ, chân dung) chỉ hiện khi có tệp hợp lệ. Trình xem: kéo xoay, cuộn/± phóng, xoay 360°, đặt lại, đổi mô hình, trạng thái tải/lỗi + thử lại; không đổi camera tham quan. So sánh với `assets/models/human-reference.glb` chuẩn hóa 1,80 m, chỉ khi loài có số đo khoa học. |
 | WP-I Kiểm kê GLB | IMPLEMENTED | `docs/GLB-INVENTORY-V2.md`: 71/71 GLB, bounds, tam giác, Display/Scientific Scale, trạng thái, liên kết PaleoDex/reward, vấn đề. Số liệu thô `docs/glb-inventory-bounds.json`. |
@@ -683,6 +683,7 @@ Display Scale = kích thước trưng bày (m, trục dài; "cao" = chiều cao)
 | Lystrosaurus | 04 | 1 → 1,5 | 1 m | Phóng to ≈ ×1,5 |
 | Dấu chân khủng long sơ khai (tủ) | 05 (+ tủ sảnh) | 0,62 → 1,0 | — | |
 | Archaeopteryx | 06 | 0,5 → 1,0 | 0,5 m | Phóng to ≈ ×2 |
+| Hộp sọ Dimetrodon (tủ, mới) | 04 | — → 0,9 | — | |
 | Răng T. rex (tủ) | 07 | 0,45 → 0,62 | — | Phóng to (răng thật dài tới ≈ 30 cm) |
 | Cúc đá | 08 (+ tủ sảnh) | 0,9 → 1,2 | — | |
 | Thiên thạch (bệ chính) | 09 | 1,0 → 1,8 | — | Mô hình trưng bày, không theo kích thước một mẫu thật |
@@ -721,7 +722,7 @@ Kết quả (SwiftShader, 03/12): sảnh 25/25 bộ đèn đạt ở cả 4 tổ
 | Tài nguyên | Trạng thái | Việc cần làm |
 |---|---|---|
 | `assets/exhibits/06/archaeopteryx-fossil.glb` | **Cần xuất lại** (không nạp) | Đo lại 03/12: 12 mesh / 12 primitive, 922 922 tam giác, 5,8 MB, Draco; **0/12 primitive có UV**, **0 texture**, 1 vật liệu `material_0` trắng (baseColor 1,1,1) dùng `KHR_materials_pbrSpecularGlossiness`; kích thước 45 × 57,6 × 3,1 đơn vị. Cần xuất lại: có UV + texture baseColor (và normal nếu có), vật liệu metallic-roughness, đơn vị mét. Không gắn texture tùy ý. Tủ để trống có nhãn "Mô hình đang chờ xuất lại". |
-| `assets/rewards/04-dimetrodon-skull.glb` | Pending Asset | Chưa có trong repo. Khi có: đặt đúng đường dẫn này; sẽ thêm chế độ "Hộp sọ" PaleoDex Dimetrodon và tủ phòng 04. Không tạo bản thay thế. |
+| `assets/rewards/04-dimetrodon-skull.glb` | **Đã tích hợp** (Nghia đẩy lên nhánh 03/12, đã merge) | Kiểm tra: 1 mesh / 5 primitive, 4 666 534 tam giác, đủ UV, 3 texture WebP 1024² (BaseColor, Normal, MetallicRoughness), Draco. Giữ nguyên polygon. Dùng ở: tủ kính phòng 04 (mở hồ sơ Dimetrodon), chế độ "Hộp sọ" trong PaleoDex Dimetrodon, kỷ vật không gian 04 trong My Museum. |
 | Texture tiêu âm (TX-17) | Pending Asset | Đường dẫn loader yêu cầu: `assets/textures/acoustic/basecolor.webp` (tùy chọn cùng thư mục: `normal.png`, `roughness.png`, `ao.png`). |
 | Tranh cổng 09 / 10 | Đã sửa | `git mv` `assets/murals/09-portal.webp.webp` → `09-portal.webp`, `10-…` tương tự (không ghi đè, lịch sử giữ). Manifest/checklist đồng bộ (2 mục "Cần sửa" → "Đã tích hợp"). |
 | Narration | Chờ duyệt kịch bản | `docs/NARRATION-SCRIPTS-V2.md`: Phòng · Điểm · Hiện vật · Mục tiêu · Nội dung · Nguồn · MP3 đề xuất · Phụ đề · Trạng thái. Nội dung chỉ lấy từ dữ liệu đã có; mục thiếu nguồn ghi rõ. Phát hiện trùng lặp: lời thuyết minh đang trùng nguyên văn `fact` của hồ sơ phòng và PaleoDex (đề xuất cách tách trong tài liệu). |
@@ -738,16 +739,16 @@ Kết quả (SwiftShader, 03/12): sảnh 25/25 bộ đèn đạt ở cả 4 tổ
 | `tools/tests/final-delta.cjs` | 18/18 | 2 kiểm tra cập nhật: lớp "phụ trợ" nay là đèn lối đi/tủ kính/bàn (đèn phụ không có bộ đèn đã bỏ theo §20); ngân sách nguồn sáng ≤ 7 → ≤ 16 vì §20–22 yêu cầu mọi bộ đèn có ánh sáng thật và cấm tắt đèn đổi hiệu năng (đo 13–15/phòng). |
 | `tools/tests/hud.cjs` | 18/18 | Không đổi. |
 | `tools/tests/master-directive.cjs` | 23/23 | 6 kiểm tra cập nhật theo quyết định V2.0: `#hudProgress` → `#hudMuseum`; cổng 3D trong sảnh → phòng 3D mở từ My Museum và bản đồ sảnh không còn điểm My Museum; nút phục dựng mở từ mục Legacy; "Quan sát bộ xương" mở trình xem 3D; ra khỏi phòng 3D về đúng vị trí trước khi mở. |
-| `tools/tests/directive-v2.cjs` (mới) | 28/28 | Không cổng sảnh; lối tắt n/12 từ hồ sơ đạt (ghé phòng không tăng); mở My Museum không đổi camera; 5 mục; biểu tượng tách biệt; chú giải + ✓ bản đồ; token di sản; 4 tủ sảnh trong lòng tủ; Brachiosaurus ×1.8; 4 tổ hợp L/O; 25/25 bộ đèn sảnh; L tắt hẳn ánh sáng; đèn tủ sảnh; đèn phòng 01/03/07/11; trạng thái đèn giữ qua phòng; PaleoDex mặc định phục dựng, chế độ hợp lệ, vẽ được, đổi chế độ, so sánh 1,80 m / 12 m khoa học, không đổi camera; Legacy Collecting/Ready/Assembling (duck + Bỏ qua); tỉ lệ trưng bày phòng 01; ghi chú tỉ lệ + dữ liệu khoa học giữ nguyên; 0 lỗi JS. Kết quả `tools/tests/directive-v2-results.json`. |
+| `tools/tests/directive-v2.cjs` (mới) | 29/29 | Không cổng sảnh; lối tắt n/12 từ hồ sơ đạt (ghé phòng không tăng); mở My Museum không đổi camera; 5 mục; biểu tượng tách biệt; chú giải + ✓ bản đồ; token di sản; 4 tủ sảnh trong lòng tủ; Brachiosaurus ×1.8; 4 tổ hợp L/O; 25/25 bộ đèn sảnh; L tắt hẳn ánh sáng; đèn tủ sảnh; đèn phòng 01/03/07/11; trạng thái đèn giữ qua phòng; PaleoDex mặc định phục dựng, chế độ hợp lệ, vẽ được, đổi chế độ, so sánh 1,80 m / 12 m khoa học, không đổi camera; Legacy Collecting/Ready/Assembling (duck + Bỏ qua); tỉ lệ trưng bày phòng 01; hộp sọ Dimetrodon trong tủ phòng 04; ghi chú tỉ lệ + dữ liệu khoa học giữ nguyên; 0 lỗi JS. Kết quả `tools/tests/directive-v2-results.json`. |
 
-Tổng: 123 test cũ (bộ V5 27 mục của Phase 1 chạy từ thư mục tạm, không có trong repo) + 28 test mới, tất cả PASS. 11 kiểm tra cũ được cập nhật vì hành vi cũ trái quyết định V2.0, mỗi chỗ có chú thích lý do trong mã test; không kiểm tra nào bị nới để che lỗi.
+Tổng: 123 test cũ (bộ V5 27 mục của Phase 1 chạy từ thư mục tạm, không có trong repo) + 29 test mới, tất cả PASS. 11 kiểm tra cũ được cập nhật vì hành vi cũ trái quyết định V2.0, mỗi chỗ có chú thích lý do trong mã test; không kiểm tra nào bị nới để che lỗi.
 Hiệu năng: **PENDING HARDWARE VERIFICATION — DEFERRED BY USER FOR THIS SESSION.** Không đo FPS trên SwiftShader để kết luận.
 
 ### 18.H Việc cần Nghia và tiêu chí chưa đạt
 
 1. Nghiệm thu bằng mắt: ảnh `docs/qa/v2/*-before.jpg` và `*-after.jpg` (ảnh bản đồ `03-minimap` chỉ có bản sau: lần chụp trước bị kẹt vì bản đồ cập nhật liên tục, đã sửa script) (HUD 3 độ phân giải, điều hướng, bản đồ, thanh thu gọn, vùng cổng cũ, 4 tổ hợp đèn, đèn sàn, đèn tường, tủ sảnh, 11 phòng, phòng 07 tắt đèn, My Museum, Legacy, PaleoDex mặc định, so sánh 1,80 m).
 2. Duyệt kịch bản `docs/NARRATION-SCRIPTS-V2.md` trước khi sản xuất MP3.
-3. Bổ sung tài nguyên: `archaeopteryx-fossil.glb` xuất lại, `assets/rewards/04-dimetrodon-skull.glb`, `assets/textures/acoustic/basecolor.webp`, 11 phim.
+3. Bổ sung tài nguyên: `archaeopteryx-fossil.glb` xuất lại, `assets/textures/acoustic/basecolor.webp`, 11 phim.
 4. Kiểm tra hiệu năng trên máy i5-8350U / UHD 620 theo `docs/HARDWARE-VERIFICATION.md` (số nguồn sáng mỗi phòng tăng từ ≤ 7 lên 13–15 theo §20; nếu dưới 30 FPS, bước tiếp theo là biến thể Low cho `arch.glb`, không tắt đèn).
 5. Tiêu chí chưa đạt: phòng 04 còn khung tường trái trống (thiếu `dimetrodon-wall-fossil`), narration và phim chưa có.
 

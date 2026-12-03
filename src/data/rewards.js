@@ -15,7 +15,7 @@ export const TREX_SKELETON = 'assets/exhibits/07/trex-skeleton.glb';
  * Mô hình trưng bày cho 12 kỷ vật trong My Museum: id trong REPO_MODELS (src/data/exhibits.js) hoặc null khi kho chưa có
  * tệp phù hợp (bản đồ dòng thời gian, hóa thạch Tiktaalik, hộp sọ Dimetrodon) hoặc tệp đang chờ xuất lại (phiến Archaeopteryx).
  */
-export const MEMENTO_MODELS = [null, 'trilobite', null, 'fern-fossil', null, 'early-dino-track', 'archaeopteryx-fossil', 'trex-tooth', 'ammonite', 'kpg-layer', 'mammoth-tusk', 'stone-tool'];
+export const MEMENTO_MODELS = [null, 'trilobite', null, 'fern-fossil', 'dimetrodon-skull', 'early-dino-track', 'archaeopteryx-fossil', 'trex-tooth', 'ammonite', 'kpg-layer', 'mammoth-tusk', 'stone-tool'];
 
 // ---------------------------------------------------------------------------------------------
 // V2.0 mục 7/32/34/35 — MỘT nguồn quy tắc cho tiến độ và phần thưởng. Mọi giao diện (HUD, My Museum Web UI, phòng 3D,

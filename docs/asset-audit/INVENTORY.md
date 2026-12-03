@@ -1,4 +1,4 @@
-# Kiểm kê tài nguyên — Master Checklist (03/12/2026, commit b18bb2b)
+# Kiểm kê tài nguyên — Master Checklist (03/12/2026, commit e8d81a2)
 
 Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEduVerse_Master_Resource_Checklist.xlsx` (305 mục) và repository. Căn cứ từng dòng nằm ở cột O của sheet và trong `master-audit.json`.
 
@@ -8,10 +8,10 @@ Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEd
 |---|---:|---:|
 | Chưa thu thập | 99 | 99 |
 | Đang thu thập | 0 | 0 |
-| Đã thu thập | 16 | 16 |
-| Đã tích hợp | 121 | 123 |
+| Đã thu thập | 16 | 15 |
+| Đã tích hợp | 123 | 124 |
 | Cần kiểm kê | 0 | 0 |
-| Cần sửa | 3 | 1 |
+| Cần sửa | 1 | 1 |
 | Tạm hoãn | 48 | 48 |
 | Không cần | 18 | 18 |
 
@@ -21,13 +21,12 @@ Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEd
 |---|---|---|---|---|---|
 | M-06-archaeopteryx-fossil | P1 | 06 | Hóa thạch Archaeopteryx | `assets/exhibits/06/archaeopteryx-fossil.glb` | Mô hình không có texture/UV và dùng specular-glossiness: hiển thị thành tấm trắng. Cần xuất lại có texture; tủ kính để trống, ghi "chờ xuất lại". |
 
-## Người dùng đã chuẩn bị, chờ chuyển vào repo (2)
+## Người dùng đã chuẩn bị, chờ chuyển vào repo (1)
 
 Checklist ghi "Đã thu thập" nhưng file chưa có trong repository. Không yêu cầu tạo lại; chỉ cần chép file vào đúng đường dẫn.
 
 | ID | P | Phòng | Tên | Đường dẫn |
 |---|---|---|---|---|
-| RW-DIMETRODON-SKULL | P1 | My Museum | Hộp sọ Dimetrodon làm di sản | `assets/rewards/04-dimetrodon-skull.glb` |
 | TX-17 | P2 | Chung | Trần phòng | `assets/textures/acoustic/basecolor.webp` |
 
 ## Còn thiếu thật (99)

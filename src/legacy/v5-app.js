@@ -118,6 +118,7 @@ function buildRoom(){dress=engine?.kind?.startsWith('Three')?{columns:[],plinths
  wallEvidence(main,-1,8.5,R,main.name+' · mẫu xương / dấu tích',main.id+'-wall-fossil');let other=list.find(s=>s!==main&&!fossilIds.has(s.id))||main;if(other!==main)wallEvidence(other,1,8.5,R,other.name+' · bằng chứng',other.id+'-wall-fossil');
  if(zone===11)room11Comparison(R,mainZ);
  if(zone===3)coalForestGrove(R);
+ if(zone===4&&repoModel('dimetrodon-skull')){const dm=species.find(q=>q.id==='dimetrodon');caseDisplay(-R+3.5,12.5,'Hộp sọ Dimetrodon','dimetrodon-skull');modelSlots[modelSlots.length-1].exhibitId='dimetrodon';if(dm)hotspots.push({x:-R+3.5,y:2.65,z:12.65,label:'◇ Hộp sọ Dimetrodon',action:()=>showSpecies(dm)});}/* V2.0 §36: sọ Dimetrodon (assets/rewards/04-dimetrodon-skull.glb) */
  cameraProp(-R+2.6,D-2.65);researchDesk(R-4.2,D-2.8);
 }
 // PHASE-2 WP-C · phòng 11 (mục 5): H. erectus và H. sapiens đứng cạnh nhau trên bệ chính để so sánh hình thái (không phải chuỗi đơn tuyến);

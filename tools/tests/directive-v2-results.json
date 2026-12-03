@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-03T02:29:58.196Z",
-  "pass": 28,
-  "total": 28,
+  "date": "2026-12-03T03:10:10.347Z",
+  "pass": 29,
+  "total": 29,
   "results": [
     {
       "n": "Sảnh: không còn cổng/nhãn/điểm bản đồ My Museum",
@@ -371,6 +371,23 @@
       "d": {
         "a": 2.4,
         "h": 1.2
+      }
+    },
+    {
+      "n": "Phòng 04: hộp sọ Dimetrodon (assets/rewards/04-dimetrodon-skull.glb) nạp trong tủ kính, không vượt lòng tủ",
+      "ok": true,
+      "d": {
+        "tri": 4666534,
+        "min": [
+          -16.95,
+          0.72,
+          12.23
+        ],
+        "max": [
+          -16.05,
+          1.337,
+          12.77
+        ]
       }
     },
     {

@@ -1,6 +1,6 @@
 {
   "note": "Đo bằng glTF-Transform (đã giải nén Draco). Bounds theo hệ tọa độ glTF Y-up, đơn vị file gốc.",
-  "generated": "2026-12-03T01:53:39.980Z",
+  "generated": "2026-12-03T03:03:06.085Z",
   "assets": {
     "assets/architecture/arch.glb": {
       "status": "ok",
@@ -6722,6 +6722,85 @@
         "EXT_texture_webp",
         "KHR_draco_mesh_compression",
         "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/rewards/04-dimetrodon-skull.glb": {
+      "status": "ok",
+      "bytes": 12193604,
+      "worldMin": [
+        -0.3,
+        0,
+        -0.5
+      ],
+      "worldMax": [
+        0.3,
+        0.686,
+        0.5
+      ],
+      "size": [
+        0.599,
+        0.686,
+        1
+      ],
+      "center": [
+        0,
+        0.343,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4666534,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_mat_c3eaac20-ad16-4d65-a636-d2cacbca0c40",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
       ],
       "animations": 0,
       "generator": "glTF-Transform v4.5.1"
