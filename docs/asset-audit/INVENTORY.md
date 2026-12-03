@@ -1,4 +1,4 @@
-# Kiểm kê tài nguyên — Master Checklist (03/12/2026, commit e8d81a2)
+# Kiểm kê tài nguyên — Master Checklist (03/12/2026, commit 99ff5da)
 
 Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEduVerse_Master_Resource_Checklist.xlsx` (305 mục) và repository. Căn cứ từng dòng nằm ở cột O của sheet và trong `master-audit.json`.
 
@@ -8,8 +8,8 @@ Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEd
 |---|---:|---:|
 | Chưa thu thập | 99 | 99 |
 | Đang thu thập | 0 | 0 |
-| Đã thu thập | 16 | 15 |
-| Đã tích hợp | 123 | 124 |
+| Đã thu thập | 15 | 14 |
+| Đã tích hợp | 124 | 125 |
 | Cần kiểm kê | 0 | 0 |
 | Cần sửa | 1 | 1 |
 | Tạm hoãn | 48 | 48 |

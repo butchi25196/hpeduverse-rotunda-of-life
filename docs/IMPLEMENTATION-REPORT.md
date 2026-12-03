@@ -808,3 +808,174 @@ Trước đây phòng 06 chỉ có Brachiosaurus phục dựng 14 m (bị kẹp)
   - final-completion: kiểm tra BGM xét thêm bộ đếm `restarts`. Lần chạy này bài 218 s tự quay vòng giữa hai lần đo nên thời gian giảm, dù nhạc không bị khởi động lại.
 - Ảnh: `docs/qa/v2/19-room06-door.jpg`, `19-room06-side.jpg` (mái vòm), `19-room01-wall.jpg` (đèn tuýp), `19-room07-door.jpg`.
 - Trạng thái: IMPLEMENTED — PENDING USER VISUAL ACCEPTANCE.
+
+## 20. Master Directive V2.1 — Final Consolidated Edition (03/12/2026)
+
+Phạm vi: Nhóm A (WP-A01…A09) triển khai; Nhóm B chỉ kiểm tra; Nhóm C giữ nguyên. Pilot tiểu cảnh **chỉ ở phòng 07**, chưa nhân rộng khi Nghia chưa nghiệm thu. Phase 1 vẫn chờ nghiệm thu; không merge.
+
+### 20.A Trạng thái theo work package
+| WP | Trạng thái | Ghi chú |
+|---|---|---|
+| A01 Tỉ lệ & camera | IMPLEMENTED (đo + thử nghiệm) | Xem 20.B. Display Scale tách khỏi Scientific Scale, nhân đúng một lần. |
+| A02 Tiểu cảnh | PILOT phòng 07 — PENDING USER ACCEPTANCE | Mở rộng `GalleryDressing` (`habitatDiorama`), không tạo hệ thống song song. |
+| A03 Sảnh 00 | IMPLEMENTED — PENDING VISUAL ACCEPTANCE | Tủ trụ tròn, phướn Burgundy, lối dây inox; không khôi phục cổng My Museum. |
+| A04 Nội thất / case.glb | IMPLEMENTED | `case.glb` (AR-09) cho mọi tủ mẫu nhỏ ở 11 phòng; sảnh dùng tủ trụ tròn. |
+| A05 Tủ kính treo tường | IMPLEMENTED | Hộp gỗ óc chó + viền đồng + kính, nhãn dưới tủ, giữ đèn tuýp cũ. |
+| A06 Cột chắn di sản | IMPLEMENTED | Procedural + InstancedMesh; biến thể đồng cổ (phòng) và inox (sảnh). |
+| A07 Va chạm | IMPLEMENTED | Vật cản tròn (tủ trụ), vòng dây tiểu cảnh, tủ treo tường, phướn, lối dây. |
+| A08 Ánh sáng | IMPLEMENTED | 2 đèn rọi tiểu cảnh có thân đèn thật; không tăng ambient. |
+| A09 Hiệu năng | MEASURED (SwiftShader) | Chưa đo trên UHD 620 thật. |
+
+### 20.B WP-A01 — Vì sao T. rex trông nhỏ, và thử Display Scale
+- Đo hiện trạng (`rotundaQaCamera`, `rotundaExhibits`): T. rex phòng 07 dài 17,67 đơn vị cảnh = **13,0 m tương đương** (12 m × 1,08). Kích thước KHÔNG sai.
+- Người tham chiếu `human-reference.glb` (QA, `rotundaQaHuman`) chuẩn hoá đúng **1,80 m** (2,455 đơn vị).
+- Cảm giác nhỏ đến từ:
+  - camera FOV dọc 68° (≈ 100° ngang ở 16:9), làm vật thu nhỏ trên màn hình khoảng 1,3 lần so với 55°;
+  - mắt 2,1 đơn vị (≈ 1,54 m);
+  - khoảng nhìn xa: con vật đặt ở góc trái phòng 26 × 22 m;
+  - bệ trắng thấp và nền sàn sáng lớn.
+- FOV giữ 68°. Tham số `?fov=` chỉ phục vụ QA, cần Nghia duyệt nếu muốn đổi.
+
+| Biến thể (`?boost=`) | Dài T. rex (đơn vị / m tương đương) | Hệ số khớp trần | Ghi chú |
+|---|---|---|---|
+| Baseline (§19) | 17,67 / 13,0 m | 1 | bệ trái, không tiểu cảnh |
+| ×2,0 (đề xuất) | 34,36 / 25,2 m | 0,972 | đỉnh 10,7 = H 12 − 1,3 |
+| ×2,25 | 34,36 / 25,2 m | 0,864 | bị trần giới hạn → như ×2,0 |
+| ×2,5 | 34,36 / 25,2 m | 0,778 | bị trần giới hạn → như ×2,0 |
+
+- **Kết luận:** với trần phẳng 12 m hiện tại, ×2,25 và ×2,5 cho kết quả y hệt ×2,0. Muốn lớn hơn phải nâng trần hoặc làm vòm như phòng 06, và việc này cần Nghia duyệt (directive cấm nâng trần hàng loạt).
+- Đề xuất ×2,0, tức ≈ ×2,1 kích thước thật sau khi khớp trần. Nhãn ghi "Mô hình trưng bày phóng to ≈ ×2,2 (dài thật ≈ 12 m)".
+- `size` khoa học, PaleoDex, Studio và sảnh không đổi. Brachiosaurus sảnh giữ ×1,8.
+- `boost` chỉ nhân trong `loadModels`, đúng một lần. Test có kiểm tra `dài = 12 × GALLERY_SCALE × boost × fit`.
+- Cấu hình nằm trong `DIORAMA_PILOT` (`src/data/exhibits.js`):
+  - `enabled: false` hoặc `?pilot=0` → về bố cục §19;
+  - `?boost=2.0|2.25|2.5` → dùng cho QA.
+
+### 20.C WP-A02 — Pilot phòng 07
+- **Bố cục:**
+  - T. rex phục dựng (Life Reconstruction) đặt trên tiểu cảnh ở trung tâm hậu cung (z = −0,30R). Bệ dài theo con vật, cách vách cong ≥ 1,4 m tính cả hàng rào.
+  - Bộ xương (Scientific Specimen, bệ cổ điển, không phóng) ở trái hàng đầu, phía đuôi.
+  - Ankylosaurus (thấp) ở phải, phía đầu, để không che đầu T. rex.
+  - Triceratops ở hàng trước bên phải, lệch góc nhìn đầu T. rex.
+  - Hai vị trí góc hậu cung dời ra hai góc phía cửa. Thứ tự lấy từ `DIORAMA_PILOT.order`.
+- **Tiểu cảnh** (`habitatDiorama`, seed cố định):
+  - Gồm: lưới đất/trầm tích tô màu theo đỉnh, có dốc ra sau; 26 đá; 40 cụm dương xỉ; 6 bụi cây có hoa thấp; 1 thân gỗ đổ.
+  - Hệ thực vật hợp Phấn Trắng muộn: dương xỉ và thực vật có hoa, không có cỏ đồng cỏ hiện đại.
+  - Vùng chân để phẳng, không cây, để thực vật không che giải phẫu.
+  - Đã bỏ cây lá kim hình nón vì trông như đồ chơi.
+- **Hàng rào:** 38 cột đồng cổ #967343, cao 0,95 m, cách 2,0 m, dây nhung #641F2B võng 0,15 m, lùi 0,7 m khỏi bệ.
+- **Ảnh** (`docs/qa/v21/`; cùng camera, FOV 68°, 1600 × 900, cùng đèn):
+  - các biến thể: `room07-{baseline,pilot0,x2.0,x2.25,x2.5}-{entry,quarter}.jpg`;
+  - có người 1,80 m: `room07-x2.0-human.jpg`, `room07-baseline-human.jpg`, `room07-pilot-human.jpg`.
+  - `baseline` chụp từ bản build HEAD 99ff5da; `pilot0` là build mới với `?pilot=0`.
+
+### 20.D WP-A03 — Sảnh 00
+- 4 tủ hộp thay bằng **tủ trụ tròn** (`roundVitrine`):
+  - đế tiện Ivory, kính trụ cong r 0,62 m cao 1,15 m, vành đồng, nắp vòm và núm đồng, đèn trong tủ, mặt đỡ đá tối;
+  - vật cản tròn r 1,22 m (mới: `safeMove` hỗ trợ `o.r`);
+  - mẫu đặt ở 0,95 m, cạnh dài ≤ (r − 0,06)·√2 để cả hình bao nằm trong trụ kính.
+- **2 phướn Burgundy** viền vàng (biểu tượng cúc đá, chữ HPEduVerse) trên cột inox chải, có màn nhung rủ cùng thanh ngang, ở ±9° cạnh cổng chính.
+- **Lối dây inox:** 2 đoạn dây nhung đỏ dẫn từ cổng (x = ±2,0). Không trùng hàng rào Brachiosaurus (r = 8).
+- Tủ tròn và phướn được gộp theo vật liệu (`mergeStatic`) cho đỡ draw call.
+- Ảnh: `hall-{1366x768,1600x900,1920x1080}.jpg`, `hall-round-vitrine.jpg`, `hall-entry-banners.jpg`.
+
+### 20.E WP-A04/A05 — Nội thất
+- **`case.glb` (AR-09)** qua manifest:
+  - Mỗi primitive là một InstancedMesh cho mọi tủ của phòng.
+  - Kính gốc dùng `KHR_materials_transmission` (thêm một lượt render toàn cảnh, quá nặng cho UHD 620), nên được thay bằng kính chung của phòng: trong suốt, không ghi depth, không nhận raycast. File nguồn giữ nguyên.
+  - Mẫu đặt trên bục trong tủ (1,195), lòng tủ tới 2,62.
+  - GLB lỗi → dùng hộp kính thủ tục. `?case=procedural` để đối chiếu tủ cũ.
+  - Có ở 11/11 phòng có tủ mẫu nhỏ (1–3 tủ mỗi phòng). My Museum giữ tủ thủ tục.
+  - Ảnh: `room07-case-glb.jpg`.
+- **Tủ kính treo tường:** hộp gỗ óc chó sâu 0,95, viền đồng quanh mặt kính, nhãn dời ra trước, có vật cản. Đèn tuýp RectAreaLight cũ giữ nguyên.
+- **Kiểm kê GLB** (`tools/sync-master-checklist.py`, 03/12):
+  - 64 tích hợp, 4 có nhưng chưa dùng: paleo-fieldbook, cornice (quyết định không đặt), film-camera, research-desk (gốc toạ độ lệch);
+  - 1 cần sửa (archaeopteryx-fossil thiếu UV), 35 chưa có;
+  - AR-09 chuyển "Đã tích hợp";
+  - phòng 11: homo-erectus, homo-sapiens, 2 bust đều đang dùng.
+
+### 20.F WP-A06/A07 — Cột chắn & va chạm
+- `heritageStanchions` có mấy phần:
+  - thân tiện Lathe, đầu tròn, đế đồng tối: 3 InstancedMesh;
+  - dây TubeGeometry võng parabol: gộp thành 1 mesh;
+  - móc đồng: 1 mesh.
+- **Va chạm:**
+  - Vòng dây tiểu cảnh: vật cản = bệ + (0,7 + 0,3) m × WORLD_SCALE.
+  - Tủ trụ tròn: vật cản hình tròn.
+  - Tủ `case.glb`: ô vuông + 0,38.
+  - Tủ treo tường, phướn, lối dây: có vật cản riêng.
+- Di chuyển trượt theo từng trục (giữ nguyên V5).
+- Đã kiểm tra:
+  - điểm xuất hiện sảnh và 11 điểm trở về;
+  - điểm xuất hiện và cửa của 11 phòng;
+  - đi W vào tiểu cảnh thì dừng trước mép, S lùi ra được.
+- **Picking:**
+  - T. rex chọn được từ ngoài hàng rào;
+  - răng T. rex chọn được xuyên kính `case.glb`;
+  - trilobite chọn được xuyên kính trụ tròn.
+  - API QA: `rotundaQaPick` (gọi đúng `pickExhibit`), `rotundaQaWalk`, `rotundaQaLayout`.
+
+### 20.G WP-A08 — Ánh sáng
+- Hai đèn rọi tiểu cảnh có thân đèn đồng treo trần, chiếu đầu và thân trước / thân và đuôi.
+- Đăng ký như bộ đèn (`room07-diorama-0/1`), theo công tắc L, O độc lập.
+- Audit phòng 07: 0 đèn lỗi, đèn tiểu cảnh ≈ 45 lx tại mục tiêu.
+- Ngân sách nguồn sáng phòng 07: 17 ≤ 18 (test final-delta).
+
+### 20.H WP-A09 — Hiệu năng (Chromium headless + SwiftShader, 1366 × 768 — KHÔNG phải phần cứng thật)
+| Cảnh | Draw call trước → sau | Tam giác trước → sau |
+|---|---|---|
+| Phòng 07 (cửa, cùng pose) | 76–78 → 90 | 363 k → 422 k |
+| Sảnh 00 | 122 → 133 | 2,39 M → 2,32 M |
+| 11 phòng (final-delta) | tất cả < 140 | — |
+
+- Thời gian khung SwiftShader ≈ 0,9–1,9 s, chỉ dùng để so tương đối. **Chưa đo FPS trên i5-8350U / UHD 620.**
+- **Sửa lỗi đo:** lượt chụp see-through (`SeeThrough.js`) cộng dồn draw call vào khung trước cho tới khung kế tiếp. Nay lưu và khôi phục bộ đếm.
+  - Hệ quả: một số số đo cũ bị đội, ví dụ phòng 03 trước đo 183, đúng là ≈ 102.
+- Vẫn giữ shader precompile, static matrix, asset cache. Không giảm chất lượng.
+
+#### 20.H.1 Sảnh sau khi gộp nội thất
+- Trước khi gộp, sảnh đo được 146 draw call (4 tủ trụ × 9 mesh + 2 phướn × 9 mesh). Sau khi gộp theo vật liệu (`mergeStatic`) còn **133**, tức +11 so với HEAD 99ff5da: tủ, phướn, 2 lối dây inox (InstancedMesh).
+- Đèn rọi tiểu cảnh phòng 07 gộp thân đèn: 94 → **90**.
+- Thời gian khung SwiftShader sảnh 1,92 s → 1,91 s, phòng 07 0,85 s → 1,06 s (CPU render, chỉ so tương đối).
+
+### 20.I Nhóm B — kiểm tra (không sửa thêm)
+- `archaeopteryx-fossil.glb`: vẫn thiếu UV/texture (12 primitive) → tủ để trống, **cần xuất lại**.
+- Đã tích hợp: hộp sọ Dimetrodon (`assets/rewards/04-dimetrodon-skull.glb`) và ngà voi ma mút (`assets/exhibits/10/mammoth-tusk.glb`, nhãn thu nhỏ).
+- Không còn tệp `.webp.webp`.
+- Legacy: đủ 12 WebP trong `assets/rewards/trex-parts/`.
+- Có đủ 10 SFX chính thức trong `assets/audio/ui/`.
+- Không khôi phục `dunkleosteus-skeleton`, `lystrosaurus-wall-fossil`, `permi-boundary`.
+- `trex-skeleton-grouped.glb` vẫn nằm trong repo nhưng không được mã tham chiếu (SK-02 "Không cần").
+- Thiếu: texture tiêu âm, lời thuyết minh, 11 phim (chờ Nghia cung cấp).
+- Luồng Legacy, My Museum (5 mục, n/12, không cổng), PaleoDex và SFX được các test hiện có xác nhận (20.J).
+
+### 20.J Kiểm thử (bản build, Chromium headless + SwiftShader)
+- Mới: `tools/tests/directive-v21.cjs` **30/30**. Bộ này kiểm tra:
+  - boost nhân một lần, bộ xương và Triceratops không phóng;
+  - đỉnh T. rex dưới trần;
+  - tiểu cảnh chỉ cho phục dựng, đủ thành phần, chân đặt đúng mặt đất;
+  - thông số cột chắn, đèn rọi có ánh sáng thật, L bật/tắt không đụng O;
+  - người tham chiếu 1,80 m;
+  - va chạm vòng dây, W/S;
+  - picking ngoài hàng rào và xuyên 2 loại kính;
+  - `case.glb` ở 11 phòng, vật cản tủ treo tường;
+  - `?pilot=0` hoàn nguyên, `?boost=2.5` bị trần giới hạn;
+  - sảnh: vật cản tròn, 4 tủ / 2 phướn / 2 lối dây, điểm xuất hiện, Brachiosaurus ×1,8, chụp ở 3 độ phân giải;
+  - quét 11 phòng (điểm xuất hiện, cửa), tiểu cảnh chỉ ở phòng 07;
+  - không lỗi JS.
+- Bộ cũ:
+  - directive-v2 **29/29**, final-delta **18/18**, final-completion **39/39**, master-directive **23/23**, book-ui **25/25**, hud **18/18**.
+  - Không nới điều kiện nào.
+  - Hai điều kiện tủ kính ở directive-v2 cập nhật theo hình học mới, cùng dung sai, có ghi lý do trong file:
+    - tủ sảnh: đáy 0,72 → 0,95, thêm điều kiện nằm trong bán kính kính;
+    - tủ phòng 04: đáy 0,72 → 1,195, thêm điều kiện đỉnh ≤ 2,6.
+- Contact sheet 12 không gian: `docs/qa/v21/contact-sheet-12-spaces.jpg` (từng ảnh `space-00…11.jpg`).
+
+### 20.K Cần Nghia nghiệm thu / quyết định / cung cấp
+1. **Nghiệm thu pilot phòng 07:** tiểu cảnh, bố cục, tỉ lệ ×2,0. Nếu đạt, nhân rộng tiểu cảnh sang các phòng khác (mỗi phòng một bảng thực vật đúng thời kỳ).
+2. Có muốn T. rex lớn hơn ×2,0 không? Nếu có thì phải nâng trần hoặc làm vòm phòng 07, cần duyệt.
+3. FOV camera: giữ 68° hay thử 55–60° (`?fov=`)?
+4. Duyệt hình thức sảnh: tủ trụ tròn, phướn (biểu tượng cúc đá + chữ HPEduVerse), lối dây inox.
+5. Cung cấp: bản xuất lại `archaeopteryx-fossil.glb` (có UV/texture), texture tiêu âm, thuyết minh, 11 phim. GLB thực vật (nếu có) sẽ thay cây thủ tục trong tiểu cảnh.
+
+Trạng thái chung: IMPLEMENTED — PENDING USER VISUAL ACCEPTANCE. Không merge PR.
