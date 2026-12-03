@@ -1,6 +1,6 @@
 {
- "generated": "02/12/2026",
- "commit": "40a8e56",
+ "generated": "03/12/2026",
+ "commit": "b18bb2b",
  "rows": [
   {
    "row": 5,
@@ -17,7 +17,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.737.402 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 159.990/449.976 tam giác; manifest SK-01; nạp tự động qua src/data/exhibits.js (vị trí brachiosaurus-skeleton).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.737.402 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 159.990/449.976 tam giác; manifest SK-01; nạp tự động qua src/data/exhibits.js (vị trí brachiosaurus-skeleton).",
    "note": ""
   },
   {
@@ -35,7 +35,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 1.260 tam giác, 1 vật liệu, 4 texture; manifest AR-06; dùng trong src/hall/RotundaHall.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 1.260 tam giác, 1 vật liệu, 4 texture; manifest AR-06; dùng trong src/hall/RotundaHall.js.",
    "note": ""
   },
   {
@@ -53,7 +53,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -71,7 +71,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 5.432 tam giác, 5 vật liệu, 16 texture; manifest AR-33.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 5.432 tam giác, 5 vật liệu, 16 texture; manifest AR-33.",
    "note": ""
   },
   {
@@ -89,7 +89,7 @@
    "exists": true,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 2.596.044 tam giác, 1 vật liệu, 0 texture; 25 primitive thiếu UV; bản dẫn xuất low/high 12.752/59.963 tam giác; manifest AR-01.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 2.596.044 tam giác, 1 vật liệu, 0 texture; 25 primitive thiếu UV; bản dẫn xuất low/high 12.752/59.963 tam giác; manifest AR-01.",
    "note": "File vẫn có trong repo nhưng theo quyết định trước đó không còn là tài nguyên bắt buộc."
   },
   {
@@ -107,7 +107,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 1.842.140 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 79.991/149.995 tam giác; manifest AR-02; dùng trong src/hall/RotundaHall.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 1.842.140 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 79.991/149.995 tam giác; manifest AR-02; dùng trong src/hall/RotundaHall.js.",
    "note": ""
   },
   {
@@ -125,7 +125,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 6.408 tam giác, 2 vật liệu, 4 texture; manifest AR-03; dùng trong src/hall/RotundaHall.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 6.408 tam giác, 2 vật liệu, 4 texture; manifest AR-03; dùng trong src/hall/RotundaHall.js.",
    "note": ""
   },
   {
@@ -143,7 +143,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 45.925 tam giác, 1 vật liệu, 0 texture; 1 primitive thiếu UV; manifest AR-04.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 45.925 tam giác, 1 vật liệu, 0 texture; 1 primitive thiếu UV; manifest AR-04.",
    "note": ""
   },
   {
@@ -159,9 +159,9 @@
    "path": "assets/architecture/wall-sconce.glb",
    "realPath": "assets/architecture/wall-sconce.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 59.986 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 4.068/15.025 tam giác; manifest AR-07; dùng trong src/hall/RotundaHall.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 59.986 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 4.068/15.025 tam giác; manifest AR-07; dùng trong src/hall/RotundaHall.js.",
    "note": ""
   },
   {
@@ -179,7 +179,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 443.084 tam giác, 26 vật liệu, 76 texture; manifest AR-12.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 443.084 tam giác, 26 vật liệu, 76 texture; manifest AR-12.",
    "note": ""
   },
   {
@@ -197,7 +197,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 56.514 tam giác, 7 vật liệu, 14 texture; 1 primitive thiếu UV; manifest AR-13.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 56.514 tam giác, 7 vật liệu, 14 texture; 1 primitive thiếu UV; manifest AR-13.",
    "note": ""
   },
   {
@@ -213,9 +213,9 @@
    "path": "assets/architecture/column-base.glb",
    "realPath": "assets/architecture/column-base.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 61.176 tam giác, 1 vật liệu, 3 texture; manifest AR-01B; dùng trong src/architecture/ColumnFactory.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 61.176 tam giác, 1 vật liệu, 3 texture; manifest AR-01B; dùng trong src/architecture/ColumnFactory.js.",
    "note": ""
   },
   {
@@ -231,9 +231,9 @@
    "path": "assets/architecture/column-capital.glb",
    "realPath": "assets/architecture/column-capital.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 515.435 tam giác, 1 vật liệu, 3 texture; manifest AR-01D; dùng trong src/architecture/ColumnFactory.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 515.435 tam giác, 1 vật liệu, 3 texture; manifest AR-01D; dùng trong src/architecture/ColumnFactory.js.",
    "note": ""
   },
   {
@@ -249,9 +249,9 @@
    "path": "assets/architecture/column-full.glb",
    "realPath": "assets/architecture/column-full.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 712.419 tam giác, 1 vật liệu, 3 texture; manifest AR-01F; dùng trong src/architecture/ColumnFactory.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 712.419 tam giác, 1 vật liệu, 3 texture; manifest AR-01F; dùng trong src/architecture/ColumnFactory.js.",
    "note": ""
   },
   {
@@ -267,9 +267,9 @@
    "path": "assets/architecture/column-shaft.glb",
    "realPath": "assets/architecture/column-shaft.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 144.028 tam giác, 1 vật liệu, 3 texture; manifest AR-01C; dùng trong src/architecture/ColumnFactory.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 144.028 tam giác, 1 vật liệu, 3 texture; manifest AR-01C; dùng trong src/architecture/ColumnFactory.js.",
    "note": ""
   },
   {
@@ -287,7 +287,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -305,7 +305,7 @@
    "exists": true,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 331.267 tam giác, 2 vật liệu, 2 texture; manifest AR-05.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 331.267 tam giác, 2 vật liệu, 2 texture; manifest AR-05.",
    "note": "File vẫn có trong repo nhưng theo quyết định trước đó không còn là tài nguyên bắt buộc."
   },
   {
@@ -321,9 +321,9 @@
    "path": "assets/architecture/track-spot.glb",
    "realPath": "assets/architecture/track-spot.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 276 tam giác, 1 vật liệu, 4 texture; manifest AR-08; dùng trong src/hall/RotundaHall.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 276 tam giác, 1 vật liệu, 4 texture; manifest AR-08; dùng trong src/hall/RotundaHall.js.",
    "note": ""
   },
   {
@@ -341,7 +341,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 724 tam giác, 2 vật liệu, 3 texture; 1 primitive thiếu UV; manifest AR-09.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 724 tam giác, 2 vật liệu, 3 texture; 1 primitive thiếu UV; manifest AR-09.",
    "note": ""
   },
   {
@@ -359,7 +359,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest AU-BGM; dùng trong src/audio/AudioManager.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest AU-BGM; dùng trong src/audio/AudioManager.js.",
    "note": ""
   },
   {
@@ -377,7 +377,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -395,7 +395,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/textures/ornament/dome-frieze.webp (checklist ghi assets/textures/ornament/dome-frieze/dome-frieze.webp); manifest TX-19; dùng trong src/hall/RotundaHall.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/textures/ornament/dome-frieze.webp (checklist ghi assets/textures/ornament/dome-frieze/dome-frieze.webp); manifest TX-19; dùng trong src/hall/RotundaHall.js.",
    "note": ""
   },
   {
@@ -413,7 +413,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -431,7 +431,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -449,7 +449,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -467,7 +467,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -485,7 +485,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-01; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-01; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -501,9 +501,9 @@
    "path": "assets/murals/01-portal.webp",
    "realPath": "assets/murals/01-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P01; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P01; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -521,7 +521,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-02; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-02; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -537,9 +537,9 @@
    "path": "assets/murals/02-portal.webp",
    "realPath": "assets/murals/02-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P02; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P02; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -557,7 +557,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-03; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-03; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -573,9 +573,9 @@
    "path": "assets/murals/03-portal.webp",
    "realPath": "assets/murals/03-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P03; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P03; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -593,7 +593,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-04; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-04; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -609,9 +609,9 @@
    "path": "assets/murals/04-portal.webp",
    "realPath": "assets/murals/04-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P04; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P04; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -629,7 +629,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-05; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-05; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -645,9 +645,9 @@
    "path": "assets/murals/05-portal.webp",
    "realPath": "assets/murals/05-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P05; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P05; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -665,7 +665,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-06; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-06; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -681,9 +681,9 @@
    "path": "assets/murals/06-portal.webp",
    "realPath": "assets/murals/06-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P06; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P06; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -701,7 +701,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-07; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-07; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -717,9 +717,9 @@
    "path": "assets/murals/07-portal.webp",
    "realPath": "assets/murals/07-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P07; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P07; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -737,7 +737,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-08; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-08; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -753,9 +753,9 @@
    "path": "assets/murals/08-portal.webp",
    "realPath": "assets/murals/08-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P08; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P08; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -773,7 +773,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-09; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-09; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -787,12 +787,12 @@
    "prompt": "Use the supplied 09-panorama image as the only visual reference. Reframe a representative central or selected section into a wide horizontal 3:1 museum portal painting. Preserve all visible species, anatomy, palette and historical setting. Extend edges only if essential; do not introduce new taxa or change the time period. No text, frames, borders or signage. Flat 2D artwork.",
    "name": "Tranh trên cổng – Đại tuyệt chủng – Dấu mốc 66 triệu năm",
    "path": "assets/murals/09-portal.webp",
-   "realPath": null,
-   "exists": false,
-   "before": "Đã thu thập",
-   "after": "Cần sửa",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: có assets/murals/09-portal.webp.webp (đuôi kép), không có assets/murals/09-portal.webp.",
-   "note": "File có trong repo nhưng tên sai đuôi kép: assets/murals/09-portal.webp.webp. Đổi tên thành assets/murals/09-portal.webp (không tự đổi tên file người dùng). Hiện không nạp được."
+   "realPath": "assets/murals/09-portal.webp",
+   "exists": true,
+   "before": "Cần sửa",
+   "after": "Đã tích hợp",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P09; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "note": ""
   },
   {
    "row": 49,
@@ -809,7 +809,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-10; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-10; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -823,12 +823,12 @@
    "prompt": "Use the supplied 10-panorama image as the only visual reference. Reframe a representative central or selected section into a wide horizontal 3:1 museum portal painting. Preserve all visible species, anatomy, palette and historical setting. Extend edges only if essential; do not introduce new taxa or change the time period. No text, frames, borders or signage. Flat 2D artwork.",
    "name": "Tranh trên cổng – Kỷ nguyên động vật có vú",
    "path": "assets/murals/10-portal.webp",
-   "realPath": null,
-   "exists": false,
-   "before": "Đã thu thập",
-   "after": "Cần sửa",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: có assets/murals/10-portal.webp.webp (đuôi kép), không có assets/murals/10-portal.webp.",
-   "note": "File có trong repo nhưng tên sai đuôi kép: assets/murals/10-portal.webp.webp. Đổi tên thành assets/murals/10-portal.webp (không tự đổi tên file người dùng). Hiện không nạp được."
+   "realPath": "assets/murals/10-portal.webp",
+   "exists": true,
+   "before": "Cần sửa",
+   "after": "Đã tích hợp",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P10; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "note": ""
   },
   {
    "row": 51,
@@ -845,7 +845,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-11; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-11; dùng trong src/gallery/GalleryDressing.js (assets.texture(`MU-${id}`)).",
    "note": ""
   },
   {
@@ -861,9 +861,9 @@
    "path": "assets/murals/11-portal.webp",
    "realPath": "assets/murals/11-portal.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest MU-P11; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest MU-P11; dùng trong src/hall/RotundaHall.js (tranh cổng MU-Pxx).",
    "note": ""
   },
   {
@@ -881,7 +881,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: thư mục có 9 tệp.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: thư mục có 9 tệp.",
    "note": ""
   },
   {
@@ -897,9 +897,9 @@
    "path": "assets/textures/marble-ivory/basecolor.webp",
    "realPath": "assets/textures/marble-ivory/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-01; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-01; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -915,9 +915,9 @@
    "path": "assets/textures/marble-burgundy/basecolor.webp",
    "realPath": "assets/textures/marble-burgundy/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-02; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-02; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -933,9 +933,9 @@
    "path": "assets/textures/limestone/basecolor.webp",
    "realPath": "assets/textures/limestone/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-05; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-05; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -951,9 +951,9 @@
    "path": "assets/textures/column-stone/basecolor.webp",
    "realPath": "assets/textures/column-stone/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-06; dùng trong src/hall/RotundaHall.js, src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-06; dùng trong src/hall/RotundaHall.js, src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -969,9 +969,9 @@
    "path": "assets/textures/dome-plaster/basecolor.webp",
    "realPath": "assets/textures/dome-plaster/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-07; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-07; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -987,9 +987,9 @@
    "path": "assets/textures/walnut/basecolor.webp",
    "realPath": "assets/textures/walnut/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-09; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-09; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -1005,9 +1005,9 @@
    "path": "assets/textures/bronze/basecolor.webp",
    "realPath": "assets/textures/bronze/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-10; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-10; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -1023,9 +1023,9 @@
    "path": "assets/textures/pedestal-stone/basecolor.webp",
    "realPath": "assets/textures/pedestal-stone/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-12; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-12; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -1041,9 +1041,9 @@
    "path": "assets/textures/marble-black/basecolor.webp",
    "realPath": "assets/textures/marble-black/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-03; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-03; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -1059,9 +1059,9 @@
    "path": "assets/textures/floor-medallion/basecolor.webp",
    "realPath": "assets/textures/floor-medallion/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-04; dùng trong src/materials/MaterialLibrary.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-04; dùng trong src/materials/MaterialLibrary.js.",
    "note": ""
   },
   {
@@ -1079,7 +1079,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-08.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-08.",
    "note": ""
   },
   {
@@ -1097,7 +1097,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-11.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-11.",
    "note": ""
   },
   {
@@ -1113,9 +1113,9 @@
    "path": "assets/textures/velvet/basecolor.webp",
    "realPath": "assets/textures/velvet/basecolor.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-13; dùng trong src/hall/RotundaHall.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-13; dùng trong src/hall/RotundaHall.js.",
    "note": ""
   },
   {
@@ -1133,7 +1133,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-14.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-14.",
    "note": ""
   },
   {
@@ -1151,7 +1151,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-16.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-16.",
    "note": ""
   },
   {
@@ -1167,9 +1167,9 @@
    "path": "assets/hdri/museum-neutral.hdr",
    "realPath": "assets/hdri/museum-neutral.hdr",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest LT-01; dùng trong src/hall/RotundaHall.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest LT-01; dùng trong src/hall/RotundaHall.js.",
    "note": ""
   },
   {
@@ -1187,7 +1187,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest LT-02.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest LT-02.",
    "note": ""
   },
   {
@@ -1205,7 +1205,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-15.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-15.",
    "note": ""
   },
   {
@@ -1223,7 +1223,7 @@
    "exists": false,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": "Người dùng đã chuẩn bị (checklist ghi Đã thu thập) nhưng file chưa có trong repo; đang chờ chuyển file, không yêu cầu tạo lại."
   },
   {
@@ -1241,7 +1241,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest TX-18.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest TX-18.",
    "note": ""
   },
   {
@@ -1259,7 +1259,7 @@
    "exists": true,
    "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; dùng trong src/ui/Lobby.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; dùng trong src/ui/Lobby.js.",
    "note": ""
   },
   {
@@ -1277,7 +1277,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest UI-01.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest UI-01.",
    "note": ""
   },
   {
@@ -1295,7 +1295,7 @@
    "exists": true,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest UI-02.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest UI-02.",
    "note": ""
   },
   {
@@ -1311,9 +1311,9 @@
    "path": "assets/ui/fossil-engraving.webp",
    "realPath": "assets/ui/fossil-engraving.webp",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest UI-03; dùng trong src/ui/LoadingScreen.js.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest UI-03; dùng trong src/ui/LoadingScreen.js.",
    "note": ""
   },
   {
@@ -1331,7 +1331,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1347,9 +1347,9 @@
    "path": "assets/exhibits/01/trilobite.glb",
    "realPath": "assets/exhibits/01/trilobite.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 284.878 tam giác, 1 vật liệu, 2 texture; manifest M-01-trilobite; nạp tự động qua src/data/exhibits.js (vị trí trilobite).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 284.878 tam giác, 1 vật liệu, 2 texture; manifest M-01-trilobite; nạp tự động qua src/data/exhibits.js (vị trí trilobite).",
    "note": ""
   },
   {
@@ -1365,9 +1365,9 @@
    "path": "assets/exhibits/01/anomalocaris-fossil.glb",
    "realPath": "assets/exhibits/01/anomalocaris-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.722.100 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.984/199.992 tam giác; manifest CASE-01; nạp tự động qua src/data/exhibits.js (vị trí anomalocaris-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.722.100 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.984/199.992 tam giác; manifest CASE-01; nạp tự động qua src/data/exhibits.js (vị trí anomalocaris-fossil).",
    "note": ""
   },
   {
@@ -1383,9 +1383,9 @@
    "path": "assets/exhibits/01/anomalocaris.glb",
    "realPath": "assets/exhibits/01/anomalocaris.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 480.992 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 79.996/249.997 tam giác; manifest M-01-anomalocaris; nạp tự động qua src/data/exhibits.js (vị trí anomalocaris).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 480.992 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 79.996/249.997 tam giác; manifest M-01-anomalocaris; nạp tự động qua src/data/exhibits.js (vị trí anomalocaris).",
    "note": ""
   },
   {
@@ -1401,9 +1401,9 @@
    "path": "assets/exhibits/01/anomalocaris-wall-fossil.glb",
    "realPath": "assets/exhibits/01/anomalocaris-wall-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 2.721.150 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.994/199.993 tam giác; manifest WALL-01-1; nạp tự động qua src/data/exhibits.js (vị trí anomalocaris-wall-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 2.721.150 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.994/199.993 tam giác; manifest WALL-01-1; nạp tự động qua src/data/exhibits.js (vị trí anomalocaris-wall-fossil).",
    "note": ""
   },
   {
@@ -1419,9 +1419,9 @@
    "path": "assets/exhibits/01/trilobite-wall-fossil.glb",
    "realPath": "assets/exhibits/01/trilobite-wall-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.842.560 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.962/199.991 tam giác; manifest WALL-01-2; nạp tự động qua src/data/exhibits.js (vị trí trilobite-wall-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.842.560 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.962/199.991 tam giác; manifest WALL-01-2; nạp tự động qua src/data/exhibits.js (vị trí trilobite-wall-fossil).",
    "note": ""
   },
   {
@@ -1437,9 +1437,9 @@
    "path": "assets/exhibits/01/hallucigenia.glb",
    "realPath": "assets/exhibits/01/hallucigenia.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 50.396 tam giác, 1 vật liệu, 3 texture; manifest M-01-hallucigenia; nạp tự động qua src/data/exhibits.js (vị trí hallucigenia).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 50.396 tam giác, 1 vật liệu, 3 texture; manifest M-01-hallucigenia; nạp tự động qua src/data/exhibits.js (vị trí hallucigenia).",
    "note": ""
   },
   {
@@ -1455,9 +1455,9 @@
    "path": "assets/exhibits/01/opabinia.glb",
    "realPath": "assets/exhibits/01/opabinia.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 344.064 tam giác, 6 vật liệu, 1 texture; bản dẫn xuất low/high 343.811/343.811 tam giác; manifest M-01-opabinia; nạp tự động qua src/data/exhibits.js (vị trí opabinia).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 344.064 tam giác, 6 vật liệu, 1 texture; bản dẫn xuất low/high 343.811/343.811 tam giác; manifest M-01-opabinia; nạp tự động qua src/data/exhibits.js (vị trí opabinia).",
    "note": ""
   },
   {
@@ -1473,9 +1473,9 @@
    "path": "assets/exhibits/02/tiktaalik.glb",
    "realPath": "assets/exhibits/02/tiktaalik.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 60.444 tam giác, 1 vật liệu, 1 texture; manifest M-02-tiktaalik; nạp tự động qua src/data/exhibits.js (vị trí tiktaalik).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 60.444 tam giác, 1 vật liệu, 1 texture; manifest M-02-tiktaalik; nạp tự động qua src/data/exhibits.js (vị trí tiktaalik).",
    "note": ""
   },
   {
@@ -1491,9 +1491,9 @@
    "path": "assets/exhibits/02/dunkleosteus-fossil.glb",
    "realPath": "assets/exhibits/02/dunkleosteus-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.965.436 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 69.996/249.999 tam giác; manifest CASE-02; nạp tự động qua src/data/exhibits.js (vị trí dunkleosteus-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.965.436 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 69.996/249.999 tam giác; manifest CASE-02; nạp tự động qua src/data/exhibits.js (vị trí dunkleosteus-fossil).",
    "note": ""
   },
   {
@@ -1509,9 +1509,9 @@
    "path": "assets/exhibits/02/acanthostega.glb",
    "realPath": "assets/exhibits/02/acanthostega.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.995.900 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 89.993/299.997 tam giác; manifest M-02-acanthostega; nạp tự động qua src/data/exhibits.js (vị trí acanthostega).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.995.900 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 89.993/299.997 tam giác; manifest M-02-acanthostega; nạp tự động qua src/data/exhibits.js (vị trí acanthostega).",
    "note": ""
   },
   {
@@ -1527,9 +1527,9 @@
    "path": "assets/exhibits/02/dunkleosteus.glb",
    "realPath": "assets/exhibits/02/dunkleosteus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.757.234 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 90.000/299.985 tam giác; manifest M-02-dunkleosteus; nạp tự động qua src/data/exhibits.js (vị trí dunkleosteus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.757.234 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 90.000/299.985 tam giác; manifest M-02-dunkleosteus; nạp tự động qua src/data/exhibits.js (vị trí dunkleosteus).",
    "note": ""
   },
   {
@@ -1547,7 +1547,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1565,7 +1565,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1581,9 +1581,9 @@
    "path": "assets/exhibits/02/tiktaalik-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1599,9 +1599,9 @@
    "path": "assets/exhibits/02/land-plants.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1617,9 +1617,9 @@
    "path": "assets/exhibits/03/fern-fossil.glb",
    "realPath": "assets/exhibits/03/fern-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 817.922 tam giác, 1 vật liệu, 1 texture; bản dẫn xuất low/high 58.609/199.922 tam giác; manifest M-03-fern-fossil; nạp tự động qua src/data/exhibits.js (vị trí fern-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 817.922 tam giác, 1 vật liệu, 1 texture; bản dẫn xuất low/high 58.609/199.922 tam giác; manifest M-03-fern-fossil; nạp tự động qua src/data/exhibits.js (vị trí fern-fossil).",
    "note": ""
   },
   {
@@ -1635,9 +1635,9 @@
    "path": "assets/exhibits/03/arthropleura.glb",
    "realPath": "assets/exhibits/03/arthropleura.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 312.496 tam giác, 1 vật liệu, 1 texture; manifest M-03-arthropleura; nạp tự động qua src/data/exhibits.js (vị trí arthropleura).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 312.496 tam giác, 1 vật liệu, 1 texture; manifest M-03-arthropleura; nạp tự động qua src/data/exhibits.js (vị trí arthropleura).",
    "note": ""
   },
   {
@@ -1653,9 +1653,9 @@
    "path": "assets/exhibits/03/meganeura.glb",
    "realPath": "assets/exhibits/03/meganeura.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 51.530 tam giác, 9 vật liệu, 2 texture; manifest M-03-meganeura; nạp tự động qua src/data/exhibits.js (vị trí meganeura).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 51.530 tam giác, 9 vật liệu, 2 texture; manifest M-03-meganeura; nạp tự động qua src/data/exhibits.js (vị trí meganeura).",
    "note": ""
   },
   {
@@ -1671,9 +1671,9 @@
    "path": "assets/exhibits/03/arthropleura-wall-fossil.glb",
    "realPath": "assets/exhibits/03/arthropleura-wall-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 1.966.454 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.997/199.995 tam giác; manifest WALL-03-1; nạp tự động qua src/data/exhibits.js (vị trí arthropleura-wall-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 1.966.454 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.997/199.995 tam giác; manifest WALL-03-1; nạp tự động qua src/data/exhibits.js (vị trí arthropleura-wall-fossil).",
    "note": ""
   },
   {
@@ -1689,9 +1689,9 @@
    "path": "assets/exhibits/03/meganeura-wall-fossil.glb",
    "realPath": "assets/exhibits/03/meganeura-wall-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 1.978.306 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.997/199.996 tam giác; manifest WALL-03-2; nạp tự động qua src/data/exhibits.js (vị trí meganeura-wall-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 1.978.306 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.997/199.996 tam giác; manifest WALL-03-2; nạp tự động qua src/data/exhibits.js (vị trí meganeura-wall-fossil).",
    "note": ""
   },
   {
@@ -1707,9 +1707,9 @@
    "path": "assets/exhibits/03/lepidodendron.glb",
    "realPath": "assets/exhibits/03/lepidodendron.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.795.780 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 89.963/299.969 tam giác; manifest M-03-lepidodendron; nạp tự động qua src/data/exhibits.js (vị trí lepidodendron).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.795.780 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 89.963/299.969 tam giác; manifest M-03-lepidodendron; nạp tự động qua src/data/exhibits.js (vị trí lepidodendron-grove-b).",
    "note": ""
   },
   {
@@ -1725,9 +1725,9 @@
    "path": "assets/exhibits/04/dimetrodon.glb",
    "realPath": "assets/exhibits/04/dimetrodon.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 19.879 tam giác, 1 vật liệu, 1 texture; manifest M-04-dimetrodon; nạp tự động qua src/data/exhibits.js (vị trí dimetrodon).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 19.879 tam giác, 1 vật liệu, 1 texture; manifest M-04-dimetrodon; nạp tự động qua src/data/exhibits.js (vị trí dimetrodon).",
    "note": ""
   },
   {
@@ -1743,9 +1743,9 @@
    "path": "assets/exhibits/04/lystrosaurus.glb",
    "realPath": "assets/exhibits/04/lystrosaurus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 31.996 tam giác, 1 vật liệu, 1 texture; manifest M-04-lystrosaurus; nạp tự động qua src/data/exhibits.js (vị trí lystrosaurus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 31.996 tam giác, 1 vật liệu, 1 texture; manifest M-04-lystrosaurus; nạp tự động qua src/data/exhibits.js (vị trí lystrosaurus).",
    "note": ""
   },
   {
@@ -1761,9 +1761,9 @@
    "path": "assets/exhibits/04/dimetrodon-skeleton.glb",
    "realPath": "assets/exhibits/04/dimetrodon-skeleton.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.822.582 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 149.987/399.976 tam giác; manifest SK-R04; nạp tự động qua src/data/exhibits.js (vị trí dimetrodon-skeleton).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.822.582 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 149.987/399.976 tam giác; manifest SK-R04; nạp tự động qua src/data/exhibits.js (vị trí dimetrodon-skeleton).",
    "note": ""
   },
   {
@@ -1779,9 +1779,9 @@
    "path": "assets/exhibits/04/dimetrodon-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1799,7 +1799,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1817,7 +1817,7 @@
    "exists": false,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1833,9 +1833,9 @@
    "path": "assets/exhibits/05/early-dino-track.glb",
    "realPath": "assets/exhibits/05/early-dino-track.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 1.202.466 tam giác, 1 vật liệu, 1 texture; bản dẫn xuất low/high 59.160/198.782 tam giác; manifest M-05-early-dino-track; nạp tự động qua src/data/exhibits.js (vị trí early-dino-track).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 1.202.466 tam giác, 1 vật liệu, 1 texture; bản dẫn xuất low/high 59.160/198.782 tam giác; manifest M-05-early-dino-track; nạp tự động qua src/data/exhibits.js (vị trí early-dino-track).",
    "note": ""
   },
   {
@@ -1851,9 +1851,9 @@
    "path": "assets/exhibits/05/coelophysis.glb",
    "realPath": "assets/exhibits/05/coelophysis.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.765.078 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 89.997/299.989 tam giác; manifest M-05-coelophysis; nạp tự động qua src/data/exhibits.js (vị trí coelophysis).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.765.078 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 89.997/299.989 tam giác; manifest M-05-coelophysis; nạp tự động qua src/data/exhibits.js (vị trí coelophysis).",
    "note": ""
   },
   {
@@ -1869,9 +1869,9 @@
    "path": "assets/exhibits/05/plateosaurus.glb",
    "realPath": "assets/exhibits/05/plateosaurus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 52.350 tam giác, 1 vật liệu, 1 texture; manifest M-05-plateosaurus; nạp tự động qua src/data/exhibits.js (vị trí plateosaurus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 52.350 tam giác, 1 vật liệu, 1 texture; manifest M-05-plateosaurus; nạp tự động qua src/data/exhibits.js (vị trí plateosaurus).",
    "note": ""
   },
   {
@@ -1887,9 +1887,9 @@
    "path": "assets/exhibits/05/plateosaurus-skeleton.glb",
    "realPath": "assets/exhibits/05/plateosaurus-skeleton.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 249.357 tam giác, 1 vật liệu, 3 texture; dùng specular-glossiness (three r160 không hỗ trợ; bản dẫn xuất đã đổi metal/rough); bản dẫn xuất low/high 119.998/249.357 tam giác; manifest SK-05; nạp tự động qua src/data/exhibits.js (vị trí plateosaurus-skeleton).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 249.357 tam giác, 1 vật liệu, 3 texture; dùng specular-glossiness (three r160 không hỗ trợ; bản dẫn xuất đã đổi metal/rough); bản dẫn xuất low/high 119.998/249.357 tam giác; manifest SK-05; nạp tự động qua src/data/exhibits.js (vị trí plateosaurus-skeleton).",
    "note": ""
   },
   {
@@ -1905,9 +1905,9 @@
    "path": "assets/exhibits/05/plateosaurus-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1923,9 +1923,9 @@
    "path": "assets/exhibits/05/coelophysis-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1941,9 +1941,9 @@
    "path": "assets/exhibits/05/early-archosaur.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -1959,9 +1959,9 @@
    "path": "assets/exhibits/06/archaeopteryx.glb",
    "realPath": "assets/exhibits/06/archaeopteryx.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 24.118 tam giác, 2 vật liệu, 5 texture; manifest M-06-archaeopteryx; nạp tự động qua src/data/exhibits.js (vị trí archaeopteryx).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 24.118 tam giác, 2 vật liệu, 5 texture; manifest M-06-archaeopteryx; nạp tự động qua src/data/exhibits.js (vị trí archaeopteryx).",
    "note": ""
   },
   {
@@ -1977,9 +1977,9 @@
    "path": "assets/exhibits/06/brachiosaurus.glb",
    "realPath": "assets/exhibits/06/brachiosaurus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 18.356 tam giác, 2 vật liệu, 3 texture; manifest M-06-brachiosaurus; nạp tự động qua src/data/exhibits.js (vị trí brachiosaurus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 18.356 tam giác, 2 vật liệu, 3 texture; manifest M-06-brachiosaurus; nạp tự động qua src/data/exhibits.js (vị trí brachiosaurus).",
    "note": ""
   },
   {
@@ -1995,9 +1995,9 @@
    "path": "assets/exhibits/06/ceratosaurus.glb",
    "realPath": "assets/exhibits/06/ceratosaurus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 17.466 tam giác, 2 vật liệu, 3 texture; manifest M-06-ceratosaurus; nạp tự động qua src/data/exhibits.js (vị trí ceratosaurus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 17.466 tam giác, 2 vật liệu, 3 texture; manifest M-06-ceratosaurus; nạp tự động qua src/data/exhibits.js (vị trí ceratosaurus).",
    "note": ""
   },
   {
@@ -2013,9 +2013,9 @@
    "path": "assets/exhibits/06/stegosaurus.glb",
    "realPath": "assets/exhibits/06/stegosaurus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 13.778 tam giác, 2 vật liệu, 3 texture; manifest M-06-stegosaurus; nạp tự động qua src/data/exhibits.js (vị trí stegosaurus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 13.778 tam giác, 2 vật liệu, 3 texture; manifest M-06-stegosaurus; nạp tự động qua src/data/exhibits.js (vị trí stegosaurus).",
    "note": ""
   },
   {
@@ -2031,9 +2031,9 @@
    "path": "assets/exhibits/06/brachiosaurus-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2049,9 +2049,9 @@
    "path": "assets/exhibits/06/archaeopteryx-fossil.glb",
    "realPath": "assets/exhibits/06/archaeopteryx-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Cần sửa",
    "after": "Cần sửa",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 922.922 tam giác, 1 vật liệu, 0 texture; 12 primitive thiếu UV; dùng specular-glossiness (three r160 không hỗ trợ; bản dẫn xuất đã đổi metal/rough); bản dẫn xuất low/high 75.647/198.266 tam giác; manifest M-06-archaeopteryx-fossil.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 922.922 tam giác, 1 vật liệu, 0 texture; 12 primitive thiếu UV; dùng specular-glossiness (three r160 không hỗ trợ; bản dẫn xuất đã đổi metal/rough); bản dẫn xuất low/high 75.647/198.266 tam giác; manifest M-06-archaeopteryx-fossil.",
    "note": "Mô hình không có texture/UV và dùng specular-glossiness: hiển thị thành tấm trắng. Cần xuất lại có texture; tủ kính để trống, ghi \"chờ xuất lại\"."
   },
   {
@@ -2067,9 +2067,9 @@
    "path": "assets/exhibits/06/brachiosaurus-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2085,9 +2085,9 @@
    "path": "assets/exhibits/06/stegosaurus-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2103,9 +2103,9 @@
    "path": "assets/exhibits/06/rhamphorhynchus.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2121,9 +2121,9 @@
    "path": "assets/exhibits/07/ankylosaurus.glb",
    "realPath": "assets/exhibits/07/ankylosaurus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 58.600 tam giác, 1 vật liệu, 1 texture; manifest M-07-ankylosaurus; nạp tự động qua src/data/exhibits.js (vị trí ankylosaurus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 58.600 tam giác, 1 vật liệu, 1 texture; manifest M-07-ankylosaurus; nạp tự động qua src/data/exhibits.js (vị trí ankylosaurus).",
    "note": ""
   },
   {
@@ -2139,9 +2139,9 @@
    "path": "assets/exhibits/07/trex.glb",
    "realPath": "assets/exhibits/07/trex.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 45.126 tam giác, 1 vật liệu, 2 texture; manifest M-07-trex; nạp tự động qua src/data/exhibits.js (vị trí trex).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 45.126 tam giác, 1 vật liệu, 2 texture; manifest M-07-trex; nạp tự động qua src/data/exhibits.js (vị trí trex).",
    "note": ""
   },
   {
@@ -2157,9 +2157,9 @@
    "path": "assets/exhibits/07/triceratops.glb",
    "realPath": "assets/exhibits/07/triceratops.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 40.224 tam giác, 1 vật liệu, 1 texture; manifest M-07-triceratops; nạp tự động qua src/data/exhibits.js (vị trí triceratops).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 40.224 tam giác, 1 vật liệu, 1 texture; manifest M-07-triceratops; nạp tự động qua src/data/exhibits.js (vị trí triceratops).",
    "note": ""
   },
   {
@@ -2175,9 +2175,9 @@
    "path": "assets/exhibits/07/trex-skeleton.glb",
    "realPath": "assets/exhibits/07/trex-skeleton.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 96.616 tam giác, 2 vật liệu, 3 texture; 1 primitive thiếu UV; manifest SK-04; nạp tự động qua src/data/exhibits.js (vị trí trex-skeleton).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 96.616 tam giác, 2 vật liệu, 3 texture; 1 primitive thiếu UV; manifest SK-04; nạp tự động qua src/data/exhibits.js (vị trí trex-skeleton).",
    "note": ""
   },
   {
@@ -2193,9 +2193,9 @@
    "path": "assets/exhibits/07/trex-tooth.glb",
    "realPath": "assets/exhibits/07/trex-tooth.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 767.632 tam giác, 1 vật liệu, 1 texture; bản dẫn xuất low/high 39.290/149.787 tam giác; manifest M-07-trex-tooth; nạp tự động qua src/data/exhibits.js (vị trí trex-tooth).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 767.632 tam giác, 1 vật liệu, 1 texture; bản dẫn xuất low/high 39.290/149.787 tam giác; manifest M-07-trex-tooth; nạp tự động qua src/data/exhibits.js (vị trí trex-tooth).",
    "note": ""
   },
   {
@@ -2211,9 +2211,9 @@
    "path": "assets/exhibits/07/triceratops-skull.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2229,9 +2229,9 @@
    "path": "assets/exhibits/07/trex-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2247,9 +2247,9 @@
    "path": "assets/exhibits/07/triceratops-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2265,9 +2265,9 @@
    "path": "assets/exhibits/07/pteranodon.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2283,9 +2283,9 @@
    "path": "assets/exhibits/07/quetzalcoatlus.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2301,9 +2301,9 @@
    "path": "assets/exhibits/08/ammonite.glb",
    "realPath": "assets/exhibits/08/ammonite.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 299.982 tam giác, 1 vật liệu, 2 texture; manifest M-08-ammonite; nạp tự động qua src/data/exhibits.js (vị trí ammonite).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 299.982 tam giác, 1 vật liệu, 2 texture; manifest M-08-ammonite; nạp tự động qua src/data/exhibits.js (vị trí ammonite).",
    "note": ""
   },
   {
@@ -2319,9 +2319,9 @@
    "path": "assets/exhibits/08/mosasaurus-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2337,9 +2337,9 @@
    "path": "assets/exhibits/08/ichthyosaurus.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2355,9 +2355,9 @@
    "path": "assets/exhibits/08/megalodon-tooth.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2373,9 +2373,9 @@
    "path": "assets/exhibits/08/mosasaurus.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2391,9 +2391,9 @@
    "path": "assets/exhibits/08/mosasaurus-skeleton.glb",
    "realPath": "assets/exhibits/08/mosasaurus-skeleton.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.939.116 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 149.990/399.979 tam giác; manifest SK-R08; nạp tự động qua src/data/exhibits.js (vị trí mosasaurus-skeleton).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.939.116 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 149.990/399.979 tam giác; manifest SK-R08; nạp tự động qua src/data/exhibits.js (vị trí mosasaurus-skeleton).",
    "note": ""
   },
   {
@@ -2409,9 +2409,9 @@
    "path": "assets/exhibits/08/mosasaurus-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2427,9 +2427,9 @@
    "path": "assets/exhibits/08/ammonite-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2445,9 +2445,9 @@
    "path": "assets/exhibits/08/megalodon.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2463,9 +2463,9 @@
    "path": "assets/exhibits/08/plesiosaurus.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2481,9 +2481,9 @@
    "path": "assets/exhibits/09/kpg-layer.glb",
    "realPath": "assets/exhibits/09/kpg-layer.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.959.124 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.984/199.996 tam giác; manifest M-09-kpg-layer; nạp tự động qua src/data/exhibits.js (vị trí kpg-layer).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.959.124 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.984/199.996 tam giác; manifest M-09-kpg-layer; nạp tự động qua src/data/exhibits.js (vị trí kpg-layer).",
    "note": ""
   },
   {
@@ -2499,9 +2499,9 @@
    "path": "assets/exhibits/09/meteorite.glb",
    "realPath": "assets/exhibits/09/meteorite.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 200.000 tam giác, 1 vật liệu, 1 texture; manifest M-09-meteorite; nạp tự động qua src/data/exhibits.js (vị trí meteorite).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 200.000 tam giác, 1 vật liệu, 1 texture; manifest M-09-meteorite; nạp tự động qua src/data/exhibits.js (vị trí meteorite).",
    "note": ""
   },
   {
@@ -2517,9 +2517,9 @@
    "path": "assets/exhibits/09/chicxulub.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2535,9 +2535,9 @@
    "path": "assets/exhibits/09/meteorite-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2553,9 +2553,9 @@
    "path": "assets/exhibits/09/dino-eggs.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2571,9 +2571,9 @@
    "path": "assets/exhibits/10/mammoth.glb",
    "realPath": "assets/exhibits/10/mammoth.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 8.685 tam giác, 1 vật liệu, 2 texture; manifest M-10-mammoth; nạp tự động qua src/data/exhibits.js (vị trí mammoth).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 8.685 tam giác, 1 vật liệu, 2 texture; manifest M-10-mammoth; nạp tự động qua src/data/exhibits.js (vị trí mammoth).",
    "note": ""
   },
   {
@@ -2589,9 +2589,9 @@
    "path": "assets/exhibits/10/mammoth-tusk.glb",
    "realPath": "assets/exhibits/10/mammoth-tusk.glb",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 187.746 tam giác, 1 vật liệu, 0 texture; 2 primitive thiếu UV; manifest M-10-mammoth-tusk; nạp tự động qua src/data/exhibits.js (vị trí mammoth-tusk).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 187.746 tam giác, 1 vật liệu, 0 texture; 2 primitive thiếu UV; manifest M-10-mammoth-tusk; nạp tự động qua src/data/exhibits.js (vị trí mammoth-tusk).",
    "note": ""
   },
   {
@@ -2607,9 +2607,9 @@
    "path": "assets/exhibits/10/smilodon.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2625,9 +2625,9 @@
    "path": "assets/exhibits/10/mammoth-skeleton.glb",
    "realPath": "assets/exhibits/10/mammoth-skeleton.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.785.494 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 149.977/399.971 tam giác; manifest SK-R10; nạp tự động qua src/data/exhibits.js (vị trí mammoth-skeleton).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.785.494 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 149.977/399.971 tam giác; manifest SK-R10; nạp tự động qua src/data/exhibits.js (vị trí mammoth-skeleton).",
    "note": ""
   },
   {
@@ -2643,9 +2643,9 @@
    "path": "assets/exhibits/10/mammoth-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2661,9 +2661,9 @@
    "path": "assets/exhibits/10/smilodon-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2679,9 +2679,9 @@
    "path": "assets/exhibits/10/early-mammal.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2697,9 +2697,9 @@
    "path": "assets/exhibits/10/megatherium.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2715,9 +2715,9 @@
    "path": "assets/exhibits/10/woolly-rhino.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2733,9 +2733,9 @@
    "path": "assets/exhibits/11/hominin-skull.glb",
    "realPath": "assets/exhibits/11/hominin-skull.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 1.601.259 tam giác, 1 vật liệu, 0 texture; 86 primitive thiếu UV; bản dẫn xuất low/high 58.914/198.071 tam giác; manifest M-11-hominin-skull; nạp tự động qua src/data/exhibits.js (vị trí hominin-skull).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 1.601.259 tam giác, 1 vật liệu, 0 texture; 86 primitive thiếu UV; bản dẫn xuất low/high 58.914/198.071 tam giác; manifest M-11-hominin-skull; nạp tự động qua src/data/exhibits.js (vị trí hominin-skull).",
    "note": ""
   },
   {
@@ -2751,9 +2751,9 @@
    "path": "assets/exhibits/11/stone-tool.glb",
    "realPath": "assets/exhibits/11/stone-tool.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 83.142 tam giác, 1 vật liệu, 1 texture; manifest M-11-stone-tool; nạp tự động qua src/data/exhibits.js (vị trí stone-tool).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 83.142 tam giác, 1 vật liệu, 1 texture; manifest M-11-stone-tool; nạp tự động qua src/data/exhibits.js (vị trí stone-tool).",
    "note": ""
   },
   {
@@ -2769,9 +2769,9 @@
    "path": "assets/exhibits/11/homo-erectus.glb",
    "realPath": "assets/exhibits/11/homo-erectus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.961.204 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 109.998/299.973 tam giác; manifest M-11-homo-erectus; nạp tự động qua src/data/exhibits.js (vị trí homo-erectus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.961.204 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 109.998/299.973 tam giác; manifest M-11-homo-erectus; nạp tự động qua src/data/exhibits.js (vị trí homo-erectus).",
    "note": ""
   },
   {
@@ -2787,9 +2787,9 @@
    "path": "assets/exhibits/11/homo-sapiens.glb",
    "realPath": "assets/exhibits/11/homo-sapiens.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.852.080 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 109.997/299.993 tam giác; manifest M-11-homo-sapiens-skull; nạp tự động qua src/data/exhibits.js (vị trí homo-sapiens).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.852.080 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 109.997/299.993 tam giác; manifest M-11-homo-sapiens-skull; nạp tự động qua src/data/exhibits.js (vị trí homo-sapiens).",
    "note": ""
   },
   {
@@ -2805,9 +2805,9 @@
    "path": "assets/exhibits/11/homo-erectus-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2823,9 +2823,9 @@
    "path": "assets/exhibits/11/homo-sapiens-wall-fossil.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2841,9 +2841,9 @@
    "path": "assets/exhibits/11/hearth.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2859,9 +2859,9 @@
    "path": "assets/models/human-reference.glb",
    "realPath": "assets/models/human-reference.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.854.628 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.998/199.993 tam giác; manifest SK-03; nạp tự động qua src/data/exhibits.js (vị trí human-reference).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.854.628 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.998/199.993 tam giác; manifest SK-03; nạp tự động qua src/data/exhibits.js (vị trí human-reference).",
    "note": ""
   },
   {
@@ -2877,9 +2877,9 @@
    "path": "assets/architecture/museum-bench.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": "Chưa đặt ghế nghỉ; nếu cần sẽ dựng procedural, không cần GLB."
   },
   {
@@ -2895,9 +2895,9 @@
    "path": "assets/architecture/timeline-stand.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": "Không cần GLB: bảng dòng thời gian dựng procedural khi triển khai sảnh."
   },
   {
@@ -2913,9 +2913,9 @@
    "path": "assets/architecture/exhibit-plinth.glb",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": "Bệ hiện vật dựng procedural trong v5-app.js (addPlinth, bục nâng, bệ đá phòng 11)."
   },
   {
@@ -2931,9 +2931,9 @@
    "path": "assets/videos/01-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2949,9 +2949,9 @@
    "path": "assets/videos/02-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2967,9 +2967,9 @@
    "path": "assets/videos/03-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -2985,9 +2985,9 @@
    "path": "assets/videos/04-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3003,9 +3003,9 @@
    "path": "assets/videos/05-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3021,9 +3021,9 @@
    "path": "assets/videos/06-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3039,9 +3039,9 @@
    "path": "assets/videos/07-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3057,9 +3057,9 @@
    "path": "assets/videos/08-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3075,9 +3075,9 @@
    "path": "assets/videos/09-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3093,9 +3093,9 @@
    "path": "assets/videos/10-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3111,9 +3111,9 @@
    "path": "assets/videos/11-film.mp4",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3131,7 +3131,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3149,7 +3149,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3167,7 +3167,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3185,7 +3185,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3203,7 +3203,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3221,7 +3221,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3239,7 +3239,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3257,7 +3257,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3275,7 +3275,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3293,7 +3293,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3311,7 +3311,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3329,7 +3329,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3347,7 +3347,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3365,7 +3365,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3383,7 +3383,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3401,7 +3401,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3419,7 +3419,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3437,7 +3437,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3455,7 +3455,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3473,7 +3473,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3491,7 +3491,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3509,7 +3509,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3527,7 +3527,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3545,7 +3545,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3563,7 +3563,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3581,7 +3581,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3599,7 +3599,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3617,7 +3617,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3635,7 +3635,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3653,7 +3653,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3671,7 +3671,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3689,7 +3689,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3707,7 +3707,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3725,7 +3725,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3743,7 +3743,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3761,7 +3761,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3779,7 +3779,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3797,7 +3797,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3815,7 +3815,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3833,7 +3833,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3851,7 +3851,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3869,7 +3869,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3887,7 +3887,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3905,7 +3905,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3923,7 +3923,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3941,7 +3941,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3959,7 +3959,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3977,7 +3977,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -3995,7 +3995,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4013,7 +4013,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4031,7 +4031,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4049,7 +4049,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4067,7 +4067,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4085,7 +4085,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4103,7 +4103,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4121,7 +4121,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4139,7 +4139,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4157,7 +4157,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4175,7 +4175,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4193,7 +4193,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4211,7 +4211,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4229,7 +4229,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4247,7 +4247,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4265,7 +4265,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4283,7 +4283,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4301,7 +4301,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4319,7 +4319,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4337,7 +4337,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4355,7 +4355,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4373,7 +4373,7 @@
    "exists": false,
    "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4391,7 +4391,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4409,7 +4409,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4427,7 +4427,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4445,7 +4445,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4463,7 +4463,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4481,7 +4481,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4499,7 +4499,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4517,7 +4517,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4535,7 +4535,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4553,7 +4553,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4571,7 +4571,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4589,7 +4589,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4607,7 +4607,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4625,7 +4625,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4643,7 +4643,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4661,7 +4661,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4679,7 +4679,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4697,7 +4697,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4715,7 +4715,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4733,7 +4733,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4751,7 +4751,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4769,7 +4769,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4787,7 +4787,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4805,7 +4805,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4823,7 +4823,7 @@
    "exists": false,
    "before": "Tạm hoãn",
    "after": "Tạm hoãn",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4839,9 +4839,9 @@
    "path": "assets/evidence/09/shocked-quartz.webp",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4857,9 +4857,9 @@
    "path": "assets/evidence/09/impact-spherules.webp",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4875,9 +4875,9 @@
    "path": "assets/evidence/09/chicxulub-map.webp",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4893,9 +4893,9 @@
    "path": "assets/evidence/paleomaps/",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4911,9 +4911,9 @@
    "path": "assets/ui/certificate-background.png",
    "realPath": null,
    "exists": false,
-   "before": "Cần kiểm kê",
+   "before": "Chưa thu thập",
    "after": "Chưa thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": ""
   },
   {
@@ -4931,7 +4931,7 @@
    "exists": false,
    "before": "Đã thu thập",
    "after": "Đã thu thập",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: không có trong repo.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: không có trong repo.",
    "note": "Người dùng đã chuẩn bị (checklist ghi Đã thu thập) nhưng file chưa có trong repo; đang chờ chuyển file, không yêu cầu tạo lại."
   },
   {
@@ -4949,7 +4949,7 @@
    "exists": true,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 250.240 tam giác, 1 vật liệu, 1 texture; manifest SK-02.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 250.240 tam giác, 1 vật liệu, 1 texture; manifest SK-02.",
    "note": "Master Directive mục 11: HỦY yêu cầu grouped GLB; Legacy of Life dùng 12 ảnh trex-parts + assets/exhibits/07/trex-skeleton.glb. File giữ nguyên, không dùng."
   },
   {
@@ -4967,7 +4967,7 @@
    "exists": true,
    "before": "Không cần",
    "after": "Không cần",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: thư mục có 10 tệp.",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: thư mục có 10 tệp.",
    "note": "Bộ 36 UI SFX cũ đã bị xoá khỏi repo và không khôi phục (mục 13.3); thay bằng 10 SFX chính thức SFX-01…10."
   },
   {
@@ -4983,9 +4983,9 @@
    "path": "assets/exhibits/03/coal-specimen.glb",
    "realPath": "assets/exhibits/03/coal-specimen.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 981.582 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 50.000/150.000 tam giác; manifest M-03-coal-specimen; nạp tự động qua src/data/exhibits.js (vị trí coal-specimen).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 981.582 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 50.000/150.000 tam giác; manifest M-03-coal-specimen; nạp tự động qua src/data/exhibits.js (vị trí coal-specimen).",
    "note": ""
   },
   {
@@ -5001,9 +5001,9 @@
    "path": "assets/exhibits/03/lepidodendron-fossil.glb",
    "realPath": "assets/exhibits/03/lepidodendron-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 128.884 tam giác, 1 vật liệu, 1 texture; manifest M-03-lepidodendron-fossil; nạp tự động qua src/data/exhibits.js (vị trí lepidodendron-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 128.884 tam giác, 1 vật liệu, 1 texture; manifest M-03-lepidodendron-fossil; nạp tự động qua src/data/exhibits.js (vị trí lepidodendron-fossil).",
    "note": ""
   },
   {
@@ -5019,9 +5019,9 @@
    "path": "assets/exhibits/04/edaphosaurus.glb",
    "realPath": "assets/exhibits/04/edaphosaurus.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.732.632 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 90.000/299.999 tam giác; manifest M-04-edaphosaurus; nạp tự động qua src/data/exhibits.js (vị trí edaphosaurus).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.732.632 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 90.000/299.999 tam giác; manifest M-04-edaphosaurus; nạp tự động qua src/data/exhibits.js (vị trí edaphosaurus).",
    "note": ""
   },
   {
@@ -5037,9 +5037,9 @@
    "path": "assets/exhibits/04/inostrancevia.glb",
    "realPath": "assets/exhibits/04/inostrancevia.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 1.916.060 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 90.000/300.000 tam giác; manifest M-04-inostrancevia; nạp tự động qua src/data/exhibits.js (vị trí inostrancevia).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 1.916.060 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 90.000/300.000 tam giác; manifest M-04-inostrancevia; nạp tự động qua src/data/exhibits.js (vị trí inostrancevia).",
    "note": ""
   },
   {
@@ -5055,9 +5055,9 @@
    "path": "assets/exhibits/04/glossopteris-fossil.glb",
    "realPath": "assets/exhibits/04/glossopteris-fossil.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.781.036 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.988/199.994 tam giác; manifest M-04-glossopteris-fossil; nạp tự động qua src/data/exhibits.js (vị trí glossopteris-fossil).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.781.036 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 59.988/199.994 tam giác; manifest M-04-glossopteris-fossil; nạp tự động qua src/data/exhibits.js (vị trí glossopteris-fossil).",
    "note": ""
   },
   {
@@ -5073,9 +5073,9 @@
    "path": "assets/exhibits/11/homo-erectus-bust.glb",
    "realPath": "assets/exhibits/11/homo-erectus-bust.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.837.738 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 79.585/249.860 tam giác; manifest M-11-homo-erectus-bust; nạp tự động qua src/data/exhibits.js (vị trí homo-erectus-bust).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.837.738 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 79.585/249.860 tam giác; manifest M-11-homo-erectus-bust; nạp tự động qua src/data/exhibits.js (vị trí homo-erectus-bust).",
    "note": ""
   },
   {
@@ -5091,9 +5091,9 @@
    "path": "assets/exhibits/11/homo-sapiens-bust.glb",
    "realPath": "assets/exhibits/11/homo-sapiens-bust.glb",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; GLB đọc được: 4.860.614 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 79.819/249.979 tam giác; manifest M-11-homo-sapiens-bust; nạp tự động qua src/data/exhibits.js (vị trí homo-sapiens-bust).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; GLB đọc được: 4.860.614 tam giác, 1 vật liệu, 3 texture; bản dẫn xuất low/high 79.819/249.979 tam giác; manifest M-11-homo-sapiens-bust; nạp tự động qua src/data/exhibits.js (vị trí homo-sapiens-bust).",
    "note": ""
   },
   {
@@ -5109,9 +5109,9 @@
    "path": "assets/rewards/trex-parts/part-01-skull.webp",
    "realPath": "assets/rewards/trex-parts/part-01-skull.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-01; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-01; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5127,9 +5127,9 @@
    "path": "assets/rewards/trex-parts/part-02-mandible.webp",
    "realPath": "assets/rewards/trex-parts/part-02-mandible.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-02; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-02; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5145,9 +5145,9 @@
    "path": "assets/rewards/trex-parts/part-03-neck.webp",
    "realPath": "assets/rewards/trex-parts/part-03-neck.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-03; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-03; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5163,9 +5163,9 @@
    "path": "assets/rewards/trex-parts/part-04-dorsal-spine.webp",
    "realPath": "assets/rewards/trex-parts/part-04-dorsal-spine.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-04; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-04; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5181,9 +5181,9 @@
    "path": "assets/rewards/trex-parts/part-05-rib-cage.webp",
    "realPath": "assets/rewards/trex-parts/part-05-rib-cage.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-05; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-05; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5199,9 +5199,9 @@
    "path": "assets/rewards/trex-parts/part-06-shoulder-girdle.webp",
    "realPath": "assets/rewards/trex-parts/part-06-shoulder-girdle.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-06; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-06; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5217,9 +5217,9 @@
    "path": "assets/rewards/trex-parts/part-07-left-arm.webp",
    "realPath": "assets/rewards/trex-parts/part-07-left-arm.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-07; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-07; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5235,9 +5235,9 @@
    "path": "assets/rewards/trex-parts/part-08-right-arm.webp",
    "realPath": "assets/rewards/trex-parts/part-08-right-arm.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-08; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-08; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5253,9 +5253,9 @@
    "path": "assets/rewards/trex-parts/part-09-pelvis.webp",
    "realPath": "assets/rewards/trex-parts/part-09-pelvis.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-09; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-09; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5271,9 +5271,9 @@
    "path": "assets/rewards/trex-parts/part-10-left-leg.webp",
    "realPath": "assets/rewards/trex-parts/part-10-left-leg.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-10; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-10; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5289,9 +5289,9 @@
    "path": "assets/rewards/trex-parts/part-11-right-leg.webp",
    "realPath": "assets/rewards/trex-parts/part-11-right-leg.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-11; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-11; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5307,9 +5307,9 @@
    "path": "assets/rewards/trex-parts/part-12-tail.webp",
    "realPath": "assets/rewards/trex-parts/part-12-tail.webp",
    "exists": true,
-   "before": "Cần kiểm kê",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại; manifest RW-PART-12; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại; manifest RW-PART-12; dùng trong Legacy of Life (src/data/rewards.js TREX_PARTS, tab Phục dựng, vách di sản My Museum).",
    "note": ""
   },
   {
@@ -5325,9 +5325,9 @@
    "path": "assets/audio/sfx/sfx-click.mp3",
    "realPath": "assets/audio/ui/sfx-click.mp3",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-click.mp3 (checklist ghi assets/audio/sfx/sfx-click.mp3); manifest SFX-01; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-click.mp3 (checklist ghi assets/audio/sfx/sfx-click.mp3); manifest SFX-01; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5343,9 +5343,9 @@
    "path": "assets/audio/sfx/sfx-panel-open.mp3",
    "realPath": "assets/audio/ui/sfx-panel-open.mp3",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-panel-open.mp3 (checklist ghi assets/audio/sfx/sfx-panel-open.mp3); manifest SFX-02; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-panel-open.mp3 (checklist ghi assets/audio/sfx/sfx-panel-open.mp3); manifest SFX-02; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5361,9 +5361,9 @@
    "path": "assets/audio/sfx/sfx-panel-close.mp3",
    "realPath": "assets/audio/ui/sfx-panel-close.mp3",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-panel-close.mp3 (checklist ghi assets/audio/sfx/sfx-panel-close.mp3); manifest SFX-03; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-panel-close.mp3 (checklist ghi assets/audio/sfx/sfx-panel-close.mp3); manifest SFX-03; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5379,9 +5379,9 @@
    "path": "assets/audio/sfx/sfx-answer-correct.mp3",
    "realPath": "assets/audio/ui/sfx-answer-correct.mp3",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-answer-correct.mp3 (checklist ghi assets/audio/sfx/sfx-answer-correct.mp3); manifest SFX-04; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-answer-correct.mp3 (checklist ghi assets/audio/sfx/sfx-answer-correct.mp3); manifest SFX-04; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5397,9 +5397,9 @@
    "path": "assets/audio/sfx/sfx-answer-incorrect.mp3",
    "realPath": "assets/audio/ui/sfx-answer-incorrect.mp3",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-answer-incorrect.mp3 (checklist ghi assets/audio/sfx/sfx-answer-incorrect.mp3); manifest SFX-05; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-answer-incorrect.mp3 (checklist ghi assets/audio/sfx/sfx-answer-incorrect.mp3); manifest SFX-05; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5415,9 +5415,9 @@
    "path": "assets/audio/sfx/sfx-fieldbook-stamp.mp3",
    "realPath": "assets/audio/ui/sfx-fieldbook-stamp.mp3",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-fieldbook-stamp.mp3 (checklist ghi assets/audio/sfx/sfx-fieldbook-stamp.mp3); manifest SFX-06; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-fieldbook-stamp.mp3 (checklist ghi assets/audio/sfx/sfx-fieldbook-stamp.mp3); manifest SFX-06; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5433,9 +5433,9 @@
    "path": "assets/audio/sfx/sfx-reward-unlock.mp3",
    "realPath": "assets/audio/ui/sfx-reward-unlock.mp3",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-reward-unlock.mp3 (checklist ghi assets/audio/sfx/sfx-reward-unlock.mp3); manifest SFX-07; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-reward-unlock.mp3 (checklist ghi assets/audio/sfx/sfx-reward-unlock.mp3); manifest SFX-07; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5451,9 +5451,9 @@
    "path": "assets/audio/sfx/sfx-completion.mp3",
    "realPath": "assets/audio/ui/sfx-completion.mp3",
    "exists": true,
-   "before": "Đã thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-completion.mp3 (checklist ghi assets/audio/sfx/sfx-completion.mp3); manifest SFX-08; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-completion.mp3 (checklist ghi assets/audio/sfx/sfx-completion.mp3); manifest SFX-08; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5469,9 +5469,9 @@
    "path": "assets/audio/sfx/sfx-trex-assembly.mp3",
    "realPath": "assets/audio/ui/sfx-trex-assembly.mp3",
    "exists": true,
-   "before": "Chưa thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-trex-assembly.mp3 (checklist ghi assets/audio/sfx/sfx-trex-assembly.mp3); manifest SFX-09; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-trex-assembly.mp3 (checklist ghi assets/audio/sfx/sfx-trex-assembly.mp3); manifest SFX-09; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   },
   {
@@ -5487,9 +5487,9 @@
    "path": "assets/audio/sfx/sfx-achievement.mp3",
    "realPath": "assets/audio/ui/sfx-achievement.mp3",
    "exists": true,
-   "before": "Chưa thu thập",
+   "before": "Đã tích hợp",
    "after": "Đã tích hợp",
-   "evidence": "Kiểm kê 02/12/2026 @40a8e56: tồn tại tại assets/audio/ui/sfx-achievement.mp3 (checklist ghi assets/audio/sfx/sfx-achievement.mp3); manifest SFX-10; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
+   "evidence": "Kiểm kê 03/12/2026 @b18bb2b: tồn tại tại assets/audio/ui/sfx-achievement.mp3 (checklist ghi assets/audio/sfx/sfx-achievement.mp3); manifest SFX-10; phát qua src/audio/AudioManager.js (OFFICIAL_SFX).",
    "note": "File thật nằm ở assets/audio/ui/ (checklist ghi assets/audio/sfx/); dùng đường dẫn thật, không di chuyển file."
   }
  ]

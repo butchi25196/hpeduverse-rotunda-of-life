@@ -1,4 +1,4 @@
-# Kiểm kê tài nguyên — Master Checklist (02/12/2026, commit 40a8e56)
+# Kiểm kê tài nguyên — Master Checklist (03/12/2026, commit b18bb2b)
 
 Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEduVerse_Master_Resource_Checklist.xlsx` (305 mục) và repository. Căn cứ từng dòng nằm ở cột O của sheet và trong `master-audit.json`.
 
@@ -6,22 +6,20 @@ Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEd
 
 | Trạng thái | Trước | Sau |
 |---|---:|---:|
-| Chưa thu thập | 50 | 99 |
+| Chưa thu thập | 99 | 99 |
 | Đang thu thập | 0 | 0 |
-| Đã thu thập | 106 | 16 |
-| Đã tích hợp | 19 | 121 |
-| Cần kiểm kê | 67 | 0 |
-| Cần sửa | 0 | 3 |
+| Đã thu thập | 16 | 16 |
+| Đã tích hợp | 121 | 123 |
+| Cần kiểm kê | 0 | 0 |
+| Cần sửa | 3 | 1 |
 | Tạm hoãn | 48 | 48 |
-| Không cần | 15 | 18 |
+| Không cần | 18 | 18 |
 
-## Cần sửa (3)
+## Cần sửa (1)
 
 | ID | P | Phòng | Tên | Đường dẫn | Việc cần làm |
 |---|---|---|---|---|---|
 | M-06-archaeopteryx-fossil | P1 | 06 | Hóa thạch Archaeopteryx | `assets/exhibits/06/archaeopteryx-fossil.glb` | Mô hình không có texture/UV và dùng specular-glossiness: hiển thị thành tấm trắng. Cần xuất lại có texture; tủ kính để trống, ghi "chờ xuất lại". |
-| MU-P09 | P1 | 09 | Tranh trên cổng – Đại tuyệt chủng – Dấu mốc 66 triệu năm | `assets/murals/09-portal.webp` | File có trong repo nhưng tên sai đuôi kép: assets/murals/09-portal.webp.webp. Đổi tên thành assets/murals/09-portal.webp (không tự đổi tên file người dùng). Hiện không nạp được. |
-| MU-P10 | P1 | 10 | Tranh trên cổng – Kỷ nguyên động vật có vú | `assets/murals/10-portal.webp` | File có trong repo nhưng tên sai đuôi kép: assets/murals/10-portal.webp.webp. Đổi tên thành assets/murals/10-portal.webp (không tự đổi tên file người dùng). Hiện không nạp được. |
 
 ## Người dùng đã chuẩn bị, chờ chuyển vào repo (2)
 

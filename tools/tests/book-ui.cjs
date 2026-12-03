@@ -92,7 +92,7 @@ const probe = (p) => p.evaluate(() => {
   await ctx.addInitScript(() => { if (!sessionStorage.getItem('seeded')) { sessionStorage.setItem('seeded', '1'); localStorage.setItem('rotunda-learning-v1-progress', JSON.stringify({ 6: true })); localStorage.setItem('rotunda-learning-best', JSON.stringify({ 6: 9, 7: 5 })); localStorage.setItem('rotunda-learning-seen', JSON.stringify({ brachiosaurus: true, stegosaurus: true })); } });
   p = await ctx.newPage(); const errs2 = []; p.on('pageerror', (e) => errs2.push(e.message));
   await p.goto(URL); await booted(p);
-  const idx = await p.evaluate(() => ({ groups: [...document.querySelectorAll('.hp-index h3')].map((h) => h.textContent), learn: document.querySelectorAll('[id^=menuLearn]').length, my: document.querySelectorAll('[id^=menuMy-], #menuCollection').length, v5: ['enterBtn', 'menuMuseum', 'menuDex', 'menuAssets'].every((id) => document.getElementById(id)?.closest('.hp-book-index')) }));
+  const idx = await p.evaluate(() => ({ groups: [...document.querySelectorAll('.hp-index h3')].map((h) => h.textContent), learn: document.querySelectorAll('[id^=menuLearn]').length, my: document.querySelectorAll('[id^=menuMy-], #menuMyMuseum, #menuCollection').length, v5: ['enterBtn', 'menuMuseum', 'menuDex', 'menuAssets'].every((id) => document.getElementById(id)?.closest('.hp-book-index')) }));
   T('Sổ tay: bốn nhóm Khám phá / Học tập / Bảo tàng của tôi / Thiết lập; nút V5 giữ id', idx.groups.join('|') === 'Khám phá|Học tập|Bảo tàng của tôi|Thiết lập' && idx.learn === 6 && idx.my === 5 && idx.v5, idx);
   await p.click('#menuLearn-fieldbook');
   const fbk = await p.evaluate(() => { const row = document.querySelector('[data-quiz="6"]').closest('li'); return { stamp: row.querySelector('.hp-stamp').textContent, best: row.querySelector('.hp-score b')?.textContent, tabs: document.querySelectorAll('#dialogContent [role=tab]').length }; });
@@ -100,16 +100,18 @@ const probe = (p) => p.evaluate(() => {
   await p.click('[data-tab=diary]');
   T('Nhật ký khám phá: liệt kê đúng 2 hồ sơ đã mở', await p.evaluate(() => document.querySelectorAll('#hp-tabpanel [data-species]').length === 2));
   await p.keyboard.press('Escape');
-  await p.click('#menuCollection'); await p.click('[data-tab=legacy]');
-  const leg = await p.evaluate(() => ({ got: document.querySelectorAll('#hp-tabpanel .hp-ledger-row.is-done').length, lead: document.querySelector('.hp-lead').textContent }));
+  await p.click('#menuCollection'); await p.waitForTimeout(300); await p.click('[data-tab=legacy]');
+  // V2.0 WP-J: Legacy hiển thị 12 thẻ ảnh WebP (.hp-part) thay danh sách dòng.
+  const leg = await p.evaluate(() => ({ got: document.querySelectorAll('#hp-tabpanel .hp-part.is-on').length, lead: document.querySelector('.hp-lead').textContent }));
   T('Bảo tàng của tôi · Legacy of Life: 1/12 thu thập, không mở khóa giả', leg.got === 1 && /1\/12/.test(leg.lead), leg);
   await p.click('[data-tab=achievements]');
   const ach = await p.evaluate(() => [...document.querySelectorAll('.hp-award')].map((a) => a.dataset.award + ':' + a.classList.contains('is-on')).join(','));
-  T('Thành tựu tính từ dữ liệu thật', ach === 'first-record:true,first-pass:true,perfect:false,halfway:false,dex:false,all:false', ach);
+  // V2.0 §Fieldbook: huy hiệu theo cột mốc 1/3/6/9/12 hồ sơ đạt (thay bộ thành tựu cũ).
+  T('Thành tựu tính từ dữ liệu thật', ach === 'badge-01:true,badge-03:false,badge-06:false,badge-09:false,badge-12:false', ach);
   await p.click('[data-tab=certificate]');
   T('Chứng nhận khóa khi chưa đủ 12/12', await p.evaluate(() => document.querySelector('[data-cert]').disabled));
   await shot(p, '76-my-museum-certificate.jpg');
-  await p.click('[data-tab=trex]'); await shot(p, '77-my-museum-trex.jpg');
+  await p.click('[data-tab=mementos]'); await shot(p, '77-my-museum-mementos.jpg'); // V2.0: mục T. rex gộp vào Legacy of Life
   await p.keyboard.press('Escape');
   await p.click('#menuLearn'); await shot(p, '78-learning-journey.jpg'); await p.keyboard.press('Escape');
   await p.click('#menuSettings'); await p.waitForTimeout(450);

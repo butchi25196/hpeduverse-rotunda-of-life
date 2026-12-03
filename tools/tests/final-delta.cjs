@@ -53,8 +53,10 @@ const { chromium } = require('playwright');
   T('11 phòng: cửa ra vòm hai cánh + ô kính quạt', rows.every((x) => x.g?.doors?.count === 1 && x.g.doors.fanlight), rows.map((x) => x.g?.doors?.leafWidth).join(','));
   T('11 phòng: cột modular ColumnFactory thay cột V5', rows.every((x) => x.g?.columns >= 6), rows.map((x) => `${x.g?.zone}:${x.g?.columns}×${x.g?.columnScale}`).join(' '));
   T('11 phòng: tranh phục dựng thật (MU-xx) treo có khung', rows.every((x) => x.g?.painting?.status === 'ok'), rows.map((x) => `${x.g?.painting?.id}:${x.g?.painting?.status}`).join(' '));
-  T('11 phòng: ánh sáng phân lớp (nhấn hiện vật / kiến trúc / phụ trợ)', rows.every((x) => ['accent', 'architectural', 'auxiliary'].every((l) => x.g?.layers?.includes(l))), rows[0].g?.layers);
-  T('11 phòng: ngân sách nguồn sáng ≤ 7 (hemi + sun + spot)', rows.every((x) => x.g?.lights <= 5), rows.map((x) => x.g?.lights).join(','));
+  // V2.0 mục 20 (03/12): đèn phụ trợ không có bộ đèn đã bỏ; lớp phụ trợ nay là đèn lối đi / tủ kính / bàn — mỗi lớp gắn với một bộ đèn thật.
+  T('11 phòng: ánh sáng phân lớp (nhấn hiện vật / kiến trúc / phụ trợ: lối đi, tủ kính, bàn)', rows.every((x) => ['accent', 'architectural'].every((l) => x.g?.layers?.includes(l)) && ['path', 'case', 'desk'].some((l) => x.g?.layers?.includes(l))), rows[0].g?.layers);
+  // V2.0 mục 20–22: mọi bộ đèn được thiết kế phải có ánh sáng thật, không tắt đèn để đổi hiệu năng -> trần cũ (≤ 5 spot) không còn áp dụng; giữ trần 16.
+  T('11 phòng: ngân sách nguồn sáng ≤ 16 (mỗi bộ đèn một nguồn sáng thật)', rows.every((x) => x.g?.lights <= 16), rows.map((x) => x.g?.lights).join(','));
   T('11 phòng: draw call hợp lý (< 140)', rows.every((x) => x.perf.calls < 140), rows.map((x) => x.perf.calls).join(','));
 
   // Click cửa phòng về sảnh vẫn hoạt động sau khi thêm cánh cửa (thử phẳng giải tích V5)
