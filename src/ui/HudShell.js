@@ -19,13 +19,20 @@ const ICON = {
   map: '<path d="M4 6.5l5-2 6 2 5-2v13l-5 2-6-2-5 2z"/><path d="M9 4.5v13M15 6.5v13"/>',
   chevron: '<path d="M7 10l5 5 5-5"/>',
   spot: '<path d="M8 4h8l-2 7h-4z"/><path d="M10 11l-4 9M14 11l4 9M12 11v9"/>',
-  sky: '<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 1.8v2M12 20.2v2M1.8 12h2M20.2 12h2"/>',
+  // V2.0 mục 14: giếng trời = mái vòm có ô mở và tia sáng rọi xuống (khác hẳn biểu tượng "về vị trí ban đầu").
+  sky: '<path d="M4 20v-6.5a8 8 0 016.1-7.8M20 20v-6.5a8 8 0 00-6.1-7.8"/><path d="M2.5 20h19"/><path d="M10.6 9.2l-1.8 8.3M13.4 9.2l1.8 8.3" stroke-dasharray="1.7 1.6"/><path d="M12 2.5v1.6M8.6 3.4l.8 1.3M15.4 3.4l-.8 1.3"/>',
+  skyClosed: '<path d="M4 20v-6.5a8 8 0 0116 0V20"/><path d="M2.5 20h19"/><path d="M9.2 5.9h5.6"/><path d="M8.5 13.5h7" opacity=".55"/>',
   rooms: '<rect x="4" y="4" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1"/>',
   // Bộ biểu tượng HUD (Master Directive mục 8): nét 1,6 px, màu theo currentColor (kem trên nền navy, viền đồng), không emoji.
   home: '<path d="M4 11.5L12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/><path d="M10 19v-5h4v5"/>',
   walk: '<circle cx="12" cy="12" r="2.2"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><path d="M10 5l2-2 2 2M10 19l2 2 2-2M5 10l-2 2 2 2M19 10l2 2-2 2"/>',
   mouse: '<rect x="7" y="3.5" width="10" height="17" rx="5"/><path d="M12 3.5v6M7 9.5h10"/>',
-  recenter: '<circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="1.6"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/>',
+  // Về vị trí ban đầu = ghim vị trí kèm ngôi nhà nhỏ (điểm xuất phát của không gian).
+  recenter: '<path d="M8.5 21s-5-4.7-5-9.2a5 5 0 0110 0c0 1.1-.3 2.2-.8 3.2"/><circle cx="8.5" cy="11.8" r="1.7"/><path d="M14 17.6l3.6-3.1 3.6 3.1M15 16.9V21h5.2v-4.1"/>',
+  spotOff: '<path d="M8 4h8l-2 7h-4z"/><path d="M10 11l-1.6 3.6M14 11l1.6 3.6"/><path d="M4 4l16 16"/>',
+  compass: '<circle cx="12" cy="12" r="8.5"/><path d="M15.2 8.8l-1.9 4.5-4.5 1.9 1.9-4.5z"/>',
+  // Bảo tàng của tôi = mặt tiền bảo tàng (trán tường + hàng cột), V2.0 mục 14/30.
+  landmark: '<path d="M3 9.2L12 4l9 5.2z"/><path d="M5.5 11.5v6.8M9.8 11.5v6.8M14.2 11.5v6.8M18.5 11.5v6.8"/><path d="M4 20.2h16M3 22h18"/>',
   narrate: '<path d="M5 5.5h9.5a3 3 0 013 3V19l-3.2-2.4H5z"/><path d="M9 9.5l3.5 2.2L9 13.9z"/>',
   prev: '<path d="M14.5 6l-6 6 6 6"/>',
   next: '<path d="M9.5 6l6 6-6 6"/>',
@@ -79,8 +86,13 @@ export function initHud() {
   navHead.h.insertAdjacentHTML('afterbegin', '<img class="hp-drawer-logo" src="brand/01_Logo_PNG_Trong_Suot/HP_Symbol_White_Coral_Transparent.png" alt="" aria-hidden="true">');
   nav.prepend(navHead.h);
   // Nhóm "Học tập" và "Tài nguyên" (gom các nút trước đây rải trên thanh tiêu đề).
+  // V2.0 mục 13: mỗi nhóm là một chương của "mục lục sổ nghiên cứu" — có biểu tượng riêng, thu gọn/mở rộng được (nhớ trạng thái).
+  const NAV_ICON = { 'Khám phá': 'compass', 'Học tập': 'notebook', 'Bảo tàng của tôi': 'landmark', 'Thiết lập': 'settings' };
+  prefs.navOpen ||= { 'Khám phá': true, 'Bảo tàng của tôi': true };
   const group = (title, ids) => {
-    const g = el('section', { class: 'hp-nav-group', 'aria-label': title }, `<h3 class="hp-group-title">${title}</h3>`);
+    const g = el('details', { class: 'hp-nav-group', 'aria-label': title }, `<summary class="hp-group-title">${svg(NAV_ICON[title] || 'info')}<span>${title}</span>${svg('chevron').replace('hp-icon', 'hp-icon hp-chev')}</summary>`);
+    g.open = !!prefs.navOpen[title];
+    g.addEventListener('toggle', () => { prefs.navOpen[title] = g.open; savePrefs(prefs); });
     for (const id of ids) { const b = $(id); if (b) { b.classList.add('hp-nav-action'); g.append(b); } }
     return g;
   };
@@ -101,7 +113,6 @@ export function initHud() {
   for (const n of [...nav.children]) if (n.classList.contains('sectionlabel') || n.classList.contains('progress') || n.id === 'progressLabel') { n.classList.add('hp-nav-progress'); learnG.append(n); }
   const myG = group('Bảo tàng của tôi', []);
   for (const [k, t] of MUSEUM_TABS) { if (k === 'legacy') { const c = $('collectionBtn'); if (c) { c.classList.add('hp-nav-action'); myG.append(c); continue; } } myG.append(act(`navMy-${k}`, t)); }
-  myG.append(act('navMuseum3D', 'Phòng trưng bày 3D'));
   const setG = group('Thiết lập', []);
   setG.append(act('navSettings', 'Âm thanh, ánh sáng, hiển thị', { 'data-drawer': 'settings' }));
   const assetsB = $('assetsBtn'); if (assetsB) { assetsB.classList.add('hp-nav-action'); setG.append(assetsB); }
@@ -111,7 +122,6 @@ export function initHud() {
   for (const [k] of MUSEUM_TABS) { const b = $(`navMy-${k}`); if (b) b.onclick = () => openMuseum(k); }
   $('navPlan').onclick = openPlan; $('navRecords').onclick = openRecords; $('navReset').onclick = confirmReset;
   $('navHall').onclick = () => $('homeBtn')?.click();
-  $('navMuseum3D').onclick = () => window.rotundaLearning?.act.museum3D();
   const foot = el('footer', { class: 'hp-nav-foot' });
   const exit = $('exitBtn'); if (exit) { exit.classList.add('hp-nav-exit'); foot.append(exit); }
   nav.append(foot);
@@ -149,6 +159,9 @@ export function initHud() {
     spotBtn.setAttribute('aria-pressed', String(sw.spots)); skyBtn.setAttribute('aria-pressed', String(sw.skylight));
     spotBtn.dataset.tip = `Đèn chiếu: ${sw.spots ? 'đang bật' : 'đang tắt'} (L)`; skyBtn.dataset.tip = `Giếng trời: ${sw.skylight ? 'đang mở' : 'đang đóng'} (O)`;
     spotBtn.classList.toggle('is-off', !sw.spots); skyBtn.classList.toggle('is-off', !sw.skylight);
+    // Trạng thái thể hiện bằng HÌNH biểu tượng (đèn có chùm / đèn gạch chéo; mái vòm mở có tia sáng / nắp đóng), không chỉ bằng màu.
+    const ico = (b, name) => { const i = b.querySelector('svg.hp-icon'); if (i && i.dataset.ico !== name) { i.innerHTML = ICON[name]; i.dataset.ico = name; } };
+    ico(spotBtn, sw.spots ? 'spot' : 'spotOff'); ico(skyBtn, sw.skylight ? 'sky' : 'skyClosed');
   };
   body.append(row('Bản đồ bảo tàng', 'Hiện bản đồ thu nhỏ ở góc màn hình.', mapChk));
   body.append(row('Nhãn trong không gian', 'Hiện lại toàn bộ nhãn nổi (mặc định tắt; dùng thẻ ngữ cảnh ở cuối màn hình).', labelChk));
@@ -215,6 +228,10 @@ export function initHud() {
     const eb = map.querySelector('.eyebrow'); if (eb) eb.remove();
     const mh = el('button', { type: 'button', class: 'hp-map-head', id: 'mapToggle', 'aria-controls': 'mapSvg', 'aria-expanded': String(prefs.map), title: 'Bản đồ bảo tàng' }, `${svg('map')}<span class="hp-map-full">Bản đồ bảo tàng</span><span class="hp-map-short">Bản đồ</span>${svg('chevron')}`);
     map.prepend(mh);
+    // Chú giải bản vẽ: hình dạng + chữ, không chỉ màu (WP-G §12).
+    map.append(el('ul', { class: 'hp-map-legend', 'aria-label': 'Chú giải bản đồ' },
+      '<li><i class="lg-you" aria-hidden="true"></i>Bạn</li><li><i class="lg-door" aria-hidden="true"></i>Cổng</li>'
+      + '<li><i class="lg-visited" aria-hidden="true"></i>Đã ghé</li><li><i class="lg-done" aria-hidden="true">✓</i>Đã đạt</li>'));
     const s = $('mapSvg'); if (s) { s.setAttribute('role', 'img'); s.setAttribute('aria-label', 'Bản đồ bảo tàng: sảnh tròn và 11 cổng phòng; bấm số cổng để đi tới'); }
   }
 
@@ -432,11 +449,22 @@ function buildRail(stage, prefs, b, oldToolbar) {
   return { el: rail, add };
 }
 
-/** Góc dưới trái: tiến độ; góc dưới phải: sổ tay + trợ giúp. Lời nhắc "khám phá tự do" tự ẩn sau vài giây. */
+/**
+ * Góc dưới trái: lối tắt Bảo tàng của tôi (V2.0 mục 30) — THAY chip tiến độ Legacy cũ, không thêm thanh tiến độ thứ hai.
+ * n/12 = số hồ sơ giám định đã đạt (cùng nguồn `saved` với kỷ vật và mảnh xương), không tính phòng đã ghé.
+ * Góc dưới phải: sổ tay + trợ giúp. Lời nhắc "khám phá tự do" tự ẩn sau vài giây.
+ */
+const SEEN_KEY = 'rotunda-hud-museum-seen'; // số hồ sơ đạt lúc học sinh mở My Museum gần nhất (chỉ để đánh dấu "có thành quả mới")
 function buildCorners(stage) {
-  const prog = el('button', { type: 'button', id: 'hudProgress', class: 'hp-progress-chip', 'aria-label': 'Tiến độ Legacy of Life', 'data-tip': 'Mở Legacy of Life' },
-    `${svg('bone')}<span class="hp-progress-text"><b>Legacy of Life</b><small id="hudProgressText">0/12 mảnh xương</small></span><span class="hp-progress-bar" aria-hidden="true"><i></i></span>`);
-  prog.onclick = () => openMuseum('legacy');
+  const prog = el('button', { type: 'button', id: 'hudMuseum', class: 'hp-progress-chip hp-museum-chip', 'aria-label': 'Bảo tàng của tôi — My Museum: 0/12 hồ sơ giám định đạt', 'data-tip': 'Bảo tàng của tôi — My Museum' },
+    `${svg('landmark')}<span class="hp-progress-text"><b>Bảo tàng của tôi</b><small id="hudMuseumText">0/12 hồ sơ đạt</small></span><span class="hp-progress-bar" aria-hidden="true"><i></i></span><span class="hp-new-dot" aria-hidden="true"></span>`);
+  const seenCount = () => { try { return Number(localStorage.getItem(SEEN_KEY)) || 0; } catch { return 0; } };
+  prog.onclick = () => {
+    const n = window.rotundaLearning?.data?.().completed ?? 0;
+    try { localStorage.setItem(SEEN_KEY, String(n)); } catch { /* bỏ qua */ }
+    prog.classList.remove('has-new');
+    openMuseum('overview');
+  };
   const help = el('div', { class: 'hp-corner-right', role: 'group', 'aria-label': 'Sổ tay và trợ giúp' });
   const book = el('button', { type: 'button', id: 'hudNotebook', class: 'hp-icon-btn hp-corner-btn', 'aria-label': 'Sổ giám định cổ sinh', 'data-tip': 'Sổ giám định cổ sinh' }, `${svg('notebook')}<span>Sổ tay</span>`);
   const hlp = el('button', { type: 'button', id: 'hudHelp', class: 'hp-icon-btn', 'aria-label': 'Trợ giúp điều khiển', 'data-tip': 'Trợ giúp điều khiển', 'aria-keyshortcuts': 'H' }, svg('help'));
@@ -450,8 +478,11 @@ function buildCorners(stage) {
     const d = window.rotundaLearning?.data?.();
     if (d) {
       const n = d.completed ?? Object.values(d.saved || {}).filter(Boolean).length;
-      const t = `${n}/12 mảnh xương`;
-      const txt = $('hudProgressText'); if (txt && txt.textContent !== t) { txt.textContent = t; prog.setAttribute('aria-label', `Tiến độ Legacy of Life: ${t}`); prog.querySelector('.hp-progress-bar i').style.width = `${(n / 12) * 100}%`; }
+      const t = `${n}/12 hồ sơ đạt`, fresh = n > seenCount();
+      const txt = $('hudMuseumText'); if (txt && txt.textContent !== t) { txt.textContent = t; prog.querySelector('.hp-progress-bar i').style.width = `${(n / 12) * 100}%`; }
+      // Đánh dấu nhẹ khi vừa đạt hồ sơ mới (chấm tĩnh, không nhấp nháy, không âm thanh); mất khi mở My Museum.
+      if (prog.classList.contains('has-new') !== fresh) prog.classList.toggle('has-new', fresh);
+      const al = `Bảo tàng của tôi — My Museum: ${t}${fresh ? ', có thành quả mới' : ''}`; if (prog.getAttribute('aria-label') !== al) prog.setAttribute('aria-label', al);
     }
     if (sub) {
       const k = sub.textContent + '|' + (window.rotundaDiagnostics?.().zone ?? '');

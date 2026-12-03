@@ -64,8 +64,12 @@ export function hallPlanSvg({ state = () => 'new', extra = [] } = {}) {
   const doors = Array.from({ length: 12 }, (_, i) => {
     const a = i * BAY, rb = rOut + 6.4, x = C + rb * Math.sin(a), y = C + rb * Math.cos(a), st = i === 0 ? 'gate' : state(i);
     const label = i === 0 ? 'V' : String(i).padStart(2, '0');
-    const name = i === 0 ? 'Cổng chính — ra sảnh đón' : `Cổng phòng ${label}`;
-    return `<g class="mapdoor hp-map-door is-${st}" data-map="${i}" role="button" tabindex="0" aria-label="${name}" transform="translate(${f(x)} ${f(y)})"><title>${name}</title><circle r="5.6"/><text text-anchor="middle" y="2.2">${label}</text></g>`;
+    const tag = st === 'done' ? ' — đã đạt hồ sơ' : st === 'visited' ? ' — đã ghé' : '';
+    const name = (i === 0 ? 'Cổng chính — ra sảnh đón' : `Cổng phòng ${label}`) + tag;
+    // Trạng thái không chỉ bằng màu: đã đạt = dấu ✓ ở góc, đã ghé = chấm đặc ở góc.
+    const mark = st === 'done' ? '<g class="hp-map-badge is-done" transform="translate(4.4 -4.4)"><circle r="2.5"/><path d="M-1.2 0 L-.3 .9 L1.3 -.9"/></g>'
+      : st === 'visited' ? '<circle class="hp-map-badge is-visited" cx="4.2" cy="-4.2" r="1.5"/>' : '';
+    return `<g class="mapdoor hp-map-door is-${st}" data-map="${i}" role="button" tabindex="0" aria-label="${name}" transform="translate(${f(x)} ${f(y)})"><title>${name}</title><circle r="5.6"/><text text-anchor="middle" y="2.2">${label}</text>${mark}</g>`;
   }).join('');
   const extras = extra.map((e) => {
     const [x, y] = mapPoint(0, e.x, e.z);
