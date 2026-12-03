@@ -1,4 +1,4 @@
-# Kiểm kê tài nguyên — Master Checklist (03/12/2026, commit 99ff5da)
+# Kiểm kê tài nguyên — Master Checklist (03/12/2026, commit 0f8f513)
 
 Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEduVerse_Master_Resource_Checklist.xlsx` (305 mục) và repository. Căn cứ từng dòng nằm ở cột O của sheet và trong `master-audit.json`.
 
@@ -8,12 +8,12 @@ Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEd
 |---|---:|---:|
 | Chưa thu thập | 99 | 99 |
 | Đang thu thập | 0 | 0 |
-| Đã thu thập | 15 | 14 |
-| Đã tích hợp | 124 | 125 |
+| Đã thu thập | 14 | 13 |
+| Đã tích hợp | 125 | 124 |
 | Cần kiểm kê | 0 | 0 |
 | Cần sửa | 1 | 1 |
 | Tạm hoãn | 48 | 48 |
-| Không cần | 18 | 18 |
+| Không cần | 18 | 20 |
 
 ## Cần sửa (1)
 
@@ -21,12 +21,13 @@ Sinh tự động bởi `python3 tools/sync-master-checklist.py` từ `docs/HPEd
 |---|---|---|---|---|---|
 | M-06-archaeopteryx-fossil | P1 | 06 | Hóa thạch Archaeopteryx | `assets/exhibits/06/archaeopteryx-fossil.glb` | Mô hình không có texture/UV và dùng specular-glossiness: hiển thị thành tấm trắng. Cần xuất lại có texture; tủ kính để trống, ghi "chờ xuất lại". |
 
-## Người dùng đã chuẩn bị, chờ chuyển vào repo (1)
+## Người dùng đã chuẩn bị, chờ chuyển vào repo (2)
 
 Checklist ghi "Đã thu thập" nhưng file chưa có trong repository. Không yêu cầu tạo lại; chỉ cần chép file vào đúng đường dẫn.
 
 | ID | P | Phòng | Tên | Đường dẫn |
 |---|---|---|---|---|
+| COL-FULL | P0 | Chung | Cột đầy đủ (tham chiếu) | `assets/architecture/column-full.glb` |
 | TX-17 | P2 | Chung | Trần phòng | `assets/textures/acoustic/basecolor.webp` |
 
 ## Còn thiếu thật (99)

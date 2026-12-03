@@ -4,3 +4,5 @@ asset-audit.json
 .vite/
 test-results/
 __pycache__/
+desktop.ini
+Thumbs.db

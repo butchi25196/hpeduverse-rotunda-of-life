@@ -28,6 +28,7 @@ ALIAS = {
 MISNAMED = {}  # 03/12: 09/10-portal.webp.webp đã đổi tên trong repo (git mv, không ghi đè)
 # Quyết định mới (Master Directive 02/12/2026).
 DECISIONS = {
+    **{k: ('Không cần', 'Loại bỏ 03/12/2026 theo yêu cầu người dùng (không dùng ở runtime; mái vòm/phào procedural, ornament thay bằng huy chương 3D, column-full chỉ để đối chiếu).') for k in ('AR-04', 'AR-05', 'AR-01F', 'TX-08')},
     'SK-02': ('Không cần', 'Master Directive mục 11: HỦY yêu cầu grouped GLB; Legacy of Life dùng 12 ảnh trex-parts + assets/exhibits/07/trex-skeleton.glb. File giữ nguyên, không dùng.'),
     'UI-SFX-NEW': ('Không cần', 'Bộ 36 UI SFX cũ đã bị xoá khỏi repo và không khôi phục (mục 13.3); thay bằng 10 SFX chính thức SFX-01…10.'),
 }
