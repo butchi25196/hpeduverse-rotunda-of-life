@@ -121,3 +121,39 @@ export const SKELETON_ROOMS = [4, 5, 6, 7, 8, 10];
 export const repoModel = (id) => (REPO_MODELS[id] && !REPO_MODELS[id].defect ? REPO_MODELS[id] : null);
 export const repoDefect = (id) => REPO_MODELS[id]?.defect || null;
 export const kindLabel = (id) => KIND_LABEL[REPO_MODELS[id]?.kind] || null;
+
+// ---------------------------------------------------------------------------------------------
+// V2.0 mục 26: liên kết tài nguyên PaleoDex theo speciesId. Mô hình MẶC ĐỊNH là phục dựng sinh vật khi còn sống (nếu có),
+// không phải GLB của hiện vật vừa bấm. Các chế độ khác chỉ hiện khi có tệp hợp lệ (không defect, không phải tài nguyên đã loại bỏ).
+// Hiện vật địa chất/công cụ không thuộc một loài (thiên thạch, lớp K–Pg, than đá, công cụ đá, dấu chân…) dùng hồ sơ hiện vật
+// của chính nó, KHÔNG gán speciesId giả.
+// ---------------------------------------------------------------------------------------------
+/** Liên kết bổ sung không suy ra được từ quy ước tên id (-skeleton, -fossil, -wall-fossil, -bust). */
+const SPECIES_EXTRA = {
+  trex: [['tooth', 'trex-tooth']],
+  'homo-erectus': [['skull', 'hominin-skull']],
+  'homo-sapiens': [['skull', 'hominin-skull']],
+  mammoth: [['tusk', 'mammoth-tusk']],
+  lepidodendron: [['fossil', 'lepidodendron-fossil']],
+};
+const MODE_LABEL = { life: 'Phục dựng sinh vật', skeleton: 'Bộ xương', fossil: 'Hóa thạch', wall: 'Hóa thạch phiến', tooth: 'Răng hóa thạch', tusk: 'Ngà', skull: 'Hộp sọ', bust: 'Chân dung', specimen: 'Mẫu vật' };
+const MODE_ORDER = ['life', 'skeleton', 'fossil', 'wall', 'tooth', 'tusk', 'skull', 'bust', 'specimen'];
+/** Loài trong hồ sơ (s: bản ghi species) -> danh sách chế độ quan sát có tài nguyên hợp lệ, phục dựng sống đứng đầu. */
+export function speciesModes(s) {
+  if (!s) return [];
+  const id = s.id === 'brachiosaurus-skeleton' ? 'brachiosaurus' : s.id;
+  const out = [], add = (key, mid) => {
+    const m = repoModel(mid); if (!m || out.some((o) => o.path === m.path)) return;
+    const sci = (key === 'life' || key === 'skeleton') && s.measure && s.size > 0 ? { size: s.size, axis: m.height ? 'height' : 'length', review: !!s.review } : null;
+    out.push({ key, label: MODE_LABEL[key], id: mid, path: m.path, kind: KIND_LABEL[m.kind], scientific: sci, speciesName: s.name });
+  };
+  const own = REPO_MODELS[id];
+  if (own && own.kind === 'reconstruction' && !own.studioOnly) add('life', id);
+  add('skeleton', `${id}-skeleton`);
+  add('fossil', `${id}-fossil`);
+  add('wall', `${id}-wall-fossil`);
+  for (const [k, mid] of SPECIES_EXTRA[id] || []) add(k, mid);
+  add('bust', `${id}-bust`);
+  if (own && own.kind !== 'reconstruction' && !own.studioOnly) add(own.kind === 'cast' ? 'fossil' : 'specimen', id); // hồ sơ hiện vật: chính mô hình của nó
+  return out.sort((a, b) => MODE_ORDER.indexOf(a.key) - MODE_ORDER.indexOf(b.key));
+}
