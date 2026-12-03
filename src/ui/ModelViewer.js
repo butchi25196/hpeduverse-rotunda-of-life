@@ -67,7 +67,7 @@ export function mountModelViewer(container, { modes, initial } = {}) {
   const stage = new THREE.Group(); scene.add(stage);
   const camera = new THREE.PerspectiveCamera(35, 1.5, 0.01, 500);
   const orbit = { yaw: 0.6, pitch: 0.18, dist: 3, target: new THREE.Vector3(), home: null, spin: false };
-  let mode = null, serial = 0, frame = { r: 1, h: 1 }, loaded = false, lastErr = null, compare = false;
+  let mode = null, serial = 0, frame = { r: 1, h: 1 }, loaded = false, lastErr = null, compare = false, measured = null;
 
   const fit = (radius, center) => {
     frame = { r: radius, h: center.y };
@@ -123,8 +123,11 @@ export function mountModelViewer(container, { modes, initial } = {}) {
       stage.position.x = -cs.x; const sphere = bounds(stage).getBoundingSphere(new THREE.Sphere());
       fit(sphere.radius, sphere.center);
       scene.environment = host?.renderer ? environment(host.renderer) : null;
+      measured = null;
       if (compare && sci) {
         const human = items[1];
+        const hs = bounds(human).getSize(new THREE.Vector3()), ws = bounds(wrap).getSize(new THREE.Vector3());
+        measured = { human: +hs.y.toFixed(3), specimen: +(sci.axis === 'height' ? ws.y : Math.max(ws.x, ws.z)).toFixed(3), axis: sci.axis, humanRaw: +human.userData.rawHeight.toFixed(3) };
         scaleEl.textContent = `Người tham chiếu cao 1,80 m (mô hình gốc cao ${human.userData.rawHeight.toFixed(2)} đơn vị, đã chuẩn hóa). ${m.speciesName || 'Sinh vật'}: ${sci.axis === 'height' ? 'cao' : 'dài'} khoảng ${String(sci.size).replace('.', ',')} m theo dữ liệu tham khảo${sci.review ? ' (chờ duyệt khoa học)' : ''}. Lưới 1 m.`;
       } else scaleEl.textContent = '';
       loaded = true; state.hidden = true;
@@ -190,7 +193,7 @@ export function mountModelViewer(container, { modes, initial } = {}) {
       frames++;
     },
     destroy() { views.delete(view); serial++; stage.clear(); floor.geometry.dispose(); floor.material.dispose(); grid.geometry.dispose(); grid.material.dispose(); },
-    report() { return { mode: mode?.key || null, path: mode?.path || null, loaded, error: lastErr, compare, frames, size: [canvas.width, canvas.height], modes: usable.map((m) => m.key), camera: { yaw: +orbit.yaw.toFixed(3), dist: +orbit.dist.toFixed(3) } }; },
+    report() { return { mode: mode?.key || null, path: mode?.path || null, loaded, error: lastErr, compare: compare && measured ? measured : compare, frames, size: [canvas.width, canvas.height], modes: usable.map((m) => m.key), camera: { yaw: +orbit.yaw.toFixed(3), dist: +orbit.dist.toFixed(3) } }; },
     setMode,
   };
   views.add(view);
