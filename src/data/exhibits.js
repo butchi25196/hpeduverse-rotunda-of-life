@@ -203,3 +203,43 @@ export function speciesModes(s) {
   if (own && own.kind !== 'reconstruction' && !own.studioOnly) add(own.kind === 'cast' ? 'fossil' : 'specimen', id); // hồ sơ hiện vật: chính mô hình của nó
   return out.sort((a, b) => MODE_ORDER.indexOf(a.key) - MODE_ORDER.indexOf(b.key));
 }
+
+// ---------------------------------------------------------------------------------------------
+// Master Directive V2.1 · WP-A01/A02 — PILOT phòng 07 (chờ Nghia nghiệm thu, CHƯA nhân rộng).
+// Display Scale bổ sung (`boost`) nhân ĐÚNG MỘT LẦN trên kích thước trưng bày hiện tại (§19: size × GALLERY_SCALE), chỉ cho hiện vật
+// phục dựng trung tâm của phòng pilot. Không đổi `size` khoa học, không truyền sang PaleoDex/Studio, không áp cho sảnh,
+// tủ kính, hóa thạch nhỏ, nội thất, hàng rào hay người tham chiếu.
+// Hoàn nguyên: đặt `enabled: false` (hoặc mở URL `?pilot=0`). Thử nghiệm QA: `?boost=2.0|2.25|2.5`.
+// ---------------------------------------------------------------------------------------------
+export const DIORAMA_PILOT = {
+  enabled: true,
+  room: 7,
+  livingId: 'trex',            // phục dựng → Habitat Diorama ở vị trí trung tâm
+  skeletonId: 'trex-skeleton', // bộ xương → Scientific Specimen (bệ cổ điển) ở vị trí bên
+  boost: 2.0,                  // đề xuất sau thử nghiệm ×2,0 / ×2,25 / ×2,5 (xem IMPLEMENTATION-REPORT §20)
+  candidates: [2.0, 2.25, 2.5],
+  heightRatio: 0.295,          // cao/dài của trex.glb đo bằng glTF-Transform (154,154 / 522,878) — để đặt đèn trước khi GLB tải xong
+  palette: 'cretaceous-laramidia',
+  // Thứ tự vị trí bên (trái z1, phải z1, trái z10, phải z10, góc cửa trái, góc cửa phải). Đầu T. rex hướng +x (phải):
+  // phía phải hàng z1 chỉ đặt hiện vật THẤP (Ankylosaurus) để đường nhìn tới đầu không bị che; bộ xương ở phía đuôi.
+  order: ['trex-skeleton', 'ankylosaurus', 'pteranodon', 'triceratops', 'quetzalcoatlus'],
+};
+/** Khoảng lùi hàng rào quanh tiểu cảnh và khoảng an toàn va chạm (mét thật, nhân WORLD_SCALE khi dựng). */
+export const STANCHION_OFFSET_M = 0.7;
+export const VISITOR_CLEARANCE_M = 0.3;
+
+const qp = () => { try { return new URLSearchParams(globalThis.location?.search || ''); } catch { return new URLSearchParams(); } };
+/** Cấu hình pilot cho phòng hiện hành, hoặc null. URL chỉ dùng cho QA so sánh, không lưu. */
+export function pilotConfig(zone) {
+  const q = qp();
+  if (!DIORAMA_PILOT.enabled || zone !== DIORAMA_PILOT.room || q.get('pilot') === '0') return null;
+  const b = parseFloat(q.get('boost'));
+  return { ...DIORAMA_PILOT, boost: b >= 1 && b <= 3 ? b : DIORAMA_PILOT.boost };
+}
+/** Ghi chú tỉ lệ cho hiện vật pilot: so kích thước trưng bày với kích thước khoa học (size thật × DISPLAY_GRANDEUR × boost). */
+export function pilotScaleNote(sizeM, boost) {
+  const r = DISPLAY_GRANDEUR * boost, f = (v) => (Math.round(v * 10) / 10).toLocaleString('vi-VN');
+  return `Mô hình trưng bày phóng to ≈ ×${f(r)} (dài thật ≈ ${f(sizeM)} m)`;
+}
+/** QA: FOV dọc thử nghiệm (?fov=50..70); null = giữ mặc định 68°. */
+export function qaFov() { const v = parseFloat(qp().get('fov')); return v >= 40 && v <= 75 ? v : null; }
