@@ -68,7 +68,9 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     // Tủ kính tiêu bản ở sảnh
     const ex = await p.evaluate(() => window.rotundaExhibits());
     const cases = ex.loaded.filter((o) => ['trilobite', 'early-dino-track', 'ammonite', 'hominin-skull'].includes(o.slot));
-    T('Sảnh 00: 4 tủ kính tiêu bản tiêu biểu đã nạp, mẫu nằm trong lòng tủ (cao ≤ 1,3 m, đáy 0,72 m)', cases.length === 4 && cases.every((o) => Math.abs(o.min[1] - 0.72) < 0.02 && o.max[1] - o.min[1] <= 1.31), cases.map((o) => [o.slot, o.min[1], +(o.max[1] - o.min[1]).toFixed(2)]));
+    // V2.1 WP-A03: tủ hộp cũ (đáy 0,72, lòng 1,3) được thay bằng tủ trụ tròn — đáy = mặt đỡ 0,95 m, lòng kính cao 1,15 m (mẫu ≤ 0,98 m),
+    // bán kính kính 0,62 m: mẫu phải nằm gọn trong trụ kính (không lỏng điều kiện: cùng dung sai 2 cm).
+    T('Sảnh 00: 4 tủ trụ tròn đã nạp mẫu, mẫu nằm trong lòng kính (đáy 0,95 m, cao ≤ 0,98 m, trong bán kính 0,62 m)', cases.length === 4 && cases.every((o) => Math.abs(o.min[1] - 0.95) < 0.02 && o.max[1] - o.min[1] <= 0.99 && (() => { const cx = (o.min[0] + o.max[0]) / 2, cz = (o.min[2] + o.max[2]) / 2; return [[o.min[0], o.min[2]], [o.max[0], o.max[2]], [o.min[0], o.max[2]], [o.max[0], o.min[2]]].every(([x, z]) => Math.hypot(x - cx, z - cz) <= 0.62); })()), cases.map((o) => [o.slot, o.min[1], +(o.max[1] - o.min[1]).toFixed(2)]));
     const sk = await p.evaluate(() => window.rotundaHall()?.skeleton);
     T('Sảnh 00: Brachiosaurus giữ ×1.8 đã chốt (không phóng thêm)', sk && sk.enlarge === 1.8, sk && { enlarge: sk.enlarge, top: sk.top, size: sk.size });
     allErrs.push(...errs);
@@ -172,7 +174,8 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     T('Phòng 01: hiện vật nhỏ phóng có kiểm soát, riêng từng món (Anomalocaris 2,4 m, Hallucigenia 1,2 m × GALLERY_SCALE)', Math.abs(len(g('anomalocaris')) - 2.4 * 1.0800 * 3 / 2.2) < 0.02 && Math.abs(len(g('hallucigenia')) - 1.2 * 1.08 * 3 / 2.2) < 0.02, { a: len(g('anomalocaris')), h: len(g('hallucigenia')) });
     await p.evaluate(() => window.rotundaLearning.act.room(4)); await waitLoad(p);
     const sk4 = (await p.evaluate(() => window.rotundaExhibits())).loaded.find((o) => o.slot === 'dimetrodon-skull');
-    T('Phòng 04: hộp sọ Dimetrodon (assets/rewards/04-dimetrodon-skull.glb) nạp trong tủ kính, không vượt lòng tủ', sk4 && sk4.tri > 1e6 && Math.abs(sk4.min[1] - 0.72) < 0.02 && sk4.max[1] - sk4.min[1] <= 1.31, sk4 && { tri: sk4.tri, min: sk4.min, max: sk4.max });
+    // V2.1 WP-A04: tủ phòng dùng case.glb — mẫu đặt trên bục trong tủ (mặt 1,195), lòng kính tới 2,62 → mẫu ≤ 1,25 (cùng dung sai).
+    T('Phòng 04: hộp sọ Dimetrodon (assets/rewards/04-dimetrodon-skull.glb) nạp trong tủ kính case.glb, không vượt lòng tủ', sk4 && sk4.tri > 1e6 && Math.abs(sk4.min[1] - 1.195) < 0.02 && sk4.max[1] - sk4.min[1] <= 1.26 && sk4.max[1] <= 2.6, sk4 && { tri: sk4.tri, min: sk4.min, max: sk4.max });
     const ex2 = await import(require('path').resolve(__dirname, '../../src/data/exhibits.js'));
     const sp = await import(require('path').resolve(__dirname, '../../src/data/species.js'));
     const hal = sp.species.find((x) => x.id === 'hallucigenia');
