@@ -707,7 +707,7 @@ Kiểm tra bằng `window.rotundaLightAudit()` (`auditLights` trong `src/lightin
 | 11 phòng — đèn bàn nghiên cứu | desk lamp | Luôn sáng, không chiếu sáng | Spot thật rọi mặt bàn |
 | 11 phòng — hắt kiến trúc | 2 đèn ẩn | Có | Giữ |
 
-Kết quả (SwiftShader, 03/12): sảnh 25/25 bộ đèn đạt ở cả 4 tổ hợp L/O; phòng 01, 03, 05, 07, 11 đạt 13–15/13–15; tắt L thì mọi bộ đèn về 0 (không chỉ tắt mặt phát sáng); L và O độc lập; trạng thái lưu `rotunda-lights-v1`, giữ khi chuyển phòng, mở hộp thoại hay đổi preset. Ảnh trước/sau: `docs/qa/v2/06-hall-lights-*`, `07-hall-floor-uplights-*`, `08-hall-sconces-*`, `10-roomNN-entry-*`, `11-room07-lights-off-*` (hậu tố `-before` / `-after`). Không tắt đèn nào để đổi hiệu năng.
+Kết quả (SwiftShader, 03/12): sảnh 25/25 bộ đèn đạt ở cả 4 tổ hợp L/O; cả 11 phòng đạt hết (01: 13/13 · 02: 13/13 · 03: 15/15 · 04: 14/14 · 05: 13/13 · 06: 13/13 · 07: 13/13 · 08: 13/13 · 09: 15/15 · 10: 13/13 · 11: 14/14); tắt L thì mọi bộ đèn về 0 (không chỉ tắt mặt phát sáng); L và O độc lập; trạng thái lưu `rotunda-lights-v1`, giữ khi chuyển phòng, mở hộp thoại hay đổi preset. Ảnh trước/sau: `docs/qa/v2/06-hall-lights-*`, `07-hall-floor-uplights-*`, `08-hall-sconces-*`, `10-roomNN-entry-*`, `11-room07-lights-off-*` (hậu tố `-before` / `-after`). Không tắt đèn nào để đổi hiệu năng.
 
 ### 18.E UI/UX (WP-G)
 
@@ -745,7 +745,7 @@ Hiệu năng: **PENDING HARDWARE VERIFICATION — DEFERRED BY USER FOR THIS SESS
 
 ### 18.H Việc cần Nghia và tiêu chí chưa đạt
 
-1. Nghiệm thu bằng mắt: ảnh `docs/qa/v2/*-before.jpg` và `*-after.jpg` (HUD 3 độ phân giải, điều hướng, bản đồ, thanh thu gọn, vùng cổng cũ, 4 tổ hợp đèn, đèn sàn, đèn tường, tủ sảnh, 11 phòng, phòng 07 tắt đèn, My Museum, Legacy, PaleoDex mặc định, so sánh 1,80 m).
+1. Nghiệm thu bằng mắt: ảnh `docs/qa/v2/*-before.jpg` và `*-after.jpg` (ảnh bản đồ `03-minimap` chỉ có bản sau: lần chụp trước bị kẹt vì bản đồ cập nhật liên tục, đã sửa script) (HUD 3 độ phân giải, điều hướng, bản đồ, thanh thu gọn, vùng cổng cũ, 4 tổ hợp đèn, đèn sàn, đèn tường, tủ sảnh, 11 phòng, phòng 07 tắt đèn, My Museum, Legacy, PaleoDex mặc định, so sánh 1,80 m).
 2. Duyệt kịch bản `docs/NARRATION-SCRIPTS-V2.md` trước khi sản xuất MP3.
 3. Bổ sung tài nguyên: `archaeopteryx-fossil.glb` xuất lại, `assets/rewards/04-dimetrodon-skull.glb`, `assets/textures/acoustic/basecolor.webp`, 11 phim.
 4. Kiểm tra hiệu năng trên máy i5-8350U / UHD 620 theo `docs/HARDWARE-VERIFICATION.md` (số nguồn sáng mỗi phòng tăng từ ≤ 7 lên 13–15 theo §20; nếu dưới 30 FPS, bước tiếp theo là biến thể Low cho `arch.glb`, không tắt đèn).

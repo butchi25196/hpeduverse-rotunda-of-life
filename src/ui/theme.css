@@ -865,3 +865,4 @@ body .map .hp-map-head:hover { color: #000; }
 /* Tủ kính tiêu bản ở sảnh trên bản đồ: khối gỗ nâu (Coral chỉ dành cho vị trí "Bạn") */
 #mapSvg .hp-map-poi rect { fill: #8a6a44; stroke: #4a3628; stroke-width: .5; }
 #mapSvg .hp-map-poi:hover rect, #mapSvg .hp-map-poi:focus-visible rect { stroke: var(--hp-coral); stroke-width: 1; }
+.hp-part-lock::after { content: 'Khóa'; }

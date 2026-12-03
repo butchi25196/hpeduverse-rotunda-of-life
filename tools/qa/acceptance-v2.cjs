@@ -44,7 +44,7 @@ const room = async (p, i) => { await p.evaluate((i) => window.rotundaLearning.ac
     if (w === 1600) {
       await p.click('#navToggle'); await shot(p, '02-navigation-open', { wait: 900 });
       await p.keyboard.press('Escape'); await p.waitForTimeout(500);
-      const m = await p.$('#museumMap'); if (m) { await p.waitForTimeout(800); await m.screenshot({ path: `${OUT}03-minimap-${TAG}.jpg`, type: 'jpeg', quality: 90 }); }
+      const m = await p.$('#museumMap'); const bb = m && await m.boundingBox(); if (bb) { await p.waitForTimeout(800); await p.screenshot({ path: `${OUT}03-minimap-${TAG}.jpg`, type: 'jpeg', quality: 90, clip: bb, timeout: 120000 }); } // clip: bản đồ cập nhật mũi tên liên tục nên element.screenshot không chờ được 'stable'
       await p.click('#railToggle').catch(() => {}); await shot(p, '04-rail-collapsed', { wait: 900 }); await p.click('#railToggle').catch(() => {});
       // Sảnh nhìn về vị trí cổng My Museum cũ (góc 345°, r 13,2 m)
       const a = -Math.PI / 12; await pose(p, { x: 5.2 * Math.sin(a), z: 5.2 * Math.cos(a), yaw: Math.PI - a, pitch: 0.06 });
@@ -59,6 +59,21 @@ const room = async (p, i) => { await p.evaluate((i) => window.rotundaLearning.ac
       // Đèn sàn quanh bệ, cận cảnh
       await pose(p, { x: 4.5, z: 9.5, yaw: -0.45, pitch: -0.12 }); await shot(p, '07-hall-floor-uplights');
       await pose(p, { x: 0, z: 14.8, yaw: Math.PI * 0.75, pitch: 0.25 }); await shot(p, '08-hall-sconces');
+      // V2.0 sảnh 00: tủ kính tiêu bản (Bọ ba thùy, giữa cổng 01–02)
+      await pose(p, { x: 6.2, z: 6.2, yaw: -Math.PI * 0.75, pitch: -0.18 }); await shot(p, '09-hall-vitrine');
+      // My Museum (Web UI, không di chuyển camera) + Legacy
+      await pose(p, { x: 0, z: 11.5, yaw: 0, pitch: 0.12 });
+      await p.click('#hudMuseum'); await shot(p, '12-my-museum-overview', { wait: 900 });
+      await p.click('[data-tab=legacy]'); await shot(p, '13-my-museum-legacy', { wait: 900 });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(400);
+      // PaleoDex: mặc định phục dựng + so sánh người 1,80 m
+      await p.evaluate(() => window.rotundaLearning.act.species('trex'));
+      await p.waitForFunction(() => window.rotundaViewer?.()?.[0]?.loaded, null, { timeout: 240000 }).catch(() => {});
+      await shot(p, '14-paleodex-default', { wait: 1500 });
+      await p.check('.hp-viewer-compare input').catch(() => {});
+      await p.waitForFunction(() => window.rotundaViewer?.()?.[0]?.compare?.human, null, { timeout: 120000 }).catch(() => {});
+      await shot(p, '15-paleodex-compare', { wait: 1500 });
+      await p.keyboard.press('Escape'); await p.waitForTimeout(400);
       if (want('rooms')) for (let i = 1; i <= 11; i++) {
         await room(p, i);
         await shot(p, `10-room${String(i).padStart(2, '0')}-entry`);
