@@ -753,3 +753,58 @@ Hiệu năng: **PENDING HARDWARE VERIFICATION — DEFERRED BY USER FOR THIS SESS
 5. Tiêu chí chưa đạt: phòng 04 còn khung tường trái trống (thiếu `dimetrodon-wall-fossil`), narration và phim chưa có.
 
 **Trạng thái cuối: PARTIAL IMPLEMENTATION — PENDING ASSETS** (phần mã: IMPLEMENTED — PENDING USER VISUAL ACCEPTANCE).
+
+## 19. Kích thước hiện vật, phòng và mái vòm (03/12/2026, theo yêu cầu của Nghia)
+
+Yêu cầu: lấy kích thước tối đa cho mọi hiện vật, thu hẹp phòng quá trống, phòng nào khủng long vượt chiều cao thì đổi sang mái vòm cung. Sau đó: tính tương đối theo chân cửa thẳng 2,2 m, phóng hiện vật theo đó và nhỉnh hơn tối đa một chút; mẫu vật treo tường có đèn tuýp dài; tối ưu độ mượt.
+
+### 19.1 Tỉ lệ thế giới (`src/data/exhibits.js`)
+- Chân thẳng cổng phòng dựng cao 3,0 m (`doorBack`, DoorFactory `spring 3.0`); coi là 2,2 m người thật → `WORLD_SCALE = 3,0 / 2,2 ≈ 1,364`.
+- `DISPLAY_GRANDEUR = 1,08` (nhỉnh 8 % cho hoành tráng) → `GALLERY_SCALE ≈ 1,473`.
+- Chỉ áp cho hiện vật trong 11 phòng trưng bày (loader `size × gs()`, bệ/bục tính theo cỡ đã nhân). Không áp cho sảnh 00, PaleoDex/Studio (thang khoa học, người 1,80 m), phòng 3D My Museum.
+- `REPO_MODELS.size` và `species.size` vẫn là mét thật. `scaleNote()` so sánh `size × 1,08` với kích thước khoa học.
+- Không còn kẹp nhỏ hiện vật chính (bỏ `size = R × 0,54` ở phòng 06). Bệ dài theo con vật, cách tường ≥ 1,4 m; bệ góc hậu cung co lại để không chạm vách cong.
+- Khớp trần theo từng đỉnh lưới (`fitCeiling`, ≤ 6000 đỉnh, có skinning), cách trần ≥ 1,3 m tại đúng toạ độ đỉnh. Tủ kính giới hạn dài `w − 0,25` và cao 1,3 m.
+
+### 19.2 Kích thước phòng (`GALLERY_DIMS` trong v5-app.js) và cỡ hiện vật đo được (`rotundaExhibits()`)
+| Phòng | R × D × tường H (m) | Hiện vật lớn nhất (dài × cao, đơn vị cảnh) |
+|---|---|---|
+| 01 | 17 × 18 × 9 | Anomalocaris 3,53 |
+| 02 | 18 × 18 × 9 | Dunkleosteus 5,89 · Tiktaalik 3,68 |
+| 03 | 18 × 18 × 14 | Lepidodendron cao 12,1–12,6 (chạm giới hạn trần) |
+| 04 | 20 × 19 × 10 | Dimetrodon 5,15 · Inostrancevia 5,15 |
+| 05 | 22 × 20 × 11 | Plateosaurus 10,31 · bộ xương cao 7,84 |
+| 06 | 32 × 28 × 16 + vòm vồng 16 (đỉnh 32 m) | Bộ xương Brachiosaurus 26,5 × 26,35 · phục dựng 26,5 × 14,9 |
+| 07 | 26 × 22 × 12 | T. rex 17,67 (xương và phục dựng) · Triceratops 13,25 |
+| 08 | 22 × 19 × 11 | Bộ xương Mosasaurus 17,67 |
+| 09 | 16 × 18 × 9 | Thiên thạch 2,65 × 3,35 |
+| 10 | 20 × 19 × 10 | Voi ma mút 7,36 × 4,78 |
+| 11 | 17 × 18 × 9 | Homo sapiens 2,50 · Homo erectus 2,36 |
+
+Trước đây phòng 06 chỉ có Brachiosaurus phục dựng 14 m (bị kẹp) và bộ xương 16,2 m (bị trần phẳng 18 m chặn). Nay cả hai dài 26,5 đơn vị cảnh, tức 18 m thật × 1,473.
+
+### 19.3 Mái vòm cung phòng 06 (`buildVault` trong GalleryDressing.js)
+- Vòm trụ elip trên phần chữ nhật nối liền nửa vòm cầu elip trên hậu cung. Chân vòm ở 16 m, đỉnh 32 m.
+- 3 sườn ngang và 5 sườn toả mạ vàng, gờ chân vòm, vách lunette trên tường cửa.
+- Giếng trời thành dải kính dọc đỉnh vòm, vẫn dùng `layMat`, nên công tắc O giữ nguyên.
+- Đèn trần treo từ mặt vòm (không còn xà ngang), vẫn là 9 đèn thật.
+- Renderer thô/CPU vẫn giữ trần phẳng.
+
+### 19.4 Đèn tuýp dài cho mẫu vật treo tường
+- Khung đá và mẫu vật treo tường nhân cùng hệ số. Khung đặt giữa cột thứ 2 và thứ 3 để không đụng cột.
+- Ống đèn dài bằng lòng khung, gắn trên 2 tay đồng. Mỗi ống có một nguồn sáng dải thật (`RectAreaLight`, 160 nit, dài = ống), chiếu xuống mẫu vật và theo công tắc L.
+- `auditLights` tính được RectAreaLight. Kết quả audit: 11/11 phòng đạt, mỗi phòng 15–17 bộ đèn.
+
+### 19.5 Độ mượt (không giảm poly, texture, vật liệu hay đèn)
+- Màn hình tải gọi `renderer.compileAsync(scene, camera)` để biên dịch trước mọi shader, kể cả vật ngoài khung nhìn. Việc này tránh khựng lần đầu khi quay camera tới hiện vật hoặc đèn mới.
+- Hiện vật GLB đã đặt thì đóng băng ma trận (`matrixAutoUpdate = false`), bỏ việc tính lại hàng nghìn node mỗi khung hình.
+- Chưa đo FPS trên GPU thật. Chỉ có số liệu SwiftShader.
+
+### 19.6 Kiểm thử (bản build, Chromium headless + SwiftShader)
+- Kết quả: directive-v2 29/29, final-delta 18/18, final-completion 39/39, master-directive 23/23, book-ui 25/25, hud 18/18.
+- Ba thay đổi test, mỗi chỗ có ghi lý do ngay trong file:
+  - directive-v2: cỡ phòng 01 nay so với `2,4/1,2 m × GALLERY_SCALE`, nhãn Hallucigenia đổi thành ×37.
+  - final-delta: trần nguồn sáng 16 → 18, vì thêm 2 đèn tuýp thật mỗi phòng.
+  - final-completion: kiểm tra BGM xét thêm bộ đếm `restarts`. Lần chạy này bài 218 s tự quay vòng giữa hai lần đo nên thời gian giảm, dù nhạc không bị khởi động lại.
+- Ảnh: `docs/qa/v2/19-room06-door.jpg`, `19-room06-side.jpg` (mái vòm), `19-room01-wall.jpg` (đèn tuýp), `19-room07-door.jpg`.
+- Trạng thái: IMPLEMENTED — PENDING USER VISUAL ACCEPTANCE.

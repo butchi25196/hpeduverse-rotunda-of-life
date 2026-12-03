@@ -56,7 +56,8 @@ const { chromium } = require('playwright');
   // V2.0 mục 20 (03/12): đèn phụ trợ không có bộ đèn đã bỏ; lớp phụ trợ nay là đèn lối đi / tủ kính / bàn — mỗi lớp gắn với một bộ đèn thật.
   T('11 phòng: ánh sáng phân lớp (nhấn hiện vật / kiến trúc / phụ trợ: lối đi, tủ kính, bàn)', rows.every((x) => ['accent', 'architectural'].every((l) => x.g?.layers?.includes(l)) && ['path', 'case', 'desk'].some((l) => x.g?.layers?.includes(l))), rows[0].g?.layers);
   // V2.0 mục 20–22: mọi bộ đèn được thiết kế phải có ánh sáng thật, không tắt đèn để đổi hiệu năng -> trần cũ (≤ 5 spot) không còn áp dụng; giữ trần 16.
-  T('11 phòng: ngân sách nguồn sáng ≤ 16 (mỗi bộ đèn một nguồn sáng thật)', rows.every((x) => x.g?.lights <= 16), rows.map((x) => x.g?.lights).join(','));
+  // 03/12 (Nghia): mỗi mẫu vật treo tường có đèn tuýp dài với nguồn sáng thật (+2/phòng) -> trần 18.
+  T('11 phòng: ngân sách nguồn sáng ≤ 18 (mỗi bộ đèn một nguồn sáng thật, gồm 2 đèn tuýp treo tường)', rows.every((x) => x.g?.lights <= 18), rows.map((x) => x.g?.lights).join(','));
   T('11 phòng: draw call hợp lý (< 140)', rows.every((x) => x.perf.calls < 140), rows.map((x) => x.perf.calls).join(','));
 
   // Click cửa phòng về sảnh vẫn hoạt động sau khi thêm cánh cửa (thử phẳng giải tích V5)

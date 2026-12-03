@@ -39,11 +39,11 @@ export const REPO_MODELS = {
   'dunkleosteus-fossil': { path: 'assets/exhibits/02/dunkleosteus-fossil.glb', kind: 'cast', size: 0.95, displayPrev: 0.62 },
   // 03 Than Đá
   arthropleura: { path: 'assets/exhibits/03/arthropleura.glb', kind: 'reconstruction', size: 2.6, displayPrev: 2 },
-  meganeura: { path: 'assets/exhibits/03/meganeura.glb', kind: 'reconstruction', size: 1.4, displayPrev: 0.65, scaleNote: 'Phóng to ≈ ×2 (sải cánh tham chiếu 0,65 m)' },
-  lepidodendron: { path: 'assets/exhibits/03/lepidodendron.glb', kind: 'reconstruction', height: true, size: 5.6, displayPrev: 4.2, scaleNote: 'Thu nhỏ (cây thật cao tới hàng chục mét)' },
+  meganeura: { path: 'assets/exhibits/03/meganeura.glb', kind: 'reconstruction', size: 1.4, displayPrev: 0.65, scaleNote: 'Phóng to ≈ ×2,3 (sải cánh tham chiếu 0,65 m)' },
+  lepidodendron: { path: 'assets/exhibits/03/lepidodendron.glb', kind: 'reconstruction', height: true, size: 12, displayPrev: 4.2, scaleNote: 'Thu nhỏ (cây thật cao tới hàng chục mét)' },
   // V2.0 §19/§25: rừng Lepidodendron phía sau (cùng GLB, cache dùng chung) — bối cảnh rừng than đá, không phải hiện vật riêng.
-  'lepidodendron-grove-a': { path: 'assets/exhibits/03/lepidodendron.glb', kind: 'reconstruction', height: true, size: 6.4, decor: 'lepidodendron', scaleNote: 'Bối cảnh rừng than đá (thu nhỏ)' },
-  'lepidodendron-grove-b': { path: 'assets/exhibits/03/lepidodendron.glb', kind: 'reconstruction', height: true, size: 4.8, decor: 'lepidodendron', scaleNote: 'Bối cảnh rừng than đá (thu nhỏ)' },
+  'lepidodendron-grove-a': { path: 'assets/exhibits/03/lepidodendron.glb', kind: 'reconstruction', height: true, size: 12, decor: 'lepidodendron', scaleNote: 'Bối cảnh rừng than đá (thu nhỏ)' },
+  'lepidodendron-grove-b': { path: 'assets/exhibits/03/lepidodendron.glb', kind: 'reconstruction', height: true, size: 9.5, decor: 'lepidodendron', scaleNote: 'Bối cảnh rừng than đá (thu nhỏ)' },
   'fern-fossil': { path: 'assets/exhibits/03/fern-fossil.glb', kind: 'cast' },
   'coal-specimen': { path: 'assets/exhibits/03/coal-specimen.glb', kind: 'rock', size: 0.7, displayPrev: 0.5 },
   'lepidodendron-fossil': { path: 'assets/exhibits/03/lepidodendron-fossil.glb', kind: 'cast', size: 0.95, displayPrev: 0.62 },
@@ -85,7 +85,7 @@ export const REPO_MODELS = {
   // 10 Kỷ Băng hà
   'mammoth-skeleton': { path: 'assets/exhibits/10/mammoth-skeleton.glb', kind: 'skeleton' },
   mammoth: { path: 'assets/exhibits/10/mammoth.glb', kind: 'reconstruction' },
-  'mammoth-tusk': { path: 'assets/exhibits/10/mammoth-tusk.glb', kind: 'cast', size: 1.1, displayPrev: 0.62, scaleNote: 'Thu nhỏ (ngà thật dài tới ≈ 4 m)' },
+  'mammoth-tusk': { path: 'assets/exhibits/10/mammoth-tusk.glb', kind: 'cast', size: 2.2, displayPrev: 0.62, scaleNote: 'Thu nhỏ (ngà thật dài tới ≈ 4 m)' },
   // 11 Tiến hóa loài người
   'homo-erectus': { path: 'assets/exhibits/11/homo-erectus.glb', kind: 'reconstruction', height: true, size: 1.6 },
   'homo-sapiens': { path: 'assets/exhibits/11/homo-sapiens.glb', kind: 'reconstruction', height: true, size: 1.7 },
@@ -130,12 +130,22 @@ export const SKELETON_ROOMS = [4, 5, 6, 7, 8, 10];
  * Ghi chú tỉ lệ trên nhãn (V2.0 §18): ưu tiên ghi chú viết tay; nếu loài có số đo khoa học thì tính tỉ lệ trưng bày / thật.
  * Trả '' khi trưng bày gần đúng kích thước thật (±15 %).
  */
+/**
+ * 03/12 (Nghia) · Tỉ lệ thế giới: kiến trúc dựng theo mốc chân cửa phòng 3,0 m ≙ 2,2 m người thật, nên một mét "thật" trong phòng
+ * trưng bày = WORLD_SCALE đơn vị cảnh. Hiện vật trong phòng (00 sảnh và Studio/PaleoDex không áp) nhân GALLERY_SCALE =
+ * WORLD_SCALE × DISPLAY_GRANDEUR: đúng kích thước tương đối với cửa/người, rồi nhỉnh thêm 8 % cho hoành tráng.
+ * `size` trong REPO_MODELS / species vẫn là mét thật (khoa học hoặc trưng bày), không đổi.
+ */
+export const WORLD_SCALE = 3.0 / 2.2;
+export const DISPLAY_GRANDEUR = 1.08;
+export const GALLERY_SCALE = WORLD_SCALE * DISPLAY_GRANDEUR;
+
 export function scaleNote(id) {
   const m = REPO_MODELS[id]; if (!m) return '';
   if (m.scaleNote) return m.scaleNote;
   const sp = speciesList.find((x) => x.id === id);
   if (!m.size || !sp?.measure || !(sp.size > 0)) return '';
-  const r = m.size / sp.size, fmt = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString('vi-VN');
+  const r = (m.size * DISPLAY_GRANDEUR) / sp.size, fmt = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10).toLocaleString('vi-VN');
   const real = sp.size < 1 ? `${fmt(sp.size * 100)} cm` : `${fmt(sp.size)} m`;
   if (r > 1.15) return `Phóng to ≈ ×${fmt(r)} (dài tham chiếu ≈ ${real})`;
   if (r < 0.87) return `Thu nhỏ ≈ 1:${fmt(1 / r)} (dài tham chiếu ≈ ${real})`;

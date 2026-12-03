@@ -168,14 +168,15 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     const ex = await p.evaluate(() => window.rotundaExhibits());
     const g = (id) => ex.loaded.find((o) => o.slot === id);
     const len = (o) => o && +Math.max(o.max[0] - o.min[0], o.max[2] - o.min[2]).toFixed(2);
-    T('Phòng 01: hiện vật nhỏ phóng có kiểm soát, riêng từng món (Anomalocaris 2,4 m, Hallucigenia 1,2 m)', len(g('anomalocaris')) === 2.4 && len(g('hallucigenia')) === 1.2, { a: len(g('anomalocaris')), h: len(g('hallucigenia')) });
+    // 03/12 (Nghia): hiện vật trong phòng nhân GALLERY_SCALE = 3,0/2,2 × 1,08 (mốc chân cửa 2,2 m + 8 %) -> 2,4 m hiển thị 3,53; 1,2 m hiển thị 1,77.
+    T('Phòng 01: hiện vật nhỏ phóng có kiểm soát, riêng từng món (Anomalocaris 2,4 m, Hallucigenia 1,2 m × GALLERY_SCALE)', Math.abs(len(g('anomalocaris')) - 2.4 * 1.0800 * 3 / 2.2) < 0.02 && Math.abs(len(g('hallucigenia')) - 1.2 * 1.08 * 3 / 2.2) < 0.02, { a: len(g('anomalocaris')), h: len(g('hallucigenia')) });
     await p.evaluate(() => window.rotundaLearning.act.room(4)); await waitLoad(p);
     const sk4 = (await p.evaluate(() => window.rotundaExhibits())).loaded.find((o) => o.slot === 'dimetrodon-skull');
     T('Phòng 04: hộp sọ Dimetrodon (assets/rewards/04-dimetrodon-skull.glb) nạp trong tủ kính, không vượt lòng tủ', sk4 && sk4.tri > 1e6 && Math.abs(sk4.min[1] - 0.72) < 0.02 && sk4.max[1] - sk4.min[1] <= 1.31, sk4 && { tri: sk4.tri, min: sk4.min, max: sk4.max });
     const ex2 = await import(require('path').resolve(__dirname, '../../src/data/exhibits.js'));
     const sp = await import(require('path').resolve(__dirname, '../../src/data/species.js'));
     const hal = sp.species.find((x) => x.id === 'hallucigenia');
-    T('Nhãn ghi tỉ lệ phóng to so với kích thước tham chiếu; dữ liệu khoa học giữ nguyên (3,5 cm)', /Phóng to ≈ ×34 \(dài tham chiếu ≈ 3,5 cm\)/.test(ex2.scaleNote('hallucigenia')) && hal.size === 0.035 && ex2.REPO_MODELS.hallucigenia.size === 1.2, { note: ex2.scaleNote('hallucigenia'), sci: hal.size });
+    T('Nhãn ghi tỉ lệ phóng to so với kích thước tham chiếu; dữ liệu khoa học giữ nguyên (3,5 cm)', /Phóng to ≈ ×37 \(dài tham chiếu ≈ 3,5 cm\)/.test(ex2.scaleNote('hallucigenia')) && hal.size === 0.035 && ex2.REPO_MODELS.hallucigenia.size === 1.2, { note: ex2.scaleNote('hallucigenia'), sci: hal.size });
     T('Không có lỗi JavaScript trong toàn bộ test V2.0', allErrs.concat(errs).length === 0, allErrs.concat(errs).slice(0, 5));
     await p.close();
   }

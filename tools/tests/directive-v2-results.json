@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03T03:10:10.347Z",
+  "date": "2026-12-03T04:44:46.098Z",
   "pass": 29,
   "total": 29,
   "results": [
@@ -215,18 +215,6 @@
       "d": [
         {
           "r": 1,
-          "fixtures": 13,
-          "ok": 13,
-          "kinds": [
-            "đèn hắt kiến trúc (ẩn)",
-            "đèn trần rọi hiện vật",
-            "đèn trần rọi lối đi",
-            "đèn tủ kính",
-            "đèn bàn nghiên cứu"
-          ]
-        },
-        {
-          "r": 3,
           "fixtures": 15,
           "ok": 15,
           "kinds": [
@@ -234,30 +222,46 @@
             "đèn trần rọi hiện vật",
             "đèn trần rọi lối đi",
             "đèn tủ kính",
+            "đèn tuýp dài (mẫu treo tường)",
+            "đèn bàn nghiên cứu"
+          ]
+        },
+        {
+          "r": 3,
+          "fixtures": 17,
+          "ok": 17,
+          "kinds": [
+            "đèn hắt kiến trúc (ẩn)",
+            "đèn trần rọi hiện vật",
+            "đèn trần rọi lối đi",
+            "đèn tủ kính",
+            "đèn tuýp dài (mẫu treo tường)",
             "đèn bàn nghiên cứu"
           ]
         },
         {
           "r": 7,
-          "fixtures": 13,
-          "ok": 13,
+          "fixtures": 15,
+          "ok": 15,
           "kinds": [
             "đèn hắt kiến trúc (ẩn)",
             "đèn trần rọi hiện vật",
             "đèn trần rọi lối đi",
             "đèn tủ kính",
+            "đèn tuýp dài (mẫu treo tường)",
             "đèn bàn nghiên cứu"
           ]
         },
         {
           "r": 11,
-          "fixtures": 14,
-          "ok": 14,
+          "fixtures": 16,
+          "ok": 16,
           "kinds": [
             "đèn hắt kiến trúc (ẩn)",
             "đèn trần rọi hiện vật",
             "đèn trần rọi lối đi",
             "đèn tủ kính",
+            "đèn tuýp dài (mẫu treo tường)",
             "đèn bàn nghiên cứu"
           ]
         }
@@ -268,8 +272,8 @@
       "ok": true,
       "d": {
         "spots": false,
-        "ok": 13,
-        "n": 13
+        "ok": 15,
+        "n": 15
       }
     },
     {
@@ -366,11 +370,11 @@
       }
     },
     {
-      "n": "Phòng 01: hiện vật nhỏ phóng có kiểm soát, riêng từng món (Anomalocaris 2,4 m, Hallucigenia 1,2 m)",
+      "n": "Phòng 01: hiện vật nhỏ phóng có kiểm soát, riêng từng món (Anomalocaris 2,4 m, Hallucigenia 1,2 m × GALLERY_SCALE)",
       "ok": true,
       "d": {
-        "a": 2.4,
-        "h": 1.2
+        "a": 3.53,
+        "h": 1.77
       }
     },
     {
@@ -379,14 +383,14 @@
       "d": {
         "tri": 4666534,
         "min": [
-          -16.95,
+          -17.163,
           0.72,
-          12.23
+          12.103
         ],
         "max": [
-          -16.05,
-          1.337,
-          12.77
+          -15.837,
+          1.629,
+          12.897
         ]
       }
     },
@@ -394,7 +398,7 @@
       "n": "Nhãn ghi tỉ lệ phóng to so với kích thước tham chiếu; dữ liệu khoa học giữ nguyên (3,5 cm)",
       "ok": true,
       "d": {
-        "note": "Phóng to ≈ ×34 (dài tham chiếu ≈ 3,5 cm)",
+        "note": "Phóng to ≈ ×37 (dài tham chiếu ≈ 3,5 cm)",
         "sci": 0.035
       }
     },

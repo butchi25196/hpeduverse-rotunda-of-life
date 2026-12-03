@@ -146,14 +146,15 @@ const { chromium } = require('playwright');
 
   // --- 11 Fullscreen
   await p.evaluate(() => window.rotundaSetPose({ x: 3, z: 9, yaw: 2.4, pitch: 0.1 })); await p.waitForTimeout(300);
-  const before = await p.evaluate(() => ({ pose: window.rotundaDiagnostics().pose, t: window.rotundaAudio().bgm.time, calls: window.rotundaPerf().calls, geos: window.rotundaPerf().geometries }));
+  const before = await p.evaluate(() => ({ pose: window.rotundaDiagnostics().pose, t: window.rotundaAudio().bgm.time, rs: window.rotundaAudio().bgm.restarts, calls: window.rotundaPerf().calls, geos: window.rotundaPerf().geometries }));
   await p.click('#fullscreenToggle'); await p.waitForTimeout(900);
-  const on = await p.evaluate(() => ({ hud: window.rotundaHud(), pose: window.rotundaDiagnostics().pose, t: window.rotundaAudio().bgm.time, size: window.rotundaPerf().cssSize, geos: window.rotundaPerf().geometries }));
+  const on = await p.evaluate(() => ({ hud: window.rotundaHud(), pose: window.rotundaDiagnostics().pose, t: window.rotundaAudio().bgm.time, rs: window.rotundaAudio().bgm.restarts, loop: window.rotundaAudio().bgm.loop, size: window.rotundaPerf().cssSize, geos: window.rotundaPerf().geometries }));
   await p.click('#fullscreenToggle'); await p.waitForTimeout(900);
-  const off = await p.evaluate(() => ({ hud: window.rotundaHud(), pose: window.rotundaDiagnostics().pose, t: window.rotundaAudio().bgm.time }));
+  const off = await p.evaluate(() => ({ hud: window.rotundaHud(), pose: window.rotundaDiagnostics().pose, t: window.rotundaAudio().bgm.time, rs: window.rotundaAudio().bgm.restarts }));
   const samePose = (x, y) => ['x', 'z', 'yaw', 'pitch'].every((k) => Math.abs(x[k] - y[k]) < 1e-6);
   T('Toàn màn hình bật/tắt từ nút (native hoặc toàn khung nhìn)', (on.hud.fullscreen || on.hud.viewportFs) && !off.hud.fullscreen && !off.hud.viewportFs, { native: on.hud.fsNative, on: on.hud.fullscreen, viewport: on.hud.viewportFs });
-  T('Toàn màn hình: giữ camera, không dựng lại cảnh, nhạc nền không khởi động lại', samePose(before.pose, on.pose) && samePose(before.pose, off.pose) && on.t >= before.t && off.t >= on.t && on.geos === before.geos, { before, on: { pose: on.pose, t: on.t, geos: on.geos }, off: { t: off.t } });
+  // 03/12: bài BGM dài 218 s có loop; nếu bài tự quay vòng giữa hai lần đo thì thời gian giảm dù không khởi động lại -> xét thêm bộ đếm restarts.
+  T('Toàn màn hình: giữ camera, không dựng lại cảnh, nhạc nền không khởi động lại', samePose(before.pose, on.pose) && samePose(before.pose, off.pose) && on.t >= before.t && (off.t >= on.t || on.loop) && on.rs === before.rs && off.rs === before.rs && on.geos === before.geos, { before, on: { pose: on.pose, t: on.t, rs: on.rs, geos: on.geos }, off: { t: off.t, rs: off.rs } });
 
   // --- 12 F3
   await p.keyboard.press('F3'); await p.waitForTimeout(1300);

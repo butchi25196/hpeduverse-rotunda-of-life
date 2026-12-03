@@ -15,6 +15,7 @@ import { assets } from '../core/AssetManager.js';
 import { createDoorSets } from '../architecture/DoorFactory.js';
 import { onView, passage } from '../architecture/SeeThrough.js';
 import { createBeams, beamRadius } from '../lighting/LightBeams.js';
+import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 
 const HALL_GLIMPSE = new URL('../ui/img/menu-hall.jpg', import.meta.url).href;
 let hallGlimpse = null;
@@ -89,6 +90,7 @@ export function setLampState(on) { const m = galleryMaterial('lamp'); m.emissive
  * hoặc rọi thẳng xuống lối đi; dải đèn tủ kính rọi xuống mẫu vật trong tủ; đèn bàn rọi mặt bàn. Mỗi đèn có định danh để kiểm tra.
  * fixtures: [{ kind:'ceiling'|'case'|'desk', x, y, z }], targets: [{ x, y, z, id }].
  */
+let rectAreaReady = false;
 export function fixtureLights(fixtures, targets, { room = 0, prefix = 'room' } = {}) {
   const lights = [], beams = [], used = new Map();
   const tag = (l, id, kind, target) => { l.userData.fixture = { id, room, kind, target }; lights.push(l); return l; };
@@ -98,6 +100,16 @@ export function fixtureLights(fixtures, targets, { room = 0, prefix = 'room' } =
       const l = new THREE.SpotLight(0xfff1dc, 34, 3.2, 0.78, 0.6, 2);
       l.position.set(f.x, f.y - 0.04, f.z); l.target.position.set(f.x, 0.6, f.z); l.userData.power = 34; l.userData.layer = 'case';
       tag(l, id, 'đèn tủ kính', f.target || 'mẫu vật trong tủ');
+      return;
+    }
+    if (f.kind === 'tube') {
+      // 03/12: đèn tuýp dài trên khung mẫu vật treo tường = nguồn sáng dải thật (RectAreaLight dài bằng ống đèn), rọi xuống mặt mẫu vật.
+      if (!rectAreaReady) { RectAreaLightUniformsLib.init(); rectAreaReady = true; }
+      const l = new THREE.RectAreaLight(0xfff2de, 160, f.len, 0.1);
+      l.position.set(f.x, f.y, f.z); l.lookAt(f.aim.x, f.aim.y, f.aim.z);
+      l.target = new THREE.Object3D(); l.target.position.set(f.aim.x, f.aim.y, f.aim.z);
+      l.userData.power = 160; l.userData.layer = 'tube';
+      tag(l, id, 'đèn tuýp dài (mẫu treo tường)', f.target || 'mẫu vật treo tường');
       return;
     }
     if (f.kind === 'desk') {
@@ -145,11 +157,51 @@ function curvedRail(R, y, profile, from, len) {
 }
 
 /**
+ * 03/12 · Mái vòm cung cho phòng cao (phòng 06): vòm trụ elip trên phần chữ nhật (z 0..D) nối liền nửa vòm cầu elip trên hậu cung
+ * bán nguyệt (z < 0), chân vòm ở cao độ tường H, đỉnh H + rise. Thêm sườn vòm mạ vàng (ngang + toả từ đỉnh hậu cung) và vách
+ * bán nguyệt (lunette) lấp phần vòm phía trên tường cửa. Pháp tuyến hướng vào trong phòng.
+ */
+function buildVault({ R, D, H, rise }) {
+  const group = new THREE.Group(); group.name = 'gallery-vault';
+  const pos = [], nor = [], uv = [], idx = [];
+  // Vòm trụ: θ 0..π qua mặt cắt, dọc z 0..D-0.3.
+  const nt = 48, nzs = Math.max(4, Math.round(D / 2)), zEnd = D - 0.3;
+  for (let j = 0; j <= nzs; j++) for (let i = 0; i <= nt; i++) {
+    const t = (Math.PI * i) / nt, x = -R * Math.cos(t), y = H + rise * Math.sin(t), z = (zEnd * j) / nzs;
+    pos.push(x, y, z); const n = new THREE.Vector3(-x / (R * R), -(y - H) / (rise * rise), 0).normalize(); nor.push(n.x, n.y, n.z); uv.push(i / nt, z / 4);
+  }
+  for (let j = 0; j < nzs; j++) for (let i = 0; i < nt; i++) { const a = j * (nt + 1) + i, b = a + nt + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+  // Nửa vòm cầu: góc phương vị φ (-π/2..π/2 quanh hậu cung), độ cao α 0..π/2.
+  const base = pos.length / 3, na = 16;
+  for (let k = 0; k <= na; k++) for (let i = 0; i <= nt; i++) {
+    const al = (Math.PI / 2) * (k / na), ph = -Math.PI / 2 + (Math.PI * i) / nt, r = R * Math.cos(al), x = r * Math.sin(ph), z = -r * Math.cos(ph), y = H + rise * Math.sin(al);
+    pos.push(x, y, z); const n = new THREE.Vector3(-x / (R * R), -(y - H) / (rise * rise), -z / (R * R)).normalize(); nor.push(n.x, n.y, n.z); uv.push(i / nt, k / na);
+  }
+  for (let k = 0; k < na; k++) for (let i = 0; i < nt; i++) { const a = base + k * (nt + 1) + i, b = a + nt + 1; idx.push(a, a + 1, b, b, a + 1, b + 1); }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2)); g.setIndex(idx);
+  const shell = new THREE.Mesh(g, galleryMaterial('roof')); shell.name = 'vault-shell'; group.add(shell);
+  // Vách lunette phía trên tường cửa.
+  const sh = new THREE.Shape(); sh.moveTo(-R, 0); for (let i = 0; i <= nt; i++) { const t = Math.PI - (Math.PI * i) / nt; sh.lineTo(R * Math.cos(t), rise * Math.sin(t)); } sh.lineTo(-R, 0);
+  const lun = new THREE.Mesh(new THREE.ShapeGeometry(sh, 24).translate(0, H, D - 0.28), galleryMaterial('wall-plaster')); lun.name = 'vault-lunette'; group.add(lun);
+  // Sườn vòm mạ vàng.
+  const ribs = [], rr = 0.16, ring = (pts) => ribs.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 64, rr, 6, false));
+  const arc = (z, s = 1) => Array.from({ length: 33 }, (_, i) => { const t = (Math.PI * i) / 32; return new THREE.Vector3(-R * s * Math.cos(t), H + rise * s * Math.sin(t) - 0.05, z); });
+  for (const z of [0, zEnd * 0.5, zEnd - 0.1]) ring(arc(z, 0.995));
+  for (let m = 1; m < 6; m++) { const ph = -Math.PI / 2 + (Math.PI * m) / 6; ring(Array.from({ length: 17 }, (_, k) => { const al = (Math.PI / 2) * (k / 16) * 0.97, r = R * 0.995 * Math.cos(al); return new THREE.Vector3(r * Math.sin(ph), H + rise * 0.995 * Math.sin(al) - 0.05, -r * Math.cos(ph)); })); }
+  for (const r of ribs) group.add(new THREE.Mesh(r, galleryMaterial('gold')));
+  // Gờ chân vòm chạy quanh phòng.
+  const lip = [new THREE.BoxGeometry(0.4, 0.22, D).translate(-R + 0.3, H + 0.05, D / 2), new THREE.BoxGeometry(0.4, 0.22, D).translate(R - 0.3, H + 0.05, D / 2)];
+  for (const l of lip) group.add(new THREE.Mesh(l, galleryMaterial('ivory')));
+  return { group, info: { wall: H, crown: +(H + rise).toFixed(2), rise, ribs: ribs.length } };
+}
+
+/**
  * Dựng lớp trình bày cho phòng hiện hành.
  * @param {{group:THREE.Group, zone:number, tier:'low'|'high', dim:{R:number,D:number,H:number}, dress:{columns:{x:number,z:number,h:number}[], plinths:{x:number,z:number,w:number,dep:number,main:boolean}[], cases:{x:number,z:number}[]}, isCurrent:()=>boolean}} o
  * @returns {{lights:THREE.Light[], info:object, ready:Promise<void>}}
  */
-export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCurrent, see, fixtures, targets }) {
+export function dressGallery({ group, zone, tier, dim: { R, D, H, vault }, dress, isCurrent, see, fixtures, targets }) {
   const root = new THREE.Group(); root.name = 'gallery-dressing'; group.add(root);
   const gilt = galleryMaterial('gold'), bronze = galleryMaterial('bronze'), dark = galleryMaterial('dark-marble');
   const info = { columns: 0, doors: null, lights: 0, laylight: true };
@@ -164,18 +216,21 @@ export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCur
   for (const g of inlay) root.add(new THREE.Mesh(g, dark));
 
   // --- Trần: giếng trời mờ phát sáng nhẹ + lưới đồng; ánh sáng thật do đèn định hướng/hemi đảm nhận.
-  const lw = R * 0.9, lz0 = -R * 0.55, lz1 = D - 3.5;
-  const nx = 6, nz = Math.max(4, Math.round((lz1 - lz0) / 3.2));
+  // 03/12: phòng có mái vòm (vault) thì giếng trời là dải kính dọc đỉnh vòm, ngay dưới mặt vòm; còn lại là trần phẳng như cũ.
+  const lw = vault ? R * 0.3 : R * 0.9, lz0 = vault ? 0 : -R * 0.55, lz1 = D - 3.5;
+  const nx = vault ? 2 : 6, nz = Math.max(4, Math.round((lz1 - lz0) / 3.2));
+  const Hc = vault ? H + vault.rise * 0.985 : H;
   const layTex = laylightTexture().clone(); layTex.repeat.set(nx, nz); layTex.needsUpdate = true;
   const layMat = new THREE.MeshStandardMaterial({ name: 'gallery:laylight', color: 0xf6efe2, map: layTex, emissive: 0xffeed6, emissiveMap: layTex, emissiveIntensity: 0.5, roughness: 0.9 });
-  const lay = new THREE.Mesh(new THREE.PlaneGeometry(lw, lz1 - lz0).rotateX(Math.PI / 2).translate(0, H - 0.03, (lz0 + lz1) / 2), layMat);
+  const lay = new THREE.Mesh(new THREE.PlaneGeometry(lw, lz1 - lz0).rotateX(Math.PI / 2).translate(0, Hc - 0.03, (lz0 + lz1) / 2), layMat);
   root.add(lay);
   const grid = [];
-  for (let i = 0; i <= nx; i++) grid.push(new THREE.BoxGeometry(0.09, 0.12, lz1 - lz0).translate(-lw / 2 + (lw * i) / nx, H - 0.08, (lz0 + lz1) / 2));
-  for (let j = 0; j <= nz; j++) grid.push(new THREE.BoxGeometry(lw, 0.12, 0.09).translate(0, H - 0.08, lz0 + ((lz1 - lz0) * j) / nz));
-  grid.push(new THREE.BoxGeometry(lw + 0.7, 0.3, 0.35).translate(0, H - 0.15, lz0), new THREE.BoxGeometry(lw + 0.7, 0.3, 0.35).translate(0, H - 0.15, lz1));
-  for (const s of [-1, 1]) grid.push(new THREE.BoxGeometry(0.35, 0.3, lz1 - lz0).translate(s * (lw / 2 + 0.17), H - 0.15, (lz0 + lz1) / 2));
+  for (let i = 0; i <= nx; i++) grid.push(new THREE.BoxGeometry(0.09, 0.12, lz1 - lz0).translate(-lw / 2 + (lw * i) / nx, Hc - 0.08, (lz0 + lz1) / 2));
+  for (let j = 0; j <= nz; j++) grid.push(new THREE.BoxGeometry(lw, 0.12, 0.09).translate(0, Hc - 0.08, lz0 + ((lz1 - lz0) * j) / nz));
+  grid.push(new THREE.BoxGeometry(lw + 0.7, 0.3, 0.35).translate(0, Hc - 0.15, lz0), new THREE.BoxGeometry(lw + 0.7, 0.3, 0.35).translate(0, Hc - 0.15, lz1));
+  for (const s of [-1, 1]) grid.push(new THREE.BoxGeometry(0.35, 0.3, lz1 - lz0).translate(s * (lw / 2 + 0.17), Hc - 0.15, (lz0 + lz1) / 2));
   for (const g of grid) root.add(new THREE.Mesh(g, bronze));
+  if (vault) { const v = buildVault({ R, D, H, rise: vault.rise }); root.add(v.group); info.vault = v.info; }
 
   // --- Tranh tường bán nguyệt (V5 kéo từ y 0.65 đến H − 0.45): khung nẹp mạ vàng nhiều bậc trên/dưới + chỉ đồng.
   const yb = 0.65, yt = H - 0.45, rr = R - 0.07;

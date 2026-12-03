@@ -55,13 +55,14 @@ export function auditLights(scene, extra = {}, { minLux = 0.5 } = {}) {
     if (!l.isLight) return;
     const f = l.userData.fixture || null;
     const row = { id: f?.id || l.name || `${l.type}`, room: f?.room ?? null, kind: f?.kind || (l.isHemisphereLight ? 'nền (hemisphere)' : l.isDirectionalLight ? 'giếng trời / ánh sáng trời' : 'không định danh'), target: f?.target || null, type: l.type, intensity: +l.intensity.toFixed(3), visible: shown(l), inScene: inScene(l) };
-    if (l.isSpotLight || l.isPointLight) {
+    if (l.isSpotLight || l.isPointLight || l.isRectAreaLight) {
       const p = l.getWorldPosition(new THREE.Vector3());
-      const t = l.isSpotLight ? l.target.getWorldPosition(new THREE.Vector3()) : p.clone().add(new THREE.Vector3(0, -1, 0));
+      const t = l.isSpotLight || (l.isRectAreaLight && l.target) ? l.target.getWorldPosition(new THREE.Vector3()) : p.clone().add(new THREE.Vector3(0, -1, 0));
       const d = p.distanceTo(t);
-      row.targetInScene = l.isSpotLight ? inScene(l.target) : true;
+      row.targetInScene = l.isSpotLight || (l.isRectAreaLight && l.target) ? inScene(l.target) : true;
       row.distance = +d.toFixed(2); row.range = l.distance || null; row.angleDeg = l.isSpotLight ? +(l.angle * 180 / Math.PI).toFixed(1) : null; row.penumbra = l.isSpotLight ? l.penumbra : null;
-      row.lux = +((l.distance && d > l.distance) ? 0 : l.intensity / Math.max(0.01, d * d)).toFixed(2);
+      // Đèn dải (RectAreaLight): intensity là độ chói (nit) -> rọi ≈ L·diện tích/d² theo hướng chiếu.
+      row.lux = +(l.isRectAreaLight ? (l.intensity * l.width * l.height) / Math.max(0.01, d * d) : (l.distance && d > l.distance) ? 0 : l.intensity / Math.max(0.01, d * d)).toFixed(2);
       row.castShadow = l.castShadow;
       row.switchable = !!f;
       row.ok = !f ? null : sw.spots ? row.inScene && row.visible && row.targetInScene && row.lux >= minLux : l.intensity === 0;
