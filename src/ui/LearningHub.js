@@ -281,6 +281,7 @@ function bookIndex() {
   idx.querySelectorAll('[id^=menuLearn]').forEach((b, i) => { b.onclick = () => openLearning(LEARNING_TABS[i][0]); });
   idx.querySelectorAll('[id^=menuMy-]').forEach((b) => { b.onclick = () => openMuseum(b.id.slice(7)); });
   $('menuMy-overview').id = 'menuMyMuseum';
+  $('menuMy-legacy').id = 'menuCollection'; // giữ id cũ của mục bộ sưu tập (nay là Legacy of Life)
   $('menuPlan').onclick = openPlan; $('menuRecords').onclick = openRecords;
   $('menuSettings').onclick = openSettings; $('menuReset').onclick = confirmReset;
   $('menuContinue').onclick = () => { const z = L()?.data().lastZone; L()?.act.enter(z ?? 0); };

@@ -88,7 +88,7 @@ export function initHud() {
   // Nhóm "Học tập" và "Tài nguyên" (gom các nút trước đây rải trên thanh tiêu đề).
   // V2.0 mục 13: mỗi nhóm là một chương của "mục lục sổ nghiên cứu" — có biểu tượng riêng, thu gọn/mở rộng được (nhớ trạng thái).
   const NAV_ICON = { 'Khám phá': 'compass', 'Học tập': 'notebook', 'Bảo tàng của tôi': 'landmark', 'Thiết lập': 'settings' };
-  prefs.navOpen ||= { 'Khám phá': true, 'Bảo tàng của tôi': true };
+  prefs.navOpen ||= { 'Khám phá': true, 'Học tập': true, 'Bảo tàng của tôi': true, 'Thiết lập': true }; // mặc định mở cả bốn nhóm (ngăn điều hướng đã ẩn mặc định); người học thu gọn nhóm nào thì nhớ nhóm đó
   const group = (title, ids) => {
     const g = el('details', { class: 'hp-nav-group', 'aria-label': title }, `<summary class="hp-group-title">${svg(NAV_ICON[title] || 'info')}<span>${title}</span>${svg('chevron').replace('hp-icon', 'hp-icon hp-chev')}</summary>`);
     g.open = !!prefs.navOpen[title];
