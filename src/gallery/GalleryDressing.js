@@ -75,8 +75,53 @@ function makeMaterial(id) {
     case 'bronze': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:bronze', color: 0xa77a42, metalness: 1, roughness: 0.3, envMapIntensity: 1.2, side: THREE.DoubleSide }));
     case 'glass': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:glass', color: 0xdbe9e8, metalness: 0, roughness: 0.04, transparent: true, opacity: 0.16, depthWrite: false, envMapIntensity: 1.8, side: THREE.DoubleSide }));
     case 'recess': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:recess', color: 0x2a2622, roughness: 0.9, side: THREE.DoubleSide }));
+    // V2.0 mục 20–21: mặt phát sáng của bộ đèn (đèn trần, dải đèn tủ kính, đèn bàn) — trước là MeshBasic luôn sáng, không theo công tắc.
+    case 'lamp': return once(id, () => new THREE.MeshStandardMaterial({ name: 'gallery:lamp', color: 0x3a3128, emissive: 0xffe2b0, emissiveIntensity: 1.6, roughness: 0.4, side: THREE.DoubleSide }));
     default: return null;
   }
+}
+
+/** Bật/tắt mặt phát sáng của mọi bộ đèn phòng (một vật liệu dùng chung). */
+export function setLampState(on) { const m = galleryMaterial('lamp'); m.emissiveIntensity = on ? 1.6 : 0; m.color.set(on ? 0x3a3128 : 0x2a2724); }
+
+/**
+ * Nguồn sáng THẬT cho từng bộ đèn đã dựng trong phòng (V2.0 mục 20): mỗi đèn trần rọi hiện vật gần nhất (≤ 7,5 m theo phương ngang)
+ * hoặc rọi thẳng xuống lối đi; dải đèn tủ kính rọi xuống mẫu vật trong tủ; đèn bàn rọi mặt bàn. Mỗi đèn có định danh để kiểm tra.
+ * fixtures: [{ kind:'ceiling'|'case'|'desk', x, y, z }], targets: [{ x, y, z, id }].
+ */
+export function fixtureLights(fixtures, targets, { room = 0, prefix = 'room' } = {}) {
+  const lights = [], beams = [], used = new Map();
+  const tag = (l, id, kind, target) => { l.userData.fixture = { id, room, kind, target }; lights.push(l); return l; };
+  fixtures.forEach((f, i) => {
+    const id = `${prefix}${String(room).padStart(2, '0')}-${f.kind}-${String(i).padStart(2, '0')}`;
+    if (f.kind === 'case') {
+      const l = new THREE.SpotLight(0xfff1dc, 34, 3.2, 0.78, 0.6, 2);
+      l.position.set(f.x, f.y - 0.04, f.z); l.target.position.set(f.x, 0.6, f.z); l.userData.power = 34; l.userData.layer = 'case';
+      tag(l, id, 'đèn tủ kính', f.target || 'mẫu vật trong tủ');
+      return;
+    }
+    if (f.kind === 'desk') {
+      const l = new THREE.SpotLight(0xffd9a0, 9, 2.5, 0.9, 0.8, 2);
+      l.position.set(f.x, f.y - 0.06, f.z); l.target.position.set(f.x - 0.5, 1.16, f.z + 0.3); l.userData.power = 9; l.userData.layer = 'desk';
+      tag(l, id, 'đèn bàn nghiên cứu', 'mặt bàn nghiên cứu');
+      return;
+    }
+    // Đèn trần: hiện vật gần nhất (mỗi hiện vật tối đa 2 đèn), không có thì rọi lối đi.
+    let best = null, bd = 7.5;
+    for (const t of targets) { const d = Math.hypot(t.x - f.x, t.z - f.z); if (d < bd && (used.get(t) || 0) < 2) { bd = d; best = t; } }
+    const tx = best ? best.x : f.x, ty = best ? best.y : 0, tz = best ? best.z : f.z;
+    const d = Math.hypot(tx - f.x, ty - f.y, tz - f.z), E = best ? 15 : 5;
+    const cd = Math.round(E * d * d);
+    const l = new THREE.SpotLight(0xfff0dc, cd, 0, best ? 0.36 : 0.6, best ? 0.55 : 0.85, 2);
+    l.position.set(f.x, f.y - 0.06, f.z); l.target.position.set(tx, ty, tz); l.userData.power = cd; l.userData.layer = best ? 'accent' : 'path';
+    tag(l, id, best ? 'đèn trần rọi hiện vật' : 'đèn trần rọi lối đi', best ? best.id : 'sàn / lối đi');
+    if (best) {
+      used.set(best, (used.get(best) || 0) + 1);
+      const L = d * 0.92;
+      beams.push({ from: l.position.clone(), to: l.target.position.clone().sub(l.position).setLength(L).add(l.position), radius: beamRadius(l.angle, L, 0.7), color: l.color, gain: 0.7 });
+    }
+  });
+  return { lights, beams };
 }
 
 /** Kính mờ giếng trời kiểu bảo tàng thế kỷ 19: nền trắng sữa ấm, lưới chì hình thoi mảnh, viền ô đậm hơn. */
@@ -104,7 +149,7 @@ function curvedRail(R, y, profile, from, len) {
  * @param {{group:THREE.Group, zone:number, tier:'low'|'high', dim:{R:number,D:number,H:number}, dress:{columns:{x:number,z:number,h:number}[], plinths:{x:number,z:number,w:number,dep:number,main:boolean}[], cases:{x:number,z:number}[]}, isCurrent:()=>boolean}} o
  * @returns {{lights:THREE.Light[], info:object, ready:Promise<void>}}
  */
-export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCurrent, see }) {
+export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCurrent, see, fixtures, targets }) {
   const root = new THREE.Group(); root.name = 'gallery-dressing'; group.add(root);
   const gilt = galleryMaterial('gold'), bronze = galleryMaterial('bronze'), dark = galleryMaterial('dark-marble');
   const info = { columns: 0, doors: null, lights: 0, laylight: true };
@@ -232,23 +277,17 @@ export function dressGallery({ group, zone, tier, dim: { R, D, H }, dress, isCur
     l.userData.power = cd; l.userData.layer = layer;
     lights.push(l);
   };
-  const main = dress.plinths.find((p) => p.main) || { x: 0, z: -R * 0.46, w: 4, dep: 3 };
-  // Nhấn hiện vật chính: spot hẹp, trung tính ấm (≈ 4000 K), từ trần phía trước bệ.
-  spot([main.x, H - 0.4, main.z + Math.min(8, H * 0.6)], [main.x, 1.2, main.z], 2400 * (H / 9.5) ** 2, 0.42, 0.55, 0xfff0dc, 'accent');
-  // Hắt tường tranh (kiến trúc): một spot rộng chiếu xiên lên tranh phục dựng ở vách bán nguyệt.
-  // 02/12: tranh giờ phủ trọn vách cong -> đèn hắt rộng hơn, mạnh hơn để hai đầu tranh không chìm.
+  // Hắt tường tranh (kiến trúc, đèn hắt ẩn trong gờ trần — không có thân đèn nhìn thấy): chiếu xiên lên tranh vách bán nguyệt.
   spot([0, H - 0.5, -R * 0.05], [0, H * 0.5, -R + 0.4], 1250 * (H / 9.5) ** 2, 0.95, 1, 0xfff6ea, 'architectural');
-  // Nhấn các bệ phụ (một spot rộng giữa phòng) + đèn cửa (phụ trợ).
-  spot([0, H - 0.4, D * 0.45], [0, 0.6, D * 0.12], 900 * (H / 9.5) ** 2, 0.85, 0.8, 0xfff3e2, 'accent');
-  // Hắt sáng tường cửa (kiến trúc) + đèn khung cửa (phụ trợ, nhỏ).
+  // Hắt sáng tường cửa (kiến trúc, ẩn).
   const wd = Math.max(9, H * 0.7);
   spot([0, H - 0.5, D - wd], [0, H * 0.42, D], 420 * (wd / 9) ** 2, 0.95, 1, 0xfff4e6, 'architectural');
-  spot([0, Math.min(H - 0.5, 7.5), D - 5], [0, 2.2, D - 0.3], 260, 0.5, 0.8, 0xffe9cc, 'auxiliary');
-  // Chùm sáng nhìn thấy cho 2 đèn nhấn hiện vật (1 draw call, không thêm nguồn sáng).
-  const beamList = lights.filter((l) => l.userData.layer === 'accent').map((l) => {
-    const L = l.position.distanceTo(l.target.position) * 0.92;
-    return { from: l.position.clone(), to: l.target.position.clone().sub(l.position).setLength(L).add(l.position), radius: beamRadius(l.angle, L, 0.7), color: l.color, gain: 1 };
-  });
+  lights.forEach((l, i) => { l.userData.fixture = { id: `room${String(zone).padStart(2, '0')}-cove-${i}`, room: zone, kind: 'đèn hắt kiến trúc (ẩn)', target: i ? 'tường cửa' : 'tranh vách bán nguyệt' }; });
+  // V2.0 mục 20: đèn nhấn hiện vật = CHÍNH các bộ đèn đã dựng (9 đèn trần, dải đèn tủ kính, đèn bàn), mỗi bộ một nguồn sáng thật.
+  // Thay 3 spot "vô hình" cũ (nhấn bệ chính, nhấn giữa phòng, đèn cửa) vốn không gắn với bộ đèn nào.
+  const fx = fixtureLights(fixtures || [], targets || [], { room: zone });
+  lights.push(...fx.lights);
+  const beamList = fx.beams;
   const beams = createBeams(beamList, { strength: tier === 'high' ? 0.5 : 0.42, name: 'gallery-beams' });
   root.add(beams);
   info.beams = beamList.length;

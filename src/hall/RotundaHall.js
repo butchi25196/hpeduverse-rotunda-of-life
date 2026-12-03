@@ -15,7 +15,7 @@ import { captureView, onView, passage, seeThroughInfo } from '../architecture/Se
 import { bend, bendMatrix, wallBayGeometry, flatBox, flatStrip, entablatureProfile, stringCourseProfile, latheRing, cofferedDome, stanchionGeometry, ropeGeometry, contactShadowTexture } from './HallArchitecture.js';
 import { columnFactory } from '../architecture/ColumnFactory.js';
 import { createDoorSets } from '../architecture/DoorFactory.js';
-import { applyCove, setCove, friezeTextures, FRIEZE_TILES, rosetteGeometry, ammoniteGeometry, pateraGeometry, ressautPanelGeometry, eggDartGeometry, acanthusLeafGeometry, Batch, ringFrame, thinRing } from './HallOrnament.js';
+import { applyCove, setCove, setSconces, COVE, friezeTextures, FRIEZE_TILES, rosetteGeometry, ammoniteGeometry, pateraGeometry, ressautPanelGeometry, eggDartGeometry, acanthusLeafGeometry, Batch, ringFrame, thinRing } from './HallOrnament.js';
 
 export { HALL_SPEC };
 
@@ -144,6 +144,7 @@ function roomGlimpse(g, w, h, img) {
   g.fillStyle = v; g.fillRect(0, 0, w, h);
 }
 
+const SCONCE_LIGHT = new THREE.Color(1.0, 0.7, 0.42).multiplyScalar(5.5), SCONCE_OFF = new THREE.Color(0, 0, 0);
 export class RotundaHall {
   constructor({ renderer, scene, tier = 'low', getRoomInfo = () => [], onStatus = () => {} }) {
     this.renderer = renderer;
@@ -883,7 +884,13 @@ export class RotundaHall {
       };
       const inst = instanceGLB(g.scene, N, mats, { materialFor });
       inst.name = 'sconces'; this.root.add(inst);
-      this.sconceInfo = { scale: +s.toFixed(3), count: mats.length, triangles: g.userData.triangles };
+      // Tâm chụp đèn (Cylinder.010) -> 24 nguồn sáng điểm trong shader kiến trúc (HallOrnament.setSconces).
+      let glass = null; g.scene.traverse((o) => { if (!glass && o.isMesh && /Cylinder\.010/.test(o.name)) glass = o; });
+      const c0 = glass ? preciseBox(glass).getCenter(new THREE.Vector3()) : box.getCenter(new THREE.Vector3());
+      const lampPos = mats.map((M) => c0.clone().applyMatrix4(N).applyMatrix4(M));
+      setSconces(lampPos);
+      this.sconceInfo = { scale: +s.toFixed(3), count: mats.length, triangles: g.userData.triangles, lights: lampPos.length, lightKind: 'nguồn điểm trong shader kiến trúc' };
+      this.#applySwitch();
     })();
   }
 
@@ -925,8 +932,15 @@ export class RotundaHall {
       const g = await assets.gltf('AR-08', { tier: this.tier });
       const box = preciseBox(g.scene);
       const N = T(0, -box.max.y, 0); // đế đèn chạm ray
-      const inst = instanceGLB(g.scene, N, Array.from({ length: 12 }, (_, i) => this.#trackFixtureMatrix(i)));
+      this.trackLensMats = [];
+      const lens = new Map();
+      const inst = instanceGLB(g.scene, N, Array.from({ length: 12 }, (_, i) => this.#trackFixtureMatrix(i)), { materialFor: (o) => {
+        if (!o.material?.emissiveMap) return o.material;
+        if (!lens.has(o.material)) { const m = o.material.clone(); this.ownedMaterials.add(m); this.trackLensMats.push(m); lens.set(o.material, m); }
+        return lens.get(o.material);
+      } });
       inst.name = 'track-spots'; this.root.add(inst);
+      this.#applySwitch();
     })();
   }
 
@@ -1091,12 +1105,20 @@ export class RotundaHall {
 
   setLightingMode(mode) { this.lighting.setMode(mode); this.#applySwitch(); }
 
+  /** Trạng thái bề mặt phát sáng của các bộ đèn sảnh (kiểm tra đồng bộ nguồn sáng ↔ bóng đèn, V2.0 mục 21). */
+  lensState() {
+    const v = (a) => (a?.length ? +a[0].emissiveIntensity.toFixed(2) : null);
+    return { track: v(this.trackLensMats), floor: v(this.floorLensMats), sconce: v(this.sconceGlass), sconceLights: this.sconceInfo?.lights ?? 0, sconceLightOn: COVE.uSconceCol.value.r > 0, beams: !!this.lighting.beams?.visible };
+  }
+
   /** Công tắc đèn chiếu / giếng trời (src/lighting/LightSwitch.js) áp lên sảnh: nguồn sáng, chùm, dải cove, kính đèn sàn, nắp oculus. */
   #applySwitch(sw = lightSwitch.state) {
     this.lighting.setSwitch(sw);
     setCove(4300, sw.spots ? [2.4, 1.25, 1.7] : [0, 0, 0]);
     for (const m of this.floorLensMats || []) m.emissiveIntensity = sw.spots ? 2.2 : 0;
     for (const m of this.sconceGlass || []) m.emissiveIntensity = sw.spots ? 0.9 : 0; // đèn tường cũng tắt
+    setSconces(null, sw.spots ? SCONCE_LIGHT : SCONCE_OFF); // ánh sáng thật của 24 đèn tường bật/tắt cùng bề mặt kính
+    for (const m of this.trackLensMats || []) m.emissiveIntensity = sw.spots ? 1 : 0; // mặt kính 12 đèn rọi ray
     if (this.oculus) { this.oculus.sky.visible = sw.skylight; this.oculus.lid.visible = !sw.skylight; }
     scaleEnvironment(this.root, sw);
   }

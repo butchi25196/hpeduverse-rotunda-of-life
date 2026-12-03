@@ -19,7 +19,17 @@ export const COVE = {
   // [2] (Final Delta): dải hắt tường dưới architrave, chiếu XUỐNG tranh, đỉnh cổng vòm, đầu cột (lớp ánh sáng kiến trúc).
   uCoveGeo: { value: [new THREE.Vector4(16.8, 9.99, 1.0, -1), new THREE.Vector4(16.5, 10.34, 3.2, 1), new THREE.Vector4(16.15, 9.15, 2.1, -1)] },
   uCoveCol: { value: [new THREE.Color(), new THREE.Color(), new THREE.Color()] },
+  // V2.0 mục 20: 24 đèn tường (wall-sconce.glb) là bộ đèn CÓ chức năng chiếu sáng -> mỗi đèn là một nguồn sáng điểm thật trong
+  // shader kiến trúc (vũng sáng trên tường/cột quanh đèn), bật/tắt cùng công tắc đèn chiếu. Không thêm 24 PointLight vào mọi vật liệu.
+  uSconcePos: { value: Array.from({ length: 24 }, () => new THREE.Vector3(0, -100, 0)) },
+  uSconceCol: { value: new THREE.Color(0, 0, 0) },
+  uSconceN: { value: 0 },
 };
+/** Vị trí thế giới của tâm chụp đèn tường (gọi khi đã đặt 24 đèn) và màu/cường độ hiện hành (0 = tắt). */
+export function setSconces(positions, color = null) {
+  if (positions) { positions.slice(0, 24).forEach((p, i) => COVE.uSconcePos.value[i].copy(p)); COVE.uSconceN.value = Math.min(24, positions.length); }
+  if (color) COVE.uSconceCol.value.copy(color);
+}
 export function setCove(k = 4300, intensity = [2.4, 1.25, 1.7], kelvin) {
   const c = kelvin ? kelvin(k) : new THREE.Color(1, 0.93, 0.86);
   COVE.uCoveCol.value[0].copy(c).multiplyScalar(intensity[0]);
@@ -37,6 +47,7 @@ export function applyCove(mat) {
     prev?.call(mat, shader, r);
     shader.uniforms.uCoveGeo = COVE.uCoveGeo;
     shader.uniforms.uCoveCol = COVE.uCoveCol;
+    shader.uniforms.uSconcePos = COVE.uSconcePos; shader.uniforms.uSconceCol = COVE.uSconceCol; shader.uniforms.uSconceN = COVE.uSconceN;
     shader.vertexShader = shader.vertexShader
       .replace('#include <common>', '#include <common>\nvarying vec3 vCoveW;')
       .replace('#include <project_vertex>', `#include <project_vertex>
@@ -46,7 +57,7 @@ export function applyCove(mat) {
   #endif
     vCoveW = (modelMatrix * cw).xyz; }`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nvarying vec3 vCoveW;\nuniform vec4 uCoveGeo[3];\nuniform vec3 uCoveCol[3];')
+      .replace('#include <common>', '#include <common>\nvarying vec3 vCoveW;\nuniform vec4 uCoveGeo[3];\nuniform vec3 uCoveCol[3];\nuniform vec3 uSconcePos[24];\nuniform vec3 uSconceCol;\nuniform int uSconceN;')
       .replace('#include <lights_fragment_end>', `#include <lights_fragment_end>
   {
     vec2 hz = vCoveW.xz; float hl = max(length(hz), 1e-3);
@@ -61,10 +72,21 @@ export function applyCove(mat) {
       float nl = saturate(dot(normal, L));
       reflectedLight.directDiffuse += uCoveCol[i] * (nl * att) * BRDF_Lambert(material.diffuseColor);
     }
+    // Đèn tường: nguồn điểm, suy giảm theo bình phương khoảng cách (có làm mềm), chỉ tính trong bán kính 6 m.
+    if (uSconceN > 0 && dot(uSconceCol, uSconceCol) > 0.0) {
+      for (int k = 0; k < 24; k++) {
+        if (k >= uSconceN) break;
+        vec3 Lw = uSconcePos[k] - vCoveW; float d2 = dot(Lw, Lw);
+        if (d2 > 36.0) continue;
+        vec3 L = normalize((viewMatrix * vec4(Lw, 0.0)).xyz);
+        float att = 1.0 / (1.0 + d2 * 0.9) * smoothstep(36.0, 20.0, d2);
+        reflectedLight.directDiffuse += uSconceCol * (saturate(dot(normal, L)) * att) * BRDF_Lambert(material.diffuseColor);
+      }
+    }
   }`);
   };
   const prevKey = mat.customProgramCacheKey?.bind(mat);
-  mat.customProgramCacheKey = () => (prevKey ? prevKey() : '') + '|cove';
+  mat.customProgramCacheKey = () => (prevKey ? prevKey() : '') + '|cove2';
   mat.needsUpdate = true;
   return mat;
 }

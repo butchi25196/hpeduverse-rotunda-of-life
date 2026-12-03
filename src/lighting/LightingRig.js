@@ -1,6 +1,7 @@
 // Hệ chiếu sáng lập trình cho sảnh Rotunda (độc lập với mesh đèn GLB — GLB chỉ là hình dáng).
 // Đơn vị vật lý của three r160 (useLegacyLights = false): SpotLight tính bằng candela, decay 2.
-// Low: Hemisphere + 1 Directional (giếng trời) + 2 SpotLight + 1 hắt mái + 4 đèn sàn quanh bệ. High: thêm 2 SpotLight + 4 đèn sàn + 1 bóng đổ.
+// V2.0 (03/12): mọi preset = Hemisphere + 1 Directional (giếng trời) + 12 đèn rọi ray + 1 hắt mái + 8 đèn sàn (đủ mọi bộ đèn có chức năng
+// chiếu sáng); High thêm bóng đổ giếng trời. 24 đèn tường là nguồn điểm trong shader kiến trúc (HallOrnament).
 import * as THREE from 'three';
 import { createBeams, beamRadius } from './LightBeams.js';
 
@@ -17,8 +18,6 @@ export function kelvin(k) {
 
 export const LIGHT_PRESETS = {
   // Phase 1: bớt ngả vàng — nền 4800K, đèn rọi hiện vật 3900–4300K, giếng trời 5600K; vật liệu đá được tint trung hoà.
-  // Low: Hemisphere + giếng trời + 2 đèn rọi từ trên xuống + 1 đèn hắt mái vòm + 4 đèn sàn quanh bệ = 9 nguồn, không bóng động.
-  // High: thêm 2 đèn rọi + 4 đèn sàn + 1 bóng đổ (giếng trời) = 15 nguồn.
   hall: {
     exposure: 1.0,
     // Final Delta — phân tầng: môi trường thấp hơn, nhấn hiện vật mạnh hơn, kiến trúc do dải hắt (shader cove) đảm nhận.
@@ -26,17 +25,21 @@ export const LIGHT_PRESETS = {
     sky: { k: 5600, intensity: { hybrid: 1.25, gallery: 0.35 }, from: [3, 40, 6], to: [0, 0, 0] },
     keys: [
       // [phân khu có đèn trên ray (tâm phân khu), mục tiêu, candela, Kelvin] — bộ xương ×1.8 cao ≈ 22 m
+      // V2.0 mục 20: CẢ 12 đầu đèn rọi trên ray là nguồn sáng thật ở mọi preset (trước đây Low 2 / High 4, 8–10 đầu đèn tối).
+      // Bốn đèn chính giữ nguyên mục tiêu/cường độ đã chốt; 8 đèn còn lại chiếu phần bộ xương gần phía mình, cường độ thấp hơn.
       { bay: 0, target: [0, 8.0, 0], cd: 4200, k: 4300 },
       { bay: 11, target: [0, 4.0, 0], cd: 2700, k: 4300 },
-      { bay: 5, target: [0, 12.0, 0], cd: 3400, k: 4100, high: true },
-      { bay: 6, target: [0, 4.0, 0], cd: 2000, k: 3900, high: true },
+      { bay: 5, target: [0, 12.0, 0], cd: 3400, k: 4100 },
+      { bay: 6, target: [0, 4.0, 0], cd: 2000, k: 3900 },
     ],
+    fill: { cd: 1250, k: 4200, heights: [6.5, 10.5, 5.0, 9.0], reach: [3.4, 1.3] },
     // Đèn hắt sáng mái vòm: từ trên đỉnh bộ xương chiếu lên làm nổi gờ bậc coffer.
     domeWash: { from: [0, 12.5, 0], to: [0, 30, 0], cd: 460, k: 5000, angle: 1.15 },
     // Đèn sàn quanh bệ hoá thạch (02/12 đợt 2, thay đèn hắt cũ): 8 cụm floor-uplight.glb trên mặt bệ, đầu đèn hướng tâm.
     // Hướng chiếu = pháp tuyến mặt kính đo trên GLB (ngóc 19.3°) -> chùm sáng khớp đúng độ nghiêng cụm đèn.
     // Nguồn sáng thật: Low 4 (xen kẽ), High 8; các cụm còn lại chỉ có kính phát sáng + chùm nhìn thấy.
-    floor: { count: 8, radius: 6.55, height: 0.5, cd: 1300, k: 3300, angle: 0.42, penumbra: 0.75, distance: 18, real: { low: 4, high: 8 }, beamLength: 7.5 },
+    // V2.0 mục 20: mỗi cụm đèn sàn là một nguồn sáng thật ở mọi preset (trước đây Low chỉ 4/8 cụm).
+    floor: { count: 8, radius: 6.55, height: 0.5, cd: 1050, k: 3300, angle: 0.42, penumbra: 0.75, distance: 18, real: { low: 8, high: 8 }, beamLength: 7.5 },
     // Giếng trời đóng: ánh sáng trời qua oculus tắt, nền (hemi) còn 30 %.
     skylightClosed: { sky: 0, hemi: 0.3 },
     // Chùm sáng nhìn thấy (additive, không phải nguồn sáng): độ đậm theo preset.
@@ -73,12 +76,16 @@ export class LightingRig {
     const P = LIGHT_PRESETS.hall;
     for (const s of this.spots.filter((x) => !x.userData.floor)) this.group.remove(s, s.target);
     this.spots = this.spots.filter((x) => x.userData.floor);
-    for (const key of P.keys) {
-      if (key.high && this.tier !== 'high') continue;
-      const l = new THREE.SpotLight(kelvin(key.k), key.cd, 45, 0.2, 0.55, 2);
-      l.position.copy(fixtures[key.bay]);
-      l.target.position.set(...key.target);
-      l.userData.cd = key.cd;
+    for (let bay = 0; bay < fixtures.length; bay++) {
+      const key = P.keys.find((k) => k.bay === bay);
+      const a = Math.atan2(fixtures[bay].x, fixtures[bay].z), F = P.fill;
+      const tgt = key ? key.target : [Math.sin(a) * F.reach[0], F.heights[bay % F.heights.length], Math.cos(a) * F.reach[1]];
+      const cd = key ? key.cd : F.cd;
+      const l = new THREE.SpotLight(kelvin(key ? key.k : F.k), cd, 45, 0.2, 0.55, 2);
+      l.position.copy(fixtures[bay]);
+      l.target.position.set(...tgt);
+      l.userData.cd = cd;
+      l.userData.fixture = { id: `hall-track-${String(bay).padStart(2, '0')}`, room: 0, kind: 'đèn rọi ray', target: key ? 'bộ xương (đèn chính)' : 'bộ xương (đèn phụ)' };
       this.group.add(l, l.target);
       this.spots.push(l);
     }
@@ -87,6 +94,7 @@ export class LightingRig {
       const d = new THREE.SpotLight(kelvin(w.k), w.cd, 0, w.angle, 1, 2);
       d.position.set(...w.from); d.target.position.set(...w.to);
       d.userData.cd = w.cd; d.userData.wash = true;
+      d.userData.fixture = { id: 'hall-dome-wash', room: 0, kind: 'đèn hắt mái (ẩn trên đỉnh bộ xương)', target: 'mái vòm coffer' };
       this.group.add(d, d.target);
       this.spots.push(d);
     }
@@ -110,6 +118,7 @@ export class LightingRig {
         const l = new THREE.SpotLight(kelvin(F.k), F.cd, F.distance, F.angle, F.penumbra, 2);
         l.position.copy(f.pos); l.target.position.copy(f.pos.clone().addScaledVector(f.dir, 10));
         l.userData.cd = F.cd; l.userData.floor = true;
+        l.userData.fixture = { id: `hall-floor-${String(i).padStart(2, '0')}`, room: 0, kind: 'đèn sàn quanh bệ', target: 'bộ xương Brachiosaurus' };
         this.group.add(l, l.target);
         this.spots.push(l);
       }
