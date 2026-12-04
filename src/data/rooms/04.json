@@ -1,0 +1,122 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 4,
+  "slug": "04-permian",
+  "title": "Kỷ Permi – Cuộc đại tuyệt chủng",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Kỷ Permi", "label": "khoảng 299–252 triệu năm trước", "startMa": 299, "endMa": 252, "note": "Mốc tuổi làm tròn theo bảng ICS." },
+  "intro": "Trong kỷ Permi, các lục địa nhập lại thành siêu lục địa Pangaea. Trên cạn, nhóm synapsid – tổ tiên xa của động vật có vú – chiếm ưu thế. Kỷ Permi kết thúc bằng cuộc đại tuyệt chủng lớn nhất trong lịch sử sự sống.",
+  "keyIdeas": [
+    "Dimetrodon và Edaphosaurus là synapsid, gần với động vật có vú hơn là với khủng long.",
+    "Đại tuyệt chủng cuối Permi khoảng 252 triệu năm trước xóa sổ phần lớn loài sinh vật biển.",
+    "Hóa thạch Glossopteris và Lystrosaurus trên nhiều lục địa là bằng chứng cho trôi dạt lục địa."
+  ],
+  "painting": { "title": "Pangaea kỷ Permi", "caption": "Tranh minh họa vùng đất khô kỷ Permi với Dimetrodon. Màu da và môi trường là diễn giải nghệ thuật." },
+  "panorama": { "title": "Trước và sau thảm họa", "caption": "Toàn cảnh minh họa chuyển từ hệ sinh thái Permi đa dạng sang cảnh quan nghèo nàn đầu kỷ Tam Điệp. Không phải ảnh chụp." },
+  "film": { "title": "Thước phim quá khứ: Đại tuyệt chủng cuối Permi", "synopsis": "Phim giải thích giả thuyết núi lửa Siberia phun trào kéo dài, làm Trái Đất nóng lên, biển mất ôxy và axit hóa.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định các synapsid kỷ Permi và các bằng chứng về cuộc đại tuyệt chủng." },
+  "exhibits": [
+    {
+      "id": "dimetrodon", "name": "Dimetrodon", "scientificName": "Dimetrodon (chi)",
+      "group": "Synapsid (nhóm “pelycosaur”) – không phải khủng long",
+      "age": "Đầu kỷ Permi, khoảng 295–272 triệu năm trước",
+      "size": "Tùy loài, dài khoảng 1,7–4,6 m.",
+      "diet": "Ăn thịt",
+      "habitat": "Đồng bằng và vùng ven sông",
+      "summary": "Dimetrodon là kẻ săn mồi hàng đầu trên cạn đầu kỷ Permi. Cánh buồm trên lưng được nâng bởi các gai đốt sống rất dài. Tên của nó có nghĩa là “răng hai kiểu”, vì hàm có răng nanh và răng cắt khác nhau.",
+      "features": ["Cánh buồm do gai đốt sống kéo dài.", "Răng có hai kiểu khác nhau.", "Có một lỗ thái dương sau mắt – dấu hiệu của synapsid."],
+      "discovery": { "year": 1878, "by": "Edward Drinker Cope đặt tên", "place": "Các lớp đá đỏ ở bang Texas, Hoa Kỳ", "note": null },
+      "evidence": "Nhiều bộ xương và hộp sọ.",
+      "misconception": "Dimetrodon thường bị xếp nhầm cùng khủng long, nhưng nó sống trước khủng long hàng chục triệu năm và gần với thú hơn.",
+      "unknown": "Chức năng của cánh buồm (điều hòa nhiệt hay để phô diễn) vẫn còn tranh luận.",
+      "review": true
+    },
+    {
+      "id": "edaphosaurus", "name": "Edaphosaurus", "scientificName": "Edaphosaurus (chi)",
+      "group": "Synapsid ăn thực vật",
+      "age": "Cuối kỷ Than Đá đến đầu kỷ Permi",
+      "size": "Ước tính dài tới khoảng 3 m.",
+      "diet": "Ăn thực vật",
+      "habitat": "Vùng đất thấp",
+      "summary": "Edaphosaurus cũng có cánh buồm như Dimetrodon nhưng là loài ăn thực vật, đầu nhỏ và răng thích hợp nghiền lá. Các gai trên cánh buồm có thêm những mấu ngang nhỏ.",
+      "features": ["Đầu nhỏ so với thân.", "Gai cánh buồm có mấu ngang.", "Nhiều răng nhỏ trên vòm miệng."],
+      "discovery": { "year": 1882, "by": "Edward Drinker Cope đặt tên", "place": "Texas, Hoa Kỳ", "note": null },
+      "evidence": "Bộ xương và hộp sọ hóa thạch.",
+      "misconception": "Hai loài có cánh buồm không phải họ hàng gần nhất của nhau; cánh buồm có thể đã tiến hóa nhiều lần.",
+      "unknown": "Kích thước tối đa chỉ là ước tính.",
+      "review": true
+    },
+    {
+      "id": "inostrancevia", "name": "Inostrancevia", "scientificName": "Inostrancevia (chi)",
+      "group": "Gorgonopsid – synapsid săn mồi",
+      "age": "Cuối kỷ Permi",
+      "size": "Ước tính dài khoảng 3–3,5 m.",
+      "diet": "Ăn thịt",
+      "habitat": "Vùng đất ven sông",
+      "summary": "Inostrancevia là một trong những gorgonopsid lớn nhất, với răng nanh trên dài như răng kiếm. Nhóm gorgonopsid biến mất trong đại tuyệt chủng cuối Permi.",
+      "features": ["Răng nanh trên rất dài.", "Hộp sọ dài và khỏe.", "Chân dựng thẳng hơn so với synapsid đầu Permi."],
+      "discovery": { "year": 1922, "by": "Vladimir Amalitsky (công bố sau khi ông mất)", "place": "Vùng sông Bắc Dvina, Nga", "note": "Hóa thạch được tìm thấy cả ở Nam Phi, công bố năm 2023." },
+      "evidence": "Bộ xương và hộp sọ hóa thạch.",
+      "misconception": "Không phải khủng long hay hổ răng kiếm; răng nanh dài tiến hóa độc lập ở nhiều nhóm.",
+      "unknown": null,
+      "review": true
+    },
+    {
+      "id": "lystrosaurus", "name": "Lystrosaurus", "scientificName": "Lystrosaurus (chi)",
+      "group": "Dicynodont – synapsid ăn thực vật",
+      "age": "Cuối kỷ Permi đến đầu kỷ Tam Điệp",
+      "size": "Phần lớn dài khoảng 1 m.",
+      "diet": "Ăn thực vật",
+      "habitat": "Nhiều môi trường trên cạn",
+      "summary": "Lystrosaurus có mỏ sừng và hai răng nanh. Nó là một trong số ít động vật trên cạn sống sót qua đại tuyệt chủng cuối Permi và trở nên rất phổ biến đầu kỷ Tam Điệp.",
+      "features": ["Mỏ sừng không răng, chỉ có hai răng nanh.", "Thân chắc, chân ngắn."],
+      "discovery": { "year": 1870, "by": "Edward Drinker Cope đặt tên", "place": "Nam Phi; sau đó tìm thấy ở Ấn Độ, Trung Quốc và Nam Cực", "note": "Hóa thạch tìm thấy ở Nam Cực năm 1969 ủng hộ thuyết trôi dạt lục địa." },
+      "evidence": "Rất nhiều bộ xương ở lưu vực Karoo, Nam Phi.",
+      "misconception": null,
+      "unknown": "Lý do chính xác giúp nó sống sót vẫn chưa xác định.",
+      "review": true
+    },
+    {
+      "id": "glossopteris-fossil", "name": "Lá Glossopteris", "scientificName": "Glossopteris (chi)",
+      "group": "Thực vật có hạt đã tuyệt chủng",
+      "age": "Kỷ Permi",
+      "size": null,
+      "diet": null,
+      "habitat": "Vùng ôn đới của Gondwana",
+      "summary": "Glossopteris có lá hình lưỡi với gân giữa rõ và gân phụ dạng lưới. Hóa thạch của nó có mặt ở Nam Mỹ, châu Phi, Ấn Độ, Australia và Nam Cực – các vùng đất từng nối với nhau thành Gondwana.",
+      "features": ["Lá hình lưỡi, gân giữa nổi.", "Gân phụ tạo mạng lưới."],
+      "discovery": { "year": null, "by": null, "place": "Các lục địa thuộc Gondwana", "note": "Đoàn thám hiểm Nam Cực của Robert F. Scott đã mang theo hóa thạch Glossopteris trong chuyến đi năm 1912." },
+      "evidence": "Vết in lá trong đá trầm tích.",
+      "misconception": null,
+      "unknown": null,
+      "review": true
+    },
+    {
+      "id": "permi-boundary", "name": "Địa tầng cuối Permi", "scientificName": null,
+      "group": "Mẫu địa tầng",
+      "age": "Khoảng 252 triệu năm trước",
+      "size": null, "diet": null, "habitat": null,
+      "summary": "Lớp đá ở ranh giới Permi – Tam Điệp ghi lại sự biến mất đột ngột của nhiều nhóm hóa thạch. Ước tính khoảng 80–90% loài sinh vật biển đã tuyệt chủng, tùy phương pháp tính.",
+      "features": ["Hóa thạch phong phú ở dưới ranh giới, nghèo nàn ở trên.", "Dấu hiệu biến đổi hóa học của đại dương."],
+      "discovery": { "year": null, "by": null, "place": "Mặt cắt chuẩn ở Meishan, Trung Quốc", "note": null },
+      "evidence": "Thay đổi hóa thạch và đồng vị cacbon trong đá.",
+      "misconception": null,
+      "unknown": "Nguyên nhân hàng đầu được cho là núi lửa Siberia phun trào kéo dài; chuỗi hệ quả chi tiết vẫn đang được nghiên cứu.",
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-04-01", "stop": 1, "title": "Kỷ Permi", "audio": "assets/audio/narration/04/stop-01.mp3", "subtitles": "assets/audio/narration/04/stop-01.vtt",
+      "text": "Trong kỷ Permi, các lục địa nhập thành một khối khổng lồ gọi là Pangaea. Nội địa trở nên khô hạn. Trên cạn, nhóm synapsid – tổ tiên xa của động vật có vú, kể cả chúng ta – phát triển mạnh mẽ." },
+    { "code": "VO-04-02", "stop": 2, "title": "Dimetrodon", "audio": "assets/audio/narration/04/stop-02.mp3", "subtitles": "assets/audio/narration/04/stop-02.vtt",
+      "text": "Dimetrodon thường bị nhầm là khủng long, nhưng nó sống trước khủng long hàng chục triệu năm và gần với động vật có vú hơn. Cánh buồm trên lưng được nâng bởi những gai đốt sống dài. Chức năng của cánh buồm vẫn còn là câu hỏi mở." },
+    { "code": "VO-04-03", "stop": 3, "title": "Lystrosaurus", "audio": "assets/audio/narration/04/stop-03.mp3", "subtitles": "assets/audio/narration/04/stop-03.vtt",
+      "text": "Lystrosaurus là loài ăn thực vật có mỏ sừng và hai răng nanh. Nó sống sót qua đại tuyệt chủng và trở nên rất phổ biến sau đó. Hóa thạch của nó ở Nam Phi, Ấn Độ và cả Nam Cực cho thấy các lục địa này từng nối liền nhau." },
+    { "code": "VO-04-04", "stop": 4, "title": "Đại tuyệt chủng", "audio": "assets/audio/narration/04/stop-04.mp3", "subtitles": "assets/audio/narration/04/stop-04.vtt",
+      "text": "Khoảng 252 triệu năm trước, sự sống trải qua thảm họa lớn nhất từng biết. Ước tính khoảng tám đến chín phần mười loài sinh vật biển biến mất. Nguyên nhân hàng đầu được cho là núi lửa Siberia phun trào kéo dài, làm Trái Đất nóng lên và biển thiếu ôxy." }
+  ],
+  "sources": [
+    { "title": "UCMP Berkeley – The Permian", "url": "https://ucmp.berkeley.edu/permian/permian.php" },
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" }
+  ]
+}

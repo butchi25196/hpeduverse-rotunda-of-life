@@ -1,0 +1,94 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 2,
+  "slug": "02-land-evolution",
+  "title": "Sự sống chinh phục đất liền",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Kỷ Ordovic – Silur – Devon", "label": "khoảng 485–359 triệu năm trước", "startMa": 485, "endMa": 359, "note": "Mốc tuổi làm tròn theo bảng ICS." },
+  "intro": "Trong khoảng 120 triệu năm, sự sống dần rời biển lên cạn. Thực vật đi trước, tạo ra đất và nơi ở; tiếp theo là động vật chân khớp, rồi đến những động vật có xương sống bốn chi đầu tiên. Kỷ Devon còn được gọi là “thời đại của cá”.",
+  "keyIdeas": [
+    "Thực vật lên cạn trước động vật có xương sống và làm thay đổi đất, nước và khí quyển.",
+    "Tiktaalik và Acanthostega là các dạng chuyển tiếp giữa cá và động vật bốn chi.",
+    "Chân của động vật bốn chi tiến hóa từ vây có xương, ban đầu vẫn được dùng chủ yếu trong nước."
+  ],
+  "painting": { "title": "Bờ sông kỷ Devon", "caption": "Tranh minh họa vùng nước nông kỷ Devon với Tiktaalik và thực vật trên cạn sơ khai. Màu da là giả định." },
+  "panorama": { "title": "Từ biển lên bờ", "caption": "Toàn cảnh minh họa từ biển Devon có Dunkleosteus đến bờ sông có rêu, dương xỉ sơ khai. Không phải ảnh chụp." },
+  "film": { "title": "Thước phim quá khứ: Bước chân đầu tiên", "synopsis": "Phim kể quá trình thực vật và động vật thích nghi với đời sống trên cạn: chống khô, thở không khí và nâng đỡ cơ thể.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định các dạng chuyển tiếp giữa cá và động vật bốn chi, và vai trò của thực vật trên cạn." },
+  "exhibits": [
+    {
+      "id": "tiktaalik", "name": "Tiktaalik", "scientificName": "Tiktaalik roseae",
+      "group": "Cá vây thùy, gần với động vật bốn chi",
+      "age": "Kỷ Devon muộn, khoảng 375 triệu năm trước",
+      "size": "Ước tính dài khoảng 1,2–2,7 m.",
+      "diet": "Ăn thịt (cá và động vật nhỏ)",
+      "habitat": "Vùng nước nông ven sông, đồng bằng ngập nước",
+      "summary": "Tiktaalik là cá nhưng mang nhiều đặc điểm của động vật bốn chi: đầu dẹt, cổ cử động được, vây ngực có xương giống cánh tay và cổ tay. Đây là một ví dụ nổi tiếng về dạng chuyển tiếp.",
+      "features": ["Có cổ – đầu cử động độc lập với vai.", "Vây ngực có xương tương ứng với xương cánh tay, cẳng tay và cổ tay.", "Vừa có mang vừa có phổi."],
+      "discovery": { "year": 2004, "by": "Edward Daeschler, Neil Shubin và Farish Jenkins", "place": "Đảo Ellesmere, Nunavut, Canada", "note": "Công bố năm 2006. Các nhà khoa học chọn nơi tìm kiếm dựa trên tuổi và loại đá phù hợp – một dự đoán khoa học thành công." },
+      "evidence": "Nhiều mẫu hóa thạch phần đầu, vai và vây ngực; sau này thêm phần hông và vây sau.",
+      "misconception": "Tiktaalik không nhất thiết là tổ tiên trực tiếp của mọi động vật bốn chi; nó cho thấy các đặc điểm chuyển tiếp.",
+      "unknown": "Mức độ nó có thể di chuyển trên cạn vẫn chưa xác định.",
+      "review": true
+    },
+    {
+      "id": "dunkleosteus", "name": "Dunkleosteus", "scientificName": "Dunkleosteus terrelli",
+      "group": "Cá da phiến (placoderm) – nhóm cá có giáp đã tuyệt chủng",
+      "age": "Kỷ Devon muộn, khoảng 382–358 triệu năm trước",
+      "size": "Đang tranh luận: ước tính cũ 6–10 m; một nghiên cứu năm 2023 đề xuất khoảng 3–4 m.",
+      "diet": "Ăn thịt",
+      "habitat": "Biển",
+      "summary": "Dunkleosteus là cá săn mồi lớn có đầu và ngực bọc giáp xương. Thay vì răng, nó có các tấm xương hàm sắc như lưỡi kéo.",
+      "features": ["Giáp xương bọc đầu và ngực.", "Tấm xương hàm tự mài sắc khi cọ vào nhau.", "Phần thân sau không có giáp nên hiếm khi hóa thạch."],
+      "discovery": { "year": 1873, "by": "John S. Newberry mô tả loài (khi đó xếp vào chi Dinichthys)", "place": "Đá phiến Cleveland, bang Ohio, Hoa Kỳ", "note": "Tên chi Dunkleosteus được đặt năm 1956, ghép tên nhà cổ sinh vật học David Dunkle." },
+      "evidence": "Hóa thạch chủ yếu là giáp đầu và hàm; hình dạng thân sau được suy từ họ hàng.",
+      "misconception": "Hình ảnh Dunkleosteus dài 10 m rất phổ biến nhưng không còn được nhiều nhà khoa học ủng hộ.",
+      "unknown": "Kích thước và hình dạng thân sau chưa xác định chắc chắn.",
+      "review": true
+    },
+    {
+      "id": "acanthostega", "name": "Acanthostega", "scientificName": "Acanthostega gunnari",
+      "group": "Động vật bốn chi sơ khai",
+      "age": "Kỷ Devon muộn, khoảng 365 triệu năm trước",
+      "size": "Dài khoảng 60 cm.",
+      "diet": "Ăn thịt",
+      "habitat": "Sông, đầm nước nông",
+      "summary": "Acanthostega đã có bốn chi với các ngón, nhưng chân yếu, có mang trong và đuôi có vây. Nó cho thấy chân và ngón tiến hóa khi con vật vẫn sống chủ yếu dưới nước.",
+      "features": ["Chi trước có tám ngón.", "Có mang trong như cá.", "Đuôi có vây để bơi."],
+      "discovery": { "year": 1933, "by": "Đoàn khảo sát Đan Mạch – Thụy Điển; Erik Jarvik đặt tên năm 1952", "place": "Đông Greenland", "note": "Năm 1987 đoàn của Jennifer Clack tìm thêm nhiều mẫu đầy đủ." },
+      "evidence": "Nhiều bộ xương gần đầy đủ.",
+      "misconception": "Năm ngón không phải là số ngón ban đầu; động vật bốn chi sơ khai có thể có 6–8 ngón.",
+      "unknown": null,
+      "review": true
+    },
+    {
+      "id": "land-plants", "name": "Thực vật trên cạn sơ khai", "scientificName": "Ví dụ: Cooksonia",
+      "group": "Thực vật có mạch sơ khai",
+      "age": "Từ kỷ Silur, khoảng 430 triệu năm trước",
+      "size": "Cooksonia chỉ cao vài cm; đến cuối kỷ Devon đã có cây gỗ.",
+      "diet": null,
+      "habitat": "Đất ẩm ven nước",
+      "summary": "Những thực vật đầu tiên trên cạn rất nhỏ, chưa có lá và rễ thật. Dần dần thực vật có mạch dẫn, rễ và lá, tạo nên đất và nơi sống cho động vật.",
+      "features": ["Thân phân nhánh, đầu cành mang túi bào tử.", "Mạch dẫn giúp vận chuyển nước và đứng thẳng."],
+      "discovery": { "year": null, "by": null, "place": "Nhiều nơi; nổi tiếng là đá chert Rhynie (Scotland) bảo tồn thực vật kỷ Devon sớm", "note": null },
+      "evidence": "Hóa thạch thân, bào tử và mô thực vật hóa đá.",
+      "misconception": null,
+      "unknown": "Thời điểm chính xác thực vật đầu tiên lên cạn còn được nghiên cứu; bào tử hóa thạch cho thấy có thể sớm hơn Cooksonia.",
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-02-01", "stop": 1, "title": "Sự sống lên cạn", "audio": "assets/audio/narration/02/stop-01.mp3", "subtitles": "assets/audio/narration/02/stop-01.vtt",
+      "text": "Để sống trên cạn, sinh vật phải giữ nước, thở không khí và tự nâng đỡ cơ thể. Thực vật là những người đi tiên phong, tạo ra đất và nơi ở. Sau đó, động vật chân khớp và cuối cùng là động vật có xương sống mới theo lên bờ." },
+    { "code": "VO-02-02", "stop": 2, "title": "Dunkleosteus", "audio": "assets/audio/narration/02/stop-02.mp3", "subtitles": "assets/audio/narration/02/stop-02.vtt",
+      "text": "Trong khi đó, biển kỷ Devon là thời đại của cá. Dunkleosteus là cá săn mồi có đầu bọc giáp xương và hàm sắc như lưỡi kéo. Kích thước thật của nó vẫn còn được tranh luận, vì phần thân sau hầu như không để lại hóa thạch." },
+    { "code": "VO-02-03", "stop": 3, "title": "Tiktaalik", "audio": "assets/audio/narration/02/stop-03.mp3", "subtitles": "assets/audio/narration/02/stop-03.vtt",
+      "text": "Tiktaalik là cá, nhưng có cổ, đầu dẹt và vây ngực chứa xương giống cánh tay. Các nhà khoa học đã dự đoán nơi tìm nó dựa trên tuổi của lớp đá, và tìm thấy nó ở Bắc Cực thuộc Canada năm 2004." },
+    { "code": "VO-02-04", "stop": 4, "title": "Acanthostega", "audio": "assets/audio/narration/02/stop-04.mp3", "subtitles": "assets/audio/narration/02/stop-04.vtt",
+      "text": "Acanthostega đã có bốn chân với tám ngón ở chi trước, nhưng vẫn có mang và đuôi vây. Điều đó cho thấy chân đã xuất hiện khi động vật còn sống chủ yếu dưới nước, trước khi chúng thật sự đi lại trên cạn." }
+  ],
+  "sources": [
+    { "title": "UCMP Berkeley – The Devonian", "url": "https://ucmp.berkeley.edu/devonian/devonian.php" },
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" }
+  ]
+}

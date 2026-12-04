@@ -1,0 +1,114 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 3,
+  "slug": "03-carboniferous",
+  "title": "Rừng Than Đá khổng lồ",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Kỷ Than Đá (Carbon)", "label": "khoảng 359–299 triệu năm trước", "startMa": 359, "endMa": 299, "note": "Mốc tuổi làm tròn theo bảng ICS." },
+  "intro": "Kỷ Than Đá có những khu rừng đầm lầy rộng lớn với cây thạch tùng cao hàng chục mét, dương xỉ và cây đuôi ngựa khổng lồ. Xác thực vật bị chôn vùi qua hàng triệu năm đã biến thành nhiều mỏ than lớn, đặt tên cho kỷ này.",
+  "keyIdeas": [
+    "Than đá hình thành từ xác thực vật bị chôn vùi, nén chặt và biến đổi bởi nhiệt và áp suất.",
+    "Một số chân khớp thời kỳ này có kích thước lớn hơn nhiều so với họ hàng ngày nay.",
+    "Động vật có màng ối (tổ tiên của bò sát, chim và thú) xuất hiện trong kỷ Than Đá."
+  ],
+  "painting": { "title": "Rừng đầm lầy Than Đá", "caption": "Tranh minh họa rừng Lepidodendron với Meganeura và Arthropleura. Mật độ cây và màu sắc là diễn giải nghệ thuật." },
+  "panorama": { "title": "Rừng than 310 triệu năm trước", "caption": "Toàn cảnh minh họa rừng đầm lầy kỷ Than Đá. Không phải ảnh chụp." },
+  "film": { "title": "Thước phim quá khứ: Từ rừng thành than", "synopsis": "Phim theo dòng thời gian một thân cây Lepidodendron đổ xuống đầm lầy, thành than bùn rồi thành than đá.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định thực vật và chân khớp khổng lồ của rừng Than Đá, và giải thích quá trình hình thành than." },
+  "vietnam": {
+    "title": "Liên hệ Việt Nam",
+    "text": "Than ở bể than Quảng Ninh chủ yếu có tuổi Tam Điệp muộn, trẻ hơn kỷ Than Đá. Điều này cho thấy than có thể hình thành ở nhiều thời kỳ khác nhau, miễn là có rừng đầm lầy bị chôn vùi.",
+    "review": true
+  },
+  "exhibits": [
+    {
+      "id": "meganeura", "name": "Meganeura", "scientificName": "Meganeura monyi",
+      "group": "Côn trùng bộ Meganisoptera (griffinfly), họ hàng xa của chuồn chuồn",
+      "age": "Kỷ Than Đá muộn, khoảng 300 triệu năm trước",
+      "size": "Sải cánh khoảng 65–70 cm.",
+      "diet": "Ăn thịt (côn trùng và động vật nhỏ khác)",
+      "habitat": "Rừng đầm lầy",
+      "summary": "Meganeura là một trong những côn trùng bay lớn nhất từng biết. Nó giống chuồn chuồn nhưng thuộc một nhóm riêng đã tuyệt chủng.",
+      "features": ["Hai cặp cánh lớn có gân dày.", "Chân có gai để bắt mồi khi bay."],
+      "discovery": { "year": 1885, "by": "Charles Brongniart đặt tên", "place": "Commentry, Pháp", "note": null },
+      "evidence": "Hóa thạch cánh và một phần cơ thể trong đá phiến.",
+      "misconception": "Meganeura không phải chuồn chuồn hiện đại phóng to.",
+      "unknown": "Lý do côn trùng thời này lớn được giải thích bằng nhiều giả thuyết, như nồng độ ôxy cao hơn hoặc chưa có động vật có xương sống biết bay cạnh tranh; chưa có kết luận cuối cùng.",
+      "review": true
+    },
+    {
+      "id": "arthropleura", "name": "Arthropleura", "scientificName": "Arthropleura (chi)",
+      "group": "Động vật nhiều chân (họ hàng của cuốn chiếu)",
+      "age": "Kỷ Than Đá đến đầu kỷ Permi",
+      "size": "Loài lớn nhất ước tính dài khoảng 2,6 m.",
+      "diet": "Chưa xác định chắc chắn; nhiều khả năng ăn thực vật hoặc mùn bã",
+      "habitat": "Rừng ẩm",
+      "summary": "Arthropleura là động vật không xương sống trên cạn lớn nhất được biết. Cơ thể dẹt, nhiều đốt, mỗi đốt mang các cặp chân.",
+      "features": ["Thân dẹt gồm nhiều đốt có tấm giáp.", "Để lại dấu chân hóa thạch rộng tới vài chục cm."],
+      "discovery": { "year": 1854, "by": null, "place": "Châu Âu", "note": "Năm 2021, một đoạn thân lớn được tìm thấy ở Anh; năm 2024, hóa thạch phần đầu ở Pháp được công bố." },
+      "evidence": "Đoạn thân hóa thạch và dấu chân (hóa thạch dấu vết).",
+      "misconception": null,
+      "unknown": "Chế độ ăn và hình dạng đầu từng chưa rõ; nhiều chi tiết vẫn đang được nghiên cứu.",
+      "review": true
+    },
+    {
+      "id": "lepidodendron", "name": "Lepidodendron", "scientificName": "Lepidodendron (chi)",
+      "group": "Thực vật thạch tùng dạng cây (cây vảy)",
+      "age": "Kỷ Than Đá",
+      "size": "Có thể cao vài chục mét.",
+      "diet": null,
+      "habitat": "Rừng đầm lầy",
+      "summary": "Lepidodendron là cây thân gỗ cao, họ hàng của các cây thạch tùng nhỏ bé ngày nay. Vỏ thân có những vết sẹo lá hình thoi xếp xoắn như vảy, nên được gọi là “cây vảy”.",
+      "features": ["Sẹo lá hình thoi trên vỏ thân.", "Sinh sản bằng bào tử, không có hoa và hạt."],
+      "discovery": { "year": null, "by": null, "place": "Phổ biến ở các mỏ than châu Âu và Bắc Mỹ", "note": null },
+      "evidence": "Hóa thạch vỏ thân, gốc rễ (Stigmaria) và lá; phần lớn than kỷ Than Đá chứa vật chất từ nhóm cây này.",
+      "misconception": "Thạch tùng ngày nay chỉ là cây thân thảo nhỏ, không còn loài nào cao như Lepidodendron.",
+      "unknown": "Chiều cao tối đa chỉ là ước tính.",
+      "review": true
+    },
+    {
+      "id": "fern-fossil", "name": "Lá hóa thạch dạng dương xỉ", "scientificName": null,
+      "group": "Dương xỉ và dương xỉ có hạt",
+      "age": "Kỷ Than Đá",
+      "size": null,
+      "diet": null,
+      "habitat": "Rừng đầm lầy",
+      "summary": "Nhiều lá hóa thạch trông giống dương xỉ nhưng thực ra thuộc “dương xỉ có hạt” – một nhóm thực vật có hạt đã tuyệt chủng. Hình dạng lá giúp nhận biết loại cây và môi trường lắng đọng.",
+      "features": ["Lá chia thùy lông chim.", "Thường bảo tồn dưới dạng vết in trong đá phiến hoặc kết hạch sắt."],
+      "discovery": { "year": null, "by": null, "place": "Nhiều mỏ than", "note": null },
+      "evidence": "Vết in lá trong đá.",
+      "misconception": "Không phải mọi lá dạng dương xỉ đều là dương xỉ thật.",
+      "unknown": "Mô hình trưng bày không gắn với một loài cụ thể.",
+      "review": true
+    },
+    {
+      "id": "coal-specimen", "name": "Mẫu than đá", "scientificName": null,
+      "group": "Đá trầm tích hữu cơ",
+      "age": "Than kỷ Than Đá: khoảng 359–299 triệu năm trước",
+      "size": null,
+      "diet": null,
+      "habitat": null,
+      "summary": "Than đá hình thành khi xác thực vật trong đầm lầy bị chôn vùi trước khi phân hủy hết. Qua hàng triệu năm, than bùn bị nén và nung nóng, mất nước và khí, trở thành than nâu rồi than đá.",
+      "features": ["Màu đen, nhẹ hơn đá thường.", "Đôi khi còn giữ vết thực vật."],
+      "discovery": null,
+      "evidence": "Vết lá và thân cây trong các vỉa than.",
+      "misconception": "Than đá không phải do khủng long tạo ra; phần lớn than cổ hơn khủng long.",
+      "unknown": null,
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-03-01", "stop": 1, "title": "Rừng Than Đá", "audio": "assets/audio/narration/03/stop-01.mp3", "subtitles": "assets/audio/narration/03/stop-01.vtt",
+      "text": "Chào mừng em đến rừng Than Đá. Khoảng ba trăm triệu năm trước, nhiều vùng đất là đầm lầy rộng phủ cây thạch tùng cao hàng chục mét. Khi cây đổ xuống nước và bị chôn vùi, chúng dần biến thành than. Đó là lý do kỷ này mang tên Than Đá." },
+    { "code": "VO-03-02", "stop": 2, "title": "Lá hóa thạch", "audio": "assets/audio/narration/03/stop-02.mp3", "subtitles": "assets/audio/narration/03/stop-02.vtt",
+      "text": "Hãy nhìn vết lá in trong đá. Nhiều lá trông giống dương xỉ, nhưng một số thuộc nhóm dương xỉ có hạt đã tuyệt chủng. Lá hóa thạch giúp nhà khoa học nhận biết thực vật cổ và môi trường nơi chúng bị chôn vùi." },
+    { "code": "VO-03-03", "stop": 3, "title": "Meganeura", "audio": "assets/audio/narration/03/stop-03.mp3", "subtitles": "assets/audio/narration/03/stop-03.vtt",
+      "text": "Meganeura có sải cánh khoảng bảy mươi xăng-ti-mét, gần bằng một con quạ. Nó giống chuồn chuồn nhưng thuộc một nhóm côn trùng riêng đã tuyệt chủng. Vì sao côn trùng thời này lớn như vậy? Các nhà khoa học vẫn đang thảo luận nhiều giả thuyết." },
+    { "code": "VO-03-04", "stop": 4, "title": "Arthropleura", "audio": "assets/audio/narration/03/stop-04.mp3", "subtitles": "assets/audio/narration/03/stop-04.vtt",
+      "text": "Arthropleura là họ hàng của cuốn chiếu nhưng dài tới khoảng hai mét rưỡi. Đây là động vật không xương sống trên cạn lớn nhất từng được biết. Ngoài hóa thạch thân, nó còn để lại những vệt dấu chân rộng trên nền đất cổ." }
+  ],
+  "sources": [
+    { "title": "UCMP Berkeley – The Carboniferous", "url": "https://ucmp.berkeley.edu/carboniferous/carboniferous.php" },
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" }
+  ]
+}

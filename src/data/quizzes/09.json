@@ -1,0 +1,26 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 9,
+  "title": "Sổ giám định · Đại tuyệt chủng – Dấu mốc 66 triệu năm",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": { "Nhận biết": 4, "Thông hiểu": 4, "Vận dụng": 2 },
+  "passScore": 8,
+  "questions": [
+    { "level": "Nhận biết", "q": "Cuộc đại tuyệt chủng K–Pg xảy ra khoảng khi nào?", "o": ["66 triệu năm trước", "252 triệu năm trước", "10.000 năm trước", "1 tỉ năm trước"], "a": 0, "e": "Ranh giới Phấn Trắng – Paleogen (K–Pg) có tuổi khoảng 66 triệu năm.", "ref": "kpg-layer" },
+    { "level": "Nhận biết", "q": "Hố va chạm Chicxulub nằm ở đâu?", "o": ["Bán đảo Yucatán, Mexico", "Sa mạc Sahara", "Nam Cực", "Siberia"], "a": 0, "e": "Hố Chicxulub nằm chôn vùi dưới bán đảo Yucatán và vùng biển lân cận.", "ref": "chicxulub" },
+    { "level": "Nhận biết", "q": "Hố Chicxulub có đường kính khoảng bao nhiêu?", "o": ["1,8 km", "18 km", "180 km", "1.800 km"], "a": 2, "e": "Đường kính hố khoảng 180 km.", "ref": "chicxulub" },
+    { "level": "Nhận biết", "q": "Nguyên tố nào có hàm lượng cao bất thường trong lớp sét ranh giới K–Pg?", "o": ["Iridium", "Sắt", "Ôxy", "Natri"], "a": 0, "e": "Iridium hiếm trong vỏ Trái Đất nhưng phổ biến hơn trong thiên thạch.", "ref": "kpg-layer" },
+    { "level": "Nhận biết", "q": "Nhánh khủng long nào còn sống sót đến ngày nay?", "o": ["Chim", "Cá sấu", "Thằn lằn bay", "Rùa"], "a": 0, "e": "Chim là hậu duệ của khủng long chân thú – nhánh khủng long duy nhất sống sót.", "ref": "kpg-layer" },
+    { "level": "Nhận biết", "q": "Ai công bố giả thuyết va chạm thiên thạch dựa trên lớp iridium năm 1980?", "o": ["Luis và Walter Alvarez cùng cộng sự", "Mary Anning", "Charles Darwin", "Barnum Brown"], "a": 0, "e": "Cha con Alvarez và cộng sự công bố giả thuyết năm 1980, dựa trên mặt cắt gần Gubbio, Italia.", "ref": "kpg-layer" },
+    { "level": "Thông hiểu", "q": "Mẫu thiên thạch trưng bày trong phòng nên được hiểu thế nào?", "o": ["Là mảnh của vật thể Chicxulub", "Là mẫu đại diện, không phải mảnh Chicxulub", "Là đá núi lửa", "Là trứng khủng long"], "a": 1, "e": "Vật thể Chicxulub gần như bốc hơi; mẫu này chỉ minh họa thiên thạch nói chung.", "ref": "meteorite" },
+    { "level": "Thông hiểu", "q": "Vì sao lớp sét giàu iridium ủng hộ giả thuyết va chạm?", "o": ["Vì iridium phổ biến trong thiên thạch hơn trong vỏ Trái Đất", "Vì iridium có màu đỏ", "Vì iridium do khủng long tạo ra", "Vì iridium chỉ có ở Mexico"], "a": 0, "e": "Lượng iridium cao bất thường gợi ý vật chất từ ngoài Trái Đất được rải khắp thế giới.", "ref": "kpg-layer" },
+    { "level": "Thông hiểu", "q": "Hố Chicxulub được phát hiện bằng cách nào?", "o": ["Nhìn bằng mắt thường", "Đo trọng lực, từ trường và khoan lấy mẫu", "Đọc sách cổ", "Chụp ảnh từ máy bay năm 1800"], "a": 1, "e": "Hố bị trầm tích phủ lấp nên phải dùng phương pháp địa vật lý và khoan.", "ref": "chicxulub" },
+    { "level": "Thông hiểu", "q": "Ngoài va chạm, yếu tố nào khác được thảo luận như một nguyên nhân góp phần?", "o": ["Núi lửa Deccan ở Ấn Độ", "Con người săn bắt", "Băng hà kỷ Đệ Tứ", "Cá mập Megalodon"], "a": 0, "e": "Núi lửa Deccan phun trào cùng thời kỳ; vai trò tương đối của hai yếu tố còn được nghiên cứu.", "ref": "chicxulub" },
+    { "level": "Thông hiểu", "q": "Vì sao trứng khủng long hóa thạch không mặc định có niên đại đúng ngày va chạm?", "o": ["Vì khủng long đẻ trứng suốt hàng trăm triệu năm", "Vì trứng không hóa thạch được", "Vì trứng là của chim hiện đại", "Vì trứng được làm sau va chạm"], "a": 0, "e": "Cần xác định tuổi lớp đá chứa trứng; không thể suy ra từ việc nó là trứng khủng long.", "ref": "dino-eggs" },
+    { "level": "Thông hiểu", "q": "Ước tính khoảng bao nhiêu loài sinh vật đã tuyệt chủng ở ranh giới K–Pg?", "o": ["Khoảng ba phần tư", "Khoảng 1%", "Toàn bộ", "Khoảng một phần mười"], "a": 0, "e": "Ước tính khoảng 75% loài đã tuyệt chủng; con số là ước tính.", "ref": "kpg-layer" },
+    { "level": "Vận dụng", "q": "Trong một vách đá, em thấy hóa thạch cúc đá ngay dưới lớp sét mỏng và không thấy ở trên. Kết luận thận trọng?", "o": ["Lớp sét có thể là ranh giới K–Pg, cần kiểm tra tuổi và iridium", "Chắc chắn là ranh giới K–Pg", "Cúc đá vẫn sống", "Lớp sét do con người tạo ra"], "a": 0, "e": "Dấu hiệu phù hợp với ranh giới K–Pg, nhưng cần thêm bằng chứng như tuổi đo được và iridium.", "ref": "kpg-layer" },
+    { "level": "Vận dụng", "q": "Hố Chicxulub rộng 180 km, vật thể va chạm rộng khoảng 10 km. Hố rộng gấp bao nhiêu lần vật thể?", "o": ["Khoảng 1,8 lần", "Khoảng 18 lần", "Khoảng 180 lần", "Khoảng 1.800 lần"], "a": 1, "e": "180 ÷ 10 = 18 lần.", "ref": "chicxulub" },
+    { "level": "Vận dụng", "q": "Một bạn nói “tất cả khủng long đã tuyệt chủng”. Em bổ sung thế nào cho chính xác?", "o": ["Đúng hoàn toàn", "Khủng long không phải chim đã tuyệt chủng, còn chim là khủng long vẫn sống", "Khủng long vẫn sống ở rừng sâu", "Khủng long biến thành cá sấu"], "a": 1, "e": "Theo phân loại tiến hóa, chim thuộc nhóm khủng long chân thú.", "ref": "kpg-layer" },
+    { "level": "Vận dụng", "q": "Bằng chứng nào sau đây là bằng chứng trực tiếp trong đá cho một vụ va chạm?", "o": ["Thạch anh sốc và hạt cầu thủy tinh", "Tranh vẽ khủng long", "Phim hoạt hình", "Lời kể truyền miệng"], "a": 0, "e": "Thạch anh sốc và hạt thủy tinh hình thành dưới áp suất, nhiệt độ cực lớn của va chạm.", "ref": "kpg-layer" }
+  ]
+}

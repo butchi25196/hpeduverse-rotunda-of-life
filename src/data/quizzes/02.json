@@ -1,0 +1,26 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 2,
+  "title": "Sổ giám định · Sự sống chinh phục đất liền",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": { "Nhận biết": 4, "Thông hiểu": 4, "Vận dụng": 2 },
+  "passScore": 8,
+  "questions": [
+    { "level": "Nhận biết", "q": "Kỷ Devon thường được gọi là gì?", "o": ["Thời đại của cá", "Thời đại của khủng long", "Thời đại băng hà", "Thời đại của chim"], "a": 0, "e": "Trong kỷ Devon, cá đa dạng mạnh mẽ ở cả biển và nước ngọt.", "ref": "dunkleosteus" },
+    { "level": "Nhận biết", "q": "Tiktaalik được phát hiện ở đâu?", "o": ["Sa mạc Gobi", "Đảo Ellesmere, Bắc Cực thuộc Canada", "Đá phiến Burgess", "Lyme Regis, Anh"], "a": 1, "e": "Tiktaalik được tìm thấy năm 2004 trên đảo Ellesmere, Nunavut, Canada.", "ref": "tiktaalik" },
+    { "level": "Nhận biết", "q": "Dunkleosteus thuộc nhóm nào?", "o": ["Cá mập", "Cá da phiến (cá có giáp)", "Bò sát biển", "Cá voi"], "a": 1, "e": "Dunkleosteus là cá da phiến có giáp xương bọc đầu và ngực.", "ref": "dunkleosteus" },
+    { "level": "Nhận biết", "q": "Thay vì răng, Dunkleosteus dùng gì để cắt mồi?", "o": ["Các tấm xương hàm sắc", "Mỏ sừng", "Vòi hút", "Gai đuôi"], "a": 0, "e": "Các tấm xương hàm cọ vào nhau và tự mài sắc như lưỡi kéo.", "ref": "dunkleosteus" },
+    { "level": "Nhận biết", "q": "Chi trước của Acanthostega có bao nhiêu ngón?", "o": ["3", "5", "8", "10"], "a": 2, "e": "Acanthostega có tám ngón ở chi trước – nhiều hơn năm ngón quen thuộc.", "ref": "acanthostega" },
+    { "level": "Nhận biết", "q": "Nhóm nào lên cạn trước?", "o": ["Động vật bốn chi", "Thực vật", "Khủng long", "Chim"], "a": 1, "e": "Thực vật lên cạn trước, tạo ra đất và nơi sống cho động vật.", "ref": "land-plants" },
+    { "level": "Thông hiểu", "q": "Vì sao Tiktaalik được gọi là dạng chuyển tiếp?", "o": ["Vì nó là khủng long", "Vì nó mang cả đặc điểm của cá và của động vật bốn chi", "Vì nó sống ở cả biển và vũ trụ", "Vì nó là tổ tiên của cá mập"], "a": 1, "e": "Tiktaalik có mang, vảy, vây như cá nhưng cũng có cổ, đầu dẹt và xương vây giống chi.", "ref": "tiktaalik" },
+    { "level": "Thông hiểu", "q": "Acanthostega cho thấy điều gì về sự tiến hóa của chân?", "o": ["Chân xuất hiện khi con vật vẫn sống chủ yếu dưới nước", "Chân xuất hiện sau khi lên cạn", "Chân tiến hóa từ cánh", "Chân chỉ dùng để bơi trên mặt nước"], "a": 0, "e": "Acanthostega có chân và ngón nhưng còn mang trong và đuôi vây – chủ yếu sống dưới nước.", "ref": "acanthostega" },
+    { "level": "Thông hiểu", "q": "Vì sao kích thước Dunkleosteus vẫn còn tranh luận?", "o": ["Vì phần thân sau không có giáp, hiếm khi hóa thạch", "Vì nó vẫn còn sống", "Vì không ai đo được hộp sọ", "Vì nó rất nhỏ"], "a": 0, "e": "Chỉ phần giáp đầu – ngực thường hóa thạch; chiều dài thân phải ước tính từ họ hàng.", "ref": "dunkleosteus" },
+    { "level": "Thông hiểu", "q": "Thực vật trên cạn đã làm thay đổi môi trường như thế nào?", "o": ["Tạo ra đất và nơi sống cho động vật", "Làm biển cạn hết nước", "Làm Trái Đất ngừng quay", "Không có ảnh hưởng"], "a": 0, "e": "Rễ và xác thực vật góp phần tạo đất; thực vật cũng cung cấp thức ăn và nơi trú ẩn.", "ref": "land-plants" },
+    { "level": "Thông hiểu", "q": "Để sống trên cạn, sinh vật cần giải quyết vấn đề nào?", "o": ["Chống mất nước, thở không khí, nâng đỡ cơ thể", "Phát sáng trong bóng tối", "Bơi nhanh hơn", "Sống trong băng"], "a": 0, "e": "Trên cạn không có nước bao quanh để giữ ẩm và đỡ cơ thể; sinh vật phải thích nghi.", "ref": "land-plants" },
+    { "level": "Thông hiểu", "q": "Bộ phận nào của Tiktaalik cho thấy nó có thể thở không khí?", "o": ["Phổi", "Vây đuôi", "Vảy", "Mắt"], "a": 0, "e": "Tiktaalik có cả mang và phổi, giúp sống ở vùng nước nông nghèo ôxy.", "ref": "tiktaalik" },
+    { "level": "Vận dụng", "q": "Các nhà khoa học tìm Tiktaalik bằng cách tìm đá khoảng 375 triệu năm tuổi hình thành ở sông. Đây là ví dụ về điều gì?", "o": ["Đoán may mắn", "Dự đoán khoa học dựa trên bằng chứng", "Mua hóa thạch ở chợ", "Đào ngẫu nhiên"], "a": 1, "e": "Họ dự đoán dạng chuyển tiếp sẽ nằm trong đá sông nước ngọt đúng tuổi – và đã tìm thấy.", "ref": "tiktaalik" },
+    { "level": "Vận dụng", "q": "Một hóa thạch có mang, có đuôi vây và có chân với ngón. Em xếp nó vào nhóm nào?", "o": ["Cá vây tia hiện đại", "Động vật bốn chi sơ khai như Acanthostega", "Khủng long", "Thú có vú"], "a": 1, "e": "Chân có ngón kèm mang và đuôi vây là đặc trưng của động vật bốn chi sơ khai.", "ref": "acanthostega" },
+    { "level": "Vận dụng", "q": "Một nguồn ghi Dunkleosteus dài 10 m, nguồn khác ghi 3–4 m. Em nên làm gì?", "o": ["Chọn số lớn hơn cho ấn tượng", "Ghi rằng kích thước đang tranh luận và nêu các ước tính", "Bỏ qua cả hai", "Tự đoán một con số"], "a": 1, "e": "Khi bằng chứng chưa thống nhất, cần nêu rõ là ước tính và còn tranh luận.", "ref": "dunkleosteus" },
+    { "level": "Vận dụng", "q": "Tiktaalik dài khoảng 2,7 m. Người cao 1,8 m. Tiktaalik dài gấp khoảng bao nhiêu lần chiều cao người?", "o": ["0,5 lần", "1,5 lần", "3 lần", "5 lần"], "a": 1, "e": "2,7 ÷ 1,8 = 1,5 lần.", "ref": "tiktaalik" }
+  ]
+}
