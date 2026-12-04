@@ -1,0 +1,1213 @@
+{
+  "when": "2026-12-04T01:47:10.964Z",
+  "url": "http://127.0.0.1:4174/",
+  "gpu": "swiftshader",
+  "gpuNote": "SwiftShader (CPU) — FPS KHÔNG đại diện cho GPU tích hợp thật",
+  "viewport": {
+    "width": 1920,
+    "height": 1080
+  },
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.36 Safari/537.36",
+  "webgl": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "cover": {
+    "loadEventMs": 528,
+    "readyMs": 11245,
+    "navigation": {
+      "ttfb": 3.800000000046566,
+      "domContentLoaded": 485.19999999995343,
+      "load": 521
+    },
+    "vitals": {
+      "lcp": 10788,
+      "lcpEl": "DIV",
+      "cls": 0.41361661215181705,
+      "inp": 0,
+      "interactions": 0,
+      "fcp": 56
+    }
+  },
+  "enterHall": {
+    "loadMs": 16414,
+    "inpAfterClick": 192,
+    "interactions": 3
+  },
+  "hall": {
+    "label": "hall",
+    "standMs": 7465,
+    "fps": 0.6,
+    "fpsSinceReset": 0.2,
+    "frameMs": {
+      "p50": 1766.6,
+      "p95": 1766.6,
+      "max": 1766.6
+    },
+    "samples": 1,
+    "calls": 133,
+    "triangles": 2315090,
+    "textures": 96,
+    "geometries": 108,
+    "programs": 77,
+    "heapMB": 54.2,
+    "tier": "low",
+    "pixelRatio": 0.82,
+    "size": [
+      1574,
+      885
+    ],
+    "zone": 0,
+    "diag": {
+      "zone": 0,
+      "mode": "gallery"
+    }
+  },
+  "rooms": [
+    {
+      "room": 1,
+      "loadMs": 7842,
+      "label": "room-01",
+      "standMs": 6409,
+      "fps": 1.4,
+      "fpsSinceReset": 1.2,
+      "frameMs": {
+        "p50": 700.1,
+        "p95": 766.6,
+        "max": 766.6
+      },
+      "samples": 7,
+      "calls": 80,
+      "triangles": 647056,
+      "textures": 111,
+      "geometries": 152,
+      "programs": 111,
+      "heapMB": 54.2,
+      "tier": "low",
+      "pixelRatio": 0.82,
+      "size": [
+        1574,
+        885
+      ],
+      "zone": 1,
+      "diag": {
+        "zone": 1,
+        "mode": "gallery"
+      }
+    },
+    {
+      "room": 7,
+      "loadMs": 7437,
+      "label": "room-07",
+      "standMs": 7016,
+      "fps": 1,
+      "fpsSinceReset": 0.8,
+      "frameMs": {
+        "p50": 983.3,
+        "p95": 1099.9,
+        "max": 1099.9
+      },
+      "samples": 5,
+      "calls": 90,
+      "triangles": 421578,
+      "textures": 112,
+      "geometries": 167,
+      "programs": 144,
+      "heapMB": 54.2,
+      "tier": "low",
+      "pixelRatio": 0.82,
+      "size": [
+        1574,
+        885
+      ],
+      "zone": 7,
+      "diag": {
+        "zone": 7,
+        "mode": "gallery"
+      }
+    }
+  ],
+  "requestsByPhase": {
+    "cover": {
+      "count": 98,
+      "bytes": 26864778,
+      "MB": 25.62
+    },
+    "hall": {
+      "count": 5,
+      "bytes": 262359,
+      "MB": 0.25
+    },
+    "room-01": {
+      "count": 28,
+      "bytes": 6717279,
+      "MB": 6.41
+    },
+    "room-07": {
+      "count": 14,
+      "bytes": 4283761,
+      "MB": 4.09
+    }
+  },
+  "requests": [
+    {
+      "phase": "cover",
+      "ms": 27,
+      "type": "document",
+      "path": "/",
+      "bytes": 119996
+    },
+    {
+      "phase": "cover",
+      "ms": 28,
+      "type": "image",
+      "path": "/_app/HPEduVerse_Horizontal_White_Coral_Transparent-CgHt6-gZ.png",
+      "bytes": 108241
+    },
+    {
+      "phase": "cover",
+      "ms": 43,
+      "type": "image",
+      "path": "/_app/HP_Symbol_White_Coral_Transparent-DtXHHnsm.png",
+      "bytes": 50785
+    },
+    {
+      "phase": "cover",
+      "ms": 43,
+      "type": "stylesheet",
+      "path": "/_app/main-V4jLKef4.css",
+      "bytes": 13922
+    },
+    {
+      "phase": "cover",
+      "ms": 43,
+      "type": "image",
+      "path": "/_app/HPEduVerse_Horizontal_Navy_Transparent-BqS18pPu.png",
+      "bytes": 108625
+    },
+    {
+      "phase": "cover",
+      "ms": 78,
+      "type": "image",
+      "path": "/_app/parchment-EEBFTKyx.webp",
+      "bytes": 113100
+    },
+    {
+      "phase": "cover",
+      "ms": 78,
+      "type": "image",
+      "path": "/_app/book-leather-ic8FPE3J.webp",
+      "bytes": 196592
+    },
+    {
+      "phase": "cover",
+      "ms": 78,
+      "type": "image",
+      "path": "/_app/menu-hall-CoWSqRnu.jpg",
+      "bytes": 84903
+    },
+    {
+      "phase": "cover",
+      "ms": 93,
+      "type": "script",
+      "path": "/_app/main-3Uw3mt6p.js",
+      "bytes": 419646
+    },
+    {
+      "phase": "cover",
+      "ms": 523,
+      "type": "image",
+      "path": "/brand/01_Logo_PNG_Trong_Suot/HP_Symbol_White_Coral_Transparent.png",
+      "bytes": 50785
+    },
+    {
+      "phase": "cover",
+      "ms": 523,
+      "type": "image",
+      "path": "/assets/ui/book-cover.webp",
+      "bytes": 283230
+    },
+    {
+      "phase": "cover",
+      "ms": 523,
+      "type": "image",
+      "path": "/brand/01_Logo_PNG_Trong_Suot/HPEduVerse_Horizontal_White_Coral_Transparent.png",
+      "bytes": 108241
+    },
+    {
+      "phase": "cover",
+      "ms": 523,
+      "type": "image",
+      "path": "/brand/01_Logo_PNG_Trong_Suot/HPEduVerse_Horizontal_Navy_Transparent.png",
+      "bytes": 108625
+    },
+    {
+      "phase": "cover",
+      "ms": 532,
+      "type": "script",
+      "path": "/_app/RotundaHall-kDJedAf3.js",
+      "bytes": 24876
+    },
+    {
+      "phase": "cover",
+      "ms": 532,
+      "type": "script",
+      "path": "/_app/DebugOverlay-bctbo3fW.js",
+      "bytes": 1159
+    },
+    {
+      "phase": "cover",
+      "ms": 533,
+      "type": "fetch",
+      "path": "/config/assets-manifest.json",
+      "bytes": 10369
+    },
+    {
+      "phase": "cover",
+      "ms": 1015,
+      "type": "image",
+      "path": "/brand/01_Logo_PNG_Trong_Suot/HPEduVerse_Horizontal_Slogan_Transparent.png",
+      "bytes": 109520
+    },
+    {
+      "phase": "cover",
+      "ms": 1112,
+      "type": "fetch",
+      "path": "/assets-derived/derive-report.json",
+      "bytes": 1980
+    },
+    {
+      "phase": "cover",
+      "ms": 1128,
+      "type": "fetch",
+      "path": "/assets-derived/low/architecture/arch.glb",
+      "bytes": 644648
+    },
+    {
+      "phase": "cover",
+      "ms": 1128,
+      "type": "fetch",
+      "path": "/assets-derived/low/architecture/wall-sconce.glb",
+      "bytes": 257988
+    },
+    {
+      "phase": "cover",
+      "ms": 1128,
+      "type": "fetch",
+      "path": "/assets/architecture/floor-uplight.glb",
+      "bytes": 441728
+    },
+    {
+      "phase": "cover",
+      "ms": 1133,
+      "type": "fetch",
+      "path": "/assets-derived/low/architecture/column-modular.glb",
+      "bytes": 599008
+    },
+    {
+      "phase": "cover",
+      "ms": 1133,
+      "type": "fetch",
+      "path": "/assets/architecture/main-door.glb",
+      "bytes": 598664
+    },
+    {
+      "phase": "cover",
+      "ms": 1144,
+      "type": "image",
+      "path": "/assets/textures/marble-burgundy/basecolor.webp",
+      "bytes": 171390
+    },
+    {
+      "phase": "cover",
+      "ms": 1144,
+      "type": "image",
+      "path": "/assets/textures/walnut/basecolor.webp",
+      "bytes": 376464
+    },
+    {
+      "phase": "cover",
+      "ms": 1144,
+      "type": "image",
+      "path": "/assets/textures/marble-black/basecolor.webp",
+      "bytes": 233642
+    },
+    {
+      "phase": "cover",
+      "ms": 1144,
+      "type": "image",
+      "path": "/assets/textures/floor-medallion/basecolor.webp",
+      "bytes": 498368
+    },
+    {
+      "phase": "cover",
+      "ms": 1148,
+      "type": "fetch",
+      "path": "/assets/architecture/track-spot.glb",
+      "bytes": 47348
+    },
+    {
+      "phase": "cover",
+      "ms": 1153,
+      "type": "fetch",
+      "path": "/assets-derived/low/skeletons/brachiosaurus-skeleton.glb",
+      "bytes": 1320252
+    },
+    {
+      "phase": "cover",
+      "ms": 1153,
+      "type": "image",
+      "path": "/assets/textures/marble-ivory/basecolor.webp",
+      "bytes": 115208
+    },
+    {
+      "phase": "cover",
+      "ms": 1161,
+      "type": "image",
+      "path": "/assets/textures/limestone/basecolor.webp",
+      "bytes": 464092
+    },
+    {
+      "phase": "cover",
+      "ms": 1171,
+      "type": "image",
+      "path": "/assets/murals/04-panorama.webp",
+      "bytes": 177178
+    },
+    {
+      "phase": "cover",
+      "ms": 1171,
+      "type": "image",
+      "path": "/assets/murals/01-panorama.webp",
+      "bytes": 187430
+    },
+    {
+      "phase": "cover",
+      "ms": 1172,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/32a54af7-93ef-4436-83d0-e3bb511615bd",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1172,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/e0d16dbe-aeda-4b4d-a89c-2c1bfec0e64d",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1172,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/1e7afdca-1a12-45e1-ab04-da01280483d9",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1174,
+      "type": "image",
+      "path": "/assets/murals/02-panorama.webp",
+      "bytes": 266824
+    },
+    {
+      "phase": "cover",
+      "ms": 1174,
+      "type": "image",
+      "path": "/assets/murals/03-panorama.webp",
+      "bytes": 281388
+    },
+    {
+      "phase": "cover",
+      "ms": 1176,
+      "type": "image",
+      "path": "/assets/textures/bronze/basecolor.webp",
+      "bytes": 434984
+    },
+    {
+      "phase": "cover",
+      "ms": 1176,
+      "type": "image",
+      "path": "/assets/murals/05-panorama.webp",
+      "bytes": 193280
+    },
+    {
+      "phase": "cover",
+      "ms": 1183,
+      "type": "fetch",
+      "path": "/assets/exhibits/01/trilobite.glb",
+      "bytes": 1752616
+    },
+    {
+      "phase": "cover",
+      "ms": 1183,
+      "type": "image",
+      "path": "/assets/murals/06-panorama.webp",
+      "bytes": 267996
+    },
+    {
+      "phase": "cover",
+      "ms": 1183,
+      "type": "image",
+      "path": "/assets/murals/07-panorama.webp",
+      "bytes": 284492
+    },
+    {
+      "phase": "cover",
+      "ms": 1191,
+      "type": "image",
+      "path": "/assets/murals/08-panorama.webp",
+      "bytes": 154066
+    },
+    {
+      "phase": "cover",
+      "ms": 1191,
+      "type": "image",
+      "path": "/assets/murals/09-panorama.webp",
+      "bytes": 108650
+    },
+    {
+      "phase": "cover",
+      "ms": 1193,
+      "type": "image",
+      "path": "/assets/murals/10-panorama.webp",
+      "bytes": 232956
+    },
+    {
+      "phase": "cover",
+      "ms": 1193,
+      "type": "image",
+      "path": "/assets/murals/11-panorama.webp",
+      "bytes": 302386
+    },
+    {
+      "phase": "cover",
+      "ms": 1193,
+      "type": "image",
+      "path": "/assets/murals/01-portal.webp",
+      "bytes": 144390
+    },
+    {
+      "phase": "cover",
+      "ms": 1193,
+      "type": "image",
+      "path": "/assets/murals/02-portal.webp",
+      "bytes": 143902
+    },
+    {
+      "phase": "cover",
+      "ms": 1193,
+      "type": "image",
+      "path": "/assets/textures/column-stone/basecolor.webp",
+      "bytes": 463544
+    },
+    {
+      "phase": "cover",
+      "ms": 1193,
+      "type": "image",
+      "path": "/assets/murals/04-portal.webp",
+      "bytes": 184794
+    },
+    {
+      "phase": "cover",
+      "ms": 1225,
+      "type": "image",
+      "path": "/assets/murals/03-portal.webp",
+      "bytes": 1172018
+    },
+    {
+      "phase": "cover",
+      "ms": 1226,
+      "type": "image",
+      "path": "/assets/murals/06-portal.webp",
+      "bytes": 1101008
+    },
+    {
+      "phase": "cover",
+      "ms": 1227,
+      "type": "image",
+      "path": "/assets/murals/07-portal.webp",
+      "bytes": 1159208
+    },
+    {
+      "phase": "cover",
+      "ms": 1227,
+      "type": "image",
+      "path": "/assets/murals/05-portal.webp",
+      "bytes": 142992
+    },
+    {
+      "phase": "cover",
+      "ms": 1234,
+      "type": "image",
+      "path": "/assets/textures/pedestal-stone/basecolor.webp",
+      "bytes": 489616
+    },
+    {
+      "phase": "cover",
+      "ms": 1235,
+      "type": "image",
+      "path": "/assets/textures/velvet/basecolor.webp",
+      "bytes": 117928
+    },
+    {
+      "phase": "cover",
+      "ms": 1235,
+      "type": "image",
+      "path": "/assets/textures/ornament/dome-frieze.webp",
+      "bytes": 119034
+    },
+    {
+      "phase": "cover",
+      "ms": 1235,
+      "type": "image",
+      "path": "/assets/murals/08-portal.webp",
+      "bytes": 1115084
+    },
+    {
+      "phase": "cover",
+      "ms": 1236,
+      "type": "image",
+      "path": "/assets/murals/09-portal.webp",
+      "bytes": 1144520
+    },
+    {
+      "phase": "cover",
+      "ms": 1236,
+      "type": "image",
+      "path": "/assets/murals/10-portal.webp",
+      "bytes": 1166018
+    },
+    {
+      "phase": "cover",
+      "ms": 1238,
+      "type": "image",
+      "path": "/assets/murals/11-portal.webp",
+      "bytes": 1226150
+    },
+    {
+      "phase": "cover",
+      "ms": 1258,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/fb8986f7-32cd-425e-8351-4c460d56d4e3",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1258,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/02e4046c-0561-4b0f-8794-545ad7c703de",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1258,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/4991cc90-e127-419a-bc6f-312d7ca780cf",
+      "bytes": -67
+    },
+    {
+      "phase": "cover",
+      "ms": 1258,
+      "type": "fetch",
+      "path": "/vendor/draco/draco_decoder.wasm",
+      "bytes": 192420
+    },
+    {
+      "phase": "cover",
+      "ms": 1258,
+      "type": "fetch",
+      "path": "/vendor/draco/draco_wasm_wrapper.js",
+      "bytes": 11766
+    },
+    {
+      "phase": "cover",
+      "ms": 1443,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/147d515f-8f27-45ea-8396-4da42363caa0",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1443,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/c26d91a8-87f7-46d9-a7e8-b3f14437d0c4",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1443,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/15c0ec3e-6d5e-4dc9-91e8-1e847a3fafed",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1443,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/189e9000-bd2d-487c-a915-b17c0ff1d501",
+      "bytes": -67
+    },
+    {
+      "phase": "cover",
+      "ms": 1443,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/b12f3719-9af6-40f3-aecf-3d4af131ad49",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1443,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/e3ea34a3-ca6b-4e57-9afc-6e5422cd5964",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1443,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/832c57f2-017e-4518-baf2-1c62d375c538",
+      "bytes": -67
+    },
+    {
+      "phase": "cover",
+      "ms": 1447,
+      "type": "fetch",
+      "path": "/assets/hdri/museum-neutral.hdr",
+      "bytes": 1440332
+    },
+    {
+      "phase": "cover",
+      "ms": 1448,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/26e2b835-bdef-4423-bd39-53a0e40304cc",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1453,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/859e7bad-40fa-425e-a5a8-e56ed70bda7c",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1453,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/3d5988f3-da7e-422a-8da6-98c92f47fdae",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1453,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/ec64b0c9-93c5-4fca-afbd-c397602662f3",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1453,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/6304eeaa-1b86-4aa1-9332-56a1dc9d5031",
+      "bytes": -65
+    },
+    {
+      "phase": "cover",
+      "ms": 1511,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/f1987da4-e1f1-49cd-9984-811e51e010b9",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1511,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/6a60d9dd-6771-485e-a254-19024dc9ef10",
+      "bytes": -68
+    },
+    {
+      "phase": "cover",
+      "ms": 1511,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/520cf4ac-2bcd-413d-b9ae-781a28b158ca",
+      "bytes": -67
+    },
+    {
+      "phase": "cover",
+      "ms": 1511,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/75041cac-bca1-4161-84ad-2d2e18d475b0",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1511,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/7cf3f022-73d6-4f26-9722-a705b169b45e",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1511,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/416af5c0-8140-40db-ab44-4023bb7a68fd",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1518,
+      "type": "script",
+      "path": "http://127.0.0.1:4174/684cd755-8fcb-4030-90a8-356914920b12",
+      "bytes": -59
+    },
+    {
+      "phase": "cover",
+      "ms": 1518,
+      "type": "script",
+      "path": "http://127.0.0.1:4174/684cd755-8fcb-4030-90a8-356914920b12",
+      "bytes": -59
+    },
+    {
+      "phase": "cover",
+      "ms": 1523,
+      "type": "script",
+      "path": "http://127.0.0.1:4174/684cd755-8fcb-4030-90a8-356914920b12",
+      "bytes": -59
+    },
+    {
+      "phase": "cover",
+      "ms": 1525,
+      "type": "script",
+      "path": "http://127.0.0.1:4174/684cd755-8fcb-4030-90a8-356914920b12",
+      "bytes": -59
+    },
+    {
+      "phase": "cover",
+      "ms": 1525,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/fabde398-a160-466c-82b9-765dd2018519",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1532,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/f2d482b1-cdaa-4da0-8755-5fe16919d10f",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1728,
+      "type": "fetch",
+      "path": "/assets-derived/low/exhibits/05/early-dino-track.glb",
+      "bytes": 586816
+    },
+    {
+      "phase": "cover",
+      "ms": 1769,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/55f83392-6d55-4bb7-8059-65be358f522a",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1797,
+      "type": "fetch",
+      "path": "/assets/exhibits/08/ammonite.glb",
+      "bytes": 2148448
+    },
+    {
+      "phase": "cover",
+      "ms": 1805,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/cac0a195-112b-4f3c-a2e3-9163de6f65bf",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1821,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/67c97d2a-7ab5-4581-b905-b39368abe86a",
+      "bytes": -69
+    },
+    {
+      "phase": "cover",
+      "ms": 1875,
+      "type": "fetch",
+      "path": "/assets-derived/low/exhibits/11/hominin-skull.glb",
+      "bytes": 269364
+    },
+    {
+      "phase": "hall",
+      "ms": 12526,
+      "type": "image",
+      "path": "/brand/01_Logo_PNG_Trong_Suot/HPEduVerse_Horizontal_Navy_Transparent.png",
+      "bytes": 0
+    },
+    {
+      "phase": "hall",
+      "ms": 12526,
+      "type": "image",
+      "path": "/assets/ui/fossil-engraving.webp",
+      "bytes": 246468
+    },
+    {
+      "phase": "hall",
+      "ms": 24762,
+      "type": "fetch",
+      "path": "/assets/audio/ui/sfx-click.mp3",
+      "bytes": 9366
+    },
+    {
+      "phase": "hall",
+      "ms": 24763,
+      "type": "fetch",
+      "path": "/assets/audio/ui/sfx-panel-open.mp3",
+      "bytes": 3265
+    },
+    {
+      "phase": "hall",
+      "ms": 24763,
+      "type": "fetch",
+      "path": "/assets/audio/ui/sfx-panel-close.mp3",
+      "bytes": 3260
+    },
+    {
+      "phase": "room-01",
+      "ms": 41872,
+      "type": "image",
+      "path": "/_app/menu-hall-CoWSqRnu.jpg",
+      "bytes": 0
+    },
+    {
+      "phase": "room-01",
+      "ms": 41887,
+      "type": "image",
+      "path": "/assets/murals/01-panorama.webp",
+      "bytes": 0
+    },
+    {
+      "phase": "room-01",
+      "ms": 41893,
+      "type": "fetch",
+      "path": "/assets/architecture/case.glb",
+      "bytes": 484516
+    },
+    {
+      "phase": "room-01",
+      "ms": 41899,
+      "type": "fetch",
+      "path": "/assets-derived/low/exhibits/01/anomalocaris.glb",
+      "bytes": 1876312
+    },
+    {
+      "phase": "room-01",
+      "ms": 41912,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/1066ec25-a68e-4432-bd4c-df3d90adb091",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 41919,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/546298bb-f50e-4629-a83a-1e4741d7f262",
+      "bytes": -68
+    },
+    {
+      "phase": "room-01",
+      "ms": 41920,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/643d3542-4f02-473e-88bb-7ed39e89e426",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 41922,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/4bb215ef-39c6-411c-a2e8-c32b8d8f129a",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 41923,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/93b228ad-d199-4f05-98e0-92d52e395e49",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 41924,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/307c4b6b-a61c-4cf7-b22d-2b10c8029289",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 42030,
+      "type": "fetch",
+      "path": "/assets/exhibits/01/hallucigenia.glb",
+      "bytes": 998584
+    },
+    {
+      "phase": "room-01",
+      "ms": 42041,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/c50a8749-b7e6-4f49-98c8-746e9614c849",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 42041,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/e1e06cc6-62d1-413b-a0a3-73804145738c",
+      "bytes": -68
+    },
+    {
+      "phase": "room-01",
+      "ms": 42045,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/48e5e0fe-34ad-42cc-b67c-20efe0d7b9c2",
+      "bytes": -68
+    },
+    {
+      "phase": "room-01",
+      "ms": 42117,
+      "type": "fetch",
+      "path": "/assets-derived/low/exhibits/01/opabinia.glb",
+      "bytes": 1118224
+    },
+    {
+      "phase": "room-01",
+      "ms": 42126,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/76ca0a58-bb61-40fe-b9bb-a23234ad3352",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 42173,
+      "type": "fetch",
+      "path": "/assets-derived/low/exhibits/01/anomalocaris-fossil.glb",
+      "bytes": 709968
+    },
+    {
+      "phase": "room-01",
+      "ms": 42177,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/f98cdfd4-9f0f-421b-9b05-4dee0c9c6c2d",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 42177,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/8d7e9b3d-4fe6-4252-922a-aa69afc8bd15",
+      "bytes": -68
+    },
+    {
+      "phase": "room-01",
+      "ms": 42177,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/f831e4cf-9efd-4e1a-b4d3-1f59a1a876c4",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 42208,
+      "type": "fetch",
+      "path": "/assets-derived/low/exhibits/01/anomalocaris-wall-fossil.glb",
+      "bytes": 697220
+    },
+    {
+      "phase": "room-01",
+      "ms": 42212,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/65808d16-67ea-494d-adaf-152a6e41ff18",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 42213,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/9330d6dc-09b8-4c2e-9ab6-144125929a6d",
+      "bytes": -68
+    },
+    {
+      "phase": "room-01",
+      "ms": 42213,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/20958803-00e8-48ce-8ed4-adb642ac75d4",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 42247,
+      "type": "fetch",
+      "path": "/assets-derived/low/exhibits/01/trilobite-wall-fossil.glb",
+      "bytes": 833760
+    },
+    {
+      "phase": "room-01",
+      "ms": 42257,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/19ae1619-244f-4c94-8bae-8632b41604ca",
+      "bytes": -69
+    },
+    {
+      "phase": "room-01",
+      "ms": 42257,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/c8da6a1e-1621-43c3-b591-5fda1c4ee2c9",
+      "bytes": -68
+    },
+    {
+      "phase": "room-01",
+      "ms": 42257,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/a42de63f-b5c5-4e0d-bbc9-b10b5147b182",
+      "bytes": -69
+    },
+    {
+      "phase": "room-07",
+      "ms": 59210,
+      "type": "image",
+      "path": "/assets/murals/07-panorama.webp",
+      "bytes": 0
+    },
+    {
+      "phase": "room-07",
+      "ms": 59213,
+      "type": "fetch",
+      "path": "/assets/exhibits/07/trex.glb",
+      "bytes": 922716
+    },
+    {
+      "phase": "room-07",
+      "ms": 59223,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/8c4a427d-cbef-41da-98ad-bd3631106fc7",
+      "bytes": -69
+    },
+    {
+      "phase": "room-07",
+      "ms": 59223,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/e0ac934f-d549-4b84-85d4-3f949caf6aac",
+      "bytes": -69
+    },
+    {
+      "phase": "room-07",
+      "ms": 59309,
+      "type": "fetch",
+      "path": "/assets/exhibits/07/trex-skeleton.glb",
+      "bytes": 1904768
+    },
+    {
+      "phase": "room-07",
+      "ms": 59337,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/00f9468e-2747-471c-ba05-f20f6848e93f",
+      "bytes": -69
+    },
+    {
+      "phase": "room-07",
+      "ms": 59337,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/92878564-a543-4bd1-992e-b58c198a57a0",
+      "bytes": -69
+    },
+    {
+      "phase": "room-07",
+      "ms": 59337,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/f2cff97a-4fbd-40cc-bbb6-1abe6ec6cb48",
+      "bytes": -69
+    },
+    {
+      "phase": "room-07",
+      "ms": 59384,
+      "type": "fetch",
+      "path": "/assets/exhibits/07/ankylosaurus.glb",
+      "bytes": 665864
+    },
+    {
+      "phase": "room-07",
+      "ms": 59392,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/b5d7ef8e-cd18-4ce5-899a-768991183b17",
+      "bytes": -69
+    },
+    {
+      "phase": "room-07",
+      "ms": 59455,
+      "type": "fetch",
+      "path": "/assets/exhibits/07/triceratops.glb",
+      "bytes": 517096
+    },
+    {
+      "phase": "room-07",
+      "ms": 59462,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/137ebec9-de6a-4d47-b1f8-ecc46576be33",
+      "bytes": -69
+    },
+    {
+      "phase": "room-07",
+      "ms": 59506,
+      "type": "fetch",
+      "path": "/assets-derived/low/exhibits/07/trex-tooth.glb",
+      "bytes": 273868
+    },
+    {
+      "phase": "room-07",
+      "ms": 59508,
+      "type": "fetch",
+      "path": "http://127.0.0.1:4174/98344420-002b-41bc-8b8a-9c2c003b0975",
+      "bytes": -68
+    }
+  ],
+  "console": [
+    {
+      "phase": "cover",
+      "type": "warning",
+      "text": "[.WebGL-0x6ec00389400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "phase": "cover",
+      "type": "warning",
+      "text": "sigmaRadians, 0.045, is too large and will clip, as it requested 22 samples when the maximum is set to 20"
+    },
+    {
+      "phase": "cover",
+      "type": "warning",
+      "text": "sigmaRadians, 0.045, is too large and will clip, as it requested 22 samples when the maximum is set to 20"
+    },
+    {
+      "phase": "cover",
+      "type": "warning",
+      "text": "[.WebGL-0x6ec00385e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "phase": "hall",
+      "type": "warning",
+      "text": "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+    },
+    {
+      "phase": "hall",
+      "type": "warning",
+      "text": "[.WebGL-0x6ec00385e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "phase": "hall",
+      "type": "warning",
+      "text": "[.WebGL-0x6ec00385e00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    },
+    {
+      "phase": "room-01",
+      "type": "warning",
+      "text": "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+    },
+    {
+      "phase": "room-07",
+      "type": "warning",
+      "text": "THREE.WebGLRenderer: KHR_parallel_shader_compile extension not supported."
+    }
+  ]
+}
