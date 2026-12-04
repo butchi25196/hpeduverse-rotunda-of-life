@@ -591,8 +591,8 @@ function bannerTexture() {
   // Biểu tượng khoa học trung tính: vỏ cúc đá (xoắn ốc logarit) — không dùng logo/họa tiết ngoài nhận diện.
   x.save(); x.translate(128, 330); x.strokeStyle = '#c9a463'; x.lineWidth = 5; x.beginPath(); for (let t = 0; t < Math.PI * 6; t += 0.05) { const rr = 70 * Math.exp(-0.17 * t); x.lineTo(Math.cos(t) * rr, Math.sin(t) * rr); } x.stroke();
   for (let t = 0; t < Math.PI * 4; t += 0.42) { const rr = 70 * Math.exp(-0.17 * t); x.beginPath(); x.moveTo(Math.cos(t) * rr, Math.sin(t) * rr); x.lineTo(Math.cos(t) * rr * 0.62, Math.sin(t) * rr * 0.62); x.stroke(); } x.restore();
-  x.fillStyle = '#d8b878'; x.textAlign = 'center'; x.font = '600 30px Georgia, "Noto Serif", serif'; x.fillText('HPEduVerse', 128, 520);
-  x.font = 'italic 22px Georgia, "Noto Serif", serif'; x.fillText('Rotunda of Life', 128, 560);
+  x.fillStyle = '#d8b878'; x.textAlign = 'center'; x.font = '600 30px "Noto Serif", Georgia, serif'; x.fillText('HPEduVerse', 128, 520);
+  x.font = 'italic 22px "Noto Serif", Georgia, serif'; x.fillText('Rotunda of Life', 128, 560);
   x.strokeStyle = '#b89155'; x.lineWidth = 2; x.beginPath(); x.moveTo(70, 600); x.lineTo(186, 600); x.stroke();
   x.beginPath(); x.moveTo(26, 940); x.lineTo(128, 1000); x.lineTo(230, 940); x.stroke();
   bannerTex = new THREE.CanvasTexture(c); bannerTex.colorSpace = THREE.SRGBColorSpace; bannerTex.anisotropy = 4; bannerTex.userData.keep = true;

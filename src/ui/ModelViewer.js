@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { clone as cloneSkinned } from 'three/examples/jsm/utils/SkeletonUtils.js';
 import { assets } from '../core/AssetManager.js';
+import { DEV_MODE } from '../core/devMode.js';
 
 export const HUMAN_REFERENCE = { path: 'assets/models/human-reference.glb', height: 1.8 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -128,7 +129,7 @@ export function mountModelViewer(container, { modes, initial } = {}) {
         const human = items[1];
         const hs = bounds(human).getSize(new THREE.Vector3()), ws = bounds(wrap).getSize(new THREE.Vector3());
         measured = { human: +hs.y.toFixed(3), specimen: +(sci.axis === 'height' ? ws.y : Math.max(ws.x, ws.z)).toFixed(3), axis: sci.axis, humanRaw: +human.userData.rawHeight.toFixed(3) };
-        scaleEl.textContent = `Người tham chiếu cao 1,80 m (mô hình gốc cao ${human.userData.rawHeight.toFixed(2)} đơn vị, đã chuẩn hóa). ${m.speciesName || 'Sinh vật'}: ${sci.axis === 'height' ? 'cao' : 'dài'} khoảng ${String(sci.size).replace('.', ',')} m theo dữ liệu tham khảo${sci.review ? ' (chờ duyệt khoa học)' : ''}. Lưới 1 m.`;
+        scaleEl.textContent = `Người tham chiếu cao 1,80 m${DEV_MODE ? ` (mô hình gốc cao ${human.userData.rawHeight.toFixed(2)} đơn vị, đã chuẩn hóa)` : ''}. ${m.speciesName || 'Sinh vật'}: ${sci.axis === 'height' ? 'cao' : 'dài'} khoảng ${String(sci.size).replace('.', ',')} m theo dữ liệu tham khảo${DEV_MODE && sci.review ? ' (chờ duyệt khoa học)' : ''}. Lưới 1 m.`;
       } else scaleEl.textContent = '';
       loaded = true; state.hidden = true;
     } catch (e) {

@@ -22,7 +22,7 @@ export function museumDisplay({ group, saved }) {
   const locked = (n) => {
     const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
     g.fillStyle = '#1f2630'; g.fillRect(0, 0, 256, 256); g.strokeStyle = '#6d5a3c'; g.lineWidth = 4; g.strokeRect(8, 8, 240, 240);
-    g.fillStyle = '#8a7a5e'; g.textAlign = 'center'; g.font = '600 72px Georgia, serif'; g.fillText(String(n).padStart(2, '0'), 128, 140);
+    g.fillStyle = '#8a7a5e'; g.textAlign = 'center'; g.font = '600 72px "Noto Serif", Georgia, serif'; g.fillText(String(n).padStart(2, '0'), 128, 140);
     g.font = '500 22px system-ui, sans-serif'; g.fillText('CHƯA MỞ KHÓA', 128, 190);
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t;
   };

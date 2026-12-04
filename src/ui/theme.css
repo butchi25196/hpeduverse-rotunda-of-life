@@ -866,3 +866,13 @@ body .map .hp-map-head:hover { color: #000; }
 #mapSvg .hp-map-poi rect { fill: #8a6a44; stroke: #4a3628; stroke-width: .5; }
 #mapSvg .hp-map-poi:hover rect, #mapSvg .hp-map-poi:focus-visible rect { stroke: var(--hp-coral); stroke-width: 1; }
 .hp-part-lock::after { content: 'Khóa'; }
+
+/* Giai đoạn 1 (brief nâng cấp): công cụ lập trình viên chỉ hiện khi chạy dev hoặc ?dev=1 (src/core/devMode.js). */
+html:not(.hp-dev) .dev-only { display: none !important; }
+
+/* Giai đoạn 1: thẻ hiện vật trung tâm (nội dung học tập) */
+.hp-central-facts { display: grid; grid-template-columns: 130px 1fr; gap: 6px 12px; margin: 12px 0; font-size: 14px; }
+.hp-central-facts dt { color: var(--gold, #c7ac78); font-weight: 600; }
+.hp-central-facts dd { margin: 0; }
+.hp-central-list { margin: 6px 0 12px; padding-left: 20px; line-height: 1.55; }
+.hp-digital-note { opacity: .85; }

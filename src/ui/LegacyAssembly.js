@@ -32,7 +32,7 @@ export function runAssembly({ saved, tier = 'low', onDone = () => {}, loader } =
   const ov = document.createElement('div');
   ov.className = 'hp-assembly'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-labelledby', 'hpAsmTitle');
   ov.innerHTML = `<div class="hp-assembly-stage" aria-hidden="true">${TREX_PARTS.map((p, i) => `<figure class="hp-asm-card" style="--i:${i};--a:${(i * 30) - 90}deg"><img src="${p.img}" alt=""><figcaption>${String(p.n).padStart(2, '0')} · ${p.label}</figcaption></figure>`).join('')}<div class="hp-asm-core"></div></div>
-    <div class="hp-assembly-ui"><h2 id="hpAsmTitle">Phục dựng bộ xương T. rex</h2><p class="hp-asm-status" role="status" aria-live="polite">Đang ghép 12 cụm xương…</p>
+    <div class="hp-assembly-ui"><h2 id="hpAsmTitle">Phục dựng bộ xương T. rex</h2><p class="hp-asm-status" role="status" aria-live="polite">Đang ghép 12 mảnh xương…</p>
     <div class="hp-asm-actions"><button type="button" data-skip>Bỏ qua hiệu ứng</button></div>
     <p class="hp-asm-note">Ảnh mảnh xương là hình minh họa; bộ xương 3D là mô hình phục dựng, không phải mẫu vật thật.</p></div>`;
   document.body.append(ov);
@@ -51,7 +51,7 @@ export function runAssembly({ saved, tier = 'low', onDone = () => {}, loader } =
   return new Promise((resolve) => {
     let first = true;
     const go = () => {
-      status.textContent = 'Đang ghép 12 cụm xương và tải bộ xương hoàn chỉnh…';
+      status.textContent = 'Đang ghép 12 mảnh xương và tải bộ xương hoàn chỉnh…';
       if (!first) actions.innerHTML = ''; // lần đầu giữ nút "Bỏ qua hiệu ứng" trong suốt hiệu ứng
       first = false;
       Promise.allSettled([attempt(), waited]).then(([res]) => {

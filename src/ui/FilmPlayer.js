@@ -22,7 +22,7 @@ export function filmAvailability(zone) {
 /** Gắn khối phim vào `host` (một phần tử trong hộp thoại). Trả Promise<'present'|'missing'>. */
 export function mountFilm(host, zone) {
   if (!host || !zone) return Promise.resolve('missing');
-  const path = filmPath(zone), title = `Echoes of Time – ${FILM_TITLES[zone] || ''}`;
+  const path = filmPath(zone), title = `Thước phim quá khứ – ${FILM_TITLES[zone] || ''}`;
   host.className = 'hp-film is-checking';
   host.innerHTML = `<p class="hp-film-status" role="status">Đang kiểm tra thước phim của phòng…</p>`;
   return filmAvailability(zone).then((s) => {

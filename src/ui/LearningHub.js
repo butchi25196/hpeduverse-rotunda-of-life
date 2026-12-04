@@ -17,7 +17,7 @@ export const LEARNING_TABS = [
 // V2.0 mục 31: năm khu vực của My Museum (tổng quan · 12 kỷ vật · Legacy of Life · thành tựu · chứng nhận).
 // Danh mục hồ sơ hiện vật (trước đây là tab "Bộ sưu tập hiện vật") thuộc nhóm KHÁM PHÁ: openRecords().
 export const MUSEUM_TABS = [
-  ['overview', 'Tổng quan hành trình'], ['mementos', '12 kỷ vật khoa học'], ['legacy', 'Legacy of Life'],
+  ['overview', 'Tổng quan hành trình'], ['mementos', '12 kỷ vật khoa học'], ['legacy', 'Di sản sự sống'],
   ['achievements', 'Thành tựu'], ['certificate', 'Chứng nhận'],
 ];
 
@@ -34,7 +34,7 @@ function spaces(d) {
   });
 }
 const status = (kind, text) => `<span class="hp-stamp hp-stamp-${kind}">${esc(text)}</span>`;
-const PHASE = { 2: status('phase', 'Phase 2'), 3: status('phase', 'Phase 3') };
+const PHASE = { 2: status('phase', 'Sắp ra mắt'), 3: status('phase', 'Sắp ra mắt') };
 const bar = (n, total, label) => `<span class="hp-meter" role="img" aria-label="${esc(label || `${n} trên ${total}`)}"><i style="width:${total ? Math.round((n / total) * 100) : 0}%"></i></span>`;
 
 // ---------------- HỌC TẬP ----------------
@@ -57,7 +57,7 @@ const learningView = {
   },
   fieldbook(d) {
     const sp = spaces(d), total = sp.reduce((n, s) => n + s.bank, 0);
-    return `<p class="hp-lead">Ngân hàng ${total} câu hỏi (${sp.length} bộ). Mỗi lượt 10 câu: 4 nhận biết, 4 thông hiểu, 2 vận dụng. Đạt từ 8/10 để mở khóa hiện vật Legacy of Life của không gian đó.</p>
+    return `<p class="hp-lead">Ngân hàng ${total} câu hỏi (${sp.length} bộ). Mỗi lượt 10 câu: 4 nhận biết, 4 thông hiểu, 2 vận dụng. Đạt từ 8/10 để mở khóa kỷ vật và mảnh xương T. rex của không gian đó.</p>
     <ol class="hp-ledger">${sp.map((s) => `<li class="hp-ledger-row${s.passed ? ' is-done' : ''}"><span class="hp-acc">${s.code}</span>
       <div class="hp-ledger-main"><b>${esc(s.title)}</b><small>${s.bank} câu trong ngân hàng</small></div>
       <div class="hp-score">${s.best === null ? '<small>Chưa làm</small>' : `<b>${s.best}</b><small>/10 cao nhất</small>`}</div>
@@ -104,7 +104,7 @@ const museumView = {
     const phaseText = { collecting: `Đang thu thập: ${n}/12 mảnh xương`, ready: 'Đủ 12 mảnh: sẵn sàng phục dựng', assembling: 'Đang phục dựng', complete: 'Đã phục dựng bộ xương T. rex' }[phase];
     const todo = [];
     if (n < 12) todo.push(`Đạt ${12 - n} hồ sơ giám định còn lại (từ 8/10): ${Array.from({ length: 12 }, (_, i) => i).filter((i) => !d.saved[i]).map(num).join(', ')}.`);
-    if (phase === 'ready') todo.push('Bấm "Phục dựng T. rex" trong mục Legacy of Life.');
+    if (phase === 'ready') todo.push('Bấm "Phục dựng T. rex" trong mục Di sản sự sống.');
     if (!cert.eligible) todo.push(`Chứng nhận mở khi đạt 12/12 hồ sơ (hiện ${n}/12).`);
     return `<p class="hp-lead">Hành trình: khám phá → học tập → giám định đạt 12/12 → hoàn thành bộ sưu tập → phục dựng T. rex → nhận chứng nhận.</p>
       <dl class="hp-figures hp-figures-5">
@@ -123,7 +123,7 @@ const museumView = {
     return `<p class="hp-lead">Mỗi hồ sơ giám định đạt lần đầu mở khóa một kỷ vật khoa học của không gian đó. Kỷ vật là hiện vật kỹ thuật số (mô hình hoặc hình minh họa), không phải hiện vật gốc.</p>
       <ol class="hp-ledger hp-tray">${d.rewards.map((name, i) => { const on = !!d.saved[i], mid = MEMENTO_MODELS[i];
         return `<li class="hp-ledger-row${on ? ' is-done' : ''}"><span class="hp-acc">${num(i)}</span>
-        <div class="hp-ledger-main"><b>${esc(name)}</b><small>${on ? (mid ? 'Có mô hình trưng bày' : 'Chờ tài nguyên 3D') : `Đạt giám định không gian ${num(i)} để mở`}</small></div>
+        <div class="hp-ledger-main"><b>${esc(name)}</b><small>${on ? (mid ? 'Có mô hình trưng bày' : 'Mô hình đang được chuẩn bị') : `Đạt giám định không gian ${num(i)} để mở`}</small></div>
         ${stamp(on, 'Đã nhận', 'Chưa mở khóa')}
         ${on ? `<button type="button" class="hp-row-btn" data-reward="${i}">Xem</button>` : `<button type="button" class="hp-row-btn" data-quiz="${i}">Mở sổ</button>`}</li>`; }).join('')}</ol>`;
   },
@@ -135,10 +135,10 @@ const museumView = {
       ? '<button type="button" class="primary" data-view-trex>Xem lại bộ xương T. rex</button>'
       : `<button type="button" class="primary hp-assemble-btn" data-assemble ${phase === 'ready' ? '' : 'disabled aria-disabled="true"'}>PHỤC DỰNG T. REX</button>${phase === 'ready' ? '' : `<small class="hp-meta-line">Mở khóa đủ 12 mảnh để phục dựng (còn ${12 - have}).</small>`}`;
     const label = { collecting: 'Đang thu thập', ready: 'Sẵn sàng phục dựng', assembling: 'Đang phục dựng', complete: 'Đã phục dựng' }[phase];
-    return `<p class="hp-lead">${phase === 'complete' ? 'Bộ xương T. rex đã được phục dựng từ 12 cụm xương bạn thu thập.' : `Đã mở khóa ${have}/12 cụm xương. Mỗi cụm mở khi bạn đạt từ 8/10 bài giám định của không gian tương ứng.`} ${status(phase === 'complete' ? 'ok' : 'todo', label)}</p>${bar(have, 12, `${have} trên 12 cụm xương`)}
+    return `<p class="hp-lead">${phase === 'complete' ? 'Bộ xương T. rex đã được phục dựng từ 12 mảnh xương bạn thu thập.' : `Đã mở khóa ${have}/12 mảnh xương. Mỗi cụm mở khi bạn đạt từ 8/10 bài giám định của không gian tương ứng.`} ${status(phase === 'complete' ? 'ok' : 'todo', label)}</p>${bar(have, 12, `${have} trên 12 mảnh xương`)}
       <ol class="hp-parts-grid">${TREX_PARTS.map(card).join('')}</ol>
       <div class="hp-actions">${action}</div>
-      <p class="hp-meta-line">Ảnh 12 cụm xương là hình minh họa, không phải ảnh chụp mẫu vật. Phục dựng mang tính biểu tượng với bộ xương 3D hoàn chỉnh ${esc(TREX_SKELETON)} (mô hình phục dựng).</p>`;
+      <p class="hp-meta-line" title="Về hiện vật số">ⓘ Về hiện vật số: ảnh 12 mảnh xương là hình minh họa, không phải ảnh chụp mẫu vật. Phần phục dựng dùng một bộ xương T. rex 3D hoàn chỉnh (mô hình phục dựng).</p>`;
   },
   achievements(d) {
     const n = passedCount(d.saved);
@@ -242,7 +242,7 @@ export function openSettings() {
 /** Đặt lại tiến độ học tập (có xác nhận). Xoá đúng các key 'rotunda-learning-*' + phòng gần nhất; giữ thiết lập. */
 export function confirmReset() {
   const api = L(); if (!api) return;
-  api.dialog('Đặt lại tiến độ học tập?', `<p>Thao tác này xóa trên thiết bị này: điểm sổ giám định, hồ sơ đã mở, hiện vật Legacy of Life, mảnh xương T. rex và phòng gần nhất. Thiết lập âm thanh, ánh sáng và hiển thị được giữ nguyên.</p>
+  api.dialog('Đặt lại tiến độ học tập?', `<p>Thao tác này xóa trên thiết bị này: điểm sổ giám định, hồ sơ đã mở, kỷ vật và mảnh xương T. rex, mảnh xương T. rex và phòng gần nhất. Thiết lập âm thanh, ánh sáng và hiển thị được giữ nguyên.</p>
     <div class="buttonrow"><button type="button" id="hpResetYes" class="primary">Xóa tiến độ và tải lại</button><button type="button" id="hpResetNo">Giữ tiến độ</button></div>`);
   $('hpResetNo').onclick = () => api.close();
   $('hpResetYes').onclick = () => {
