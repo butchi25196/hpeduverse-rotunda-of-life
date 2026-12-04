@@ -67,12 +67,16 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     T('Giao diện di sản: token Antique Leather #39271D', tok === '#39271D', tok);
     // Tủ kính tiêu bản ở sảnh
     const ex = await p.evaluate(() => window.rotundaExhibits());
-    const cases = ex.loaded.filter((o) => ['trilobite', 'early-dino-track', 'ammonite', 'hominin-skull'].includes(o.slot));
+    // Giai đoạn 4 (04/12): tủ hominin chứa 3 hộp sọ riêng (slot skull-*, exhibitId hominin-skull), kích thước thật.
+    const cases = ex.loaded.filter((o) => ['trilobite', 'early-dino-track', 'ammonite', 'hominin-skull'].includes(o.exhibitId || o.slot));
     // V2.1 WP-A03: tủ hộp cũ (đáy 0,72, lòng 1,3) được thay bằng tủ trụ tròn — đáy = mặt đỡ 0,95 m, lòng kính cao 1,15 m (mẫu ≤ 0,98 m),
     // bán kính kính 0,62 m: mẫu phải nằm gọn trong trụ kính (không lỏng điều kiện: cùng dung sai 2 cm).
-    T('Sảnh 00: 4 tủ trụ tròn đã nạp mẫu, mẫu nằm trong lòng kính (đáy 0,95 m, cao ≤ 0,98 m, trong bán kính 0,62 m)', cases.length === 4 && cases.every((o) => Math.abs(o.min[1] - 0.95) < 0.02 && o.max[1] - o.min[1] <= 0.99 && (() => { const cx = (o.min[0] + o.max[0]) / 2, cz = (o.min[2] + o.max[2]) / 2; return [[o.min[0], o.min[2]], [o.max[0], o.max[2]], [o.min[0], o.max[2]], [o.max[0], o.min[2]]].every(([x, z]) => Math.hypot(x - cx, z - cz) <= 0.62); })()), cases.map((o) => [o.slot, o.min[1], +(o.max[1] - o.min[1]).toFixed(2)]));
+    const ANG = { trilobite: 45, 'early-dino-track': 135, ammonite: 225, 'hominin-skull': 315 }; // HALL_VITRINES, bán kính 12,6 m
+    const caseC = (o) => { const a = ANG[o.exhibitId || o.slot] * Math.PI / 180; return [12.6 * Math.sin(a), 12.6 * Math.cos(a)]; };
+    T('Sảnh 00: 4 tủ trụ tròn đã nạp mẫu (tủ hominin: 3 hộp sọ), mẫu nằm trong lòng kính (đáy 0,95 m, cao ≤ 0,98 m, trong bán kính 0,62 m)', new Set(cases.map((o) => o.exhibitId || o.slot)).size === 4 && cases.filter((o) => o.exhibitId === 'hominin-skull').length === 3 && cases.every((o) => o.min[1] >= 0.95 - 0.005 && o.min[1] <= 0.95 + 0.03 && o.max[1] - o.min[1] <= 0.99 && (() => { const [cx, cz] = caseC(o); return [[o.min[0], o.min[2]], [o.max[0], o.max[2]], [o.min[0], o.max[2]], [o.max[0], o.min[2]]].every(([x, z]) => Math.hypot(x - cx, z - cz) <= 0.62); })()), cases.map((o) => [o.slot, o.min[1], +(o.max[1] - o.min[1]).toFixed(2)]));
     const sk = await p.evaluate(() => window.rotundaHall()?.skeleton);
-    T('Sảnh 00: Brachiosaurus giữ ×1.8 đã chốt (không phóng thêm)', sk && sk.enlarge === 1.8, sk && { enlarge: sk.enlarge, top: sk.top, size: sk.size });
+    // Giai đoạn 4 (04/12, Nghia): kích thước thật — dài 22 m, giữ cổ dựng (thay cho ×1.8 cũ).
+    T('Sảnh 00: Brachiosaurus dài đúng 22 m (±1 %), không phóng thêm', sk && sk.realLength === 22 && Math.abs(sk.size[0] - 22) <= 0.22 && sk.final.applied === 1, sk && { realLength: sk.realLength, top: sk.top, size: sk.size, final: sk.final?.applied });
     allErrs.push(...errs);
     await p.close();
   }
@@ -132,7 +136,8 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     await p.check('.hp-viewer-compare input');
     await p.waitForFunction(() => window.rotundaViewer()?.[0]?.compare?.human, null, { timeout: 120000 }).catch(() => {});
     const c = (await p.evaluate(() => window.rotundaViewer()))[0];
-    T('So sánh người 1,80 m theo kích thước khoa học (12 m), không theo tỉ lệ trưng bày', c?.compare && Math.abs(c.compare.human - 1.8) < 0.01 && Math.abs(c.compare.specimen - 12) < 0.01, c?.compare);
+    // Giai đoạn 4: PaleoDex đọc chung realSize (realScale.js: T. rex 12,3 m), không theo tỉ lệ trưng bày.
+    T('So sánh người 1,80 m theo kích thước khoa học (realScale 12,3 m), không theo tỉ lệ trưng bày', c?.compare && Math.abs(c.compare.human - 1.8) < 0.01 && Math.abs(c.compare.specimen - 12.3) < 0.01, c?.compare);
     const after = await pose(p);
     T('Trình xem không đổi camera tham quan', same(before, after), { before, after });
     allErrs.push(...errs);
@@ -170,8 +175,8 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     const ex = await p.evaluate(() => window.rotundaExhibits());
     const g = (id) => ex.loaded.find((o) => o.slot === id);
     const len = (o) => o && +Math.max(o.max[0] - o.min[0], o.max[2] - o.min[2]).toFixed(2);
-    // 03/12 (Nghia): hiện vật trong phòng nhân GALLERY_SCALE = 3,0/2,2 × 1,08 (mốc chân cửa 2,2 m + 8 %) -> 2,4 m hiển thị 3,53; 1,2 m hiển thị 1,77.
-    T('Phòng 01: hiện vật nhỏ phóng có kiểm soát, riêng từng món (Anomalocaris 2,4 m, Hallucigenia 1,2 m × GALLERY_SCALE)', Math.abs(len(g('anomalocaris')) - 2.4 * 1.0800 * 3 / 2.2) < 0.02 && Math.abs(len(g('hallucigenia')) - 1.2 * 1.08 * 3 / 2.2) < 0.02, { a: len(g('anomalocaris')), h: len(g('hallucigenia')) });
+    // Giai đoạn 4 (04/12): kích thước thật theo realScale × WORLD_SCALE (đổi đơn vị); mẫu rất nhỏ phóng có nhãn (Hallucigenia ×6).
+    T('Phòng 01: kích thước theo realScale (Anomalocaris 0,38 m; Hallucigenia 3,5 cm × 6) × WORLD_SCALE', Math.abs(len(g('anomalocaris')) - 0.38 * 3 / 2.2) < 0.02 && Math.abs(len(g('hallucigenia')) - 0.035 * 6 * 3 / 2.2) < 0.02, { a: len(g('anomalocaris')), h: len(g('hallucigenia')) });
     await p.evaluate(() => window.rotundaLearning.act.room(4)); await waitLoad(p);
     const sk4 = (await p.evaluate(() => window.rotundaExhibits())).loaded.find((o) => o.slot === 'dimetrodon-skull');
     // V2.1 WP-A04: tủ phòng dùng case.glb — mẫu đặt trên bục trong tủ (mặt 1,195), lòng kính tới 2,62 → mẫu ≤ 1,25 (cùng dung sai).
@@ -179,7 +184,7 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     const ex2 = await import(require('path').resolve(__dirname, '../../src/data/exhibits.js'));
     const sp = await import(require('path').resolve(__dirname, '../../src/data/species.js'));
     const hal = sp.species.find((x) => x.id === 'hallucigenia');
-    T('Nhãn ghi tỉ lệ phóng to so với kích thước tham chiếu; dữ liệu khoa học giữ nguyên (3,5 cm)', /Phóng to ≈ ×37 \(dài tham chiếu ≈ 3,5 cm\)/.test(ex2.scaleNote('hallucigenia')) && hal.size === 0.035 && ex2.REPO_MODELS.hallucigenia.size === 1.2, { note: ex2.scaleNote('hallucigenia'), sci: hal.size });
+    T('Nhãn ghi tỉ lệ phóng to so với kích thước tham chiếu; dữ liệu khoa học giữ nguyên (3,5 cm)', /Mô hình phóng to ×6 · thật dài 3,5 cm/.test(ex2.scaleNote('hallucigenia')) && hal.size === 0.035, { note: ex2.scaleNote('hallucigenia'), sci: hal.size });
     T('Không có lỗi JavaScript trong toàn bộ test V2.0', allErrs.concat(errs).length === 0, allErrs.concat(errs).slice(0, 5));
     await p.close();
   }

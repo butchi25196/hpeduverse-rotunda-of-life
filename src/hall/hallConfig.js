@@ -39,11 +39,13 @@ export const HALL = {
     rows: [0.12, 0.3317, 0.5332, 0.7168, 0.8775, 1.0137],
     insets: [0.12, 0.26, 0.4], depths: [0.18, 0.32, 0.42], rib: 0.2,
   },
-  // Bộ xương ×1.8 so với Phase 1A (scale cũ tính từ giới hạn cũ, nhân enlarge MỘT lần) -> cao ≈ 21.6 m.
+  // Bộ xương: kích thước thật (xem skeleton bên dưới).
   // Bệ TRÒN chính giữa sảnh (Final Delta): bộ xương căn theo 4 chân vào tâm bệ.
   plinth: { rx: 7.2, rz: 7.2, top: 0.6 },
   rail: { rx: 8.0, rz: 8.0, h: 0.95, posts: 28 },
-  skeleton: { targetHeight: 12.0, maxHalfLen: 6.5, maxHalfWid: 2.45, enlarge: 1.8, final: 1.5, clearance: 1.0 }, // final: yêu cầu ×1.5 (02/12), tự giới hạn để không xuyên mái/cột
+  // Giai đoạn 4 (04/12): kích thước thật, dài = realScale['brachiosaurus-skeleton'].realSize (22 m). final = 1: không phóng thêm,
+  // #fitScale chỉ còn là lưới an toàn (thu nhỏ nếu xuyên mái/cột, khoảng hở ≥ clearance).
+  skeleton: { final: 1, clearance: 1.0 },
   walkRadius: 15.3,
   mural: { w: 4.5, h: 1.5, y: 8.12, border: 0.12 }, // tỉ lệ 3:1 đúng ảnh 2172×724; ngay trên đỉnh vòm (7.0), dưới architrave (9.25)
   plaque: { w: 2.5, h: 0.42, y: 4.3 }, // biển tên treo trong lòng vòm, ngay dưới chân vòm

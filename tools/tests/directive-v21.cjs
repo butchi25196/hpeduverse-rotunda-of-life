@@ -47,8 +47,11 @@ const ctr = (o) => [(o.min[0] + o.max[0]) / 2, (o.min[1] + o.max[1]) / 2, (o.min
     const G = await p.evaluate(() => window.rotundaGallery());
     const g = (id) => ex.loaded.find((o) => o.slot === id);
     const rex = g('trex'), sk = g('trex-skeleton'), tri = g('triceratops');
-    T('Pilot 07: T. rex phục dựng nhân Display Scale ×2,0 ĐÚNG MỘT LẦN (dài = 12 m × GALLERY_SCALE × 2,0 × hệ số trần)', rex && rex.boost === 2 && rex.ceilingFit <= 1 && Math.abs(len(rex) - 12 * GS * 2 * rex.ceilingFit) < 0.05, rex && { len: len(rex), fit: rex.ceilingFit, expect: +(12 * GS * 2 * rex.ceilingFit).toFixed(3) });
-    T('Pilot 07: bộ xương (Scientific Specimen) và Triceratops KHÔNG bị phóng thêm (giữ §19)', sk && tri && sk.boost === 1 && tri.boost === 1 && Math.abs(len(sk) - 12 * GS) < 0.05 && Math.abs(len(tri) - 9 * GS) < 0.05, { sk: len(sk), tri: len(tri) });
+    // Giai đoạn 4 (04/12, Nghia chọn "theo realScale cho tất cả", tiêu chí hoành tráng): T. rex theo realScale 12,3 m × chế độ trưng bày ×1,25,
+    // nhân ĐÚNG MỘT LẦN (bỏ Display Scale ×2,0 của pilot và DISPLAY_GRANDEUR); tiểu cảnh giữ nguyên.
+    const WS = 3 / 2.2;
+    T('Pilot 07: T. rex phục dựng = realScale 12,3 m × trưng bày ×1,25 (một lần, × hệ số trần)', rex && rex.real && rex.real.boost === 1.25 && rex.ceilingFit <= 1 && Math.abs(len(rex) - 12.3 * 1.25 * WS * rex.ceilingFit) < 0.05, rex && { len: len(rex), fit: rex.ceilingFit, expect: +(12.3 * 1.25 * WS * rex.ceilingFit).toFixed(3) });
+    T('Pilot 07: bộ xương và Triceratops theo realScale (12,3 m, 8,5 m × ×1,25), không nhân pilot', sk && tri && sk.boost === 1 && tri.boost === 1 && Math.abs(len(sk) - 12.3 * 1.25 * WS) < 0.05 && Math.abs(len(tri) - 8.5 * 1.25 * WS) < 0.05, { sk: len(sk), tri: len(tri) });
     T('Pilot 07: T. rex không chạm trần (đỉnh ≤ H − 1,3)', rex && rex.max[1] <= L.dims.H - 1.3 + 0.01, rex && { top: rex.max[1], H: L.dims.H });
     const dio = L.plinths.filter((q) => q.diorama);
     T('Pilot 07: đúng một bệ tiểu cảnh, cho hiện vật PHỤC DỰNG; bộ xương ở bệ cổ điển', dio.length === 1 && rex.diorama === true && sk.diorama === false, { dio: dio.length });
@@ -119,16 +122,17 @@ const ctr = (o) => [(o.min[0] + o.max[0]) / 2, (o.min[1] + o.max[1]) / 2, (o.min
     const ex = await p.evaluate(() => window.rotundaExhibits());
     const L = await p.evaluate(() => window.rotundaQaLayout());
     const rex = ex.loaded.find((o) => o.slot === 'trex');
-    T('?pilot=0: hoàn nguyên đúng bố cục §19 (T. rex 12 m × GALLERY_SCALE, không tiểu cảnh)', rex && rex.boost === 1 && Math.abs(len(rex) - 12 * GS) < 0.05 && !L.plinths.some((q) => q.diorama), { len: len(rex) });
+    T('?pilot=0: không tiểu cảnh, T. rex vẫn theo realScale (12,3 m × ×1,25)', rex && rex.boost === 1 && Math.abs(len(rex) - 12.3 * 1.25 * 3 / 2.2) < 0.05 && !L.plinths.some((q) => q.diorama), { len: len(rex) });
     allErrs.push(...errs);
     await p.close();
   }
   {
-    const { p, errs } = await boot(b, '?boost=2.5');
+    const { p, errs } = await boot(b, '?showcase=0');
     await room(p, 7);
     const ex = await p.evaluate(() => window.rotundaExhibits());
     const rex = ex.loaded.find((o) => o.slot === 'trex');
-    T('?boost=2.5: hệ số nhân một lần rồi bị trần giới hạn (dài = 12 × GS × 2,5 × fit, fit < 1)', rex && rex.boost === 2.5 && rex.ceilingFit < 1 && Math.abs(len(rex) - 12 * GS * 2.5 * rex.ceilingFit) < 0.05, rex && { len: len(rex), fit: rex.ceilingFit });
+    // Giai đoạn 4: ?showcase=0 (chế độ học tập) -> đúng realScale.boost (BIG_ANIMAL_BOOST 1,1), không nhân trưng bày.
+    T('?showcase=0: T. rex = 12,3 m × 1,1 (realScale.boost), không chế độ trưng bày', rex && rex.real && rex.real.boost === 1.1 && Math.abs(len(rex) - 12.3 * 1.1 * 3 / 2.2 * rex.ceilingFit) < 0.05, rex && { len: len(rex), fit: rex.ceilingFit, real: rex.real });
     allErrs.push(...errs);
     await p.close();
   }
@@ -148,7 +152,7 @@ const ctr = (o) => [(o.min[0] + o.max[0]) / 2, (o.min[1] + o.max[1]) / 2, (o.min
       const spawn = await p.evaluate(() => [window.rotundaQaWalk.safe(0, 15.1), ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((k) => { const a = (k * 30 * Math.PI) / 180; return window.rotundaQaWalk.safe(14.8 * Math.sin(a), 14.8 * Math.cos(a)); })]);
       T('Sảnh: điểm xuất hiện cổng chính và 11 điểm trở về từ phòng đều an toàn', spawn.every(Boolean), spawn);
       const sk = await p.evaluate(() => window.rotundaHall()?.skeleton);
-      T('Sảnh: Brachiosaurus giữ ×1.8 (không phóng thêm)', sk && sk.enlarge === 1.8, sk && sk.enlarge);
+      T('Sảnh: Brachiosaurus dài đúng 22 m, không phóng thêm (Giai đoạn 4)', sk && sk.realLength === 22 && Math.abs(sk.size[0] - 22) <= 0.22, sk && { realLength: sk.realLength, size: sk.size });
       const ex = await p.evaluate(() => window.rotundaExhibits());
       const tri = ex.loaded.find((o) => o.slot === 'trilobite');
       const cx = (tri.min[0] + tri.max[0]) / 2, cz = (tri.min[2] + tri.max[2]) / 2, a = Math.atan2(cx, cz), r = Math.hypot(cx, cz) - 2.6;

@@ -459,6 +459,437 @@
       "sourceTriangles": 4959124,
       "triangles": 199996,
       "bytes": 1419416
+    },
+    "low:assets/exhibits/11/skulls/thrinaxodon.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Thrinaxodon C_19",
+        "Thrinaxodon M_20"
+      ],
+      "sourceTriangles": 158963,
+      "afterSimplify": 46227,
+      "simplifyError": 0.0051,
+      "sloppyUsed": true,
+      "triangles": 29739,
+      "bytes": 243776,
+      "sizeMeters": [
+        0.0606,
+        0.0419,
+        0.0883
+      ]
+    },
+    "low:assets/exhibits/11/skulls/morganucodon.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Morganucodon M_14",
+        "Morganucodon C_15"
+      ],
+      "sourceTriangles": 140046,
+      "afterSimplify": 29669,
+      "simplifyError": 0.0032,
+      "sloppyUsed": false,
+      "triangles": 29669,
+      "bytes": 385760,
+      "sizeMeters": [
+        0.0213,
+        0.0145,
+        0.0306
+      ]
+    },
+    "low:assets/exhibits/11/skulls/notharctus.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Notharctus C_16"
+      ],
+      "sourceTriangles": 32572,
+      "afterSimplify": 30000,
+      "simplifyError": 0.002,
+      "sloppyUsed": false,
+      "triangles": 30000,
+      "bytes": 215352,
+      "sizeMeters": [
+        0.0424,
+        0.0515,
+        0.07
+      ]
+    },
+    "low:assets/exhibits/11/skulls/aegyptopithecus.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Aegyptopithecus C_17",
+        "Aegyptopithecus M_18"
+      ],
+      "sourceTriangles": 147902,
+      "afterSimplify": 43198,
+      "simplifyError": 0.0051,
+      "sloppyUsed": true,
+      "triangles": 29828,
+      "bytes": 236276,
+      "sizeMeters": [
+        0.0635,
+        0.073,
+        0.0927
+      ]
+    },
+    "low:assets/exhibits/11/skulls/proconsul.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Proconsul C_10",
+        "Proconsul M_11"
+      ],
+      "sourceTriangles": 79860,
+      "afterSimplify": 36042,
+      "simplifyError": 0.0032,
+      "sloppyUsed": false,
+      "triangles": 36042,
+      "bytes": 540032,
+      "sizeMeters": [
+        0.0762,
+        0.0948,
+        0.1185
+      ]
+    },
+    "low:assets/exhibits/11/skulls/sahelanthropus-tchadensis.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Tchadensis M_12",
+        "Tchadensis C_13"
+      ],
+      "sourceTriangles": 124524,
+      "afterSimplify": 36842,
+      "simplifyError": 0.0051,
+      "sloppyUsed": false,
+      "triangles": 36842,
+      "bytes": 520100,
+      "sizeMeters": [
+        0.1079,
+        0.1295,
+        0.1613
+      ]
+    },
+    "low:assets/exhibits/11/skulls/australopithecus-afarensis.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Afarensis C_6",
+        "Afarensis M_7"
+      ],
+      "sourceTriangles": 121927,
+      "afterSimplify": 52006,
+      "simplifyError": 0.0051,
+      "sloppyUsed": true,
+      "triangles": 29574,
+      "bytes": 229328,
+      "sizeMeters": [
+        0.1268,
+        0.1502,
+        0.1586
+      ]
+    },
+    "low:assets/exhibits/11/skulls/homo-habilis.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Habilis C_8",
+        "Habilis M_9"
+      ],
+      "sourceTriangles": 140134,
+      "afterSimplify": 39807,
+      "simplifyError": 0.0051,
+      "sloppyUsed": true,
+      "triangles": 29867,
+      "bytes": 272740,
+      "sizeMeters": [
+        0.127,
+        0.1696,
+        0.1736
+      ]
+    },
+    "low:assets/exhibits/11/skulls/homo-erectus.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Erectus C_4",
+        "Erectus M_5"
+      ],
+      "sourceTriangles": 172642,
+      "afterSimplify": 66855,
+      "simplifyError": 0.0051,
+      "sloppyUsed": true,
+      "triangles": 29247,
+      "bytes": 226488,
+      "sizeMeters": [
+        0.1446,
+        0.1845,
+        0.21
+      ]
+    },
+    "low:assets/exhibits/11/skulls/jebel-irhoud.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Irhoud C_2",
+        "Irhoud M_3"
+      ],
+      "sourceTriangles": 133964,
+      "afterSimplify": 41463,
+      "simplifyError": 0.0051,
+      "sloppyUsed": true,
+      "triangles": 29897,
+      "bytes": 265832,
+      "sizeMeters": [
+        0.1464,
+        0.186,
+        0.2066
+      ]
+    },
+    "low:assets/exhibits/11/skulls/homo-sapiens.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Sapiens C_0",
+        "Sapiens M_1"
+      ],
+      "sourceTriangles": 143865,
+      "afterSimplify": 57039,
+      "simplifyError": 0.0051,
+      "sloppyUsed": true,
+      "triangles": 29703,
+      "bytes": 229748,
+      "sizeMeters": [
+        0.1461,
+        0.2061,
+        0.2192
+      ]
+    },
+    "low:assets/exhibits/11/skulls/homo-neanderthalensis.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Neanderthalensis M_21",
+        "Neanderthalensis C_22"
+      ],
+      "sourceTriangles": 204860,
+      "afterSimplify": 29907,
+      "simplifyError": 0.0032,
+      "sloppyUsed": false,
+      "triangles": 29907,
+      "bytes": 394756,
+      "sizeMeters": [
+        0.1524,
+        0.1907,
+        0.2286
+      ]
+    },
+    "high:assets/exhibits/11/skulls/thrinaxodon.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Thrinaxodon C_19",
+        "Thrinaxodon M_20"
+      ],
+      "sourceTriangles": 158963,
+      "afterSimplify": 85990,
+      "simplifyError": 0.0026,
+      "sloppyUsed": false,
+      "triangles": 85990,
+      "bytes": 1212828,
+      "sizeMeters": [
+        0.0606,
+        0.042,
+        0.0885
+      ]
+    },
+    "high:assets/exhibits/11/skulls/morganucodon.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Morganucodon M_14",
+        "Morganucodon C_15"
+      ],
+      "sourceTriangles": 140046,
+      "afterSimplify": 79991,
+      "simplifyError": 0.001,
+      "sloppyUsed": false,
+      "triangles": 79991,
+      "bytes": 938364,
+      "sizeMeters": [
+        0.0214,
+        0.0145,
+        0.0306
+      ]
+    },
+    "high:assets/exhibits/11/skulls/notharctus.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Notharctus C_16"
+      ],
+      "sourceTriangles": 32572,
+      "afterSimplify": 32572,
+      "simplifyError": 0.001,
+      "sloppyUsed": false,
+      "triangles": 32572,
+      "bytes": 232856,
+      "sizeMeters": [
+        0.0424,
+        0.0515,
+        0.07
+      ]
+    },
+    "high:assets/exhibits/11/skulls/aegyptopithecus.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Aegyptopithecus C_17",
+        "Aegyptopithecus M_18"
+      ],
+      "sourceTriangles": 147902,
+      "afterSimplify": 96775,
+      "simplifyError": 0.0016,
+      "sloppyUsed": false,
+      "triangles": 96775,
+      "bytes": 1320228,
+      "sizeMeters": [
+        0.0635,
+        0.0731,
+        0.0927
+      ]
+    },
+    "high:assets/exhibits/11/skulls/proconsul.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Proconsul C_10",
+        "Proconsul M_11"
+      ],
+      "sourceTriangles": 79860,
+      "afterSimplify": 79860,
+      "simplifyError": 0.001,
+      "sloppyUsed": false,
+      "triangles": 79860,
+      "bytes": 957468,
+      "sizeMeters": [
+        0.0762,
+        0.0949,
+        0.1185
+      ]
+    },
+    "high:assets/exhibits/11/skulls/sahelanthropus-tchadensis.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Tchadensis M_12",
+        "Tchadensis C_13"
+      ],
+      "sourceTriangles": 124524,
+      "afterSimplify": 90268,
+      "simplifyError": 0.001,
+      "sloppyUsed": false,
+      "triangles": 90268,
+      "bytes": 1204696,
+      "sizeMeters": [
+        0.108,
+        0.1296,
+        0.1614
+      ]
+    },
+    "high:assets/exhibits/11/skulls/australopithecus-afarensis.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Afarensis C_6",
+        "Afarensis M_7"
+      ],
+      "sourceTriangles": 121927,
+      "afterSimplify": 91487,
+      "simplifyError": 0.001,
+      "sloppyUsed": false,
+      "triangles": 91487,
+      "bytes": 1256852,
+      "sizeMeters": [
+        0.127,
+        0.1502,
+        0.159
+      ]
+    },
+    "high:assets/exhibits/11/skulls/homo-habilis.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Habilis C_8",
+        "Habilis M_9"
+      ],
+      "sourceTriangles": 140134,
+      "afterSimplify": 95063,
+      "simplifyError": 0.0016,
+      "sloppyUsed": false,
+      "triangles": 95063,
+      "bytes": 1493224,
+      "sizeMeters": [
+        0.127,
+        0.1697,
+        0.1736
+      ]
+    },
+    "high:assets/exhibits/11/skulls/homo-erectus.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Erectus C_4",
+        "Erectus M_5"
+      ],
+      "sourceTriangles": 172642,
+      "afterSimplify": 79901,
+      "simplifyError": 0.0041,
+      "sloppyUsed": false,
+      "triangles": 79901,
+      "bytes": 1133356,
+      "sizeMeters": [
+        0.1446,
+        0.1846,
+        0.21
+      ]
+    },
+    "high:assets/exhibits/11/skulls/jebel-irhoud.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Irhoud C_2",
+        "Irhoud M_3"
+      ],
+      "sourceTriangles": 133964,
+      "afterSimplify": 93343,
+      "simplifyError": 0.0016,
+      "sloppyUsed": false,
+      "triangles": 93343,
+      "bytes": 1405276,
+      "sizeMeters": [
+        0.1464,
+        0.1863,
+        0.2067
+      ]
+    },
+    "high:assets/exhibits/11/skulls/homo-sapiens.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Sapiens C_0",
+        "Sapiens M_1"
+      ],
+      "sourceTriangles": 143865,
+      "afterSimplify": 98150,
+      "simplifyError": 0.0016,
+      "sloppyUsed": false,
+      "triangles": 98150,
+      "bytes": 1369060,
+      "sizeMeters": [
+        0.1464,
+        0.2062,
+        0.2192
+      ]
+    },
+    "high:assets/exhibits/11/skulls/homo-neanderthalensis.glb": {
+      "source": "assets/exhibits/11/hominin-skull.glb",
+      "parts": [
+        "Neanderthalensis M_21",
+        "Neanderthalensis C_22"
+      ],
+      "sourceTriangles": 204860,
+      "afterSimplify": 79994,
+      "simplifyError": 0.001,
+      "sloppyUsed": false,
+      "triangles": 79994,
+      "bytes": 881852,
+      "sizeMeters": [
+        0.1524,
+        0.1908,
+        0.2289
+      ]
     }
-  }
+  },
+  "skullsGenerated": "2026-12-04T04:39:45.085Z"
 }

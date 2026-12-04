@@ -20,8 +20,8 @@ export const BIG_ANIMAL_BOOST = 1.1; // "nhỉnh hơn một chút"; đặt 1.0 �
 
 export const realScale = {
   // ── 00 Sảnh ───────────────────────────────────────────────
-  'brachiosaurus-skeleton': { axis: 'length', realSize: 22, maxHeight: 13.3, boost: 1.0, pose: 'mounted', mount: 'armature',
-    note: 'Mô hình hiện cao ≈ dài (23 m). Mẫu Berlin cao ≈ 13 m, dài ≈ 22 m → chặn theo chiều cao; nên thay GLB có tư thế cổ đúng.' },
+  'brachiosaurus-skeleton': { axis: 'length', realSize: 22, boost: 1.0, pose: 'mounted', mount: 'armature',
+    note: '04/12/2026 (Nghia): dài đúng 22 m, giữ tư thế cổ dựng của GLB nên cao ≈ 22 m; bỏ chặn maxHeight 13,3 m. Mẫu Berlin cao ≈ 13 m.' },
   'timeline-map':  { axis: 'length', realSize: 1.2, boost: 1.0, pose: 'in-case', mount: 'easel' },
 
   // ── 01 Cambri ─────────────────────────────────────────────
@@ -81,7 +81,7 @@ export const realScale = {
   'mammoth-tusk':  { axis: 'length', realSize: 2.6, boost: 1.0, pose: 'in-case', mount: 'twin-cradle', note: 'Đang 1,33 m, lơ lửng 31 cm, nghiêng 47°.' },
 
   // ── 11 Con người ──────────────────────────────────────────
-  'hominin-skull': { axis: 'length', realSize: 0.2,  boost: 1.0, pose: 'in-case', mount: 'cradle', note: 'Đang 1,73 m – kiểm tra lại GLB.' },
+  'hominin-skull': { axis: 'length', realSize: 0.2,  boost: 1.0, pose: 'in-case', mount: 'cradle', note: '04/12: GLB gốc là dãy 12 hộp sọ; đã tách thành từng hộp sọ (skull-* trong exhibits.js), mỗi hộp sọ kích thước thật theo GLB dẫn xuất.' },
   'stone-tool':    { axis: 'length', realSize: 0.18, boost: 1.0, pose: 'lying-flat', mount: 'cradle', note: 'Đang dựng đứng 78°.' },
 };
 

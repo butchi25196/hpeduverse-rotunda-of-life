@@ -11,6 +11,7 @@
     "inspect-glb": "node tools/inspect-glb.mjs",
     "derive-assets": "node tools/derive-assets.mjs && node tools/derive-column-modular.mjs",
     "derive-columns": "node tools/derive-column-modular.mjs",
+    "derive-skulls": "node tools/derive-hominin-skulls.mjs",
     "validate-content": "node tools/validate-content.mjs",
     "perf:baseline": "node tools/perf/baseline.cjs",
     "audit:exhibits": "node tools/perf/audit-exhibits.cjs"
