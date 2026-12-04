@@ -61,7 +61,8 @@ function el(tag, attrs = {}, html = '') {
 function drawerHead(title, kicker, closeId) {
   const h = el('header', { class: 'hp-drawer-head' });
   h.innerHTML = `<div>${kicker ? `<div class="hp-kicker">${kicker}</div>` : ''}<h2 class="hp-drawer-title">${title}</h2></div>`;
-  const b = el('button', { type: 'button', class: 'hp-icon-btn', id: closeId, 'aria-label': `Đóng ${title.toLowerCase()}` }, svg('close'));
+  const label = closeId === 'navClose' ? 'Đóng menu' : `Đóng ${title.toLowerCase()}`;
+  const b = el('button', { type: 'button', class: 'hp-icon-btn', id: closeId, 'aria-label': label, title: label }, svg('close'));
   h.append(b);
   return { h, b };
 }
@@ -99,7 +100,7 @@ export function initHud() {
   // Bốn nhóm cấp cao (02/12 đợt 3): Khám phá · Học tập · Bảo tàng của tôi · Thiết lập. Nút V5 giữ id + handler.
   const act = (id, text, extra = {}) => el('button', { type: 'button', id, class: 'hp-nav-action', ...extra }, text);
   const relabel = (id, text) => { const b = $(id); if (b) { const keepCount = b.querySelector('#count'); b.textContent = text; if (keepCount) { b.append(' '); keepCount.classList.add('hp-count'); b.append(keepCount); } } return b; };
-  relabel('dexBtn', 'PaleoDex: hồ sơ sự sống'); relabel('collectionBtn', 'Legacy of Life'); relabel('assetsBtn', 'Kho tài nguyên');
+  relabel('dexBtn', 'PaleoDex: hồ sơ sự sống'); relabel('collectionBtn', 'Kỷ vật và mảnh xương T. rex'); relabel('assetsBtn', 'Kho tài nguyên');
   const exploreG = group('Khám phá', []);
   exploreG.append(act('navRooms', 'Chọn phòng', { 'data-drawer': 'rooms', 'aria-keyshortcuts': 'M' }), act('navPlan', 'Bản đồ bảo tàng'), act('navRoomInfo', 'Hồ sơ phòng hiện tại', { 'data-drawer': 'room' }), act('navRecords', 'Hồ sơ hiện vật'));
   const dexB = $('dexBtn'); if (dexB) { dexB.classList.add('hp-nav-action'); exploreG.append(dexB); }

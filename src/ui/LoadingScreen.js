@@ -29,12 +29,12 @@ function ensure() {
       <figure class="loading-plate"><div data-k="image"></div><figcaption data-k="caption"></figcaption></figure>
     </section>
     <section class="loading-page">
-      <div class="loading-kicker">Nhật ký nạp tài nguyên</div>
+      <div class="loading-kicker">Chuẩn bị không gian</div>
       <p class="loading-status" data-k="status" aria-live="polite"></p>
       <ul class="loading-steps" data-k="steps"></ul>
       <div class="loading-count" data-k="count"></div>
       <div class="loading-bar" aria-hidden="true"><i data-k="bar"></i></div>
-      <div class="loading-feed" data-k="feed"></div>
+      <div class="loading-feed dev-only" data-k="feed"></div>
       <p class="loading-note" data-k="note" hidden></p>
       <div class="loading-actions" data-k="actions" hidden><button type="button" data-k="continue">Tiếp tục tham quan →</button></div>
     </section>
@@ -99,7 +99,7 @@ export async function runLoading(o) {
     if (state.done) return;
     state.timedOut = true;
     q('note').hidden = false;
-    q('note').textContent = 'Một số tài nguyên phản hồi chậm. Bạn có thể tiếp tục: phần còn thiếu sẽ hiện chỗ giữ chỗ (placeholder) và tự nạp tiếp ở nền.';
+    q('note').textContent = 'Một số tài nguyên phản hồi chậm. Bạn có thể tiếp tục: phần còn lại sẽ tiếp tục tải trong lúc bạn tham quan.';
     q('actions').hidden = false;
     q('continue').focus();
   }, timeoutMs);

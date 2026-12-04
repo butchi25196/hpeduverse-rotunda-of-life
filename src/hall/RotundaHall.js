@@ -58,7 +58,7 @@ function loadImage(src) {
   return new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej(new Error('Không tải được ' + src)); im.src = src; });
 }
 
-function fitText(g, text, maxW, size, weight = '600', family = 'Georgia, "Times New Roman", serif') {
+function fitText(g, text, maxW, size, weight = '600', family = '"Noto Serif", Georgia, serif') {
   let s = size;
   do { g.font = `${weight} ${s}px ${family}`; s -= 2; } while (g.measureText(text).width > maxW && s > 10);
 }
@@ -706,7 +706,7 @@ export class RotundaHall {
     // Bảng tên trên mép trước bệ (hướng cửa chính).
     const tex = canvasTexture(1024, 256, (c, w, hh) => {
       c.fillStyle = '#211c16'; c.fillRect(0, 0, w, hh); c.strokeStyle = '#b89356'; c.lineWidth = 6; c.strokeRect(10, 10, w - 20, hh - 20);
-      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#efdcb0'; c.font = '700 74px Georgia, serif'; c.fillText('BRACHIOSAURUS', w / 2, 74);
+      c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#efdcb0'; c.font = '700 74px "Noto Serif", Georgia, serif'; c.fillText('BRACHIOSAURUS', w / 2, 74);
       c.fillStyle = '#d8c59c'; fitText(c, 'Bộ xương trưng bày · Kỷ Jura muộn · Bắc Mỹ', w - 80, 38, '500', 'system-ui, Segoe UI, sans-serif'); c.fillText('Bộ xương trưng bày · Kỷ Jura muộn · Bắc Mỹ', w / 2, 150);
       const note = `Mô hình 3D phóng ×${HALL.skeleton.enlarge} (cao ≈ ${(HALL.skeleton.targetHeight * HALL.skeleton.enlarge).toFixed(1)} m) · tỉ lệ trưng bày, chưa đối chiếu số đo mẫu gốc`;
       c.fillStyle = '#a99c80'; fitText(c, note, w - 80, 26, '400', 'system-ui, Segoe UI, sans-serif');
