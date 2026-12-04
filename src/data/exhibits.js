@@ -20,6 +20,35 @@ export const KIND_LABEL = {
 };
 
 /** slotId (id vị trí của V5) -> GLB trong kho. */
+/** 12 hộp sọ tách từ hominin-skull.glb (tên lấy từ nhóm trong tệp nguồn). `hominin`: thuộc nhánh người (hominin) hay không —
+ *  5 mẫu đầu là họ hàng xa hơn (cynodont, thú sơ khai, linh trưởng cổ, vượn cổ), có trong tệp gốc để so sánh. */
+export const SKULLS = [
+  ['thrinaxodon', 'Thrinaxodon', false],
+  ['morganucodon', 'Morganucodon', false],
+  ['notharctus', 'Notharctus', false],
+  ['aegyptopithecus', 'Aegyptopithecus', false],
+  ['proconsul', 'Proconsul', false],
+  ['sahelanthropus-tchadensis', 'Sahelanthropus tchadensis', true],
+  ['australopithecus-afarensis', 'Australopithecus afarensis', true],
+  ['homo-habilis', 'Homo habilis', true],
+  ['homo-erectus', 'Homo erectus', true],
+  ['jebel-irhoud', 'Homo sapiens (Jebel Irhoud)', true],
+  ['homo-neanderthalensis', 'Homo neanderthalensis', true],
+  ['homo-sapiens', 'Homo sapiens', true],
+];
+/** Hộp sọ hiển thị trong từng loại tủ: phòng 11 = các hominin; tủ tròn sảnh = bộ ba so sánh nhỏ gọn. Thứ tự trái -> phải. */
+export const SKULL_SETS = {
+  'hominin-skull': {
+    room: SKULLS.filter((k) => k[2]).map((k) => `skull-${k[0]}`),
+    hall: ['skull-australopithecus-afarensis', 'skull-homo-erectus', 'skull-homo-sapiens'],
+  },
+};
+/** Chiều dài (m) đo trên GLB dẫn xuất (assets-derived/derive-report.json, sizeMeters trục Z) — dùng để xếp hàng trong tủ trước khi nạp. */
+const SKULL_LENGTH = { thrinaxodon: 0.088, morganucodon: 0.031, notharctus: 0.07, aegyptopithecus: 0.093, proconsul: 0.118, 'sahelanthropus-tchadensis': 0.161, 'australopithecus-afarensis': 0.159, 'homo-habilis': 0.173, 'homo-erectus': 0.21, 'jebel-irhoud': 0.207, 'homo-neanderthalensis': 0.229, 'homo-sapiens': 0.219 };
+export const skullLen = (slotId) => SKULL_LENGTH[slotId.replace(/^skull-/, '')] || 0.2;
+/** Tên hiển thị của một mục skull-* */
+export const skullName = (slotId) => SKULLS.find((k) => `skull-${k[0]}` === slotId)?.[1] || null;
+
 export const REPO_MODELS = {
   // Sảnh / studio so sánh
   'brachiosaurus-skeleton': { path: 'assets/skeletons/brachiosaurus-skeleton.glb', kind: 'skeleton' },
@@ -91,8 +120,11 @@ export const REPO_MODELS = {
   'homo-sapiens': { path: 'assets/exhibits/11/homo-sapiens.glb', kind: 'reconstruction', height: true, size: 1.7 },
   'homo-erectus-bust': { path: 'assets/exhibits/11/homo-erectus-bust.glb', kind: 'bust', height: true, size: 0.62 },
   'homo-sapiens-bust': { path: 'assets/exhibits/11/homo-sapiens-bust.glb', kind: 'bust', height: true, size: 0.62 },
-  // File là một DÃY 11 hộp sọ xếp theo kích thước (đo 02/12), không phải một hộp sọ: trưng bày trải dài trong tủ, nhãn nói rõ không phải dòng dõi thẳng.
-  'hominin-skull': { path: 'assets/exhibits/11/hominin-skull.glb', kind: 'cast', size: 2.15, scaleNote: 'Dãy hộp sọ để so sánh hình thái, không phải chuỗi tổ tiên thẳng hàng' },
+  // File nguồn là một DÃY 12 hộp sọ xếp hàng (đo 04/12). Giai đoạn 4 (04/12, Nghia): tách thành từng hộp sọ (bản dẫn xuất
+  // assets-derived/<tier>/exhibits/11/skulls/*.glb, `npm run derive-skulls`), phủ màu hóa thạch, trưng bày KÍCH THƯỚC THẬT.
+  // Mục 'hominin-skull' giữ làm id hồ sơ/tủ; mô hình hiển thị là các mục `skull-*` theo SKULL_SETS bên dưới.
+  'hominin-skull': { path: 'assets/exhibits/11/hominin-skull.glb', kind: 'cast', size: 2.15, set: 'hominin-skull', scaleNote: 'Kích thước thật · so sánh hình thái, không phải chuỗi tổ tiên thẳng hàng' },
+  ...Object.fromEntries(SKULLS.map(([id]) => [`skull-${id}`, { path: `assets/exhibits/11/skulls/${id}.glb`, kind: 'cast', native: true, derivedOnly: true }])),
   'stone-tool': { path: 'assets/exhibits/11/stone-tool.glb', kind: 'tool', size: 0.42, displayPrev: 0.3, scaleNote: 'Phóng to để quan sát vết ghè' },
 };
 
@@ -177,8 +209,8 @@ export const kindLabel = (id) => KIND_LABEL[REPO_MODELS[id]?.kind] || null;
 const SPECIES_EXTRA = {
   trex: [['tooth', 'trex-tooth']],
   dimetrodon: [['skull', 'dimetrodon-skull']],
-  'homo-erectus': [['skull', 'hominin-skull']],
-  'homo-sapiens': [['skull', 'hominin-skull']],
+  'homo-erectus': [['skull', 'skull-homo-erectus']],
+  'homo-sapiens': [['skull', 'skull-homo-sapiens']],
   mammoth: [['tusk', 'mammoth-tusk']],
   lepidodendron: [['fossil', 'lepidodendron-fossil']],
 };

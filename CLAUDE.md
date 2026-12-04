@@ -19,6 +19,6 @@
 - V5 là tham chiếu CHỨC NĂNG, không phải chuẩn mỹ thuật.
 - Cột: dùng bộ modular `column-base/shaft/capital.glb` qua `src/architecture/ColumnFactory.js` (dùng chung cho cả 11 phòng). Chỉ thân cột được kéo theo chiều cao; chân/đầu cột scale đồng nhất. Một GLB dẫn xuất `assets-derived/<tier>/architecture/column-modular.glb` (`npm run derive-columns`). `column-full.glb` chỉ để đối chiếu; `column.glb` chỉ còn là fallback.
 - `coffer.glb` và `cornice.glb` không còn đặt trong sảnh (giữ file): mái vòm coffer + oculus và entablature tròn dựng procedural trong `src/hall/HallArchitecture.js`. Tường sảnh là trụ tròn liền khối, khoảng mở khớp đúng khoảng mở arch.glb.
-- Brachiosaurus phóng ×1.8 so với Phase 1A (hằng `HALL.skeleton.enlarge`, nhân đúng một lần) — tỉ lệ trưng bày, ghi rõ trên bảng tên.
+- Brachiosaurus: kích thước thật, dài 22 m theo `realScale['brachiosaurus-skeleton']`, giữ tư thế cổ dựng (quyết định 04/12/2026, thay cho ×1.8 cũ).
 - Tốc độ đi ×1.5 (`MOVE_SPEED` = 6.6 m/s, một hằng dùng chung cho WASD/mũi tên/click-to-move, nhân dt).
 - Mọi chuyển cảnh dùng `src/ui/LoadingScreen.js` (trạng thái thật, khoá điều khiển, timeout có nút tiếp tục). UI dùng design tokens trong `src/ui/theme.css` (Brand V1.3: Navy #0B2B4D, Coral #FF6036).

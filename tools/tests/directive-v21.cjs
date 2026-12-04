@@ -148,7 +148,7 @@ const ctr = (o) => [(o.min[0] + o.max[0]) / 2, (o.min[1] + o.max[1]) / 2, (o.min
       const spawn = await p.evaluate(() => [window.rotundaQaWalk.safe(0, 15.1), ...[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map((k) => { const a = (k * 30 * Math.PI) / 180; return window.rotundaQaWalk.safe(14.8 * Math.sin(a), 14.8 * Math.cos(a)); })]);
       T('Sảnh: điểm xuất hiện cổng chính và 11 điểm trở về từ phòng đều an toàn', spawn.every(Boolean), spawn);
       const sk = await p.evaluate(() => window.rotundaHall()?.skeleton);
-      T('Sảnh: Brachiosaurus giữ ×1.8 (không phóng thêm)', sk && sk.enlarge === 1.8, sk && sk.enlarge);
+      T('Sảnh: Brachiosaurus dài đúng 22 m, không phóng thêm (Giai đoạn 4)', sk && sk.realLength === 22 && Math.abs(sk.size[0] - 22) <= 0.22, sk && { realLength: sk.realLength, size: sk.size });
       const ex = await p.evaluate(() => window.rotundaExhibits());
       const tri = ex.loaded.find((o) => o.slot === 'trilobite');
       const cx = (tri.min[0] + tri.max[0]) / 2, cz = (tri.min[2] + tri.max[2]) / 2, a = Math.atan2(cx, cz), r = Math.hypot(cx, cz) - 2.6;

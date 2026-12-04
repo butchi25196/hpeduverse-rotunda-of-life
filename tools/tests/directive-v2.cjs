@@ -67,12 +67,16 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     T('Giao diện di sản: token Antique Leather #39271D', tok === '#39271D', tok);
     // Tủ kính tiêu bản ở sảnh
     const ex = await p.evaluate(() => window.rotundaExhibits());
-    const cases = ex.loaded.filter((o) => ['trilobite', 'early-dino-track', 'ammonite', 'hominin-skull'].includes(o.slot));
+    // Giai đoạn 4 (04/12): tủ hominin chứa 3 hộp sọ riêng (slot skull-*, exhibitId hominin-skull), kích thước thật.
+    const cases = ex.loaded.filter((o) => ['trilobite', 'early-dino-track', 'ammonite', 'hominin-skull'].includes(o.exhibitId || o.slot));
     // V2.1 WP-A03: tủ hộp cũ (đáy 0,72, lòng 1,3) được thay bằng tủ trụ tròn — đáy = mặt đỡ 0,95 m, lòng kính cao 1,15 m (mẫu ≤ 0,98 m),
     // bán kính kính 0,62 m: mẫu phải nằm gọn trong trụ kính (không lỏng điều kiện: cùng dung sai 2 cm).
-    T('Sảnh 00: 4 tủ trụ tròn đã nạp mẫu, mẫu nằm trong lòng kính (đáy 0,95 m, cao ≤ 0,98 m, trong bán kính 0,62 m)', cases.length === 4 && cases.every((o) => Math.abs(o.min[1] - 0.95) < 0.02 && o.max[1] - o.min[1] <= 0.99 && (() => { const cx = (o.min[0] + o.max[0]) / 2, cz = (o.min[2] + o.max[2]) / 2; return [[o.min[0], o.min[2]], [o.max[0], o.max[2]], [o.min[0], o.max[2]], [o.max[0], o.min[2]]].every(([x, z]) => Math.hypot(x - cx, z - cz) <= 0.62); })()), cases.map((o) => [o.slot, o.min[1], +(o.max[1] - o.min[1]).toFixed(2)]));
+    const ANG = { trilobite: 45, 'early-dino-track': 135, ammonite: 225, 'hominin-skull': 315 }; // HALL_VITRINES, bán kính 12,6 m
+    const caseC = (o) => { const a = ANG[o.exhibitId || o.slot] * Math.PI / 180; return [12.6 * Math.sin(a), 12.6 * Math.cos(a)]; };
+    T('Sảnh 00: 4 tủ trụ tròn đã nạp mẫu (tủ hominin: 3 hộp sọ), mẫu nằm trong lòng kính (đáy 0,95 m, cao ≤ 0,98 m, trong bán kính 0,62 m)', new Set(cases.map((o) => o.exhibitId || o.slot)).size === 4 && cases.filter((o) => o.exhibitId === 'hominin-skull').length === 3 && cases.every((o) => Math.abs(o.min[1] - 0.95) < 0.02 && o.max[1] - o.min[1] <= 0.99 && (() => { const [cx, cz] = caseC(o); return [[o.min[0], o.min[2]], [o.max[0], o.max[2]], [o.min[0], o.max[2]], [o.max[0], o.min[2]]].every(([x, z]) => Math.hypot(x - cx, z - cz) <= 0.62); })()), cases.map((o) => [o.slot, o.min[1], +(o.max[1] - o.min[1]).toFixed(2)]));
     const sk = await p.evaluate(() => window.rotundaHall()?.skeleton);
-    T('Sảnh 00: Brachiosaurus giữ ×1.8 đã chốt (không phóng thêm)', sk && sk.enlarge === 1.8, sk && { enlarge: sk.enlarge, top: sk.top, size: sk.size });
+    // Giai đoạn 4 (04/12, Nghia): kích thước thật — dài 22 m, giữ cổ dựng (thay cho ×1.8 cũ).
+    T('Sảnh 00: Brachiosaurus dài đúng 22 m (±1 %), không phóng thêm', sk && sk.realLength === 22 && Math.abs(sk.size[0] - 22) <= 0.22 && sk.final.applied === 1, sk && { realLength: sk.realLength, top: sk.top, size: sk.size, final: sk.final?.applied });
     allErrs.push(...errs);
     await p.close();
   }

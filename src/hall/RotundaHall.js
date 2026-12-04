@@ -11,6 +11,7 @@ import { material, scaledMaterial } from '../materials/MaterialLibrary.js';
 import { LightingRig, LIGHT_PRESETS, kelvin } from '../lighting/LightingRig.js';
 import { lightSwitch, scaleEnvironment } from '../lighting/LightSwitch.js';
 import { HALL, HALL_SPEC, BAY, TAU } from './hallConfig.js';
+import { realScale } from '../data/realScale.js';
 import { captureView, onView, passage, seeThroughInfo } from '../architecture/SeeThrough.js';
 import { bend, bendMatrix, wallBayGeometry, flatBox, flatStrip, entablatureProfile, stringCourseProfile, latheRing, cofferedDome, stanchionGeometry, ropeGeometry, contactShadowTexture } from './HallArchitecture.js';
 import { columnFactory } from '../architecture/ColumnFactory.js';
@@ -708,7 +709,7 @@ export class RotundaHall {
       c.fillStyle = '#211c16'; c.fillRect(0, 0, w, hh); c.strokeStyle = '#b89356'; c.lineWidth = 6; c.strokeRect(10, 10, w - 20, hh - 20);
       c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillStyle = '#efdcb0'; c.font = '700 74px "Noto Serif", Georgia, serif'; c.fillText('BRACHIOSAURUS', w / 2, 74);
       c.fillStyle = '#d8c59c'; fitText(c, 'Bộ xương trưng bày · Kỷ Jura muộn · Bắc Mỹ', w - 80, 38, '500', 'system-ui, Segoe UI, sans-serif'); c.fillText('Bộ xương trưng bày · Kỷ Jura muộn · Bắc Mỹ', w / 2, 150);
-      const note = `Mô hình 3D phóng ×${HALL.skeleton.enlarge} (cao ≈ ${(HALL.skeleton.targetHeight * HALL.skeleton.enlarge).toFixed(1)} m) · tỉ lệ trưng bày, chưa đối chiếu số đo mẫu gốc`;
+      const note = `Kích thước thật: dài ${String(realScale['brachiosaurus-skeleton'].realSize).replace('.', ',')} m · tư thế cổ dựng`;
       c.fillStyle = '#a99c80'; fitText(c, note, w - 80, 26, '400', 'system-ui, Segoe UI, sans-serif');
       c.fillText(note, w / 2, 205);
     });
@@ -964,9 +965,11 @@ export class RotundaHall {
       wrap.updateMatrixWorld(true);
       let box = preciseBox(wrap), size = box.getSize(new THREE.Vector3());
       const L = HALL.skeleton;
-      // Scale Phase 1A (giới hạn cũ) × enlarge 1.8 — nhân ĐÚNG MỘT LẦN, đồng nhất 3 trục.
-      const sBase = Math.min(L.targetHeight / size.y, (2 * L.maxHalfLen) / size.x, (2 * L.maxHalfWid) / size.z);
-      const s = sBase * L.enlarge;
+      // Giai đoạn 4 (04/12/2026, Nghia chốt): kích thước THẬT — dài đúng realScale (22 m) theo trục dài sau PCA, giữ tư thế
+      // cổ dựng của GLB (không chặn chiều cao). Một hệ số duy nhất, đồng nhất 3 trục; thay cho Phase 1A × enlarge 1.8 × final.
+      const realLen = realScale['brachiosaurus-skeleton'].realSize;
+      const s = realLen / size.x;
+      const sBase = s;
       wrap.scale.setScalar(s);
       wrap.updateMatrixWorld(true);
       box = preciseBox(wrap); const c = box.getCenter(new THREE.Vector3());
@@ -975,8 +978,8 @@ export class RotundaHall {
       // Căn theo 4 CHÂN (không theo hộp bao): lấy các đỉnh sát đáy (≤ 0,35 m trên mặt bệ), tâm hộp XZ của chúng -> tâm bệ.
       const feet = this.#footprint(wrap, HALL.plinth.top + 0.35);
       if (feet) { wrap.position.x -= feet.cx; wrap.position.z -= feet.cz; wrap.updateMatrixWorld(true); }
-      // Final Completion: phóng thêm L.final (1.5) MỘT lần, đồng nhất, quanh tâm 4 chân trên mặt bệ — nhưng không bao giờ
-      // xuyên mái vòm/hàng cột: tìm hệ số lớn nhất ≤ L.final giữ khoảng hở ≥ L.clearance (m). Bệ giữ nguyên kích thước.
+      // Lưới an toàn: không phóng thêm (L.final = 1); chỉ thu nhỏ nếu một đỉnh nào đó xuyên mái vòm/hàng cột (khoảng hở
+      // ≥ L.clearance m). Đo 04/12: 22 m vừa, không cần thu.
       const sizeBefore = preciseBox(wrap).getSize(new THREE.Vector3());
       const fit = this.#fitScale(wrap, L.final, L.clearance);
       if (fit.applied !== 1) {
@@ -992,7 +995,7 @@ export class RotundaHall {
       this.root.add(wrap);
       box = preciseBox(wrap); size = box.getSize(new THREE.Vector3());
       const fp = this.#footprint(wrap, HALL.plinth.top + 0.35, true);
-      this.skeletonInfo = { feet: fp, scale: +(s * fit.applied).toFixed(3), baseScale: +sBase.toFixed(3), enlarge: L.enlarge, final: { requested: L.final, applied: +fit.applied.toFixed(3), maxFit: +fit.max.toFixed(3), limitedBy: fit.limitedBy, extentsBefore: this.skeletonExtents, sizeBefore: sizeBefore.toArray().map((v) => +v.toFixed(2)), clearance: L.clearance }, top: +box.max.y.toFixed(2), rotationY: +angle.toFixed(3), size: size.toArray().map((v) => +v.toFixed(2)), triangles: g.userData.triangles, url: g.userData.url };
+      this.skeletonInfo = { feet: fp, scale: +(s * fit.applied).toFixed(3), baseScale: +sBase.toFixed(3), realLength: realLen, enlarge: 1, final: { requested: L.final, applied: +fit.applied.toFixed(3), maxFit: +fit.max.toFixed(3), limitedBy: fit.limitedBy, extentsBefore: this.skeletonExtents, sizeBefore: sizeBefore.toArray().map((v) => +v.toFixed(2)), clearance: L.clearance }, top: +box.max.y.toFixed(2), rotationY: +angle.toFixed(3), size: size.toArray().map((v) => +v.toFixed(2)), triangles: g.userData.triangles, url: g.userData.url };
       this.#skeletonProxies(wrap, box);
     });
   }
