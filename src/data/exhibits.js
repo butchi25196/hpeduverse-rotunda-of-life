@@ -46,6 +46,16 @@ export const SKULL_SETS = {
 /** Chiều dài (m) đo trên GLB dẫn xuất (assets-derived/derive-report.json, sizeMeters trục Z) — dùng để xếp hàng trong tủ trước khi nạp. */
 const SKULL_LENGTH = { thrinaxodon: 0.088, morganucodon: 0.031, notharctus: 0.07, aegyptopithecus: 0.093, proconsul: 0.118, 'sahelanthropus-tchadensis': 0.161, 'australopithecus-afarensis': 0.159, 'homo-habilis': 0.173, 'homo-erectus': 0.21, 'jebel-irhoud': 0.207, 'homo-neanderthalensis': 0.229, 'homo-sapiens': 0.219 };
 export const skullLen = (slotId) => SKULL_LENGTH[slotId.replace(/^skull-/, '')] || 0.2;
+/** Hộp sọ quá nhỏ để nhìn trong tủ (realScale: mẫu rất nhỏ được phóng to và PHẢI ghi nhãn). Morganucodon dài 3,1 cm. */
+export const SKULL_BOOST = { 'skull-morganucodon': 3 };
+/** Hộp sọ không thuộc nhánh người: trưng bày ở phòng hợp niên đại (04/12, theo đề xuất điều phối):
+ *  Thrinaxodon (cynodont, Tam Điệp sớm, sống sót qua ranh giới Permi–Tam Điệp) -> phòng 04; Morganucodon (thú sơ khai, Tam Điệp muộn) -> 05;
+ *  Notharctus, Aegyptopithecus, Proconsul (linh trưởng / vượn Tân Sinh) -> 10. [nhãn tủ, danh sách slot]. */
+export const SKULL_ROOM_CASES = {
+  4: [['Hộp sọ Thrinaxodon', ['skull-thrinaxodon']]],
+  5: [['Hộp sọ Morganucodon', ['skull-morganucodon']]],
+  10: [['Hộp sọ linh trưởng cổ', ['skull-notharctus', 'skull-aegyptopithecus', 'skull-proconsul']]],
+};
 /** Tên hiển thị của một mục skull-* */
 export const skullName = (slotId) => SKULLS.find((k) => `skull-${k[0]}` === slotId)?.[1] || null;
 
@@ -133,6 +143,8 @@ export const REPO_MODELS = {
  * `fossil: true` -> xếp vào tủ kính (fossilIds). Nội dung chờ duyệt khoa học; `source` để trống thay vì tự tạo trích dẫn.
  */
 import { species as speciesList } from './species.js';
+import { realScale } from './realScale.js';
+import { realScaleNote, realSpec } from '../scene/normalizeExhibit.js';
 
 export const EXTRA_SPECIES = [
   { id: 'coal-specimen', name: 'Mẫu than đá', size: 0.5, measure: false, room: 3, fossil: true, source: '', review: true,
@@ -173,6 +185,8 @@ export const DISPLAY_GRANDEUR = 1.08;
 export const GALLERY_SCALE = WORLD_SCALE * DISPLAY_GRANDEUR;
 
 export function scaleNote(id) {
+  // Giai đoạn 4: hiện vật có trong realScale.js dùng chung realSize (kích thước thật / trưng bày ×N / mô hình phóng to ×N).
+  if (realSpec(id)) return realScaleNote(id);
   const m = REPO_MODELS[id]; if (!m) return '';
   if (m.scaleNote) return m.scaleNote;
   const sp = speciesList.find((x) => x.id === id);
@@ -222,7 +236,10 @@ export function speciesModes(s) {
   const id = s.id === 'brachiosaurus-skeleton' ? 'brachiosaurus' : s.id;
   const out = [], add = (key, mid) => {
     const m = repoModel(mid); if (!m || out.some((o) => o.path === m.path)) return;
-    const sci = (key === 'life' || key === 'skeleton') && s.measure && s.size > 0 ? { size: s.size, axis: m.height ? 'height' : 'length', review: !!s.review } : null;
+    // Giai đoạn 4: PaleoDex đọc chung realSize (realScale.js) khi có; nếu không, số đo khoa học trong species.js.
+    const rs = realScale[mid] || realScale[id];
+    const sci = (key === 'life' || key === 'skeleton') && rs && rs.axis !== 'wingspan' ? { size: rs.realSize, axis: rs.axis === 'height' ? 'height' : 'length', review: !!s.review }
+      : (key === 'life' || key === 'skeleton') && s.measure && s.size > 0 ? { size: s.size, axis: m.height ? 'height' : 'length', review: !!s.review } : null;
     out.push({ key, label: MODE_LABEL[key], id: mid, path: m.path, kind: KIND_LABEL[m.kind], scientific: sci, speciesName: s.name });
   };
   const own = REPO_MODELS[id];
@@ -266,7 +283,9 @@ export function pilotConfig(zone) {
   const q = qp();
   if (!DIORAMA_PILOT.enabled || zone !== DIORAMA_PILOT.room || q.get('pilot') === '0') return null;
   const b = parseFloat(q.get('boost'));
-  return { ...DIORAMA_PILOT, boost: b >= 1 && b <= 3 ? b : DIORAMA_PILOT.boost };
+  // Giai đoạn 4 (04/12): T. rex có trong realScale -> kích thước do normalizeExhibit quyết định (chế độ trưng bày); bỏ boost ×2,0.
+  const base = realScale[DIORAMA_PILOT.livingId] ? 1 : DIORAMA_PILOT.boost;
+  return { ...DIORAMA_PILOT, boost: b >= 1 && b <= 3 ? b : base };
 }
 /** Ghi chú tỉ lệ cho hiện vật pilot: so kích thước trưng bày với kích thước khoa học (size thật × DISPLAY_GRANDEUR × boost). */
 export function pilotScaleNote(sizeM, boost) {

@@ -1,0 +1,449 @@
+{
+  "date": "2026-12-04T07:00:08.359Z",
+  "pass": 30,
+  "total": 30,
+  "results": [
+    {
+      "n": "Pilot 07: T. rex phục dựng = realScale 12,3 m × trưng bày ×1,25 (một lần, × hệ số trần)",
+      "ok": true,
+      "d": {
+        "len": 20.966,
+        "fit": 1,
+        "expect": 20.966
+      }
+    },
+    {
+      "n": "Pilot 07: bộ xương và Triceratops theo realScale (12,3 m, 8,5 m × ×1,25), không nhân pilot",
+      "ok": true,
+      "d": {
+        "sk": 20.966,
+        "tri": 14.488
+      }
+    },
+    {
+      "n": "Pilot 07: T. rex không chạm trần (đỉnh ≤ H − 1,3)",
+      "ok": true,
+      "d": {
+        "top": 6.751,
+        "H": 12
+      }
+    },
+    {
+      "n": "Pilot 07: đúng một bệ tiểu cảnh, cho hiện vật PHỤC DỰNG; bộ xương ở bệ cổ điển",
+      "ok": true,
+      "d": {
+        "dio": 1
+      }
+    },
+    {
+      "n": "Tiểu cảnh: đất/trầm tích, đá, dương xỉ, bụi cây có hoa, thân gỗ đổ (thực vật Phấn Trắng muộn)",
+      "ok": true,
+      "d": [
+        "đất/trầm tích",
+        "26 đá",
+        "29 cụm dương xỉ",
+        "6 bụi cây có hoa",
+        "1 thân gỗ đổ"
+      ]
+    },
+    {
+      "n": "Tiểu cảnh: thực vật không che giải phẫu (vùng chân phẳng, chân T. rex đặt đúng mặt đất 0,57)",
+      "ok": true,
+      "d": 0.57
+    },
+    {
+      "n": "Cột chắn di sản: cao 0,85–1,0 m, cách 1,5–2,2 m, võng 0,1–0,2 m (đồng cổ + nhung Burgundy)",
+      "ok": true,
+      "d": {
+        "variant": "brass",
+        "posts": 28,
+        "spacing": 2,
+        "height": 0.95,
+        "sag": 0.15
+      }
+    },
+    {
+      "n": "Tiểu cảnh: 2 đèn rọi có thân đèn, đăng ký như bộ đèn (tắt/bật theo L)",
+      "ok": true,
+      "d": 2
+    },
+    {
+      "n": "Kiểm toán đèn phòng 07: mọi bộ đèn (kể cả 2 đèn rọi tiểu cảnh) có ánh sáng thật tới mục tiêu",
+      "ok": true,
+      "d": {
+        "n": 2,
+        "lux": [
+          45,
+          45
+        ],
+        "failing": []
+      }
+    },
+    {
+      "n": "Phím L tắt/bật đèn rọi tiểu cảnh, không đụng giếng trời O",
+      "ok": true,
+      "d": {
+        "off": [
+          0,
+          0
+        ],
+        "on": [
+          7308,
+          7308
+        ],
+        "sky": [
+          true,
+          true
+        ]
+      }
+    },
+    {
+      "n": "Người tham chiếu human-reference.glb chuẩn hoá đúng 1,80 m (× WORLD_SCALE trong phòng)",
+      "ok": true,
+      "d": {
+        "heightUnits": 2.455,
+        "heightM": 1.8,
+        "srcHeight": 0.981
+      }
+    },
+    {
+      "n": "Va chạm tiểu cảnh: trong vòng dây chặn, ngoài dây đi được, điểm xuất hiện và cửa thông",
+      "ok": true,
+      "d": {
+        "inRope": false,
+        "outside": true,
+        "side": false,
+        "spawn": true,
+        "door": true
+      }
+    },
+    {
+      "n": "Đi thẳng vào tiểu cảnh bằng phím W: đã tiến lại gần, dừng TRƯỚC mép vùng an toàn, không xuyên dây",
+      "ok": true,
+      "d": {
+        "z": -1.6710312500000006,
+        "front": -2.7190312500000005,
+        "gap": 1.05
+      }
+    },
+    {
+      "n": "Không bị kẹt: lùi lại (S) rời mép được",
+      "ok": true,
+      "d": {
+        "from": -1.6710312500000006,
+        "to": -0.21903125000000045
+      }
+    },
+    {
+      "n": "Picking T. rex từ ngoài hàng rào (thân) → mở hồ sơ trex",
+      "ok": true,
+      "d": {
+        "ok": true,
+        "id": "trex",
+        "screen": [
+          500.6,
+          372.7
+        ]
+      }
+    },
+    {
+      "n": "Picking xuyên kính tủ case.glb: chọn được răng T. rex",
+      "ok": true,
+      "d": {
+        "ok": true,
+        "id": "trex-tooth",
+        "screen": [
+          800,
+          522.1
+        ]
+      }
+    },
+    {
+      "n": "Tủ kính case.glb (AR-09) dùng cho mẫu nhỏ; kính truyền qua (transmission) được thay bằng kính chung",
+      "ok": true,
+      "d": {
+        "source": "AR-09",
+        "count": 1,
+        "parts": 2,
+        "drawCalls": 2,
+        "nativeSize": [
+          2.131,
+          2.609,
+          2.131
+        ],
+        "scale": 1.126,
+        "transmissionReplaced": true
+      }
+    },
+    {
+      "n": "Tủ kính treo tường: có vật cản, không đi xuyên tủ",
+      "ok": true,
+      "d": {
+        "n": 2,
+        "wsafe": [
+          false,
+          false
+        ]
+      }
+    },
+    {
+      "n": "?pilot=0: không tiểu cảnh, T. rex vẫn theo realScale (12,3 m × ×1,25)",
+      "ok": true,
+      "d": {
+        "len": 20.966
+      }
+    },
+    {
+      "n": "?showcase=0: T. rex = 12,3 m × 1,1 (realScale.boost), không chế độ trưng bày",
+      "ok": true,
+      "d": {
+        "len": 18.45,
+        "fit": 1,
+        "real": {
+          "id": "trex",
+          "expected": 13.53,
+          "boost": 1.1,
+          "axis": "length",
+          "limitedBy": null,
+          "frame": null,
+          "mount": "plinth",
+          "mounted": true,
+          "supportY": 0.57
+        }
+      }
+    },
+    {
+      "n": "Sảnh: 4 tủ trụ tròn với vật cản hình tròn",
+      "ok": true,
+      "d": [
+        1.22,
+        1.22,
+        1.22,
+        1.22
+      ]
+    },
+    {
+      "n": "Sảnh: vật cản tròn chặn trong bán kính, ngoài bán kính đi được (không còn ô vuông 1,7)",
+      "ok": true,
+      "d": [
+        {
+          "c": false,
+          "edge": false,
+          "out": true
+        },
+        {
+          "c": false,
+          "edge": false,
+          "out": true
+        },
+        {
+          "c": false,
+          "edge": false,
+          "out": true
+        },
+        {
+          "c": false,
+          "edge": false,
+          "out": true
+        }
+      ]
+    },
+    {
+      "n": "Sảnh: 4 tủ trụ tròn, 2 phướn Burgundy, 2 lối dây inox đã dựng",
+      "ok": true,
+      "d": {
+        "round-vitrine": 4,
+        "hall-banner": 2,
+        "hall-furniture": 1,
+        "stanchions-inox": 2
+      }
+    },
+    {
+      "n": "Sảnh: điểm xuất hiện cổng chính và 11 điểm trở về từ phòng đều an toàn",
+      "ok": true,
+      "d": [
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "n": "Sảnh: Brachiosaurus dài đúng 22 m, không phóng thêm (Giai đoạn 4)",
+      "ok": true,
+      "d": {
+        "realLength": 22,
+        "size": [
+          22,
+          22.01,
+          4.58
+        ]
+      }
+    },
+    {
+      "n": "Sảnh: picking mẫu trong tủ trụ tròn xuyên kính cong",
+      "ok": true,
+      "d": {
+        "ok": true,
+        "id": "trilobite",
+        "screen": [
+          800,
+          557
+        ]
+      }
+    },
+    {
+      "n": "11 phòng: điểm xuất hiện an toàn và cửa phòng thông",
+      "ok": true,
+      "d": [
+        [
+          1,
+          true,
+          true
+        ],
+        [
+          2,
+          true,
+          true
+        ],
+        [
+          3,
+          true,
+          true
+        ],
+        [
+          4,
+          true,
+          true
+        ],
+        [
+          5,
+          true,
+          true
+        ],
+        [
+          6,
+          true,
+          true
+        ],
+        [
+          7,
+          true,
+          true
+        ],
+        [
+          8,
+          true,
+          true
+        ],
+        [
+          9,
+          true,
+          true
+        ],
+        [
+          10,
+          true,
+          true
+        ],
+        [
+          11,
+          true,
+          true
+        ]
+      ]
+    },
+    {
+      "n": "11 phòng: mọi phòng có tủ mẫu nhỏ đều dùng case.glb (instancing, đủ số tủ)",
+      "ok": true,
+      "d": [
+        [
+          1,
+          1,
+          1,
+          null
+        ],
+        [
+          2,
+          1,
+          1,
+          null
+        ],
+        [
+          3,
+          3,
+          3,
+          null
+        ],
+        [
+          4,
+          4,
+          4,
+          null
+        ],
+        [
+          5,
+          2,
+          2,
+          null
+        ],
+        [
+          6,
+          1,
+          1,
+          null
+        ],
+        [
+          7,
+          1,
+          1,
+          null
+        ],
+        [
+          8,
+          1,
+          1,
+          null
+        ],
+        [
+          9,
+          3,
+          3,
+          null
+        ],
+        [
+          10,
+          1,
+          1,
+          null
+        ],
+        [
+          11,
+          2,
+          2,
+          null
+        ]
+      ]
+    },
+    {
+      "n": "Tiểu cảnh chỉ ở phòng pilot 07 (chưa nhân rộng khi chưa nghiệm thu)",
+      "ok": true,
+      "d": [
+        7
+      ]
+    },
+    {
+      "n": "Không có lỗi JavaScript trong toàn bộ test V2.1",
+      "ok": true,
+      "d": []
+    }
+  ]
+}
