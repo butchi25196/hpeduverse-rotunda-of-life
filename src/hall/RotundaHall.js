@@ -1,7 +1,7 @@
 // Sảnh chính Rotunda — GLB thực tế (arch, cột modular qua ColumnFactory, main-door, wall-sconce, track-spot,
 // brachiosaurus-skeleton) + kiến trúc procedural (sàn, tường tròn, entablature tròn, mái vòm coffer + oculus,
 // bệ, rào đồng thau dây nhung, khung tranh, ray đèn) + ánh sáng lập trình.
-// Phase 1: coffer.glb và cornice.glb KHÔNG còn đặt vào sảnh (file giữ nguyên trong assets/).
+// Phase 1: coffer.glb và cornice.glb KHÔNG còn đặt vào sảnh (03/12/2026: đã loại bỏ khỏi repo theo yêu cầu người dùng).
 // Toạ độ: mét, Y-up, tâm sảnh tại gốc; phân khu i có tâm tại góc a = i·30° theo hướng (sin a, 0, cos a);
 // phân khu 0 = cổng chính (+Z) như V5. Mỗi phân khu có hệ cục bộ: +X tiếp tuyến, +Z hướng vào tâm.
 import * as THREE from 'three';
@@ -337,7 +337,7 @@ export class RotundaHall {
     const archi = this.#own(new THREE.Mesh(latheRing([...prof.architrave, ...prof.cornice], 240), stone));
     archi.name = 'entablature'; archi.receiveShadow = true;
     // Frieze: phù điêu acanthus + đường cuộn procedural (normal map + albedo hốc tối), 96 ô lặp/vòng;
-    // tâm mỗi ô trùng một huy chương 3D (#buildOrnaments). Trước đây dùng ảnh phẳng TX-08 (vẫn giữ trong manifest).
+    // tâm mỗi ô trùng một huy chương 3D (#buildOrnaments). Trước đây dùng ảnh phẳng TX-08 (đã loại bỏ 03/12/2026).
     const friezeGeo = latheRing(prof.frieze, 360);
     const ft = friezeTextures(this.tier === 'high' ? 2048 : 1024);
     const [fy0, fy1] = [prof.frieze[0][0][0], prof.frieze[0][1][0]];

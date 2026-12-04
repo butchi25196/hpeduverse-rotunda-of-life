@@ -19,7 +19,6 @@ export const COLUMN_SOURCES = {
   base: 'AR-01B',
   shaft: 'AR-01C',
   capital: 'AR-01D',
-  reference: 'AR-01F', // column-full.glb: chỉ dùng đối chiếu hình dáng, không đặt vào cảnh
 };
 
 const PARTS = ['base', 'shaft', 'capital'];

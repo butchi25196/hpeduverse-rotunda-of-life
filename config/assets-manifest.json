@@ -1,7 +1,7 @@
 {
   "source": "checklist-v7.xlsx, 4 nhóm tài nguyên; trạng thái do người dùng đánh dấu, chưa kiểm tra file thực tế",
   "revision": "phase1-v5-v7+phase1-2026-12-01+phase1-2026-12-02c",
-  "count": 180,
+  "count": 175,
   "reportedAvailable": 115,
   "roadmap": {
     "P1": "Nền tảng · sảnh Rotunda · đồ hoạ, ánh sáng, vật liệu · UI/UX (design tokens, menu sách, HUD, màn hình tải) · điều khiển",
@@ -24,19 +24,6 @@
       "source": null,
       "license": null,
       "notes": "Đầu cột Corinthian và chân cột có hình học nổi; một mẫu lặp lại. Giữ UV/PBR. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ. [Phase 1 – 2026-12-01] Thay bằng bộ cột modular AR-01B/C/D qua ColumnFactory; column.glb chỉ còn là fallback khi bộ modular lỗi."
-    },
-    {
-      "id": "AR-01F",
-      "group": "Kiến trúc GLB",
-      "location": "Chung",
-      "name": "Cột Corinthian nguyên khối (tham chiếu)",
-      "priority": "P0",
-      "format": "GLB",
-      "path": "assets/architecture/column-full.glb",
-      "reportedStatus": "Đã tải/tạo",
-      "source": "Người dùng bổ sung 2026-12-01",
-      "license": null,
-      "notes": "Chỉ dùng đối chiếu hình dáng/tỉ lệ khi lắp ráp modular; không đặt vào cảnh. Cùng hệ toạ độ với arch.glb."
     },
     {
       "id": "AR-01B",
@@ -104,19 +91,6 @@
       "notes": "Cổng chính đóng, GLB nguyên khối được chấp nhận. Không animation bắt buộc. Click -> xác nhận -> menu sách."
     },
     {
-      "id": "AR-04",
-      "group": "Kiến trúc GLB",
-      "location": "Chung",
-      "name": "Phào chỉ cổ điển",
-      "priority": "P0",
-      "format": "GLB",
-      "path": "assets/architecture/cornice.glb",
-      "reportedStatus": "Đã tải/tạo",
-      "source": null,
-      "license": null,
-      "notes": "Một đoạn phào hoa văn nổi, có thể lặp; phào trơn Claude tự dựng. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ. [Phase 1 – 2026-12-01] KHÔNG còn đặt trong sảnh: entablature/phào tròn liên tục dựng procedural (LatheGeometry). File giữ nguyên, không xoá."
-    },
-    {
       "id": "AR-07",
       "group": "Kiến trúc GLB",
       "location": "Chung",
@@ -180,19 +154,6 @@
       "source": null,
       "license": null,
       "notes": "Sổ mở có giấy, gáy, bìa; đặt trên bàn nghiên cứu, vùng click mở bài đánh giá. Có thể lấy cùng bàn nếu node sổ tách riêng. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ."
-    },
-    {
-      "id": "AR-05",
-      "group": "Kiến trúc GLB",
-      "location": "Chung",
-      "name": "Ô trang trí chìm mái vòm",
-      "priority": "P2",
-      "format": "GLB",
-      "path": "assets/architecture/coffer.glb",
-      "reportedStatus": "Đã tải/tạo",
-      "source": null,
-      "license": null,
-      "notes": "Người dùng xác nhận đã có GLB mái vòm coffer.glb. Kiểm tra thực tế: nếu toàn mái, lắp một lần; nếu module, lặp phù hợp hình học. Không giả định kích thước hay topology. Ưu tiên tích hợp vào sảnh. [Phase 1 – 2026-12-01] KHÔNG còn đặt trong sảnh: mái vòm coffer + oculus dựng procedural (src/hall/HallArchitecture.js). File giữ nguyên, không xoá."
     },
     {
       "id": "AR-08",
@@ -518,19 +479,6 @@
       "source": null,
       "license": null,
       "notes": "Chỉ bổ sung nếu GLB chưa có vật liệu phù hợp. Bộ map đồng bộ; normal OpenGL +Y; basecolor sRGB, data linear; medallion UV riêng. Chỉ lấy nếu GLB chưa có PBR phù hợp; không mua/tải trùng. Tên các map: textures/floor-medallion/normal.png; roughness.png; ao.png; metalness.png (nếu cần, cùng thư mục). AI chỉ tạo BaseColor."
-    },
-    {
-      "id": "TX-08",
-      "group": "Vật liệu và ánh sáng",
-      "location": "Chung",
-      "name": "Phào chỉ",
-      "priority": "P1",
-      "format": "WebP + PNG map (nếu có)",
-      "path": "assets/textures/ornament/basecolor.webp",
-      "reportedStatus": "Đã tải/tạo",
-      "source": null,
-      "license": null,
-      "notes": "Chỉ bổ sung nếu GLB chưa có vật liệu phù hợp. Bộ map đồng bộ; normal OpenGL +Y; basecolor sRGB, data linear; medallion UV riêng. Chỉ lấy nếu GLB chưa có PBR phù hợp; không mua/tải trùng. Tên các map: textures/ornament/normal.png; roughness.png; ao.png; metalness.png (nếu cần, cùng thư mục). AI chỉ tạo BaseColor."
     },
     {
       "id": "TX-11",
@@ -921,19 +869,6 @@
       "source": null,
       "license": null,
       "notes": "BẮT BUỘC. Thay Diplodocus. Dùng lại cho bộ xương chính phòng 06; cùng basename; xác minh đúng taxon, tư thế, kích thước. Không dùng thay phục dựng brachiosaurus.glb."
-    },
-    {
-      "id": "SK-02",
-      "group": "Khủng long",
-      "location": "My Museum",
-      "name": "Bộ xương T. rex chia 12 nhóm",
-      "priority": "P0",
-      "format": "GLB",
-      "path": "assets/rewards/trex-skeleton-grouped.glb",
-      "reportedStatus": "Đã tải/tạo",
-      "source": null,
-      "license": null,
-      "notes": "BẮT BUỘC cho Legacy of Life. Một GLB 12 node PART_01_PELVIS…PART_12_TAIL_DISTAL; bảo toàn tư thế/vật liệu; giá đỡ riêng. Có thể lấy cùng GLB nguồn SK-04 rồi tạo bản grouped, không tải hai mẫu khác nhau. [Kiểm kê 02/12 đợt 3: file có 6 node/4 mesh, KHÔNG có 12 node PART_01–PART_12 → chưa ghép từng mảnh được; cần xuất lại, giữ tên file.] [02/12/2026] HỦY yêu cầu xuất lại (Master Directive 11): Legacy of Life dùng 12 ảnh assets/rewards/trex-parts/ + assets/exhibits/07/trex-skeleton.glb. File giữ nguyên, không còn được dùng."
     },
     {
       "id": "M-05-coelophysis",
@@ -2398,6 +2333,36 @@
       "SFX-submit",
       "SFX-toggle-off",
       "SFX-toggle-on"
+    ]
+  },
+  "retiredAssets": {
+    "note": "03/12/2026: người dùng yêu cầu loại bỏ tài nguyên không dùng. Đã git rm các tệp dưới đây (khôi phục bằng git checkout <commit trước> -- <path>). coffer.glb: người dùng quyết định mái vòm giữ procedural.",
+    "items": [
+      {
+        "id": "AR-01F",
+        "path": "assets/architecture/column-full.glb",
+        "name": "Cột Corinthian nguyên khối (tham chiếu)"
+      },
+      {
+        "id": "AR-04",
+        "path": "assets/architecture/cornice.glb",
+        "name": "Phào chỉ cổ điển"
+      },
+      {
+        "id": "AR-05",
+        "path": "assets/architecture/coffer.glb",
+        "name": "Ô trang trí chìm mái vòm"
+      },
+      {
+        "id": "TX-08",
+        "path": "assets/textures/ornament/basecolor.webp",
+        "name": "Phào chỉ"
+      },
+      {
+        "id": "SK-02",
+        "path": "assets/rewards/trex-skeleton-grouped.glb",
+        "name": "Bộ xương T. rex chia 12 nhóm"
+      }
     ]
   }
 }
