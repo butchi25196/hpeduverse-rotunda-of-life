@@ -1,0 +1,26 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 1,
+  "title": "Sổ giám định · Sự bùng nổ của sự sống",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": { "Nhận biết": 4, "Thông hiểu": 4, "Vận dụng": 2 },
+  "passScore": 8,
+  "questions": [
+    { "level": "Nhận biết", "q": "Kỷ Cambri cách đây khoảng bao lâu?", "o": ["66–23 triệu năm", "539–485 triệu năm", "252–201 triệu năm", "4,5 tỉ năm"], "a": 1, "e": "Kỷ Cambri kéo dài khoảng 539–485 triệu năm trước, mở đầu đại Cổ Sinh.", "ref": "trilobite" },
+    { "level": "Nhận biết", "q": "Bọ ba thùy thuộc nhóm động vật nào?", "o": ["Thân mềm", "Chân khớp", "Cá", "Bò sát"], "a": 1, "e": "Bọ ba thùy là động vật chân khớp biển có bộ xương ngoài phân đốt.", "ref": "trilobite" },
+    { "level": "Nhận biết", "q": "Sinh vật nào có năm mắt và một vòi dài phía trước?", "o": ["Opabinia", "Hallucigenia", "Bọ ba thùy", "Anomalocaris"], "a": 0, "e": "Opabinia nổi tiếng với năm mắt có cuống và vòi có kẹp.", "ref": "opabinia" },
+    { "level": "Nhận biết", "q": "Anomalocaris dùng bộ phận nào để bắt mồi?", "o": ["Hai phần phụ có gai phía trước đầu", "Đuôi có chùy", "Vòi dài", "Hai hàng gai trên lưng"], "a": 0, "e": "Anomalocaris có hai phần phụ trước đầu với các gai để bắt mồi.", "ref": "anomalocaris" },
+    { "level": "Nhận biết", "q": "Sinh vật Cambri nào có hai hàng gai trên lưng và nhiều chân mềm?", "o": ["Opabinia", "Hallucigenia", "Anomalocaris", "Bọ ba thùy"], "a": 1, "e": "Hallucigenia có hai hàng gai cứng trên lưng và các cặp chân mềm.", "ref": "hallucigenia" },
+    { "level": "Nhận biết", "q": "Đá phiến Burgess – nơi tìm thấy nhiều hóa thạch Cambri mô mềm – nằm ở nước nào?", "o": ["Trung Quốc", "Canada", "Australia", "Việt Nam"], "a": 1, "e": "Đá phiến Burgess nằm ở dãy Rocky, British Columbia, Canada.", "ref": "opabinia" },
+    { "level": "Thông hiểu", "q": "Vì sao sự xuất hiện của vỏ cứng giúp hóa thạch kỷ Cambri phong phú hơn?", "o": ["Vỏ cứng khó bị phân hủy nên dễ hóa thạch", "Vỏ cứng phát sáng", "Vỏ cứng làm sinh vật lớn hơn", "Vỏ cứng tan trong nước"], "a": 0, "e": "Phần cứng như vỏ và bộ xương ngoài tồn tại lâu hơn mô mềm, nên dễ được bảo tồn thành hóa thạch.", "ref": "trilobite" },
+    { "level": "Thông hiểu", "q": "Vì sao đá phiến Burgess đặc biệt quan trọng?", "o": ["Có nhiều vàng", "Bảo tồn cả phần mô mềm của sinh vật", "Chỉ có hóa thạch khủng long", "Là đá núi lửa"], "a": 1, "e": "Bùn mịn chôn vùi nhanh đã giữ lại cả cơ thể mềm – điều rất hiếm trong hóa thạch.", "ref": "hallucigenia" },
+    { "level": "Thông hiểu", "q": "Câu chuyện Hallucigenia từng bị dựng ngược cho thấy điều gì về khoa học?", "o": ["Khoa học không bao giờ sai", "Khoa học tự điều chỉnh khi có bằng chứng mới", "Hóa thạch không đáng tin", "Không nên nghiên cứu sinh vật nhỏ"], "a": 1, "e": "Các mẫu mới ở Trung Quốc và Canada giúp sửa lại phục dựng cũ – khoa học tiến bộ nhờ bằng chứng.", "ref": "hallucigenia" },
+    { "level": "Thông hiểu", "q": "Vì sao các bộ phận của Anomalocaris từng bị xếp thành nhiều loài khác nhau?", "o": ["Vì chúng được tìm tách rời nhau", "Vì Anomalocaris có nhiều đầu", "Vì nhà khoa học cố ý", "Vì chúng sống ở các kỷ khác nhau"], "a": 0, "e": "Phần phụ, miệng và thân được tìm riêng lẻ; chỉ khi có mẫu đầy đủ hơn mới ghép được thành một con vật.", "ref": "anomalocaris" },
+    { "level": "Thông hiểu", "q": "Bọ ba thùy thường được tìm thấy dưới dạng nào?", "o": ["Xác đông lạnh", "Bộ xương ngoài lột xác hoặc vỏ hóa đá", "Hổ phách", "Lông vũ"], "a": 1, "e": "Bọ ba thùy lột xác nhiều lần, mỗi lần để lại một bộ xương ngoài có thể hóa thạch.", "ref": "trilobite" },
+    { "level": "Thông hiểu", "q": "Mắt bọ ba thùy có thấu kính làm bằng gì?", "o": ["Thủy tinh", "Khoáng vật canxit", "Sừng", "Xương"], "a": 1, "e": "Mắt kép của bọ ba thùy có thấu kính canxit – loại mắt hiếm gặp trong giới động vật.", "ref": "trilobite" },
+    { "level": "Vận dụng", "q": "Em tìm thấy hóa thạch bọ ba thùy trong một lớp đá. Kết luận nào hợp lý nhất?", "o": ["Lớp đá hình thành trên cạn khô", "Lớp đá có lẽ hình thành dưới biển trong đại Cổ Sinh", "Lớp đá có tuổi dưới 1 triệu năm", "Lớp đá có khủng long"], "a": 1, "e": "Bọ ba thùy sống ở biển và chỉ tồn tại trong đại Cổ Sinh (Cambri đến Permi).", "ref": "trilobite" },
+    { "level": "Vận dụng", "q": "Một mô hình Opabinia dài 1,4 m được làm từ con vật dài 7 cm. Mô hình được phóng to khoảng bao nhiêu lần?", "o": ["2 lần", "7 lần", "20 lần", "140 lần"], "a": 2, "e": "1,4 m = 140 cm; 140 ÷ 7 = 20 lần.", "ref": "opabinia" },
+    { "level": "Vận dụng", "q": "Màu sắc của Anomalocaris trong tranh minh họa nên được hiểu như thế nào?", "o": ["Là màu thật đo được", "Là giả định của họa sĩ", "Được ghi trong hóa thạch", "Giống hệt tôm hùm"], "a": 1, "e": "Hóa thạch Burgess hiếm khi lưu giữ màu; màu trong tranh là diễn giải nghệ thuật.", "ref": "anomalocaris" },
+    { "level": "Vận dụng", "q": "Bọ ba thùy tuyệt chủng cuối kỷ Permi. Hóa thạch bọ ba thùy có thể nằm cùng lớp với hóa thạch khủng long không?", "o": ["Có, rất thường gặp", "Không, vì khủng long xuất hiện sau khi bọ ba thùy tuyệt chủng", "Có, nếu lớp đá ở biển", "Chỉ ở Canada"], "a": 1, "e": "Khủng long xuất hiện khoảng 230 triệu năm trước, sau khi bọ ba thùy biến mất (khoảng 252 triệu năm trước).", "ref": "trilobite" }
+  ]
+}

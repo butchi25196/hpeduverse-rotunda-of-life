@@ -1,0 +1,95 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 11,
+  "slug": "11-human-evolution",
+  "title": "Hành trình tiến hóa của con người",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Đại Tân Sinh – kỷ Neogen và Đệ Tứ", "label": "khoảng 7 triệu năm trước đến nay", "startMa": 7, "endMa": 0, "note": "Thời điểm tách nhánh người – tinh tinh là ước tính." },
+  "intro": "Con người không tiến hóa từ tinh tinh. Người và tinh tinh có chung một tổ tiên sống khoảng 6–7 triệu năm trước, sau đó mỗi nhánh tiến hóa theo con đường riêng. Cây phả hệ loài người có nhiều nhánh; nhiều loài người từng cùng tồn tại.",
+  "keyIdeas": [
+    "Tiến hóa loài người có dạng cây phân nhánh, không phải một bậc thang thẳng.",
+    "Homo sapiens xuất hiện ở châu Phi khoảng 300.000 năm trước.",
+    "Công cụ đá là bằng chứng khảo cổ về hành vi và trí tuệ của người tiền sử."
+  ],
+  "painting": { "title": "Cây phả hệ loài người", "caption": "Tranh minh họa các loài người cổ trên cây phân nhánh. Mặt và tóc là phục dựng; mô mềm là giả định." },
+  "panorama": { "title": "Ra khỏi châu Phi", "caption": "Toàn cảnh minh họa các làn sóng di cư của người cổ. Các tuyến đường là đơn giản hóa từ bằng chứng hóa thạch và di truyền." },
+  "film": { "title": "Thước phim quá khứ: Từ viên đá đầu tiên", "synopsis": "Phim theo dòng thời gian công nghệ đá: từ những mảnh đá ghè đơn giản đến rìu tay cân đối và công cụ tinh xảo của người hiện đại.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định hộp sọ, công cụ đá và giải thích vì sao tiến hóa loài người là một cây phân nhánh." },
+  "vietnam": {
+    "title": "Liên hệ Việt Nam",
+    "text": "Văn hóa Hòa Bình – được nhà khảo cổ Madeleine Colani đặt tên năm 1932 theo tỉnh Hòa Bình – là một nền văn hóa săn bắt, hái lượm thời đồ đá ở Đông Nam Á, nổi tiếng với công cụ đá cuội ghè một mặt. Niên đại chi tiết vẫn đang được nghiên cứu.",
+    "review": true
+  },
+  "exhibits": [
+    {
+      "id": "hominin-skull", "name": "Dãy hộp sọ hominin", "scientificName": null,
+      "group": "Hominin – nhóm gồm người hiện đại và các họ hàng đã tuyệt chủng",
+      "age": "Khoảng 7 triệu năm trước đến nay (tùy hộp sọ)",
+      "size": null, "diet": null, "habitat": null,
+      "summary": "Dãy hộp sọ cho phép so sánh hình dạng: thể tích não, gờ trên mắt, độ nhô của mặt và cằm. Thứ tự sắp xếp là để so sánh, không phải chuỗi tổ tiên – con cháu thẳng hàng.",
+      "features": ["Thể tích hộp sọ nhìn chung tăng theo thời gian ở chi Homo.", "Người hiện đại có trán cao, mặt phẳng và có cằm."],
+      "discovery": { "year": 1974, "by": "Donald Johanson và cộng sự (ví dụ nổi tiếng: “Lucy”)", "place": "Hadar, Ethiopia", "note": "Lucy thuộc loài Australopithecus afarensis, khoảng 3,2 triệu năm tuổi." },
+      "evidence": "Hóa thạch hộp sọ và răng từ châu Phi, châu Á, châu Âu.",
+      "misconception": "Con người không tiến hóa từ tinh tinh hay khỉ đột ngày nay.",
+      "unknown": "Quan hệ chính xác giữa nhiều loài hominin vẫn đang được tranh luận.",
+      "review": true
+    },
+    {
+      "id": "homo-erectus", "name": "Homo erectus", "scientificName": "Homo erectus",
+      "group": "Người đứng thẳng – chi Homo",
+      "age": "Khoảng 1,9 triệu đến khoảng 110.000 năm trước",
+      "size": "Chiều cao người trưởng thành ước tính khoảng 1,45–1,85 m.",
+      "diet": "Ăn tạp, có thịt",
+      "habitat": "Châu Phi và châu Á",
+      "summary": "Homo erectus có tỉ lệ cơ thể gần với người hiện đại, chân dài, đi bộ đường dài giỏi. Đây là một trong những loài người đầu tiên lan rộng ra ngoài châu Phi và tồn tại rất lâu.",
+      "features": ["Gờ trên mắt dày.", "Hộp sọ dài, thấp.", "Gắn với công cụ rìu tay."],
+      "discovery": { "year": 1891, "by": "Eugène Dubois", "place": "Trinil, đảo Java, Indonesia", "note": "Khi đó gọi là “Người Java”." },
+      "evidence": "Hóa thạch ở châu Phi, Trung Quốc, Indonesia; công cụ đá kiểu Acheulean.",
+      "misconception": "Homo erectus không phải một bậc thang bắt buộc trên đường dẫn tới người hiện đại.",
+      "unknown": "Thời điểm Homo erectus kiểm soát được lửa vẫn còn tranh luận.",
+      "review": true
+    },
+    {
+      "id": "homo-sapiens", "name": "Homo sapiens", "scientificName": "Homo sapiens",
+      "group": "Người hiện đại",
+      "age": "Khoảng 300.000 năm trước đến nay",
+      "size": null,
+      "diet": "Ăn tạp",
+      "habitat": "Khắp thế giới",
+      "summary": "Homo sapiens xuất hiện ở châu Phi rồi lan ra khắp thế giới. Trên đường đi, người hiện đại đã gặp và giao phối với người Neanderthal và người Denisova – dấu vết vẫn còn trong ADN của nhiều người ngày nay.",
+      "features": ["Hộp sọ tròn, trán cao.", "Mặt phẳng, có cằm.", "Nghệ thuật, đồ trang sức và công cụ tinh xảo."],
+      "discovery": { "year": 2017, "by": "Jean-Jacques Hublin và cộng sự công bố niên đại", "place": "Jebel Irhoud, Morocco", "note": "Các hóa thạch ở đây có tuổi khoảng 300.000 năm, đẩy lùi thời điểm xuất hiện của loài người." },
+      "evidence": "Hóa thạch, công cụ, nghệ thuật hang động và ADN cổ.",
+      "misconception": "Người hiện đại không phải “đích đến cuối cùng” của tiến hóa; tiến hóa không có mục đích định trước.",
+      "unknown": "Chi tiết các làn sóng di cư ra khỏi châu Phi vẫn được làm rõ dần.",
+      "review": true
+    },
+    {
+      "id": "stone-tool", "name": "Công cụ đá", "scientificName": null,
+      "group": "Hiện vật khảo cổ",
+      "age": "Công cụ cổ nhất được biết khoảng 3,3 triệu năm tuổi",
+      "size": null, "diet": null, "habitat": null,
+      "summary": "Công cụ đá được tạo ra bằng cách ghè, đập để lấy cạnh sắc. Từ các mảnh tước đơn giản, người cổ dần làm được rìu tay cân đối và về sau là mũi nhọn, lưỡi dao tinh xảo.",
+      "features": ["Vết ghè tạo cạnh sắc.", "Rìu tay hình giọt nước cân đối hai mặt (kiểu Acheulean)."],
+      "discovery": { "year": 2015, "by": "Sonia Harmand và cộng sự công bố", "place": "Lomekwi 3, Kenya", "note": "Công cụ đá cổ nhất được biết; trước đó các công cụ kiểu Oldowan khoảng 2,6 triệu năm được coi là cổ nhất." },
+      "evidence": "Dấu vết ghè trên đá và vết cắt trên xương động vật.",
+      "misconception": "Mô hình trưng bày là bản minh họa, không phải công cụ thật.",
+      "unknown": "Loài nào làm ra những công cụ cổ nhất vẫn chưa xác định.",
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-11-01", "stop": 1, "title": "Tiến hóa phân nhánh", "audio": "assets/audio/narration/11/stop-01.mp3", "subtitles": "assets/audio/narration/11/stop-01.vtt",
+      "text": "Con người không tiến hóa từ tinh tinh. Người và tinh tinh có chung một tổ tiên sống khoảng sáu đến bảy triệu năm trước. Từ đó, cây phả hệ loài người phân thành nhiều nhánh, và đã có lúc nhiều loài người cùng sống trên Trái Đất." },
+    { "code": "VO-11-02", "stop": 2, "title": "Hộp sọ hominin", "audio": "assets/audio/narration/11/stop-02.mp3", "subtitles": "assets/audio/narration/11/stop-02.vtt",
+      "text": "Hãy so sánh các hộp sọ: thể tích não, gờ trên mắt, độ nhô của mặt và chiếc cằm. Dãy hộp sọ được xếp để em dễ so sánh, nhưng đó không phải một hàng tổ tiên nối tiếp nhau thẳng tắp." },
+    { "code": "VO-11-03", "stop": 3, "title": "Homo erectus", "audio": "assets/audio/narration/11/stop-03.mp3", "subtitles": "assets/audio/narration/11/stop-03.vtt",
+      "text": "Homo erectus, người đứng thẳng, có chân dài và đi bộ đường dài giỏi. Đây là một trong những loài người đầu tiên rời châu Phi. Hóa thạch đầu tiên được tìm thấy năm 1891 trên đảo Java, khá gần Việt Nam." },
+    { "code": "VO-11-04", "stop": 4, "title": "Công cụ đá", "audio": "assets/audio/narration/11/stop-04.mp3", "subtitles": "assets/audio/narration/11/stop-04.vtt",
+      "text": "Công cụ đá là bằng chứng về bàn tay và trí óc của người tiền sử. Những công cụ cổ nhất được biết có tuổi khoảng 3,3 triệu năm. Ở Việt Nam, văn hóa Hòa Bình nổi tiếng với công cụ đá cuội ghè một mặt." }
+  ],
+  "sources": [
+    { "title": "Smithsonian – Human Origins", "url": "https://humanorigins.si.edu/" },
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" }
+  ]
+}

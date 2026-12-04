@@ -1,0 +1,93 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 10,
+  "slug": "10-cenozoic-mammals",
+  "title": "Kỷ nguyên động vật có vú",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Đại Tân Sinh", "label": "khoảng 66 triệu năm trước đến nay; hiện vật chủ yếu thuộc thế Pleistocen (thời băng hà)", "startMa": 66, "endMa": 0, "note": null },
+  "intro": "Động vật có vú đã xuất hiện từ thời khủng long nhưng phần lớn nhỏ bé. Sau khi khủng long không phải chim biến mất, thú đa dạng hóa nhanh chóng. Trong các thời kỳ băng hà gần đây, nhiều loài thú lớn có lông dày thích nghi với khí hậu lạnh.",
+  "keyIdeas": [
+    "Động vật có vú xuất hiện từ đại Trung Sinh, đa dạng hóa mạnh sau 66 triệu năm trước.",
+    "Lông dày, lớp mỡ, tai nhỏ là những thích nghi với khí hậu lạnh.",
+    "Nhiều loài thú lớn thời băng hà tuyệt chủng do kết hợp biến đổi khí hậu và tác động của con người; mức độ của từng yếu tố còn tranh luận."
+  ],
+  "painting": { "title": "Thảo nguyên băng hà", "caption": "Tranh minh họa ma mút lông dài và tê giác lông trên thảo nguyên lạnh. Màu lông là diễn giải dựa trên mẫu đông lạnh." },
+  "panorama": { "title": "Thời băng hà", "caption": "Toàn cảnh minh họa thảo nguyên lạnh thế Pleistocen. Không phải ảnh chụp." },
+  "film": { "title": "Thước phim quá khứ: Những gã khổng lồ lông dày", "synopsis": "Phim kể cách các nhà khoa học nghiên cứu xác ma mút đông lạnh ở Siberia và đọc lịch sử cuộc đời từ các lớp ngà.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định các loài thú thời băng hà và các thích nghi với khí hậu lạnh." },
+  "exhibits": [
+    {
+      "id": "mammoth", "name": "Voi ma mút lông dài", "scientificName": "Mammuthus primigenius",
+      "group": "Thú có vòi, họ Voi",
+      "age": "Thế Pleistocen; quần thể cuối cùng sống trên đảo Wrangel đến khoảng 4.000 năm trước",
+      "size": "Cao vai khoảng 2,7–3,4 m.",
+      "diet": "Ăn cỏ và cây bụi",
+      "habitat": "Thảo nguyên lạnh ở Á – Âu và Bắc Mỹ",
+      "summary": "Ma mút lông dài có lớp lông dày, lớp mỡ dưới da, tai và đuôi nhỏ để giữ nhiệt. Chúng là họ hàng gần của voi châu Á ngày nay.",
+      "features": ["Lông dài hai lớp.", "Ngà cong dài.", "Lưng có bướu mỡ và dốc về phía sau."],
+      "discovery": { "year": 1799, "by": "Johann Friedrich Blumenbach đặt tên khoa học", "place": "Siberia và nhiều nơi khác", "note": "Nhiều xác ma mút đông lạnh còn da, lông được tìm thấy ở Siberia, như con non “Lyuba” năm 2007." },
+      "evidence": "Xương, ngà, xác đông lạnh, ADN cổ và tranh vẽ của người tiền sử trong hang động.",
+      "misconception": "Ma mút không sống cùng thời với khủng long.",
+      "unknown": null,
+      "review": true
+    },
+    {
+      "id": "mammoth-tusk", "name": "Ngà voi ma mút", "scientificName": "Mammuthus primigenius",
+      "group": "Hóa thạch ngà",
+      "age": "Thế Pleistocen",
+      "size": "Ngà lớn dài tới khoảng 4 m.",
+      "diet": null, "habitat": null,
+      "summary": "Ngà là răng cửa biến đổi, mọc suốt đời. Ngà có các lớp tăng trưởng như vòng gỗ, ghi lại thông tin về mùa, sức khỏe và nơi con vật đã đi qua.",
+      "features": ["Cong xoắn.", "Mặt cắt có các vòng tăng trưởng."],
+      "discovery": null,
+      "evidence": "Phân tích hóa học các lớp ngà giúp tái hiện đường di chuyển của ma mút.",
+      "misconception": null,
+      "unknown": null,
+      "review": true
+    },
+    {
+      "id": "smilodon", "name": "Smilodon", "scientificName": "Smilodon (chi)",
+      "group": "Mèo răng kiếm (họ Mèo)",
+      "age": "Khoảng 2,5 triệu đến 10.000 năm trước",
+      "size": "Răng nanh trên dài tới khoảng 28 cm (kể cả chân răng).",
+      "diet": "Ăn thịt (thú lớn)",
+      "habitat": "Châu Mỹ",
+      "summary": "Smilodon có răng nanh trên rất dài và chi trước khỏe để vật ngã con mồi. Hàng nghìn hóa thạch được tìm thấy ở hố nhựa đường La Brea, Los Angeles.",
+      "features": ["Răng nanh dài dẹt.", "Hàm mở được góc rất rộng.", "Thân chắc, đuôi ngắn."],
+      "discovery": { "year": 1842, "by": "Peter Wilhelm Lund đặt tên", "place": "Brazil", "note": null },
+      "evidence": "Hàng nghìn bộ xương ở hố nhựa đường La Brea.",
+      "misconception": "Smilodon không phải hổ; nó thuộc một nhánh mèo đã tuyệt chủng.",
+      "unknown": "Smilodon sống đơn độc hay theo bầy vẫn còn tranh luận.",
+      "review": true
+    },
+    {
+      "id": "woolly-rhino", "name": "Tê giác lông", "scientificName": "Coelodonta antiquitatis",
+      "group": "Tê giác",
+      "age": "Thế Pleistocen",
+      "size": null,
+      "diet": "Ăn cỏ",
+      "habitat": "Thảo nguyên lạnh Á – Âu",
+      "summary": "Tê giác lông có lông dày và sừng trước dài, dẹt. Chúng sống cùng ma mút trên thảo nguyên lạnh và xuất hiện trong tranh hang động.",
+      "features": ["Lông dày.", "Sừng trước dài, dẹt."],
+      "discovery": null,
+      "evidence": "Xương, sừng và một số xác đông lạnh ở Siberia.",
+      "misconception": null,
+      "unknown": "Thời điểm tuyệt chủng chính xác và nguyên nhân còn được nghiên cứu.",
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-10-01", "stop": 1, "title": "Kỷ nguyên thú", "audio": "assets/audio/narration/10/stop-01.mp3", "subtitles": "assets/audio/narration/10/stop-01.vtt",
+      "text": "Động vật có vú đã sống cùng khủng long hàng trăm triệu năm, nhưng phần lớn chỉ nhỏ như chuột. Sau thảm họa 66 triệu năm trước, chúng nhanh chóng đa dạng hóa và chiếm lĩnh đất liền, biển cả và bầu trời." },
+    { "code": "VO-10-02", "stop": 2, "title": "Ma mút", "audio": "assets/audio/narration/10/stop-02.mp3", "subtitles": "assets/audio/narration/10/stop-02.vtt",
+      "text": "Voi ma mút lông dài có lớp lông dày, lớp mỡ và tai nhỏ để giữ ấm trên thảo nguyên băng giá. Một số xác ma mút được tìm thấy còn nguyên da và lông trong lớp đất đóng băng ở Siberia. Quần thể cuối cùng sống trên một hòn đảo đến khoảng bốn nghìn năm trước." },
+    { "code": "VO-10-03", "stop": 3, "title": "Smilodon", "audio": "assets/audio/narration/10/stop-03.mp3", "subtitles": "assets/audio/narration/10/stop-03.vtt",
+      "text": "Smilodon là mèo răng kiếm sống ở châu Mỹ, với răng nanh dài tới gần ba mươi xăng-ti-mét. Hàng nghìn bộ xương của nó được tìm thấy trong hố nhựa đường ở Los Angeles, nơi các con vật bị mắc kẹt suốt hàng chục nghìn năm." },
+    { "code": "VO-10-04", "stop": 4, "title": "Ngà hóa thạch", "audio": "assets/audio/narration/10/stop-04.mp3", "subtitles": "assets/audio/narration/10/stop-04.vtt",
+      "text": "Ngà ma mút là răng cửa mọc suốt đời. Giống như vòng gỗ của cây, các lớp trong ngà ghi lại từng mùa trong cuộc đời con vật. Phân tích hóa học những lớp này giúp nhà khoa học biết ma mút đã di chuyển qua những vùng đất nào." }
+  ],
+  "sources": [
+    { "title": "AMNH – Dinosaurs: Ancient Fossils, New Discoveries", "url": "https://www.amnh.org/exhibitions/dinosaurs-ancient-fossils/extinction/dinosaurs-survive" },
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" }
+  ]
+}

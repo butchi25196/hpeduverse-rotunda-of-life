@@ -1,0 +1,109 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 6,
+  "slug": "06-jurassic",
+  "title": "Kỷ Jura – Thời đại khổng lồ",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Kỷ Jura", "label": "khoảng 201–145 triệu năm trước", "startMa": 201, "endMa": 145, "note": "Mốc tuổi làm tròn theo bảng ICS." },
+  "intro": "Trong kỷ Jura, siêu lục địa Pangaea bắt đầu tách ra và khí hậu ấm, ẩm hơn. Khủng long trở thành nhóm thống trị trên cạn, trong đó có những loài cổ dài lớn nhất từng đi trên mặt đất. Cũng trong kỷ này, những loài chim đầu tiên xuất hiện.",
+  "keyIdeas": [
+    "Sauropod như Brachiosaurus là những động vật trên cạn lớn nhất từng tồn tại.",
+    "Archaeopteryx mang cả đặc điểm bò sát và chim, là bằng chứng chim tiến hóa từ khủng long chân thú.",
+    "Thằn lằn bay (như Rhamphorhynchus) không phải khủng long."
+  ],
+  "painting": { "title": "Đồng bằng kỷ Jura", "caption": "Tranh minh họa Brachiosaurus, Stegosaurus và Ceratosaurus trên đồng bằng ven sông. Màu da là giả định." },
+  "panorama": { "title": "Hệ tầng Morrison", "caption": "Toàn cảnh minh họa môi trường Jura muộn ở miền tây Bắc Mỹ. Không phải ảnh chụp." },
+  "film": { "title": "Thước phim quá khứ: Thời đại khổng lồ", "synopsis": "Phim theo chân một đàn sauropod và giải thích vì sao chúng có thể lớn đến vậy: cổ dài, xương nhẹ có hốc khí, đẻ trứng nhiều.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định các khủng long kỷ Jura và bằng chứng chim tiến hóa từ khủng long." },
+  "exhibits": [
+    {
+      "id": "brachiosaurus", "name": "Brachiosaurus", "scientificName": "Brachiosaurus altithorax",
+      "group": "Khủng long chân thằn lằn (sauropod)",
+      "age": "Kỷ Jura muộn, khoảng 154–150 triệu năm trước",
+      "size": "Ước tính dài khoảng 18–22 m.",
+      "diet": "Ăn thực vật",
+      "habitat": "Đồng bằng ven sông, miền tây Bắc Mỹ",
+      "summary": "Brachiosaurus có chi trước dài hơn chi sau, cổ dài hướng lên giúp ăn lá trên cao như hươu cao cổ. Tên của nó có nghĩa là “thằn lằn cánh tay”.",
+      "features": ["Chi trước dài hơn chi sau.", "Đốt sống có hốc khí làm nhẹ bộ xương.", "Răng hình thìa để tuốt lá."],
+      "discovery": { "year": 1900, "by": "Đội của Elmer S. Riggs", "place": "Colorado, Hoa Kỳ", "note": "Đặt tên năm 1903." },
+      "evidence": "Mẫu chuẩn gồm một phần bộ xương; nhiều chi tiết phục dựng dựa vào họ hàng gần.",
+      "misconception": "Brachiosaurus không sống dưới nước.",
+      "unknown": "Khối lượng và tư thế cổ còn tranh luận.",
+      "review": true
+    },
+    {
+      "id": "stegosaurus", "name": "Stegosaurus", "scientificName": "Stegosaurus (chi)",
+      "group": "Khủng long hông chim (thyreophoran)",
+      "age": "Kỷ Jura muộn, khoảng 155–150 triệu năm trước",
+      "size": "Loài lớn dài khoảng 9 m.",
+      "diet": "Ăn thực vật thấp",
+      "habitat": "Đồng bằng, miền tây Bắc Mỹ; một số mẫu ở Bồ Đào Nha",
+      "summary": "Stegosaurus có hai hàng tấm xương lớn trên lưng xếp so le và bốn gai ở cuối đuôi để tự vệ. Đầu nhỏ, mõm hẹp.",
+      "features": ["Hai hàng tấm xương xếp so le.", "Bốn gai đuôi.", "Chi trước ngắn hơn chi sau."],
+      "discovery": { "year": 1877, "by": "Othniel C. Marsh đặt tên", "place": "Colorado, Hoa Kỳ", "note": null },
+      "evidence": "Nhiều bộ xương; một số đốt sống đuôi Allosaurus có vết thương phù hợp với gai đuôi Stegosaurus.",
+      "misconception": "Stegosaurus không có “bộ não thứ hai” ở hông – đó là một hiểu lầm cũ.",
+      "unknown": "Chức năng chính của tấm xương lưng (phô diễn hay điều hòa nhiệt) chưa xác định.",
+      "review": true
+    },
+    {
+      "id": "ceratosaurus", "name": "Ceratosaurus", "scientificName": "Ceratosaurus nasicornis",
+      "group": "Khủng long chân thú (theropod)",
+      "age": "Kỷ Jura muộn",
+      "size": "Dài khoảng 5–6 m.",
+      "diet": "Ăn thịt",
+      "habitat": "Đồng bằng, miền tây Bắc Mỹ",
+      "summary": "Ceratosaurus là khủng long ăn thịt có sừng trên mũi và hai gờ nhỏ phía trên mắt. Răng trên dài và như lưỡi dao.",
+      "features": ["Sừng mũi.", "Hàng tấm xương nhỏ dọc lưng.", "Bàn tay có bốn ngón."],
+      "discovery": { "year": 1884, "by": "Othniel C. Marsh đặt tên", "place": "Colorado, Hoa Kỳ", "note": null },
+      "evidence": "Bộ xương và hộp sọ hóa thạch.",
+      "misconception": null,
+      "unknown": "Sừng mũi có lẽ dùng để phô diễn; chưa xác định chắc chắn.",
+      "review": true
+    },
+    {
+      "id": "archaeopteryx", "name": "Archaeopteryx", "scientificName": "Archaeopteryx (chi)",
+      "group": "Chim cổ / khủng long chân thú có lông vũ",
+      "age": "Kỷ Jura muộn, khoảng 150 triệu năm trước",
+      "size": "Cỡ con quạ, dài khoảng 50 cm.",
+      "diet": "Ăn thịt (động vật nhỏ)",
+      "habitat": "Các đảo ven biển nhiệt đới ở châu Âu ngày nay",
+      "summary": "Archaeopteryx có lông vũ và cánh như chim, nhưng còn răng, vuốt trên cánh và đuôi xương dài như khủng long. Đây là bằng chứng nổi tiếng cho thấy chim tiến hóa từ khủng long chân thú.",
+      "features": ["Lông vũ bất đối xứng trên cánh.", "Hàm có răng.", "Đuôi xương dài, ba ngón tay có vuốt."],
+      "discovery": { "year": 1861, "by": "Hermann von Meyer mô tả một chiếc lông vũ; cùng năm phát hiện bộ xương đầu tiên", "place": "Đá vôi Solnhofen, Bavaria, Đức", "note": "Đến nay đã có hơn một chục mẫu." },
+      "evidence": "Hóa thạch trong đá vôi hạt mịn còn lưu dấu lông vũ.",
+      "misconception": "Archaeopteryx không phải “tổ tiên trực tiếp” của mọi loài chim; nó cho thấy đặc điểm chuyển tiếp.",
+      "unknown": "Khả năng bay vỗ cánh tốt đến mức nào vẫn đang được nghiên cứu.",
+      "review": true
+    },
+    {
+      "id": "rhamphorhynchus", "name": "Rhamphorhynchus", "scientificName": "Rhamphorhynchus (chi)",
+      "group": "Thằn lằn bay (pterosaur) – không phải khủng long",
+      "age": "Kỷ Jura muộn",
+      "size": "Sải cánh tới khoảng 1–1,8 m.",
+      "diet": "Chủ yếu ăn cá",
+      "habitat": "Vùng biển nông, đầm phá",
+      "summary": "Rhamphorhynchus là thằn lằn bay đuôi dài, cuối đuôi có một mái chèo nhỏ hình thoi. Cánh là màng da căng từ ngón tay thứ tư rất dài.",
+      "features": ["Đuôi dài có mái chèo.", "Răng nhọn chĩa ra phía trước để bắt cá.", "Cánh màng da trên ngón thứ tư."],
+      "discovery": { "year": null, "by": null, "place": "Đá vôi Solnhofen, Đức", "note": null },
+      "evidence": "Nhiều mẫu còn lưu dấu màng cánh.",
+      "misconception": "Thằn lằn bay không phải khủng long, cũng không phải tổ tiên của chim.",
+      "unknown": null,
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-06-01", "stop": 1, "title": "Kỷ Jura", "audio": "assets/audio/narration/06/stop-01.mp3", "subtitles": "assets/audio/narration/06/stop-01.vtt",
+      "text": "Kỷ Jura là thời của những gã khổng lồ. Siêu lục địa Pangaea bắt đầu tách ra, khí hậu ấm và ẩm hơn. Khủng long trở thành nhóm động vật thống trị trên cạn, và những loài chim đầu tiên bắt đầu xuất hiện." },
+    { "code": "VO-06-02", "stop": 2, "title": "Brachiosaurus", "audio": "assets/audio/narration/06/stop-02.mp3", "subtitles": "assets/audio/narration/06/stop-02.vtt",
+      "text": "Brachiosaurus có nghĩa là thằn lằn cánh tay, vì chi trước của nó dài hơn chi sau. Nhờ vậy nó vươn cao để ăn lá như một con hươu cao cổ khổng lồ. Đốt sống của nó có nhiều hốc khí, giúp bộ xương to lớn mà vẫn nhẹ hơn." },
+    { "code": "VO-06-03", "stop": 3, "title": "Stegosaurus", "audio": "assets/audio/narration/06/stop-03.mp3", "subtitles": "assets/audio/narration/06/stop-03.vtt",
+      "text": "Stegosaurus mang hai hàng tấm xương trên lưng và bốn gai sắc ở đuôi. Các nhà khoa học từng tìm thấy xương của khủng long ăn thịt có vết thương khớp với gai đuôi này. Còn tấm xương trên lưng dùng để làm gì thì vẫn là câu hỏi mở." },
+    { "code": "VO-06-04", "stop": 4, "title": "Ceratosaurus", "audio": "assets/audio/narration/06/stop-04.mp3", "subtitles": "assets/audio/narration/06/stop-04.vtt",
+      "text": "Ceratosaurus là kẻ săn mồi có chiếc sừng trên mũi và hàm răng dài như lưỡi dao. Nó sống cùng thời với Brachiosaurus và Stegosaurus ở vùng đất nay là miền tây nước Mỹ. Chiếc sừng có lẽ dùng để phô diễn hơn là chiến đấu." }
+  ],
+  "sources": [
+    { "title": "Natural History Museum – Dino Directory", "url": "https://www.nhm.ac.uk/discover/dino-directory.html" },
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" }
+  ]
+}

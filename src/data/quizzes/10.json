@@ -1,0 +1,26 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 10,
+  "title": "Sổ giám định · Kỷ nguyên động vật có vú",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": { "Nhận biết": 4, "Thông hiểu": 4, "Vận dụng": 2 },
+  "passScore": 8,
+  "questions": [
+    { "level": "Nhận biết", "q": "Voi ma mút lông dài có họ hàng gần với loài nào ngày nay?", "o": ["Voi châu Á", "Hà mã", "Tê giác", "Bò rừng"], "a": 0, "e": "Ma mút lông dài là họ hàng gần của voi châu Á.", "ref": "mammoth" },
+    { "level": "Nhận biết", "q": "Ngà voi ma mút thực chất là gì?", "o": ["Răng cửa biến đổi", "Sừng", "Xương mũi", "Móng"], "a": 0, "e": "Ngà là răng cửa biến đổi, mọc suốt đời.", "ref": "mammoth-tusk" },
+    { "level": "Nhận biết", "q": "Smilodon nổi tiếng với đặc điểm nào?", "o": ["Răng nanh trên rất dài", "Ba sừng", "Vỏ cứng", "Cánh"], "a": 0, "e": "Smilodon là mèo răng kiếm với răng nanh trên dài tới khoảng 28 cm.", "ref": "smilodon" },
+    { "level": "Nhận biết", "q": "Hàng nghìn hóa thạch Smilodon được tìm thấy ở đâu?", "o": ["Hố nhựa đường La Brea, Los Angeles", "Đá phiến Burgess", "Lyme Regis", "Đảo Java"], "a": 0, "e": "Các hố nhựa đường La Brea đã giữ lại hàng nghìn bộ xương thú thời băng hà.", "ref": "smilodon" },
+    { "level": "Nhận biết", "q": "Quần thể ma mút cuối cùng sống ở đâu đến khoảng 4.000 năm trước?", "o": ["Đảo Wrangel", "Châu Phi", "Australia", "Đảo Java"], "a": 0, "e": "Ma mút trên đảo Wrangel (Bắc Băng Dương) tồn tại đến khoảng 4.000 năm trước.", "ref": "mammoth" },
+    { "level": "Nhận biết", "q": "Tê giác lông sống chủ yếu ở đâu?", "o": ["Thảo nguyên lạnh Á – Âu", "Rừng nhiệt đới Nam Mỹ", "Biển sâu", "Sa mạc Australia"], "a": 0, "e": "Tê giác lông sống trên thảo nguyên lạnh Á – Âu thời băng hà.", "ref": "woolly-rhino" },
+    { "level": "Thông hiểu", "q": "Đặc điểm nào giúp ma mút chịu lạnh?", "o": ["Lông dày, lớp mỡ, tai và đuôi nhỏ", "Tai rất to", "Da mỏng không lông", "Sống dưới nước"], "a": 0, "e": "Lông và mỡ giữ nhiệt; tai, đuôi nhỏ giảm mất nhiệt.", "ref": "mammoth" },
+    { "level": "Thông hiểu", "q": "Vì sao động vật có vú đa dạng hóa mạnh sau 66 triệu năm trước?", "o": ["Khủng long không phải chim biến mất, để lại nhiều môi trường sống trống", "Vì chúng mới xuất hiện lúc đó", "Vì khí hậu luôn lạnh", "Vì con người giúp đỡ"], "a": 0, "e": "Thú đã có từ đại Trung Sinh; sau K–Pg chúng có cơ hội chiếm các vai trò sinh thái mới.", "ref": "mammoth" },
+    { "level": "Thông hiểu", "q": "Các lớp trong ngà ma mút giúp nhà khoa học biết điều gì?", "o": ["Lịch sử sinh trưởng và nơi con vật di chuyển qua", "Màu lông", "Tiếng kêu", "Tên con vật"], "a": 0, "e": "Như vòng gỗ, các lớp ngà ghi lại mùa, sức khỏe và thông tin hóa học về nơi sống.", "ref": "mammoth-tusk" },
+    { "level": "Thông hiểu", "q": "Vì sao có nhiều hiểu biết chi tiết về hình dáng ma mút?", "o": ["Có xác đông lạnh còn da, lông và cả ADN cổ", "Vì ma mút vẫn còn sống", "Vì có ảnh chụp", "Vì ma mút sống ở kỷ Jura"], "a": 0, "e": "Xác đông lạnh ở Siberia cùng tranh hang động cung cấp bằng chứng phong phú.", "ref": "mammoth" },
+    { "level": "Thông hiểu", "q": "Smilodon có phải là hổ không?", "o": ["Không, nó thuộc một nhánh mèo răng kiếm đã tuyệt chủng", "Có, là hổ châu Mỹ", "Có, là sư tử", "Không, nó là khủng long"], "a": 0, "e": "Smilodon thuộc họ Mèo nhưng ở nhánh mèo răng kiếm riêng.", "ref": "smilodon" },
+    { "level": "Thông hiểu", "q": "Nhận định nào về sự tuyệt chủng của thú lớn thời băng hà là thận trọng nhất?", "o": ["Có thể do kết hợp biến đổi khí hậu và tác động của con người; mức độ còn tranh luận", "Chắc chắn chỉ do thiên thạch", "Chắc chắn chỉ do con người", "Chúng chưa tuyệt chủng"], "a": 0, "e": "Các nghiên cứu chỉ ra nhiều yếu tố; tầm quan trọng của từng yếu tố khác nhau theo vùng và loài.", "ref": "mammoth" },
+    { "level": "Vận dụng", "q": "Ma mút cao vai 3,2 m, người cao 1,6 m. Ma mút cao gấp mấy lần?", "o": ["1,5 lần", "2 lần", "3 lần", "4 lần"], "a": 1, "e": "3,2 ÷ 1,6 = 2 lần.", "ref": "mammoth" },
+    { "level": "Vận dụng", "q": "Một bộ phim cho người tiền sử săn khủng long. Bộ phim sai ở đâu?", "o": ["Khủng long không phải chim tuyệt chủng hơn 60 triệu năm trước khi có người", "Người tiền sử không biết săn", "Khủng long quá nhỏ", "Không sai"], "a": 0, "e": "Người tiền sử từng săn ma mút, không phải khủng long.", "ref": "mammoth" },
+    { "level": "Vận dụng", "q": "Em có một chiếc ngà cắt ngang thấy nhiều vòng đồng tâm. Em nên dùng nó để nghiên cứu điều gì?", "o": ["Quá trình sinh trưởng theo thời gian của con vật", "Màu mắt con vật", "Con vật biết bay không", "Tuổi của Trái Đất"], "a": 0, "e": "Vòng tăng trưởng trong ngà ghi lại lịch sử sống của cá thể.", "ref": "mammoth-tusk" },
+    { "level": "Vận dụng", "q": "Một hộp sọ có răng nanh trên dài, dẹt như lưỡi dao, tìm thấy ở châu Mỹ. Em đối chiếu với loài nào trước?", "o": ["Smilodon", "Ma mút", "Tê giác lông", "Homo erectus"], "a": 0, "e": "Răng nanh trên dài, dẹt là đặc điểm của mèo răng kiếm như Smilodon.", "ref": "smilodon" }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 6,
+  "title": "Sổ giám định · Kỷ Jura – Thời đại khổng lồ",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": { "Nhận biết": 4, "Thông hiểu": 4, "Vận dụng": 2 },
+  "passScore": 8,
+  "questions": [
+    { "level": "Nhận biết", "q": "Kỷ Jura kéo dài khoảng bao lâu trước đây?", "o": ["201–145 triệu năm", "252–201 triệu năm", "145–66 triệu năm", "66–23 triệu năm"], "a": 0, "e": "Kỷ Jura kéo dài khoảng 201–145 triệu năm trước.", "ref": "brachiosaurus" },
+    { "level": "Nhận biết", "q": "Tên Brachiosaurus có nghĩa là gì?", "o": ["Thằn lằn cánh tay", "Thằn lằn sấm", "Vua bạo chúa", "Mặt ba sừng"], "a": 0, "e": "Brachiosaurus nghĩa là “thằn lằn cánh tay”, do chi trước dài.", "ref": "brachiosaurus" },
+    { "level": "Nhận biết", "q": "Stegosaurus có bao nhiêu gai ở cuối đuôi?", "o": ["2", "4", "6", "10"], "a": 1, "e": "Stegosaurus có bốn gai đuôi dùng để tự vệ.", "ref": "stegosaurus" },
+    { "level": "Nhận biết", "q": "Ceratosaurus có đặc điểm nổi bật nào?", "o": ["Sừng trên mũi", "Cánh lông vũ", "Chùy đuôi", "Cổ dài 10 m"], "a": 0, "e": "Ceratosaurus nghĩa là “thằn lằn sừng”, có một sừng trên mũi.", "ref": "ceratosaurus" },
+    { "level": "Nhận biết", "q": "Hóa thạch Archaeopteryx được tìm thấy trong loại đá nào ở Đức?", "o": ["Đá vôi Solnhofen", "Đá granit", "Than đá", "Đá phiến Burgess"], "a": 0, "e": "Đá vôi hạt mịn Solnhofen (Bavaria) lưu giữ cả dấu lông vũ.", "ref": "archaeopteryx" },
+    { "level": "Nhận biết", "q": "Rhamphorhynchus thuộc nhóm nào?", "o": ["Thằn lằn bay", "Khủng long", "Chim", "Dơi"], "a": 0, "e": "Rhamphorhynchus là thằn lằn bay đuôi dài, không phải khủng long.", "ref": "rhamphorhynchus" },
+    { "level": "Thông hiểu", "q": "Vì sao Archaeopteryx được coi là dạng chuyển tiếp?", "o": ["Có lông vũ như chim nhưng còn răng, vuốt và đuôi xương như khủng long", "Có vây như cá", "Có bốn cánh và vỏ", "Có sừng như Triceratops"], "a": 0, "e": "Sự kết hợp đặc điểm chim và khủng long chân thú là bằng chứng chim tiến hóa từ khủng long.", "ref": "archaeopteryx" },
+    { "level": "Thông hiểu", "q": "Đốt sống có hốc khí giúp sauropod như Brachiosaurus điều gì?", "o": ["Bộ xương to mà vẫn nhẹ hơn", "Bơi nhanh", "Phát ra âm thanh", "Thay đổi màu da"], "a": 0, "e": "Hốc khí giảm khối lượng xương, giúp động vật khổng lồ di chuyển được.", "ref": "brachiosaurus" },
+    { "level": "Thông hiểu", "q": "Bằng chứng nào cho thấy gai đuôi Stegosaurus dùng để tự vệ?", "o": ["Xương khủng long ăn thịt có vết thương khớp với gai đuôi", "Tranh vẽ cổ", "Gai phát sáng", "Gai có độc"], "a": 0, "e": "Một đốt sống đuôi Allosaurus có lỗ thương tổn phù hợp với gai đuôi Stegosaurus.", "ref": "stegosaurus" },
+    { "level": "Thông hiểu", "q": "Nhận định “Stegosaurus có bộ não thứ hai ở hông” là:", "o": ["Đúng", "Một hiểu lầm cũ, không được khoa học ủng hộ", "Đã chứng minh bằng ADN", "Chỉ đúng với con non"], "a": 1, "e": "Khoang lớn ở vùng hông từng bị hiểu nhầm là “não thứ hai”; ngày nay không được chấp nhận.", "ref": "stegosaurus" },
+    { "level": "Thông hiểu", "q": "Vì sao Rhamphorhynchus không được xếp vào khủng long?", "o": ["Vì nó thuộc nhánh thằn lằn bay riêng biệt", "Vì nó quá nhỏ", "Vì nó sống ở kỷ Jura", "Vì nó ăn cá"], "a": 0, "e": "Thằn lằn bay là họ hàng của khủng long nhưng thuộc một nhánh riêng.", "ref": "rhamphorhynchus" },
+    { "level": "Thông hiểu", "q": "Điều gì xảy ra với siêu lục địa Pangaea trong kỷ Jura?", "o": ["Bắt đầu tách ra", "Nhập lại lần đầu", "Chìm xuống biển", "Phủ băng hoàn toàn"], "a": 0, "e": "Trong kỷ Jura, Pangaea bắt đầu tách thành các mảng lục địa.", "ref": "brachiosaurus" },
+    { "level": "Vận dụng", "q": "Một hóa thạch có lông vũ, nhưng có răng và đuôi xương dài. Em xếp nó gần nhất với hiện vật nào?", "o": ["Archaeopteryx", "Stegosaurus", "Rhamphorhynchus", "Brachiosaurus"], "a": 0, "e": "Lông vũ kết hợp răng và đuôi xương là đặc trưng của Archaeopteryx.", "ref": "archaeopteryx" },
+    { "level": "Vận dụng", "q": "Brachiosaurus dài khoảng 18 m, Stegosaurus khoảng 9 m. Brachiosaurus dài gấp mấy lần?", "o": ["1,5 lần", "2 lần", "3 lần", "9 lần"], "a": 1, "e": "18 ÷ 9 = 2 lần.", "ref": "stegosaurus" },
+    { "level": "Vận dụng", "q": "Một hóa thạch biết bay có cánh màng da căng từ một ngón tay rất dài. Đó là nhóm nào?", "o": ["Thằn lằn bay", "Chim", "Côn trùng", "Dơi"], "a": 0, "e": "Cánh thằn lằn bay là màng da căng chủ yếu từ ngón thứ tư rất dài.", "ref": "rhamphorhynchus" },
+    { "level": "Vận dụng", "q": "Em muốn chứng minh chim là hậu duệ của khủng long. Bằng chứng nào phù hợp nhất trong phòng này?", "o": ["Archaeopteryx mang đặc điểm của cả hai nhóm", "Màu lông của chim ngày nay", "Kích thước Brachiosaurus", "Sừng của Ceratosaurus"], "a": 0, "e": "Dạng chuyển tiếp như Archaeopteryx là bằng chứng hóa thạch quan trọng.", "ref": "archaeopteryx" }
+  ]
+}

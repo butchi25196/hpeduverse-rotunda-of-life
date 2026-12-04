@@ -1,0 +1,87 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 9,
+  "slug": "09-kpg-extinction",
+  "title": "Đại tuyệt chủng – Dấu mốc 66 triệu năm",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Ranh giới Phấn Trắng – Paleogen (K–Pg)", "label": "khoảng 66 triệu năm trước", "startMa": 66, "endMa": 66, "note": null },
+  "intro": "Khoảng 66 triệu năm trước, một tiểu hành tinh đã va vào Trái Đất ở vùng nay là bán đảo Yucatán, Mexico. Cùng với núi lửa phun trào ở Ấn Độ, sự kiện này dẫn tới cuộc đại tuyệt chủng làm biến mất khủng long không phải chim, thằn lằn bay, bò sát biển lớn và cúc đá.",
+  "keyIdeas": [
+    "Ước tính khoảng ba phần tư loài sinh vật đã tuyệt chủng ở ranh giới K–Pg.",
+    "Lớp sét mỏng giàu iridium ở ranh giới là bằng chứng quan trọng cho giả thuyết va chạm.",
+    "Chim là nhánh khủng long duy nhất sống sót đến nay."
+  ],
+  "painting": { "title": "Ngày cuối cùng của kỷ Phấn Trắng", "caption": "Tranh minh họa khoảnh khắc va chạm nhìn từ xa. Đây là hình dung nghệ thuật, không phải tái hiện chính xác." },
+  "panorama": { "title": "Lớp đá kể chuyện", "caption": "Mặt cắt minh họa các lớp đá dưới và trên ranh giới K–Pg, với lớp sét mỏng ở giữa." },
+  "film": { "title": "Thước phim quá khứ: Vụ va chạm Chicxulub", "synopsis": "Phim giải thích chuỗi sự kiện sau va chạm và cách các nhà khoa học tìm ra hố va chạm bị chôn vùi dưới lòng đất.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định các bằng chứng về cuộc đại tuyệt chủng 66 triệu năm trước và phân biệt bằng chứng với giả định." },
+  "exhibits": [
+    {
+      "id": "kpg-layer", "name": "Địa tầng K–Pg", "scientificName": null,
+      "group": "Mẫu địa tầng",
+      "age": "Khoảng 66 triệu năm trước",
+      "size": null, "diet": null, "habitat": null,
+      "summary": "Ở nhiều nơi trên thế giới, ranh giới giữa kỷ Phấn Trắng và kỷ Paleogen là một lớp sét mỏng. Lớp này giàu nguyên tố iridium – hiếm trong vỏ Trái Đất nhưng phổ biến hơn trong thiên thạch.",
+      "features": ["Lớp sét mỏng giàu iridium.", "Có thạch anh bị biến dạng do va chạm (thạch anh sốc) và các hạt thủy tinh nhỏ."],
+      "discovery": { "year": 1980, "by": "Luis Alvarez, Walter Alvarez và cộng sự công bố giả thuyết va chạm", "place": "Mặt cắt gần Gubbio, Italia", "note": null },
+      "evidence": "Iridium, thạch anh sốc, hạt cầu thủy tinh; hóa thạch thay đổi đột ngột trên và dưới lớp sét.",
+      "misconception": "Mẫu trưng bày là mô hình đại diện, không phải mẫu lấy từ một địa điểm cụ thể.",
+      "unknown": null,
+      "review": true
+    },
+    {
+      "id": "meteorite", "name": "Mẫu thiên thạch đại diện", "scientificName": null,
+      "group": "Thiên thạch (mẫu đại diện)",
+      "age": null,
+      "size": null, "diet": null, "habitat": null,
+      "summary": "Thiên thạch là mảnh vật chất từ vũ trụ rơi xuống mặt đất. Mẫu này chỉ minh họa thiên thạch nói chung; vật thể va chạm Chicxulub gần như đã bốc hơi khi va chạm.",
+      "features": ["Thiên thạch sắt nặng và có ánh kim.", "Thiên thạch đá phổ biến hơn nhưng khó nhận ra hơn."],
+      "discovery": null,
+      "evidence": null,
+      "misconception": "Đây không phải mảnh thiên thể Chicxulub.",
+      "unknown": "Thành phần chính xác của vật thể va chạm Chicxulub vẫn được nghiên cứu.",
+      "review": true
+    },
+    {
+      "id": "chicxulub", "name": "Cấu trúc Chicxulub", "scientificName": null,
+      "group": "Hố va chạm",
+      "age": "Khoảng 66 triệu năm trước",
+      "size": "Đường kính khoảng 180 km.",
+      "diet": null, "habitat": null,
+      "summary": "Hố va chạm Chicxulub nằm bên dưới bán đảo Yucatán (Mexico) và vùng biển lân cận, nay bị trầm tích trẻ hơn phủ lấp. Vật thể va chạm ước tính rộng khoảng 10 km.",
+      "features": ["Bị chôn vùi, không nhìn thấy trực tiếp từ mặt đất.", "Phát hiện nhờ đo trọng lực, từ trường và khoan lấy mẫu."],
+      "discovery": { "year": 1991, "by": "Alan Hildebrand và cộng sự xác nhận là hố va chạm", "place": "Bán đảo Yucatán, Mexico", "note": "Cấu trúc được các nhà địa vật lý thăm dò dầu khí ghi nhận từ cuối những năm 1970." },
+      "evidence": "Mẫu khoan chứa đá bị nóng chảy và thạch anh sốc; tuổi khớp với lớp ranh giới K–Pg.",
+      "misconception": null,
+      "unknown": "Vai trò tương đối của va chạm và núi lửa Deccan (Ấn Độ) vẫn được thảo luận.",
+      "review": true
+    },
+    {
+      "id": "dino-eggs", "name": "Trứng khủng long hóa thạch", "scientificName": null,
+      "group": "Hóa thạch trứng",
+      "age": "Đại Trung Sinh (tùy mẫu)",
+      "size": null, "diet": null, "habitat": null,
+      "summary": "Trứng hóa thạch cho biết khủng long đẻ trứng, làm tổ và một số loài chăm sóc tổ. Trứng không mặc định có niên đại đúng thời điểm va chạm.",
+      "features": ["Vỏ trứng có cấu trúc lỗ khí.", "Một số trứng còn phôi bên trong."],
+      "discovery": null,
+      "evidence": "Tổ trứng hóa thạch ở nhiều nơi trên thế giới.",
+      "misconception": "Khủng long không tuyệt chủng vì “trứng bị ăn hết” – đó không phải giả thuyết được khoa học ủng hộ.",
+      "unknown": "Loài đẻ ra trứng thường khó xác định nếu không có phôi.",
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-09-01", "stop": 1, "title": "Ranh giới K–Pg", "audio": "assets/audio/narration/09/stop-01.mp3", "subtitles": "assets/audio/narration/09/stop-01.vtt",
+      "text": "Hãy nhìn lớp đá trước mặt em. Ở giữa là một lớp sét mỏng đánh dấu ranh giới giữa kỷ Phấn Trắng và kỷ Paleogen. Bên dưới lớp sét có hóa thạch khủng long và cúc đá; bên trên, chúng không còn nữa." },
+    { "code": "VO-09-02", "stop": 2, "title": "Mẫu thiên thạch", "audio": "assets/audio/narration/09/stop-02.mp3", "subtitles": "assets/audio/narration/09/stop-02.vtt",
+      "text": "Năm 1980, cha con nhà Alvarez phát hiện lớp sét ranh giới chứa rất nhiều iridium, một nguyên tố hiếm trên Trái Đất nhưng phổ biến hơn trong thiên thạch. Mẫu thiên thạch ở đây chỉ để minh họa; nó không phải mảnh của vật thể đã va vào Trái Đất." },
+    { "code": "VO-09-03", "stop": 3, "title": "Chicxulub", "audio": "assets/audio/narration/09/stop-03.mp3", "subtitles": "assets/audio/narration/09/stop-03.vtt",
+      "text": "Hố va chạm Chicxulub rộng khoảng một trăm tám mươi ki-lô-mét, nằm chôn vùi dưới bán đảo Yucatán ở Mexico. Vật thể va chạm ước tính rộng khoảng mười ki-lô-mét. Bụi và khí sinh ra đã làm khí hậu toàn cầu thay đổi đột ngột." },
+    { "code": "VO-09-04", "stop": 4, "title": "Bằng chứng địa tầng", "audio": "assets/audio/narration/09/stop-04.mp3", "subtitles": "assets/audio/narration/09/stop-04.vtt",
+      "text": "Iridium, thạch anh bị biến dạng do va chạm và những hạt thủy tinh nhỏ trong lớp sét cùng kể một câu chuyện. Khoảng ba phần tư loài sinh vật đã biến mất. Nhưng một nhánh khủng long vẫn sống sót đến hôm nay: đó là các loài chim." }
+  ],
+  "sources": [
+    { "title": "AMNH – Six Extinctions", "url": "https://www.amnh.org/explore/videos/shelf-life/six-extinctions" },
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" }
+  ]
+}

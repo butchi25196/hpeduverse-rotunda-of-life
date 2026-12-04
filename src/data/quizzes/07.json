@@ -1,0 +1,26 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 7,
+  "title": "Sổ giám định · Kỷ Phấn Trắng – Đỉnh cao đa dạng",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": { "Nhận biết": 4, "Thông hiểu": 4, "Vận dụng": 2 },
+  "passScore": 8,
+  "questions": [
+    { "level": "Nhận biết", "q": "T. rex sống vào thời gian nào?", "o": ["Cuối kỷ Phấn Trắng, khoảng 68–66 triệu năm trước", "Kỷ Jura", "Kỷ Permi", "Thời băng hà"], "a": 0, "e": "T. rex sống ở miền tây Bắc Mỹ khoảng 68–66 triệu năm trước.", "ref": "trex" },
+    { "level": "Nhận biết", "q": "Triceratops có bao nhiêu sừng trên mặt?", "o": ["1", "2", "3", "5"], "a": 2, "e": "Triceratops nghĩa là “mặt ba sừng”: hai sừng trên mắt và một sừng trên mũi.", "ref": "triceratops" },
+    { "level": "Nhận biết", "q": "Ankylosaurus có vũ khí tự vệ nào ở đuôi?", "o": ["Chùy xương", "Bốn gai", "Mái chèo", "Không có gì"], "a": 0, "e": "Ankylosaurus có chùy xương nặng ở cuối đuôi.", "ref": "ankylosaurus" },
+    { "level": "Nhận biết", "q": "Nhóm thực vật nào lan rộng trong kỷ Phấn Trắng?", "o": ["Thực vật có hoa", "Rêu", "Tảo biển", "Thực vật đầu tiên trên cạn"], "a": 0, "e": "Thực vật có hoa xuất hiện và lan rộng trong kỷ Phấn Trắng.", "ref": "triceratops" },
+    { "level": "Nhận biết", "q": "Pteranodon là gì?", "o": ["Thằn lằn bay", "Khủng long biết bay", "Chim cổ", "Bò sát biển"], "a": 0, "e": "Pteranodon là thằn lằn bay không răng, không phải khủng long.", "ref": "pteranodon" },
+    { "level": "Nhận biết", "q": "Ai tìm thấy bộ xương T. rex đầu tiên năm 1902?", "o": ["Barnum Brown", "Mary Anning", "Charles Walcott", "Eugène Dubois"], "a": 0, "e": "Barnum Brown tìm thấy bộ xương ở Montana; Osborn đặt tên năm 1905.", "ref": "trex" },
+    { "level": "Thông hiểu", "q": "Răng T. rex có răng cưa ở mép gợi ý điều gì?", "o": ["Thích hợp cắt xé thịt", "Thích hợp nghiền cỏ", "Dùng để lọc nước", "Dùng để đào đất"], "a": 0, "e": "Răng to, có răng cưa phù hợp với chế độ ăn thịt.", "ref": "trex-tooth" },
+    { "level": "Thông hiểu", "q": "Dấu răng T. rex trên xương Triceratops chứng minh chắc chắn điều gì?", "o": ["Hai loài đã tương tác (săn mồi hoặc ăn xác)", "T. rex săn Triceratops mỗi ngày", "Triceratops ăn thịt", "Chúng sống theo đàn"], "a": 0, "e": "Dấu răng cho thấy tương tác, nhưng không đủ để phân biệt săn mồi hay ăn xác.", "ref": "trex-tooth" },
+    { "level": "Thông hiểu", "q": "Vì sao mô hình Ankylosaurus dựa một phần vào họ hàng gần?", "o": ["Vì chưa có bộ xương Ankylosaurus đầy đủ", "Vì Ankylosaurus còn sống", "Vì nó quá nhỏ", "Vì nó không có xương"], "a": 0, "e": "Hóa thạch Ankylosaurus chủ yếu là hộp sọ, tấm giáp và chùy đuôi.", "ref": "ankylosaurus" },
+    { "level": "Thông hiểu", "q": "Nhận định nào về lông của T. rex trưởng thành là thận trọng nhất?", "o": ["Chắc chắn phủ lông dày", "Chưa xác định; một số mẫu da cho thấy vảy", "Chắc chắn trơn bóng", "Có lông vũ như đại bàng"], "a": 1, "e": "Bằng chứng da hiện có cho thấy vảy ở một số vùng; mức độ có lông chưa rõ.", "ref": "trex" },
+    { "level": "Thông hiểu", "q": "Vì sao một chiếc răng T. rex không thể cho biết nó săn mồi hằng ngày hay ăn xác?", "o": ["Răng chỉ cho biết chế độ ăn thịt, không ghi lại hành vi cụ thể", "Răng bị vỡ", "Răng là giả", "T. rex không có răng"], "a": 0, "e": "Suy luận hành vi cần thêm nhiều bằng chứng như dấu vết, vết thương lành.", "ref": "trex-tooth" },
+    { "level": "Thông hiểu", "q": "Quetzalcoatlus nổi tiếng vì điều gì?", "o": ["Là một trong những động vật biết bay lớn nhất từng tồn tại", "Là khủng long nhỏ nhất", "Là cá lớn nhất", "Sống ở kỷ Cambri"], "a": 0, "e": "Sải cánh Quetzalcoatlus ước tính khoảng 10–11 m.", "ref": "quetzalcoatlus" },
+    { "level": "Vận dụng", "q": "T. rex dài 12 m. Người cao 1,8 m. T. rex dài gấp khoảng mấy lần chiều cao người?", "o": ["Khoảng 3 lần", "Khoảng 6–7 lần", "Khoảng 12 lần", "Khoảng 20 lần"], "a": 1, "e": "12 ÷ 1,8 ≈ 6,7 lần.", "ref": "trex" },
+    { "level": "Vận dụng", "q": "Hóa thạch có ba sừng và diềm xương. Em ưu tiên đối chiếu với loài nào?", "o": ["Triceratops", "Ankylosaurus", "Brachiosaurus", "Pteranodon"], "a": 0, "e": "Ba sừng và diềm xương là đặc trưng của Triceratops; vẫn cần thêm bằng chứng để xác định loài.", "ref": "triceratops" },
+    { "level": "Vận dụng", "q": "Một bộ phim cho T. rex đánh nhau với Stegosaurus. Em nhận xét thế nào?", "o": ["Chính xác", "Không chính xác: hai loài cách nhau hơn 80 triệu năm", "Chính xác vì cùng là khủng long", "Không thể kiểm chứng"], "a": 1, "e": "Stegosaurus sống ở kỷ Jura muộn (~150 triệu năm), T. rex ở cuối Phấn Trắng (~67 triệu năm).", "ref": "trex" },
+    { "level": "Vận dụng", "q": "Một hóa thạch biết bay, mỏ không răng, có mào dài sau đầu, tìm thấy trong đá phấn Kansas. Đó có lẽ là:", "o": ["Pteranodon", "Archaeopteryx", "T. rex", "Ankylosaurus"], "a": 0, "e": "Mỏ không răng, mào dài và đá phấn Kansas là đặc trưng của Pteranodon.", "ref": "pteranodon" }
+  ]
+}

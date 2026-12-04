@@ -1,0 +1,26 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 3,
+  "title": "Sổ giám định · Rừng Than Đá khổng lồ",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": { "Nhận biết": 4, "Thông hiểu": 4, "Vận dụng": 2 },
+  "passScore": 8,
+  "questions": [
+    { "level": "Nhận biết", "q": "Kỷ Than Đá kéo dài khoảng bao lâu trước đây?", "o": ["359–299 triệu năm", "145–66 triệu năm", "23–3 triệu năm", "539–485 triệu năm"], "a": 0, "e": "Kỷ Than Đá (Carbon) kéo dài khoảng 359–299 triệu năm trước.", "ref": "lepidodendron" },
+    { "level": "Nhận biết", "q": "Meganeura là loài gì?", "o": ["Chuồn chuồn hiện đại", "Côn trùng bay khổng lồ thuộc nhóm griffinfly", "Thằn lằn bay", "Chim cổ"], "a": 1, "e": "Meganeura thuộc bộ Meganisoptera (griffinfly), họ hàng xa của chuồn chuồn.", "ref": "meganeura" },
+    { "level": "Nhận biết", "q": "Sải cánh của Meganeura khoảng bao nhiêu?", "o": ["7 cm", "65–70 cm", "7 m", "20 m"], "a": 1, "e": "Meganeura monyi có sải cánh khoảng 65–70 cm.", "ref": "meganeura" },
+    { "level": "Nhận biết", "q": "Arthropleura là họ hàng của loài nào ngày nay?", "o": ["Cuốn chiếu", "Rắn", "Cá sấu", "Nhện"], "a": 0, "e": "Arthropleura thuộc nhóm động vật nhiều chân, họ hàng của cuốn chiếu.", "ref": "arthropleura" },
+    { "level": "Nhận biết", "q": "Lepidodendron được gọi là “cây vảy” vì sao?", "o": ["Vỏ thân có sẹo lá hình thoi xếp như vảy", "Cây mọc dưới biển", "Có vảy cá trên lá", "Ăn được vảy"], "a": 0, "e": "Sẹo lá hình thoi xếp xoắn trên vỏ thân trông giống vảy.", "ref": "lepidodendron" },
+    { "level": "Nhận biết", "q": "Than đá hình thành chủ yếu từ gì?", "o": ["Xác khủng long", "Xác thực vật bị chôn vùi", "Nước biển", "Tro núi lửa"], "a": 1, "e": "Than đá hình thành từ xác thực vật đầm lầy bị chôn vùi, nén chặt và biến đổi.", "ref": "coal-specimen" },
+    { "level": "Thông hiểu", "q": "Thứ tự đúng của quá trình tạo than là gì?", "o": ["Than đá → than bùn → thực vật", "Thực vật → than bùn → than nâu → than đá", "Đá vôi → than đá", "Cát → than nâu → thực vật"], "a": 1, "e": "Xác thực vật thành than bùn, bị chôn sâu, nén và nung nóng thành than nâu rồi than đá.", "ref": "coal-specimen" },
+    { "level": "Thông hiểu", "q": "Vì sao Meganeura không được coi là chuồn chuồn hiện đại phóng to?", "o": ["Vì nó thuộc một nhóm côn trùng riêng đã tuyệt chủng", "Vì nó không có cánh", "Vì nó là chim", "Vì nó sống dưới nước"], "a": 0, "e": "Meganeura thuộc Meganisoptera – nhóm họ hàng xa, khác với chuồn chuồn thật.", "ref": "meganeura" },
+    { "level": "Thông hiểu", "q": "Nhận định nào về lý do côn trùng kỷ Than Đá lớn là thận trọng nhất?", "o": ["Chắc chắn do ôxy cao", "Có nhiều giả thuyết, như ôxy cao hoặc thiếu đối thủ bay, chưa có kết luận cuối cùng", "Do ăn nhiều", "Do nhiệt độ thấp"], "a": 1, "e": "Ôxy cao là giả thuyết phổ biến nhưng chưa phải kết luận chắc chắn.", "ref": "meganeura" },
+    { "level": "Thông hiểu", "q": "Vì sao nhiều lá hóa thạch “giống dương xỉ” không nhất thiết là dương xỉ thật?", "o": ["Vì một số thuộc dương xỉ có hạt đã tuyệt chủng", "Vì chúng là lá nhựa", "Vì dương xỉ không hóa thạch được", "Vì chúng là rong biển"], "a": 0, "e": "Dương xỉ có hạt có lá rất giống dương xỉ nhưng sinh sản bằng hạt.", "ref": "fern-fossil" },
+    { "level": "Thông hiểu", "q": "Dấu chân hóa thạch của Arthropleura cho biết điều gì?", "o": ["Màu sắc của nó", "Cách nó di chuyển và độ rộng cơ thể", "Nó ăn gì mỗi ngày", "Tiếng kêu của nó"], "a": 1, "e": "Vệt chân cho biết bề rộng và cách bước của con vật – một dạng hóa thạch dấu vết.", "ref": "arthropleura" },
+    { "level": "Thông hiểu", "q": "Thạch tùng ngày nay khác Lepidodendron ở điểm nào?", "o": ["Thạch tùng ngày nay nhỏ bé, không cao hàng chục mét", "Thạch tùng ngày nay có hoa", "Thạch tùng ngày nay sống dưới biển", "Không khác gì"], "a": 0, "e": "Họ hàng còn sống của Lepidodendron là các cây thân thảo nhỏ.", "ref": "lepidodendron" },
+    { "level": "Vận dụng", "q": "Than ở Quảng Ninh chủ yếu có tuổi Tam Điệp muộn. Điều này cho thấy gì?", "o": ["Than chỉ hình thành trong kỷ Than Đá", "Than có thể hình thành ở nhiều thời kỳ khi có rừng đầm lầy bị chôn vùi", "Than Quảng Ninh là giả", "Than được khủng long tạo ra"], "a": 1, "e": "Than hình thành ở bất kỳ thời kỳ nào có điều kiện chôn vùi thực vật phù hợp.", "ref": "coal-specimen" },
+    { "level": "Vận dụng", "q": "Mô hình Meganeura sải cánh 1,4 m, con thật khoảng 0,7 m. Mô hình phóng to khoảng bao nhiêu lần?", "o": ["0,5 lần", "2 lần", "7 lần", "14 lần"], "a": 1, "e": "1,4 ÷ 0,7 = 2 lần.", "ref": "meganeura" },
+    { "level": "Vận dụng", "q": "Em thấy một phiến đá có vết hình thoi xếp xoắn đều nhau. Em nghĩ đến hóa thạch nào?", "o": ["Vỏ thân Lepidodendron", "Răng cá mập", "Vỏ cúc đá", "Dấu chân khủng long"], "a": 0, "e": "Sẹo lá hình thoi xếp xoắn là đặc trưng của vỏ thân Lepidodendron.", "ref": "lepidodendron-fossil" },
+    { "level": "Vận dụng", "q": "Một bạn nói: “Than đá là xác khủng long.” Em sửa thế nào?", "o": ["Đúng vậy", "Sai: than chủ yếu từ thực vật, và phần lớn than kỷ Than Đá cổ hơn khủng long", "Than là xác cá", "Than là đá núi lửa"], "a": 1, "e": "Than hình thành từ thực vật; than kỷ Than Đá có trước khủng long hàng chục triệu năm.", "ref": "coal-specimen" }
+  ]
+}

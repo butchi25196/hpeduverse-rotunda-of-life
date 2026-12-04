@@ -1,0 +1,26 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 8,
+  "title": "Sổ giám định · Những bá chủ đại dương",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": { "Nhận biết": 4, "Thông hiểu": 4, "Vận dụng": 2 },
+  "passScore": 8,
+  "questions": [
+    { "level": "Nhận biết", "q": "Mosasaurus là họ hàng của nhóm nào ngày nay?", "o": ["Thằn lằn và rắn", "Cá heo", "Cá mập", "Rùa"], "a": 0, "e": "Thương long thuộc bò sát có vảy, cùng nhóm lớn với thằn lằn và rắn.", "ref": "mosasaurus" },
+    { "level": "Nhận biết", "q": "Hộp sọ Mosasaurus đầu tiên được tìm thấy gần thành phố nào?", "o": ["Maastricht, Hà Lan", "Paris, Pháp", "Hà Nội, Việt Nam", "Cairo, Ai Cập"], "a": 0, "e": "Tên Mosasaurus nghĩa là “thằn lằn sông Meuse”, chảy qua Maastricht.", "ref": "mosasaurus" },
+    { "level": "Nhận biết", "q": "Ai đã tìm ra nhiều bộ xương ngư long và thằn lằn cổ rắn ở Lyme Regis, Anh?", "o": ["Mary Anning", "Barnum Brown", "Charles Darwin", "Eugène Dubois"], "a": 0, "e": "Mary Anning tìm thấy nhiều hóa thạch bò sát biển quan trọng đầu thế kỷ 19.", "ref": "ichthyosaurus" },
+    { "level": "Nhận biết", "q": "Cúc đá thuộc nhóm động vật nào?", "o": ["Thân mềm chân đầu", "Cá", "Bò sát", "Chân khớp"], "a": 0, "e": "Cúc đá là động vật thân mềm chân đầu có vỏ xoắn nhiều ngăn.", "ref": "ammonite" },
+    { "level": "Nhận biết", "q": "Plesiosaurus có đặc điểm nào?", "o": ["Cổ dài và bốn chi dạng mái chèo", "Vỏ xoắn ốc", "Cánh màng da", "Ba sừng"], "a": 0, "e": "Plesiosaurus có cổ dài, đầu nhỏ và bốn mái chèo.", "ref": "plesiosaurus" },
+    { "level": "Nhận biết", "q": "Megalodon được biết đến chủ yếu qua loại hóa thạch nào?", "o": ["Răng", "Bộ xương đầy đủ", "Xác đông lạnh", "Lông"], "a": 0, "e": "Bộ xương sụn của cá mập hiếm khi hóa thạch; răng là bằng chứng chính.", "ref": "megalodon" },
+    { "level": "Thông hiểu", "q": "Bằng chứng nào cho thấy ngư long sinh con?", "o": ["Hóa thạch con mẹ có phôi trong bụng", "Tổ trứng trên bãi biển", "Tranh vẽ cổ", "Vỏ trứng to"], "a": 0, "e": "Một số hóa thạch ngư long còn giữ phôi trong cơ thể mẹ.", "ref": "ichthyosaurus" },
+    { "level": "Thông hiểu", "q": "Ngư long giống cá heo về hình dáng dù là bò sát. Hiện tượng này gọi là gì?", "o": ["Tiến hóa hội tụ", "Lai giống", "Tuyệt chủng", "Hóa thạch hóa"], "a": 0, "e": "Các nhóm khác nhau sống trong môi trường giống nhau có thể tiến hóa hình dáng tương tự.", "ref": "ichthyosaurus" },
+    { "level": "Thông hiểu", "q": "Vì sao cúc đá được dùng để xác định tuổi lớp đá?", "o": ["Mỗi loài tồn tại ngắn và phân bố rộng", "Vì vỏ cúc đá phát sáng", "Vì cúc đá vẫn còn sống", "Vì cúc đá rất hiếm"], "a": 0, "e": "Hóa thạch chỉ đạo cần tiến hóa nhanh và phân bố rộng – cúc đá đáp ứng cả hai.", "ref": "ammonite" },
+    { "level": "Thông hiểu", "q": "Bò sát biển Trung Sinh thở bằng gì?", "o": ["Phổi", "Mang", "Da", "Vây"], "a": 0, "e": "Như mọi bò sát, chúng thở bằng phổi và phải ngoi lên mặt nước.", "ref": "plesiosaurus" },
+    { "level": "Thông hiểu", "q": "Vì sao kích thước Megalodon còn nhiều sai số?", "o": ["Vì phải ước tính từ răng và vài đốt sống", "Vì nó còn sống", "Vì nó quá nhỏ", "Vì có quá nhiều bộ xương"], "a": 0, "e": "Thiếu bộ xương đầy đủ, nhà khoa học suy kích thước từ răng nên có sai số.", "ref": "megalodon" },
+    { "level": "Thông hiểu", "q": "Cúc đá biến mất vào thời điểm nào?", "o": ["Cuối kỷ Phấn Trắng, 66 triệu năm trước", "Cuối kỷ Cambri", "10.000 năm trước", "Chưa tuyệt chủng"], "a": 0, "e": "Cúc đá tuyệt chủng cùng khủng long không phải chim ở ranh giới K–Pg.", "ref": "ammonite" },
+    { "level": "Vận dụng", "q": "Một bức tranh vẽ Megalodon săn Mosasaurus. Em nhận xét gì?", "o": ["Hợp lý", "Không hợp lý: Mosasaurus tuyệt chủng hàng chục triệu năm trước khi Megalodon xuất hiện", "Hợp lý vì cùng sống ở biển", "Không thể biết"], "a": 1, "e": "Mosasaurus tuyệt chủng ~66 triệu năm trước; Megalodon sống ~23–3,6 triệu năm trước.", "ref": "megalodon" },
+    { "level": "Vận dụng", "q": "Em tìm thấy hóa thạch cúc đá trong một lớp đá trên núi. Kết luận hợp lý nhất?", "o": ["Nơi đó từng là biển", "Cúc đá sống trên núi", "Có người mang lên", "Đá đó hình thành từ núi lửa"], "a": 0, "e": "Cúc đá sống ở biển; lớp đá biển có thể bị nâng lên thành núi qua hàng triệu năm.", "ref": "ammonite" },
+    { "level": "Vận dụng", "q": "Một hóa thạch bò sát biển có cổ rất dài, đầu nhỏ và bốn mái chèo. Em xếp nó vào nhóm nào?", "o": ["Thằn lằn cổ rắn", "Ngư long", "Thương long", "Cá mập"], "a": 0, "e": "Cổ dài, đầu nhỏ và bốn mái chèo là đặc trưng của thằn lằn cổ rắn như Plesiosaurus.", "ref": "plesiosaurus" },
+    { "level": "Vận dụng", "q": "Có người nói “thằn lằn cổ rắn vẫn sống ở hồ Loch Ness”. Em đánh giá thế nào?", "o": ["Đã được chứng minh", "Không có bằng chứng khoa học; hóa thạch trẻ nhất có tuổi khoảng 66 triệu năm", "Đúng vì có ảnh", "Đúng vì hồ rất sâu"], "a": 1, "e": "Không có hóa thạch hay bằng chứng sinh học nào cho thấy chúng sống sót sau kỷ Phấn Trắng.", "ref": "plesiosaurus" }
+  ]
+}

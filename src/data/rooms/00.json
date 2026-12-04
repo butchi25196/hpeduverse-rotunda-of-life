@@ -1,0 +1,116 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 0,
+  "slug": "00-rotunda",
+  "title": "Sảnh Rotunda – Dòng thời gian sự sống",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": {
+    "name": "Toàn bộ lịch sử sự sống",
+    "label": "Từ hơn 3,5 tỉ năm trước đến nay",
+    "startMa": null,
+    "endMa": 0,
+    "note": "Tuổi Trái Đất khoảng 4,5 tỉ năm. Dấu vết sự sống cổ nhất còn được tranh luận; nhiều nhà khoa học chấp nhận bằng chứng từ khoảng 3,5 tỉ năm trước."
+  },
+  "intro": "Chào mừng em đến Bảo tàng Sự sống Tiền sử. Sảnh tròn này là điểm xuất phát của hành trình qua hơn nửa tỉ năm tiến hóa. Mười một cổng quanh sảnh dẫn tới mười một phòng, xếp theo thứ tự thời gian từ biển Cambri đến loài người.",
+  "keyIdeas": [
+    "Lịch sử Trái Đất được chia thành các đại và kỷ dựa trên lớp đá và hóa thạch.",
+    "Hóa thạch là bằng chứng; mô hình phục dựng là cách các nhà khoa học diễn giải bằng chứng đó.",
+    "Sự sống không tiến hóa theo một đường thẳng mà phân nhánh như một cái cây."
+  ],
+  "timeline": [
+    { "era": "Đại Cổ Sinh", "label": "khoảng 539–252 triệu năm trước", "rooms": [1, 2, 3, 4] },
+    { "era": "Đại Trung Sinh", "label": "khoảng 252–66 triệu năm trước", "rooms": [5, 6, 7, 8, 9] },
+    { "era": "Đại Tân Sinh", "label": "khoảng 66 triệu năm trước đến nay", "rooms": [10, 11] }
+  ],
+  "roomMap": [
+    { "room": 1, "title": "Sự bùng nổ của sự sống", "teaser": "Biển Cambri và những động vật có vỏ, có mắt đầu tiên." },
+    { "room": 2, "title": "Sự sống chinh phục đất liền", "teaser": "Thực vật và động vật bốn chi rời nước lên cạn." },
+    { "room": 3, "title": "Rừng Than Đá khổng lồ", "teaser": "Rừng đầm lầy, côn trùng khổng lồ và nguồn gốc của than." },
+    { "room": 4, "title": "Kỷ Permi – Cuộc đại tuyệt chủng", "teaser": "Tổ tiên xa của thú và thảm họa lớn nhất lịch sử sự sống." },
+    { "room": 5, "title": "Bình minh của khủng long", "teaser": "Những khủng long đầu tiên xuất hiện ở kỷ Tam Điệp." },
+    { "room": 6, "title": "Kỷ Jura – Thời đại khổng lồ", "teaser": "Khủng long chân thằn lằn khổng lồ và loài chim cổ." },
+    { "room": 7, "title": "Kỷ Phấn Trắng – Đỉnh cao đa dạng", "teaser": "T. rex, Triceratops và thực vật có hoa." },
+    { "room": 8, "title": "Những bá chủ đại dương", "teaser": "Bò sát biển, cúc đá và cá mập cổ." },
+    { "room": 9, "title": "Đại tuyệt chủng – Dấu mốc 66 triệu năm", "teaser": "Va chạm thiên thạch và bằng chứng trong lớp đá." },
+    { "room": 10, "title": "Kỷ nguyên động vật có vú", "teaser": "Thú lớn thời băng hà: ma mút, mèo răng kiếm." },
+    { "room": 11, "title": "Hành trình tiến hóa của con người", "teaser": "Hộp sọ, công cụ đá và cây phả hệ loài người." }
+  ],
+  "painting": null,
+  "panorama": null,
+  "film": {
+    "title": "Thước phim quá khứ: Hành trình 3,5 tỉ năm",
+    "synopsis": "Phim giới thiệu thang thời gian địa chất, cách hóa thạch hình thành và cách đọc các lớp đá.",
+    "asset": null,
+    "status": "Chưa có phim – chỉ là kịch bản ý tưởng"
+  },
+  "fieldbook": {
+    "intro": "Sổ giám định của sảnh kiểm tra cách em đọc dòng thời gian và phân biệt hóa thạch với mô hình phục dựng."
+  },
+  "exhibits": [
+    {
+      "id": "brachiosaurus-skeleton",
+      "name": "Bộ xương Brachiosaurus",
+      "scientificName": "Brachiosaurus altithorax",
+      "group": "Khủng long chân thằn lằn (sauropod), họ Brachiosauridae",
+      "age": "Kỷ Jura muộn, khoảng 154–150 triệu năm trước",
+      "size": "Ước tính dài khoảng 18–22 m; khối lượng ước tính chênh lệch nhiều giữa các nghiên cứu.",
+      "diet": "Ăn thực vật",
+      "habitat": "Vùng đồng bằng có sông ở miền tây Bắc Mỹ ngày nay (hệ tầng Morrison)",
+      "summary": "Brachiosaurus là khủng long ăn thực vật cổ rất dài. Chi trước dài hơn chi sau nên lưng dốc từ vai xuống hông, giúp con vật vươn cao để ăn lá.",
+      "features": [
+        "Chi trước dài hơn chi sau, khác với phần lớn sauropod khác.",
+        "Cổ dài, đầu nhỏ, có lỗ mũi lớn phía trên mõm.",
+        "Đốt sống có nhiều hốc rỗng giúp bộ xương nhẹ hơn."
+      ],
+      "discovery": {
+        "year": 1900,
+        "by": "Đội khảo sát của Elmer S. Riggs (Bảo tàng Field Columbian, Chicago)",
+        "place": "Gần Grand Junction, bang Colorado, Hoa Kỳ",
+        "note": "Loài được đặt tên năm 1903. Một số hóa thạch lớn ở Tanzania từng xếp vào Brachiosaurus, nay phần lớn nhà khoa học tách thành chi riêng Giraffatitan."
+      },
+      "evidence": "Mẫu chuẩn chỉ gồm một phần bộ xương. Nhiều bộ xương trưng bày trên thế giới là bản phục dựng kết hợp xương thật, bản đúc và phần bổ sung theo loài họ hàng.",
+      "misconception": "Brachiosaurus không sống dưới nước để đỡ cơ thể; các nghiên cứu hiện nay cho thấy nó sống trên cạn.",
+      "unknown": "Tư thế cổ (dựng cao hay hướng ngang) vẫn còn được tranh luận.",
+      "review": true
+    },
+    {
+      "id": "timeline-map",
+      "name": "Bản đồ dòng thời gian",
+      "scientificName": null,
+      "group": "Hiện vật giáo dục (không phải hóa thạch)",
+      "age": "Từ đại Cổ Sinh đến nay",
+      "size": null,
+      "diet": null,
+      "habitat": null,
+      "summary": "Thang thời gian địa chất chia lịch sử Trái Đất thành các đại (Cổ Sinh, Trung Sinh, Tân Sinh) và các kỷ. Ranh giới giữa các đơn vị thường gắn với thay đổi lớn trong hóa thạch, như các cuộc đại tuyệt chủng.",
+      "features": [
+        "Tam Điệp, Jura và Phấn Trắng là ba kỷ của đại Trung Sinh – thời của khủng long.",
+        "Niên đại được xác định bằng phương pháp đo phóng xạ trên đá núi lửa xen giữa các lớp trầm tích."
+      ],
+      "discovery": {
+        "year": null,
+        "by": "Ủy ban Quốc tế về Địa tầng (ICS) cập nhật định kỳ",
+        "place": null,
+        "note": "Các mốc tuổi có thể được điều chỉnh nhỏ khi có số liệu mới."
+      },
+      "evidence": "Lớp đá nằm dưới thường cổ hơn lớp nằm trên (nguyên lý chồng chất), kết hợp với tuổi đo phóng xạ.",
+      "misconception": "Khủng long và người chưa bao giờ sống cùng thời; khoảng cách giữa hai nhóm là hơn 60 triệu năm.",
+      "unknown": null,
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-00-01", "stop": 1, "title": "Chào mừng và định hướng", "audio": "assets/audio/narration/00/stop-01.mp3", "subtitles": "assets/audio/narration/00/stop-01.vtt",
+      "text": "Chào mừng em đến Bảo tàng Sự sống Tiền sử. Từ sảnh tròn này, em có thể bước qua mười một cổng để đi ngược thời gian. Hãy quan sát kỹ từng hiện vật, đọc nhãn và ghi lại điều mình phát hiện vào Sổ giám định." },
+    { "code": "VO-00-02", "stop": 2, "title": "Brachiosaurus", "audio": "assets/audio/narration/00/stop-02.mp3", "subtitles": "assets/audio/narration/00/stop-02.vtt",
+      "text": "Ở giữa sảnh là bộ xương Brachiosaurus, một khủng long ăn thực vật sống vào kỷ Jura muộn. Hãy để ý chi trước dài hơn chi sau khiến lưng của nó dốc xuống phía đuôi. Bộ xương này là bản phục dựng kỹ thuật số, dựa trên các hóa thạch đã được công bố." },
+    { "code": "VO-00-03", "stop": 3, "title": "Dòng thời gian sự sống", "audio": "assets/audio/narration/00/stop-03.mp3", "subtitles": "assets/audio/narration/00/stop-03.vtt",
+      "text": "Các nhà địa chất chia lịch sử Trái Đất thành những đại và kỷ. Đại Cổ Sinh bắt đầu khoảng 539 triệu năm trước, đại Trung Sinh là thời của khủng long, còn đại Tân Sinh kéo dài từ 66 triệu năm trước đến nay. Mỗi mốc thời gian đều dựa trên lớp đá và hóa thạch." },
+    { "code": "VO-00-04", "stop": 4, "title": "Bản đồ 11 phòng", "audio": "assets/audio/narration/00/stop-04.mp3", "subtitles": "assets/audio/narration/00/stop-04.vtt",
+      "text": "Mười một phòng được xếp theo chiều kim đồng hồ, từ biển Cambri cổ xưa đến hành trình của loài người. Em có thể tham quan tự do hoặc theo lộ trình hướng dẫn. Hoàn thành Sổ giám định ở mỗi phòng để mở khóa một hiện vật di sản và một mảnh xương T. rex." }
+  ],
+  "sources": [
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" },
+    { "title": "Natural History Museum – Dino Directory", "url": "https://www.nhm.ac.uk/discover/dino-directory.html" }
+  ]
+}

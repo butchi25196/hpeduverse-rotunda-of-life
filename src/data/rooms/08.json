@@ -1,0 +1,109 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 8,
+  "slug": "08-marine-reptiles",
+  "title": "Những bá chủ đại dương",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Đại Trung Sinh (và Tân Sinh với Megalodon)", "label": "khoảng 250–66 triệu năm trước; Megalodon khoảng 23–3,6 triệu năm trước", "startMa": 250, "endMa": 66, "note": "Phòng trưng bày nhiều thời kỳ; mỗi hiện vật ghi niên đại riêng." },
+  "intro": "Trong khi khủng long thống trị đất liền, biển Trung Sinh thuộc về các bò sát biển: ngư long, thằn lằn cổ rắn và thương long. Chúng không phải khủng long, mà là những nhóm bò sát đã quay trở lại sống dưới nước.",
+  "keyIdeas": [
+    "Bò sát biển Trung Sinh không phải khủng long.",
+    "Ngư long sinh con, không đẻ trứng trên bờ – có hóa thạch mẹ mang phôi chứng minh.",
+    "Cúc đá là hóa thạch chỉ đạo giúp xác định tuổi của lớp đá."
+  ],
+  "painting": { "title": "Biển Phấn Trắng", "caption": "Tranh minh họa Mosasaurus săn mồi giữa đàn cúc đá. Màu da là giả định." },
+  "panorama": { "title": "Đại dương Trung Sinh", "caption": "Toàn cảnh minh họa biển Trung Sinh với các bò sát biển ở những thời kỳ khác nhau, đặt cạnh nhau để so sánh – trong thực tế chúng không sống cùng lúc." },
+  "film": { "title": "Thước phim quá khứ: Mary Anning và những quái vật biển", "synopsis": "Phim kể về Mary Anning ở Lyme Regis (Anh), người tìm ra nhiều bộ xương ngư long và thằn lằn cổ rắn đầu thế kỷ 19.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định các bò sát biển, cúc đá và phân biệt chúng với khủng long." },
+  "exhibits": [
+    {
+      "id": "mosasaurus", "name": "Mosasaurus", "scientificName": "Mosasaurus hoffmannii",
+      "group": "Thương long (mosasaur) – bò sát có vảy, họ hàng của thằn lằn và rắn",
+      "age": "Cuối kỷ Phấn Trắng, khoảng 82–66 triệu năm trước",
+      "size": "Cá thể lớn nhất ước tính dài khoảng 12–17 m, tùy phương pháp.",
+      "diet": "Ăn thịt (cá, rùa, cúc đá, bò sát biển khác)",
+      "habitat": "Biển nông và biển khơi",
+      "summary": "Mosasaurus là kẻ săn mồi hàng đầu ở biển cuối kỷ Phấn Trắng. Thân dài, bốn chi biến thành mái chèo và đuôi khỏe để bơi.",
+      "features": ["Hàm dài với răng hình nón.", "Có thêm hàng răng trên vòm miệng.", "Đuôi có thùy giúp bơi nhanh."],
+      "discovery": { "year": null, "by": null, "place": "Gần Maastricht, Hà Lan", "note": "Hộp sọ đầu tiên được tìm ở đây vào thế kỷ 18; tên Mosasaurus (thằn lằn sông Meuse) được đặt năm 1822." },
+      "evidence": "Hộp sọ và bộ xương hóa thạch ở châu Âu và Bắc Mỹ.",
+      "misconception": "Mosasaurus không phải khủng long.",
+      "unknown": "Kích thước tối đa còn tranh luận.",
+      "review": true
+    },
+    {
+      "id": "ichthyosaurus", "name": "Ichthyosaurus", "scientificName": "Ichthyosaurus (chi)",
+      "group": "Ngư long (ichthyosaur)",
+      "age": "Đầu kỷ Jura",
+      "size": "Dài khoảng 2–3 m.",
+      "diet": "Ăn cá và mực cổ",
+      "habitat": "Biển",
+      "summary": "Ngư long có hình dáng giống cá heo dù là bò sát – một ví dụ về tiến hóa hội tụ. Chúng thở bằng phổi và sinh con trong nước.",
+      "features": ["Mắt rất lớn.", "Mõm dài nhiều răng.", "Vây lưng và đuôi hình lưỡi liềm."],
+      "discovery": { "year": 1811, "by": "Mary Anning và anh trai Joseph", "place": "Lyme Regis, Anh", "note": "Hộp sọ được tìm khoảng 1811, phần thân năm sau đó." },
+      "evidence": "Nhiều bộ xương; một số mẫu có phôi trong bụng mẹ.",
+      "misconception": "Ngư long không phải cá và cũng không phải cá heo.",
+      "unknown": null,
+      "review": true
+    },
+    {
+      "id": "plesiosaurus", "name": "Plesiosaurus", "scientificName": "Plesiosaurus (chi)",
+      "group": "Thằn lằn cổ rắn (plesiosaur)",
+      "age": "Đầu kỷ Jura",
+      "size": "Dài khoảng 3–3,5 m.",
+      "diet": "Ăn cá và động vật nhỏ",
+      "habitat": "Biển",
+      "summary": "Plesiosaurus có cổ dài, đầu nhỏ và bốn chi dạng mái chèo. Nó bơi bằng cách “bay” dưới nước với cả bốn mái chèo.",
+      "features": ["Cổ dài.", "Bốn mái chèo lớn.", "Đầu nhỏ."],
+      "discovery": { "year": 1823, "by": "Mary Anning tìm bộ xương gần đầy đủ đầu tiên", "place": "Lyme Regis, Anh", "note": null },
+      "evidence": "Bộ xương hóa thạch.",
+      "misconception": "Không có bằng chứng khoa học nào cho thấy thằn lằn cổ rắn còn sống đến nay.",
+      "unknown": null,
+      "review": true
+    },
+    {
+      "id": "ammonite", "name": "Cúc đá", "scientificName": "Ammonoidea (phân lớp)",
+      "group": "Động vật thân mềm chân đầu",
+      "age": "Từ kỷ Devon đến cuối kỷ Phấn Trắng (66 triệu năm trước)",
+      "size": "Đa số vài cm đến vài chục cm; một số loài lớn có vỏ đường kính trên 1,5 m.",
+      "diet": "Có lẽ ăn sinh vật phù du và động vật nhỏ",
+      "habitat": "Biển",
+      "summary": "Cúc đá có vỏ xoắn ốc chia thành nhiều ngăn. Đường nối vách ngăn tạo hoa văn phức tạp trên vỏ. Chúng tiến hóa nhanh nên được dùng để xác định tuổi lớp đá.",
+      "features": ["Vỏ xoắn ốc có nhiều ngăn.", "Đường nối vách ngăn uốn lượn.", "Con vật sống ở ngăn ngoài cùng."],
+      "discovery": null,
+      "evidence": "Vỏ hóa thạch rất phổ biến trên toàn thế giới.",
+      "misconception": "Ốc anh vũ có vỏ tương tự nhưng không phải hậu duệ trực tiếp của cúc đá.",
+      "unknown": "Hình dạng phần thân mềm là phỏng đoán vì rất hiếm khi được bảo tồn.",
+      "review": true
+    },
+    {
+      "id": "megalodon", "name": "Otodus megalodon", "scientificName": "Otodus megalodon",
+      "group": "Cá mập",
+      "age": "Kỷ Neogen, khoảng 23–3,6 triệu năm trước (đại Tân Sinh)",
+      "size": "Đang tranh luận; nhiều ước tính lớn hơn 15 m.",
+      "diet": "Ăn thịt (cá voi, động vật biển lớn)",
+      "habitat": "Biển ấm",
+      "summary": "Megalodon là một trong những cá mập lớn nhất từng tồn tại. Nó sống sau thời bò sát biển Trung Sinh hàng chục triệu năm và được đặt ở đây để so sánh.",
+      "features": ["Răng hình tam giác lớn có răng cưa."],
+      "discovery": null,
+      "evidence": "Chủ yếu là răng và một số đốt sống, vì bộ xương sụn hiếm khi hóa thạch.",
+      "misconception": "Megalodon không sống cùng thời với Mosasaurus và đã tuyệt chủng.",
+      "unknown": "Hình dạng và kích thước cơ thể được ước tính từ răng nên còn nhiều sai số.",
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-08-01", "stop": 1, "title": "Biển tiền sử", "audio": "assets/audio/narration/08/stop-01.mp3", "subtitles": "assets/audio/narration/08/stop-01.vtt",
+      "text": "Trong khi khủng long thống trị đất liền, biển cả là vương quốc của các bò sát biển. Chúng thở bằng phổi như mọi bò sát, nhưng đã thích nghi hoàn toàn với đời sống dưới nước. Hãy nhớ rằng không loài nào trong số này là khủng long." },
+    { "code": "VO-08-02", "stop": 2, "title": "Mosasaurus", "audio": "assets/audio/narration/08/stop-02.mp3", "subtitles": "assets/audio/narration/08/stop-02.vtt",
+      "text": "Mosasaurus là kẻ săn mồi lớn nhất biển cuối kỷ Phấn Trắng, họ hàng của thằn lằn và rắn ngày nay. Hộp sọ đầu tiên được tìm thấy gần thành phố Maastricht, Hà Lan, vào thế kỷ mười tám." },
+    { "code": "VO-08-03", "stop": 3, "title": "Ichthyosaurus", "audio": "assets/audio/narration/08/stop-03.mp3", "subtitles": "assets/audio/narration/08/stop-03.vtt",
+      "text": "Ichthyosaurus trông giống cá heo nhưng là bò sát. Một số hóa thạch còn giữ phôi trong bụng mẹ, chứng tỏ ngư long sinh con dưới nước. Bộ xương đầu tiên được Mary Anning và anh trai tìm thấy ở nước Anh từ đầu thế kỷ mười chín." },
+    { "code": "VO-08-04", "stop": 4, "title": "Cúc đá", "audio": "assets/audio/narration/08/stop-04.mp3", "subtitles": "assets/audio/narration/08/stop-04.vtt",
+      "text": "Cúc đá là động vật thân mềm có vỏ xoắn chia nhiều ngăn. Vì mỗi loài chỉ tồn tại trong thời gian ngắn, nhà địa chất dùng cúc đá như chiếc đồng hồ để xác định tuổi lớp đá. Cúc đá biến mất cùng khủng long, 66 triệu năm trước." }
+  ],
+  "sources": [
+    { "title": "Natural History Museum – Discover", "url": "https://www.nhm.ac.uk/discover.html" },
+    { "title": "International Chronostratigraphic Chart (ICS)", "url": "https://stratigraphy.org/chart/" }
+  ]
+}

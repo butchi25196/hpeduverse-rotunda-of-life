@@ -1,0 +1,79 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 5,
+  "slug": "05-triassic",
+  "title": "Bình minh của khủng long",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Kỷ Tam Điệp (Trias)", "label": "khoảng 252–201 triệu năm trước", "startMa": 252, "endMa": 201, "note": "Mốc tuổi làm tròn theo bảng ICS." },
+  "intro": "Sau đại tuyệt chủng cuối Permi, sự sống dần hồi phục. Trong kỷ Tam Điệp xuất hiện những khủng long đầu tiên, thằn lằn bay đầu tiên và những động vật có vú nhỏ bé đầu tiên. Lúc đầu khủng long chưa phải nhóm thống trị.",
+  "keyIdeas": [
+    "Khủng long đầu tiên xuất hiện khoảng 230 triệu năm trước và thường có kích thước nhỏ.",
+    "Khủng long có tư thế chân dựng thẳng dưới thân, khác với bò sát có chân choãi sang hai bên.",
+    "Dấu chân hóa thạch là bằng chứng về cách di chuyển và hành vi, không chỉ về hình dạng."
+  ],
+  "painting": { "title": "Bình minh kỷ Tam Điệp", "caption": "Tranh minh họa Coelophysis và Plateosaurus ở vùng đất khô theo mùa. Màu da và lông (nếu có) là giả định." },
+  "panorama": { "title": "Pangaea thời Tam Điệp", "caption": "Toàn cảnh minh họa vùng đất khô kỷ Tam Điệp muộn với cây lá kim và dương xỉ. Không phải ảnh chụp." },
+  "film": { "title": "Thước phim quá khứ: Những khủng long đầu tiên", "synopsis": "Phim giới thiệu cách khủng long từ những loài nhỏ, chạy bằng hai chân trở thành nhóm thống trị sau đại tuyệt chủng cuối Tam Điệp.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định các khủng long đầu tiên và cách đọc dấu chân hóa thạch." },
+  "exhibits": [
+    {
+      "id": "coelophysis", "name": "Coelophysis", "scientificName": "Coelophysis bauri",
+      "group": "Khủng long chân thú (theropod)",
+      "age": "Kỷ Tam Điệp muộn",
+      "size": "Dài khoảng 3 m, cơ thể nhẹ.",
+      "diet": "Ăn thịt (động vật nhỏ)",
+      "habitat": "Vùng đất có sông và hồ",
+      "summary": "Coelophysis là khủng long ăn thịt nhỏ, mảnh, chạy bằng hai chân. Xương rỗng giúp cơ thể nhẹ – đặc điểm cũng gặp ở chim ngày nay.",
+      "features": ["Xương rỗng, thành mỏng.", "Cổ dài, mõm hẹp với răng nhỏ có răng cưa.", "Đi bằng hai chân sau."],
+      "discovery": { "year": 1889, "by": "Edward Drinker Cope đặt tên", "place": "New Mexico, Hoa Kỳ", "note": "Năm 1947, hàng trăm bộ xương được tìm thấy tại Ghost Ranch. Năm 1998, một hộp sọ Coelophysis được đưa lên trạm vũ trụ Mir." },
+      "evidence": "Rất nhiều bộ xương đầy đủ trong một lớp đá.",
+      "misconception": "Từng có ý kiến cho rằng Coelophysis ăn thịt đồng loại; nghiên cứu năm 2006 cho thấy “thức ăn” trong bụng là một loài bò sát khác.",
+      "unknown": "Lý do nhiều cá thể chết cùng một chỗ vẫn chưa xác định chắc chắn.",
+      "review": true
+    },
+    {
+      "id": "plateosaurus", "name": "Plateosaurus", "scientificName": "Plateosaurus (chi)",
+      "group": "Sauropodomorph – họ hàng sớm của khủng long cổ dài",
+      "age": "Kỷ Tam Điệp muộn",
+      "size": "Dài khoảng 5–10 m tùy cá thể.",
+      "diet": "Chủ yếu ăn thực vật",
+      "habitat": "Vùng đất khô theo mùa ở châu Âu ngày nay",
+      "summary": "Plateosaurus là một trong những khủng long ăn thực vật lớn đầu tiên. Khác với họ hàng sauropod về sau, nó đi bằng hai chân sau.",
+      "features": ["Cổ dài, đầu nhỏ.", "Đi bằng hai chân; bàn tay không xoay úp xuống đất được.", "Ngón cái tay có vuốt lớn."],
+      "discovery": { "year": 1837, "by": "Hermann von Meyer đặt tên", "place": "Đức", "note": "Nhiều bộ xương được tìm ở Đức và Thụy Sĩ." },
+      "evidence": "Hàng chục bộ xương, nhiều bộ gần đầy đủ.",
+      "misconception": "Trước đây Plateosaurus thường được dựng đi bốn chân; nghiên cứu giải phẫu cho thấy nó đi hai chân.",
+      "unknown": "Kích thước khác nhau nhiều giữa các cá thể trưởng thành; nguyên nhân còn được nghiên cứu.",
+      "review": true
+    },
+    {
+      "id": "early-dino-track", "name": "Dấu chân khủng long cổ", "scientificName": null,
+      "group": "Hóa thạch dấu vết",
+      "age": "Kỷ Tam Điệp – Jura",
+      "size": null,
+      "diet": null,
+      "habitat": "Bờ hồ, bãi bùn",
+      "summary": "Dấu chân ba ngón in trên bùn rồi hóa đá. Dấu chân cho biết con vật đi hai chân hay bốn chân, bước dài bao nhiêu và đi một mình hay theo nhóm.",
+      "features": ["Ba ngón hướng về phía trước.", "Khoảng cách giữa các dấu chân cho biết độ dài bước."],
+      "discovery": null,
+      "evidence": "Hóa thạch dấu vết thường không đi kèm xương, nên rất khó biết chính xác loài nào đã để lại.",
+      "misconception": "Không thể khẳng định một dấu chân thuộc về một loài cụ thể nếu không có bằng chứng thêm.",
+      "unknown": "Mô hình trưng bày không gắn với một loài cụ thể.",
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-05-01", "stop": 1, "title": "Kỷ Tam Điệp", "audio": "assets/audio/narration/05/stop-01.mp3", "subtitles": "assets/audio/narration/05/stop-01.vtt",
+      "text": "Kỷ Tam Điệp mở đầu sau thảm họa cuối Permi. Khoảng 230 triệu năm trước, những khủng long đầu tiên xuất hiện. Chúng còn nhỏ và phải chia sẻ thế giới với nhiều nhóm bò sát lớn khác, cùng những động vật có vú nhỏ bé đầu tiên." },
+    { "code": "VO-05-02", "stop": 2, "title": "Plateosaurus", "audio": "assets/audio/narration/05/stop-02.mp3", "subtitles": "assets/audio/narration/05/stop-02.vtt",
+      "text": "Plateosaurus là một trong những khủng long ăn thực vật lớn đầu tiên, họ hàng sớm của các loài cổ dài khổng lồ. Hãy để ý tư thế của nó: các nhà khoa học hiện nay cho rằng Plateosaurus đi bằng hai chân sau chứ không bò bốn chân." },
+    { "code": "VO-05-03", "stop": 3, "title": "Coelophysis", "audio": "assets/audio/narration/05/stop-03.mp3", "subtitles": "assets/audio/narration/05/stop-03.vtt",
+      "text": "Coelophysis là khủng long ăn thịt nhỏ và nhanh nhẹn. Xương của nó rỗng giống xương chim. Tại Ghost Ranch ở Hoa Kỳ, người ta tìm thấy hàng trăm bộ xương Coelophysis trong cùng một lớp đá." },
+    { "code": "VO-05-04", "stop": 4, "title": "Dấu chân", "audio": "assets/audio/narration/05/stop-04.mp3", "subtitles": "assets/audio/narration/05/stop-04.vtt",
+      "text": "Dấu chân hóa thạch ghi lại khoảnh khắc một con vật đi qua bãi bùn. Từ hình dạng và khoảng cách giữa các dấu chân, nhà khoa học suy ra cách nó bước đi. Nhưng nếu không có xương đi kèm, ta không thể chắc chắn loài nào đã để lại dấu chân đó." }
+  ],
+  "sources": [
+    { "title": "UCMP Berkeley – The Triassic", "url": "https://ucmp.berkeley.edu/triassic/triassic.php" },
+    { "title": "Natural History Museum – Dino Directory", "url": "https://www.nhm.ac.uk/discover/dino-directory.html" }
+  ]
+}

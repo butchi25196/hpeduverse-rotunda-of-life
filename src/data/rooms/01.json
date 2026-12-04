@@ -1,0 +1,94 @@
+{
+  "schema": "hpeduverse.room.v1",
+  "room": 1,
+  "slug": "01-cambrian",
+  "title": "Sự bùng nổ của sự sống",
+  "status": "Bản nháp – chờ duyệt khoa học và duyệt lời",
+  "period": { "name": "Kỷ Cambri", "label": "khoảng 539–485 triệu năm trước", "startMa": 539, "endMa": 485, "note": "Mốc tuổi làm tròn theo bảng ICS." },
+  "intro": "Vào kỷ Cambri, sự sống hầu như chỉ có ở biển. Trong một khoảng thời gian tương đối ngắn về mặt địa chất, nhiều nhóm động vật lớn xuất hiện trong hóa thạch: động vật có vỏ cứng, có mắt, có chân phân đốt. Các nhà khoa học gọi hiện tượng này là “bùng nổ kỷ Cambri”.",
+  "keyIdeas": [
+    "Phần lớn các ngành động vật ngày nay đã có đại diện trong hóa thạch kỷ Cambri.",
+    "Vỏ cứng và bộ xương ngoài giúp hóa thạch được bảo tồn tốt hơn.",
+    "Một số địa điểm đặc biệt như đá phiến Burgess (Canada) và Trừng Giang (Trung Quốc) còn lưu giữ cả phần mô mềm."
+  ],
+  "painting": { "title": "Biển Cambri", "caption": "Tranh minh họa đáy biển nông kỷ Cambri với bọ ba thùy, Anomalocaris và Opabinia. Màu sắc của sinh vật là giả định của họa sĩ." },
+  "panorama": { "title": "Đáy biển 508 triệu năm trước", "caption": "Toàn cảnh minh họa quần xã sinh vật kiểu đá phiến Burgess. Không phải ảnh chụp; chi tiết môi trường dựa trên diễn giải khoa học." },
+  "film": { "title": "Thước phim quá khứ: Biển Cambri", "synopsis": "Theo chân một con bọ ba thùy trên đáy biển nông, gặp Anomalocaris săn mồi và những sinh vật kỳ lạ như Opabinia, Hallucigenia.", "asset": null, "status": "Chưa có phim – chỉ là kịch bản ý tưởng" },
+  "fieldbook": { "intro": "Hãy giám định các sinh vật biển kỷ Cambri và giải thích vì sao hóa thạch thời kỳ này đặc biệt quan trọng." },
+  "exhibits": [
+    {
+      "id": "trilobite", "name": "Bọ ba thùy", "scientificName": "Trilobita (lớp)",
+      "group": "Động vật chân khớp đã tuyệt chủng",
+      "age": "Xuất hiện đầu kỷ Cambri, tuyệt chủng cuối kỷ Permi (khoảng 252 triệu năm trước)",
+      "size": "Đa số dài vài cm; loài lớn nhất được biết dài khoảng 70 cm.",
+      "diet": "Đa dạng tùy loài: ăn mùn bã, lọc thức ăn hoặc săn mồi nhỏ",
+      "habitat": "Biển, chủ yếu ở đáy",
+      "summary": "Bọ ba thùy có bộ xương ngoài cứng chia thành ba thùy theo chiều dọc, nên mới có tên gọi này. Chúng tồn tại gần 300 triệu năm và là một trong những nhóm hóa thạch phổ biến nhất của đại Cổ Sinh.",
+      "features": ["Cơ thể chia ba thùy dọc và ba phần ngang: đầu, thân, đuôi.", "Mắt kép có thấu kính bằng khoáng vật canxit.", "Nhiều loài có thể cuộn tròn để tự vệ."],
+      "discovery": { "year": null, "by": null, "place": "Hóa thạch có mặt trên mọi lục địa", "note": "Được biết đến từ rất lâu; không có một người phát hiện duy nhất." },
+      "evidence": "Phần lớn hóa thạch là bộ xương ngoài lột xác. Một số mẫu hiếm còn giữ dấu chân và râu.",
+      "misconception": "Bọ ba thùy không phải tổ tiên trực tiếp của cua hay côn trùng; chúng là một nhánh chân khớp riêng đã tuyệt chủng.",
+      "unknown": "Mối quan hệ chính xác giữa bọ ba thùy và các nhóm chân khớp còn sống vẫn được nghiên cứu.",
+      "review": true
+    },
+    {
+      "id": "anomalocaris", "name": "Anomalocaris", "scientificName": "Anomalocaris canadensis",
+      "group": "Radiodonta – họ hàng xa của động vật chân khớp",
+      "age": "Kỷ Cambri, khoảng 508 triệu năm trước (đá phiến Burgess)",
+      "size": "Ước tính từ vài chục cm đến gần 1 m, tùy nghiên cứu.",
+      "diet": "Săn mồi hoặc bắt các sinh vật nhỏ; khả năng cắn vỏ cứng còn tranh luận",
+      "habitat": "Biển",
+      "summary": "Anomalocaris là một trong những động vật lớn nhất biển Cambri. Nó có hai phần phụ phía trước để bắt mồi, miệng tròn bằng các tấm cứng và các thùy bơi dọc hai bên thân.",
+      "features": ["Hai phần phụ bắt mồi có gai ở phía trước đầu.", "Miệng tròn tạo bởi các tấm xếp vòng.", "Cặp mắt kép lớn trên cuống."],
+      "discovery": { "year": 1892, "by": "Joseph F. Whiteaves mô tả phần phụ trước", "place": "Đá phiến Burgess, British Columbia, Canada", "note": "Phần phụ, miệng và thân từng được xếp vào các loài khác nhau; đến năm 1985 Whittington và Briggs mới ghép thành một con vật." },
+      "evidence": "Hóa thạch mô mềm trong đá phiến hạt mịn, nhiều mẫu chỉ còn phần phụ trước.",
+      "misconception": "Phần phụ của Anomalocaris từng bị nhầm là thân một con tôm, còn miệng bị nhầm là một con sứa.",
+      "unknown": "Kích thước tối đa và việc nó có ăn được bọ ba thùy vỏ cứng hay không vẫn chưa xác định.",
+      "review": true
+    },
+    {
+      "id": "hallucigenia", "name": "Hallucigenia", "scientificName": "Hallucigenia sparsa",
+      "group": "Động vật chân thùy (lobopodian), họ hàng của giun nhung",
+      "age": "Kỷ Cambri, khoảng 508 triệu năm trước",
+      "size": "Dài khoảng 1–3,5 cm.",
+      "diet": "Chưa xác định chắc chắn",
+      "habitat": "Đáy biển",
+      "summary": "Hallucigenia là sinh vật nhỏ có thân mềm dạng ống, nhiều cặp chân mềm và hai hàng gai trên lưng. Tên của nó gợi ý vẻ ngoài “như ảo giác”.",
+      "features": ["Hai hàng gai cứng trên lưng.", "Các cặp chân mềm có móng nhỏ.", "Đầu nhỏ có mắt đơn giản và miệng có răng."],
+      "discovery": { "year": 1977, "by": "Simon Conway Morris đặt tên", "place": "Đá phiến Burgess, Canada", "note": "Ban đầu được dựng ngược (gai làm chân). Năm 1991 được lật lại nhờ hóa thạch ở Trung Quốc; năm 2015 mới xác định được đầu nằm ở đầu nào." },
+      "evidence": "Hóa thạch mô mềm rất nhỏ, cần kính hiển vi để quan sát.",
+      "misconception": "Phục dựng đầu tiên bị lộn ngược và đầu đuôi bị đảo – ví dụ cho thấy khoa học tự sửa sai khi có bằng chứng mới.",
+      "unknown": "Chế độ ăn và cách sống chưa xác định.",
+      "review": true
+    },
+    {
+      "id": "opabinia", "name": "Opabinia", "scientificName": "Opabinia regalis",
+      "group": "Họ hàng gần của động vật chân khớp (nhóm gốc)",
+      "age": "Kỷ Cambri, khoảng 508 triệu năm trước",
+      "size": "Dài khoảng 4–7 cm.",
+      "diet": "Có lẽ bắt mồi nhỏ bằng vòi; chưa xác định chắc chắn",
+      "habitat": "Đáy biển",
+      "summary": "Opabinia nổi tiếng với năm con mắt trên đầu và một chiếc vòi dài phía trước, đầu vòi có kẹp để gắp thức ăn đưa vào miệng.",
+      "features": ["Năm mắt có cuống.", "Vòi dài, mềm, đầu có kẹp gai.", "Các thùy bơi dọc hai bên thân."],
+      "discovery": { "year": 1912, "by": "Charles D. Walcott", "place": "Đá phiến Burgess, Canada", "note": "Harry Whittington mô tả lại chi tiết năm 1975." },
+      "evidence": "Hóa thạch mô mềm ép dẹt trong đá phiến.",
+      "misconception": null,
+      "unknown": "Màu sắc và hành vi là phỏng đoán.",
+      "review": true
+    }
+  ],
+  "narration": [
+    { "code": "VO-01-01", "stop": 1, "title": "Biển Cambri", "audio": "assets/audio/narration/01/stop-01.mp3", "subtitles": "assets/audio/narration/01/stop-01.vtt",
+      "text": "Hơn nửa tỉ năm trước, đất liền gần như trống trơn, còn biển lại đầy sự sống. Trong kỷ Cambri, nhiều nhóm động vật lần đầu xuất hiện trong hóa thạch với vỏ cứng, mắt và chân phân đốt. Các nhà khoa học gọi đó là sự bùng nổ kỷ Cambri." },
+    { "code": "VO-01-02", "stop": 2, "title": "Bọ ba thùy", "audio": "assets/audio/narration/01/stop-02.mp3", "subtitles": "assets/audio/narration/01/stop-02.vtt",
+      "text": "Đây là bọ ba thùy, một động vật chân khớp biển có bộ xương ngoài chia làm ba thùy. Mắt của chúng có thấu kính bằng khoáng vật canxit. Bọ ba thùy tồn tại gần ba trăm triệu năm trước khi biến mất vào cuối kỷ Permi." },
+    { "code": "VO-01-03", "stop": 3, "title": "Anomalocaris", "audio": "assets/audio/narration/01/stop-03.mp3", "subtitles": "assets/audio/narration/01/stop-03.vtt",
+      "text": "Anomalocaris là một trong những động vật lớn nhất biển Cambri, với hai phần phụ có gai để bắt mồi. Thú vị là các bộ phận của nó từng bị nhầm thành ba con vật khác nhau, cho đến khi các nhà khoa học tìm được hóa thạch đầy đủ hơn." },
+    { "code": "VO-01-04", "stop": 4, "title": "Đa dạng hóa sinh vật", "audio": "assets/audio/narration/01/stop-04.mp3", "subtitles": "assets/audio/narration/01/stop-04.vtt",
+      "text": "Hallucigenia và Opabinia cho thấy sự sống thời Cambri đa dạng và kỳ lạ đến mức nào. Những hóa thạch mô mềm hiếm hoi từ đá phiến Burgess ở Canada và Trừng Giang ở Trung Quốc giúp ta nhìn thấy cả những sinh vật không có vỏ cứng." }
+  ],
+  "sources": [
+    { "title": "UCMP Berkeley – The Cambrian", "url": "https://ucmp.berkeley.edu/cambrian/cambrian.php" },
+    { "title": "Royal Ontario Museum – The Burgess Shale", "url": "https://burgess-shale.rom.on.ca/" }
+  ]
+}

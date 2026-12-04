@@ -1,0 +1,222 @@
+{
+  "schema": "hpeduverse.quiz.v1",
+  "room": 5,
+  "title": "Sổ giám định · Bình minh của khủng long",
+  "status": "Bản nháp – chờ duyệt khoa học",
+  "pick": {
+    "Nhận biết": 4,
+    "Thông hiểu": 4,
+    "Vận dụng": 2
+  },
+  "passScore": 8,
+  "questions": [
+    {
+      "level": "Nhận biết",
+      "q": "Khủng long đầu tiên xuất hiện vào kỷ nào?",
+      "o": [
+        "Permi",
+        "Tam Điệp",
+        "Jura",
+        "Phấn Trắng"
+      ],
+      "a": 1,
+      "e": "Khủng long đầu tiên xuất hiện trong kỷ Tam Điệp, khoảng 230 triệu năm trước.",
+      "ref": "coelophysis"
+    },
+    {
+      "level": "Nhận biết",
+      "q": "Coelophysis có chế độ ăn nào?",
+      "o": [
+        "Ăn thịt",
+        "Ăn cỏ",
+        "Ăn lá cây trên cao",
+        "Lọc sinh vật phù du"
+      ],
+      "a": 0,
+      "e": "Coelophysis là khủng long chân thú ăn thịt, săn động vật nhỏ.",
+      "ref": "coelophysis"
+    },
+    {
+      "level": "Nhận biết",
+      "q": "Plateosaurus thuộc nhóm nào?",
+      "o": [
+        "Sauropodomorph – họ hàng sớm của khủng long cổ dài",
+        "Thằn lằn bay",
+        "Bò sát biển",
+        "Synapsid"
+      ],
+      "a": 0,
+      "e": "Plateosaurus là sauropodomorph ăn thực vật thuộc kỷ Tam Điệp muộn.",
+      "ref": "plateosaurus"
+    },
+    {
+      "level": "Nhận biết",
+      "q": "Tại Ghost Ranch (Hoa Kỳ), người ta tìm thấy hàng trăm bộ xương của loài nào?",
+      "o": [
+        "T. rex",
+        "Coelophysis",
+        "Brachiosaurus",
+        "Stegosaurus"
+      ],
+      "a": 1,
+      "e": "Năm 1947, hàng trăm bộ xương Coelophysis được tìm thấy ở Ghost Ranch, New Mexico.",
+      "ref": "coelophysis"
+    },
+    {
+      "level": "Nhận biết",
+      "q": "Dấu chân hóa thạch thuộc loại hóa thạch nào?",
+      "o": [
+        "Hóa thạch dấu vết",
+        "Hóa thạch cơ thể",
+        "Hổ phách",
+        "Xác đông lạnh"
+      ],
+      "a": 0,
+      "e": "Dấu chân, tổ, phân hóa thạch là hóa thạch dấu vết – ghi lại hoạt động của sinh vật.",
+      "ref": "early-dino-track"
+    },
+    {
+      "level": "Nhận biết",
+      "q": "Xương của Coelophysis có đặc điểm gì giống chim?",
+      "o": [
+        "Rỗng và nhẹ",
+        "Đặc và nặng",
+        "Làm bằng sụn",
+        "Có vỏ cứng bên ngoài"
+      ],
+      "a": 0,
+      "e": "Xương rỗng, thành mỏng giúp Coelophysis nhẹ – đặc điểm cũng có ở chim.",
+      "ref": "coelophysis"
+    },
+    {
+      "level": "Thông hiểu",
+      "q": "Tư thế chân của khủng long khác với thằn lằn ở điểm nào?",
+      "o": [
+        "Chân dựng thẳng dưới thân",
+        "Chân choãi ra hai bên",
+        "Không có chân",
+        "Chân biến thành vây"
+      ],
+      "a": 0,
+      "e": "Khủng long có chân dựng thẳng dưới thân, giúp đi lại hiệu quả hơn.",
+      "ref": "coelophysis"
+    },
+    {
+      "level": "Thông hiểu",
+      "q": "Vì sao các nhà khoa học hiện nay dựng Plateosaurus đi hai chân?",
+      "o": [
+        "Bàn tay không xoay úp xuống đất được",
+        "Vì nó quá nhẹ",
+        "Vì có ảnh chụp",
+        "Vì nó biết bay"
+      ],
+      "a": 0,
+      "e": "Cấu tạo khớp cẳng tay không cho bàn tay úp xuống đất, nên nó không đi bốn chân.",
+      "ref": "plateosaurus"
+    },
+    {
+      "level": "Thông hiểu",
+      "q": "Điều gì đã được sửa lại về “Coelophysis ăn thịt đồng loại”?",
+      "o": [
+        "Thức ăn trong bụng thực ra là một loài bò sát khác",
+        "Coelophysis ăn cỏ",
+        "Coelophysis không có răng",
+        "Không có gì được sửa"
+      ],
+      "a": 0,
+      "e": "Nghiên cứu năm 2006 cho thấy phần trong bụng là bò sát nhóm cá sấu, không phải Coelophysis non.",
+      "ref": "coelophysis"
+    },
+    {
+      "level": "Thông hiểu",
+      "q": "Từ dấu chân, nhà khoa học có thể suy ra điều gì?",
+      "o": [
+        "Con vật đi hai chân hay bốn chân và bước dài bao nhiêu",
+        "Màu da con vật",
+        "Tên con vật",
+        "Tiếng kêu"
+      ],
+      "a": 0,
+      "e": "Hình dạng và khoảng cách dấu chân phản ánh tư thế và cách di chuyển.",
+      "ref": "early-dino-track"
+    },
+    {
+      "level": "Thông hiểu",
+      "q": "Khi mới xuất hiện ở kỷ Tam Điệp, khủng long có vị trí như thế nào?",
+      "o": [
+        "Chưa phải nhóm thống trị, còn nhiều bò sát lớn khác",
+        "Đã thống trị toàn bộ Trái Đất",
+        "Chỉ sống dưới biển",
+        "Đã có kích thước khổng lồ"
+      ],
+      "a": 0,
+      "e": "Khủng long đầu tiên thường nhỏ; chúng chỉ chiếm ưu thế sau đại tuyệt chủng cuối Tam Điệp.",
+      "ref": "coelophysis"
+    },
+    {
+      "level": "Thông hiểu",
+      "q": "Vì sao rất khó xác định chính xác loài đã để lại một dấu chân?",
+      "o": [
+        "Vì dấu chân hiếm khi đi kèm xương",
+        "Vì dấu chân quá to",
+        "Vì dấu chân tự xóa",
+        "Vì khủng long không có chân"
+      ],
+      "a": 0,
+      "e": "Không có xương đi kèm thì chỉ có thể suy ra nhóm, không khẳng định được loài.",
+      "ref": "early-dino-track"
+    },
+    {
+      "level": "Vận dụng",
+      "q": "Một vệt dấu chân ba ngón chỉ có dấu chân sau, không có dấu tay. Kết luận hợp lý?",
+      "o": [
+        "Con vật có lẽ đi bằng hai chân",
+        "Con vật có tám chân",
+        "Con vật biết bay",
+        "Con vật sống dưới biển"
+      ],
+      "a": 0,
+      "e": "Không có dấu chi trước gợi ý con vật đi bằng hai chân sau.",
+      "ref": "early-dino-track"
+    },
+    {
+      "level": "Vận dụng",
+      "q": "Coelophysis dài 3 m. Mô hình dài 1,5 m. Mô hình có tỉ lệ bao nhiêu?",
+      "o": [
+        "1:2",
+        "2:1",
+        "1:3",
+        "1:1"
+      ],
+      "a": 0,
+      "e": "1,5 ÷ 3 = 0,5, tức tỉ lệ 1:2 (thu nhỏ một nửa).",
+      "ref": "coelophysis"
+    },
+    {
+      "level": "Vận dụng",
+      "q": "Một sách cũ vẽ Plateosaurus bò bốn chân. Em đánh giá thế nào?",
+      "o": [
+        "Sách cũ luôn đúng",
+        "Đó là phục dựng cũ; nghiên cứu giải phẫu mới cho thấy nó đi hai chân",
+        "Plateosaurus biết bay",
+        "Không thể biết gì"
+      ],
+      "a": 1,
+      "e": "Phục dựng thay đổi khi có phân tích mới; cần kiểm tra nguồn cập nhật.",
+      "ref": "plateosaurus"
+    },
+    {
+      "level": "Vận dụng",
+      "q": "Khủng long xuất hiện khoảng 230 triệu năm trước, khủng long không phải chim tuyệt chủng khoảng 66 triệu năm trước. Chúng tồn tại khoảng bao lâu?",
+      "o": [
+        "66 triệu năm",
+        "164 triệu năm",
+        "230 triệu năm",
+        "296 triệu năm"
+      ],
+      "a": 1,
+      "e": "230 − 66 = 164 triệu năm (con số làm tròn, vì các mốc đều là ước tính).",
+      "ref": "coelophysis"
+    }
+  ]
+}
