@@ -17,3 +17,6 @@ initOverlays(); // focus trả về nút mở, giữ Tab trong hộp thoại, ch
 initLearningHub();
 // Sảnh chờ khởi động: tải thật -> sách đóng dập nổi tự mở -> sổ tay khảo cổ (#mainMenu).
 initLobby();
+
+// Giai đoạn 0 (brief nâng cấp): overlay đo hiệu năng chỉ khi URL có ?debug=1 (nạp lười, không vào luồng thường).
+if (/[?&]debug=1(&|$)/.test(location.search)) import('./ui/DebugOverlay.js').then((m) => m.initDebugOverlay());

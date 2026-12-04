@@ -11,7 +11,9 @@
     "inspect-glb": "node tools/inspect-glb.mjs",
     "derive-assets": "node tools/derive-assets.mjs && node tools/derive-column-modular.mjs",
     "derive-columns": "node tools/derive-column-modular.mjs",
-    "validate-content": "node tools/validate-content.mjs"
+    "validate-content": "node tools/validate-content.mjs",
+    "perf:baseline": "node tools/perf/baseline.cjs",
+    "audit:exhibits": "node tools/perf/audit-exhibits.cjs"
   },
   "dependencies": {
     "three": "0.160.1"

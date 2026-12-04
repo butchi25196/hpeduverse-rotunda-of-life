@@ -1,0 +1,1526 @@
+{
+  "when": "2026-12-04T01:18:35.496Z",
+  "note": "Baseline Giai đoạn 0: chưa sửa tỷ lệ. Đo bằng AABB trên SwiftShader; giao nhau/góc nghiêng là ước lượng.",
+  "thresholds": {
+    "size": 0.15,
+    "gap_m": 0.01
+  },
+  "totals": {
+    "rooms": 12,
+    "models": 59,
+    "errors": 69
+  },
+  "rooms": [
+    {
+      "zone": 0,
+      "worldScale": 1,
+      "screenshot": "docs/audit/exhibits/room-00.jpg",
+      "slots": 5,
+      "loaded": 4,
+      "errors": 9,
+      "items": [
+        {
+          "id": "trilobite",
+          "path": "assets/exhibits/01/trilobite.glb",
+          "dims_m": [
+            0.792,
+            0.631,
+            0.282
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.79 m so với 0.20 m (×3.96)",
+            "phiến không nằm ngang (trục mỏng nhất không phải trục đứng)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.2,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.792,
+          "ratio": 3.96
+        },
+        {
+          "id": "early-dino-track",
+          "path": "assets/exhibits/05/early-dino-track.glb",
+          "dims_m": [
+            0.792,
+            0.124,
+            0.763
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.79 m so với 0.35 m (×2.26)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.35,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.792,
+          "ratio": 2.263
+        },
+        {
+          "id": "ammonite",
+          "path": "assets/exhibits/08/ammonite.glb",
+          "dims_m": [
+            0.792,
+            0.563,
+            0.485
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.79 m so với 0.30 m (×2.64)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.3,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.792,
+          "ratio": 2.64
+        },
+        {
+          "id": "hominin-skull",
+          "path": "assets/exhibits/11/hominin-skull.glb",
+          "dims_m": [
+            0.792,
+            0.117,
+            0.13
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.79 m so với 0.20 m (×3.96)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.2,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.792,
+          "ratio": 3.96
+        }
+      ],
+      "missingModels": []
+    },
+    {
+      "zone": 1,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-01.jpg",
+      "slots": 7,
+      "loaded": 7,
+      "errors": 9,
+      "items": [
+        {
+          "id": "anomalocaris",
+          "path": "assets/exhibits/01/anomalocaris.glb",
+          "dims_m": [
+            2.592,
+            0.858,
+            1.525
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 2.59 m so với 0.38 m (×6.82)",
+            "thiếu giá đỡ (pin)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.38,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 2.592,
+          "ratio": 6.82
+        },
+        {
+          "id": "trilobite",
+          "path": "assets/exhibits/01/trilobite.glb",
+          "dims_m": [
+            1.512,
+            1.205,
+            0.538
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.51 m so với 0.20 m (×7.56)",
+            "phiến không nằm ngang (trục mỏng nhất không phải trục đứng)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.2,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.512,
+          "ratio": 7.561
+        },
+        {
+          "id": "hallucigenia",
+          "path": "assets/exhibits/01/hallucigenia.glb",
+          "dims_m": [
+            1.297,
+            0.507,
+            0.588
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.30 m so với 0.21 m (×6.17)",
+            "thiếu giá đỡ (pin)"
+          ],
+          "warnings": [
+            "cần nhãn \"Mô hình phóng to ×6\""
+          ],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.035,
+          "boost": 6,
+          "axis": "length",
+          "measured_m": 1.297,
+          "ratio": 6.174
+        },
+        {
+          "id": "opabinia",
+          "path": "assets/exhibits/01/opabinia.glb",
+          "dims_m": [
+            1.512,
+            0.408,
+            0.44
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.51 m so với 0.28 m (×5.40)",
+            "thiếu giá đỡ (pin)"
+          ],
+          "warnings": [
+            "cần nhãn \"Mô hình phóng to ×4\""
+          ],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.07,
+          "boost": 4,
+          "axis": "length",
+          "measured_m": 1.512,
+          "ratio": 5.4
+        },
+        {
+          "id": "anomalocaris-fossil",
+          "path": "assets/exhibits/01/anomalocaris-fossil.glb",
+          "dims_m": [
+            0.623,
+            0.917,
+            0.062
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "anomalocaris-wall-fossil",
+          "path": "assets/exhibits/01/anomalocaris-wall-fossil.glb",
+          "dims_m": [
+            0.317,
+            2.268,
+            1.634
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "x"
+        },
+        {
+          "id": "trilobite-wall-fossil",
+          "path": "assets/exhibits/01/trilobite-wall-fossil.glb",
+          "dims_m": [
+            0.364,
+            2.268,
+            1.767
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "x"
+        }
+      ],
+      "missingModels": []
+    },
+    {
+      "zone": 2,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-02.jpg",
+      "slots": 7,
+      "loaded": 4,
+      "errors": 5,
+      "items": [
+        {
+          "id": "dunkleosteus",
+          "path": "assets/exhibits/02/dunkleosteus.glb",
+          "dims_m": [
+            4.319,
+            1.425,
+            1.779
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 4.32 m so với 6.00 m (×0.72)",
+            "thiếu giá đỡ (armature)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 6,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 4.319,
+          "ratio": 0.72
+        },
+        {
+          "id": "tiktaalik",
+          "path": "assets/exhibits/02/tiktaalik.glb",
+          "dims_m": [
+            2.7,
+            0.356,
+            0.865
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 2.7,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 2.7,
+          "ratio": 1
+        },
+        {
+          "id": "acanthostega",
+          "path": "assets/exhibits/02/acanthostega.glb",
+          "dims_m": [
+            1.404,
+            0.327,
+            0.681
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.40 m so với 0.60 m (×2.34)",
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.6,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.404,
+          "ratio": 2.339
+        },
+        {
+          "id": "dunkleosteus-fossil",
+          "path": "assets/exhibits/02/dunkleosteus-fossil.glb",
+          "dims_m": [
+            1.027,
+            0.777,
+            0.543
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        }
+      ],
+      "missingModels": [
+        "land-plants",
+        "dunkleosteus-wall-fossil",
+        "tiktaalik-wall-fossil"
+      ]
+    },
+    {
+      "zone": 3,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-03.jpg",
+      "slots": 10,
+      "loaded": 10,
+      "errors": 9,
+      "items": [
+        {
+          "id": "arthropleura",
+          "path": "assets/exhibits/03/arthropleura.glb",
+          "dims_m": [
+            2.809,
+            0.231,
+            0.502
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 2.6,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 2.809,
+          "ratio": 1.08
+        },
+        {
+          "id": "meganeura",
+          "path": "assets/exhibits/03/meganeura.glb",
+          "dims_m": [
+            1.512,
+            0.872,
+            1.14
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.51 m so với 0.70 m (×2.16)",
+            "thiếu giá đỡ (pin)"
+          ],
+          "warnings": [
+            "giao nhau (AABB) với lepidodendron-grove-a: 0.338 m³"
+          ],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.7,
+          "boost": 1,
+          "axis": "wingspan",
+          "measured_m": 1.512,
+          "ratio": 2.16
+        },
+        {
+          "id": "lepidodendron",
+          "path": "assets/exhibits/03/lepidodendron.glb",
+          "dims_m": [
+            6.5,
+            8.899,
+            6.11
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js",
+            "giao nhau (AABB) với lepidodendron-grove-b: 89.004 m³"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "fern-fossil",
+          "path": "assets/exhibits/03/fern-fossil.glb",
+          "dims_m": [
+            0.918,
+            0.207,
+            0.896
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.92 m so với 0.30 m (×3.06)",
+            "thiếu giá đỡ (easel)"
+          ],
+          "warnings": [
+            "phiến đang nằm phẳng, pose yêu cầu giá nghiêng"
+          ],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.3,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.918,
+          "ratio": 3.06
+        },
+        {
+          "id": "coal-specimen",
+          "path": "assets/exhibits/03/coal-specimen.glb",
+          "dims_m": [
+            0.755,
+            0.637,
+            0.723
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.76 m so với 0.30 m (×2.52)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.3,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.755,
+          "ratio": 2.518
+        },
+        {
+          "id": "lepidodendron-fossil",
+          "path": "assets/exhibits/03/lepidodendron-fossil.glb",
+          "dims_m": [
+            1.027,
+            0.678,
+            0.459
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.03 m so với 0.60 m (×1.71)",
+            "thiếu giá đỡ (easel)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.6,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.027,
+          "ratio": 1.711
+        },
+        {
+          "id": "arthropleura-wall-fossil",
+          "path": "assets/exhibits/03/arthropleura-wall-fossil.glb",
+          "dims_m": [
+            0.183,
+            1.348,
+            2.267
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "x"
+        },
+        {
+          "id": "meganeura-wall-fossil",
+          "path": "assets/exhibits/03/meganeura-wall-fossil.glb",
+          "dims_m": [
+            0.553,
+            1.687,
+            2.267
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "x"
+        },
+        {
+          "id": "lepidodendron-grove-a",
+          "path": "assets/exhibits/03/lepidodendron.glb",
+          "dims_m": [
+            6.725,
+            9.207,
+            6.323
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js",
+            "giao nhau (AABB) với meganeura: 0.338 m³"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "lepidodendron-grove-b",
+          "path": "assets/exhibits/03/lepidodendron.glb",
+          "dims_m": [
+            6.725,
+            9.207,
+            6.323
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js",
+            "giao nhau (AABB) với lepidodendron: 89.004 m³"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        }
+      ],
+      "missingModels": []
+    },
+    {
+      "zone": 4,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-04.jpg",
+      "slots": 10,
+      "loaded": 7,
+      "errors": 8,
+      "items": [
+        {
+          "id": "dimetrodon-skeleton",
+          "path": "assets/exhibits/04/dimetrodon-skeleton.glb",
+          "dims_m": [
+            3.78,
+            2.228,
+            1.398
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (armature)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 3.5,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 3.78,
+          "ratio": 1.08
+        },
+        {
+          "id": "dimetrodon",
+          "path": "assets/exhibits/04/dimetrodon.glb",
+          "dims_m": [
+            3.78,
+            1.576,
+            1.194
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 3.5,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 3.78,
+          "ratio": 1.08
+        },
+        {
+          "id": "lystrosaurus",
+          "path": "assets/exhibits/04/lystrosaurus.glb",
+          "dims_m": [
+            1.621,
+            0.609,
+            0.441
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.62 m so với 1.00 m (×1.62)",
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 1,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.621,
+          "ratio": 1.621
+        },
+        {
+          "id": "edaphosaurus",
+          "path": "assets/exhibits/04/edaphosaurus.glb",
+          "dims_m": [
+            3.24,
+            1.614,
+            1.188
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 3,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 3.24,
+          "ratio": 1.08
+        },
+        {
+          "id": "inostrancevia",
+          "path": "assets/exhibits/04/inostrancevia.glb",
+          "dims_m": [
+            3.78,
+            1.668,
+            1.273
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 3.5,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 3.78,
+          "ratio": 1.08
+        },
+        {
+          "id": "glossopteris-fossil",
+          "path": "assets/exhibits/04/glossopteris-fossil.glb",
+          "dims_m": [
+            0.918,
+            0.656,
+            0.414
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.92 m so với 0.25 m (×3.67)",
+            "thiếu giá đỡ (easel)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.25,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.918,
+          "ratio": 3.673
+        },
+        {
+          "id": "dimetrodon-skull",
+          "path": "assets/rewards/04-dimetrodon-skull.glb",
+          "dims_m": [
+            0.972,
+            0.667,
+            0.582
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        }
+      ],
+      "missingModels": [
+        "permi-boundary",
+        "dimetrodon-wall-fossil",
+        "lystrosaurus-wall-fossil"
+      ]
+    },
+    {
+      "zone": 5,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-05.jpg",
+      "slots": 6,
+      "loaded": 4,
+      "errors": 5,
+      "items": [
+        {
+          "id": "plateosaurus-skeleton",
+          "path": "assets/exhibits/05/plateosaurus-skeleton.glb",
+          "dims_m": [
+            7.077,
+            5.753,
+            7.561
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (armature)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 7,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 7.561,
+          "ratio": 1.08
+        },
+        {
+          "id": "plateosaurus",
+          "path": "assets/exhibits/05/plateosaurus.glb",
+          "dims_m": [
+            7.561,
+            2.173,
+            0.876
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 7,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 7.561,
+          "ratio": 1.08
+        },
+        {
+          "id": "coelophysis",
+          "path": "assets/exhibits/05/coelophysis.glb",
+          "dims_m": [
+            3.24,
+            1.575,
+            1.731
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 3,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 3.24,
+          "ratio": 1.08
+        },
+        {
+          "id": "early-dino-track",
+          "path": "assets/exhibits/05/early-dino-track.glb",
+          "dims_m": [
+            1.079,
+            0.169,
+            1.04
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.08 m so với 0.35 m (×3.08)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.35,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.079,
+          "ratio": 3.084
+        }
+      ],
+      "missingModels": [
+        "plateosaurus-wall-fossil",
+        "coelophysis-wall-fossil"
+      ]
+    },
+    {
+      "zone": 6,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-06.jpg",
+      "slots": 9,
+      "loaded": 5,
+      "errors": 8,
+      "items": [
+        {
+          "id": "brachiosaurus-skeleton",
+          "path": "assets/skeletons/brachiosaurus-skeleton.glb",
+          "dims_m": [
+            19.441,
+            19.326,
+            12.772
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "cao 19.33 m > maxHeight 13.3 m",
+            "thiếu giá đỡ (armature)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 22,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 19.441,
+          "ratio": 0.884
+        },
+        {
+          "id": "brachiosaurus",
+          "path": "assets/exhibits/06/brachiosaurus.glb",
+          "dims_m": [
+            19.441,
+            10.916,
+            2.901
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 19.44 m so với 23.10 m (×0.84)",
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 21,
+          "boost": 1.1,
+          "axis": "length",
+          "measured_m": 19.441,
+          "ratio": 0.842
+        },
+        {
+          "id": "stegosaurus",
+          "path": "assets/exhibits/06/stegosaurus.glb",
+          "dims_m": [
+            9.72,
+            3.94,
+            1.365
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 9,
+          "boost": 1.1,
+          "axis": "length",
+          "measured_m": 9.72,
+          "ratio": 0.982
+        },
+        {
+          "id": "ceratosaurus",
+          "path": "assets/exhibits/06/ceratosaurus.glb",
+          "dims_m": [
+            6.48,
+            1.989,
+            0.798
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 6,
+          "boost": 1.1,
+          "axis": "length",
+          "measured_m": 6.48,
+          "ratio": 0.982
+        },
+        {
+          "id": "archaeopteryx",
+          "path": "assets/exhibits/06/archaeopteryx.glb",
+          "dims_m": [
+            1.079,
+            0.485,
+            0.389
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.08 m so với 0.50 m (×2.16)",
+            "thiếu giá đỡ (pin)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.5,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.079,
+          "ratio": 2.159
+        }
+      ],
+      "missingModels": [
+        "rhamphorhynchus",
+        "archaeopteryx-fossil",
+        "brachiosaurus-wall-fossil",
+        "stegosaurus-wall-fossil"
+      ]
+    },
+    {
+      "zone": 7,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-07.jpg",
+      "slots": 9,
+      "loaded": 5,
+      "errors": 7,
+      "items": [
+        {
+          "id": "trex",
+          "path": "assets/exhibits/07/trex.glb",
+          "dims_m": [
+            25.197,
+            7.429,
+            4.542
+          ],
+          "boostInScene": 2,
+          "errors": [
+            "kích thước 25.20 m so với 13.53 m (×1.86)",
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 12.3,
+          "boost": 1.1,
+          "axis": "length",
+          "measured_m": 25.197,
+          "ratio": 1.862
+        },
+        {
+          "id": "trex-skeleton",
+          "path": "assets/exhibits/07/trex-skeleton.glb",
+          "dims_m": [
+            12.959,
+            3.892,
+            2.011
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (armature)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 12.3,
+          "boost": 1.1,
+          "axis": "length",
+          "measured_m": 12.959,
+          "ratio": 0.958
+        },
+        {
+          "id": "ankylosaurus",
+          "path": "assets/exhibits/07/ankylosaurus.glb",
+          "dims_m": [
+            7.561,
+            2.207,
+            2.097
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 7,
+          "boost": 1.1,
+          "axis": "length",
+          "measured_m": 7.561,
+          "ratio": 0.982
+        },
+        {
+          "id": "triceratops",
+          "path": "assets/exhibits/07/triceratops.glb",
+          "dims_m": [
+            9.72,
+            4.066,
+            2.301
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "thiếu giá đỡ (plinth)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 8.5,
+          "boost": 1.1,
+          "axis": "length",
+          "measured_m": 9.72,
+          "ratio": 1.04
+        },
+        {
+          "id": "trex-tooth",
+          "path": "assets/exhibits/07/trex-tooth.glb",
+          "dims_m": [
+            0.67,
+            0.313,
+            0.238
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.67 m so với 0.30 m (×2.23)",
+            "thiếu giá đỡ (pin)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.3,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.67,
+          "ratio": 2.234
+        }
+      ],
+      "missingModels": [
+        "pteranodon",
+        "quetzalcoatlus",
+        "trex-wall-fossil",
+        "triceratops-wall-fossil"
+      ]
+    },
+    {
+      "zone": 8,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-08.jpg",
+      "slots": 9,
+      "loaded": 2,
+      "errors": 2,
+      "items": [
+        {
+          "id": "mosasaurus-skeleton",
+          "path": "assets/exhibits/08/mosasaurus-skeleton.glb",
+          "dims_m": [
+            12.959,
+            3.333,
+            5.952
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "y"
+        },
+        {
+          "id": "ammonite",
+          "path": "assets/exhibits/08/ammonite.glb",
+          "dims_m": [
+            1.297,
+            0.921,
+            0.793
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.30 m so với 0.30 m (×4.32)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.3,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.297,
+          "ratio": 4.322
+        }
+      ],
+      "missingModels": [
+        "mosasaurus",
+        "ichthyosaurus",
+        "plesiosaurus",
+        "megalodon",
+        "mosasaurus-fossil",
+        "mosasaurus-wall-fossil",
+        "ammonite-wall-fossil"
+      ]
+    },
+    {
+      "zone": 9,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-09.jpg",
+      "slots": 5,
+      "loaded": 2,
+      "errors": 0,
+      "items": [
+        {
+          "id": "meteorite",
+          "path": "assets/exhibits/09/meteorite.glb",
+          "dims_m": [
+            1.943,
+            2.457,
+            0.884
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "kpg-layer",
+          "path": "assets/exhibits/09/kpg-layer.glb",
+          "dims_m": [
+            0.729,
+            0.917,
+            0.255
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        }
+      ],
+      "missingModels": [
+        "chicxulub",
+        "dino-eggs",
+        "meteorite-wall-fossil"
+      ]
+    },
+    {
+      "zone": 10,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-10.jpg",
+      "slots": 7,
+      "loaded": 3,
+      "errors": 2,
+      "items": [
+        {
+          "id": "mammoth-skeleton",
+          "path": "assets/exhibits/10/mammoth-skeleton.glb",
+          "dims_m": [
+            5.4,
+            3.119,
+            1.517
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "mammoth",
+          "path": "assets/exhibits/10/mammoth.glb",
+          "dims_m": [
+            5.4,
+            3.326,
+            1.929
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "mammoth-tusk",
+          "path": "assets/exhibits/10/mammoth-tusk.glb",
+          "dims_m": [
+            1.068,
+            0.917,
+            1.173
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.17 m so với 2.60 m (×0.45)",
+            "thiếu giá đỡ (twin-cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 2.6,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.173,
+          "ratio": 0.451
+        }
+      ],
+      "missingModels": [
+        "smilodon",
+        "woolly-rhino",
+        "mammoth-wall-fossil",
+        "smilodon-wall-fossil"
+      ]
+    },
+    {
+      "zone": 11,
+      "worldScale": 1.3636,
+      "screenshot": "docs/audit/exhibits/room-11.jpg",
+      "slots": 8,
+      "loaded": 6,
+      "errors": 5,
+      "items": [
+        {
+          "id": "homo-erectus",
+          "path": "assets/exhibits/11/homo-erectus.glb",
+          "dims_m": [
+            0.704,
+            1.728,
+            0.374
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "hominin-skull",
+          "path": "assets/exhibits/11/hominin-skull.glb",
+          "dims_m": [
+            1.267,
+            0.188,
+            0.208
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 1.27 m so với 0.20 m (×6.34)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "y",
+          "realSize": 0.2,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 1.267,
+          "ratio": 6.336
+        },
+        {
+          "id": "stone-tool",
+          "path": "assets/exhibits/11/stone-tool.glb",
+          "dims_m": [
+            0.453,
+            0.518,
+            0.252
+          ],
+          "boostInScene": 1,
+          "errors": [
+            "kích thước 0.45 m so với 0.18 m (×2.52)",
+            "phiến không nằm ngang (trục mỏng nhất không phải trục đứng)",
+            "thiếu giá đỡ (cradle)"
+          ],
+          "warnings": [],
+          "gap_m": 0,
+          "thinAxis": "z",
+          "realSize": 0.18,
+          "boost": 1,
+          "axis": "length",
+          "measured_m": 0.453,
+          "ratio": 2.518
+        },
+        {
+          "id": "homo-sapiens",
+          "path": "assets/exhibits/11/homo-sapiens.glb",
+          "dims_m": [
+            0.625,
+            1.836,
+            0.348
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "homo-erectus-bust",
+          "path": "assets/exhibits/11/homo-erectus-bust.glb",
+          "dims_m": [
+            1.182,
+            0.67,
+            0.422
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        },
+        {
+          "id": "homo-sapiens-bust",
+          "path": "assets/exhibits/11/homo-sapiens-bust.glb",
+          "dims_m": [
+            1.137,
+            0.67,
+            0.477
+          ],
+          "boostInScene": 1,
+          "errors": [],
+          "warnings": [
+            "chưa có trong realScale.js"
+          ],
+          "gap_m": 0,
+          "thinAxis": "z"
+        }
+      ],
+      "missingModels": [
+        "homo-erectus-wall-fossil",
+        "homo-sapiens-wall-fossil"
+      ]
+    }
+  ],
+  "unmeasuredSpecies": [
+    {
+      "id": "timeline-map",
+      "name": "Bản đồ dòng thời gian",
+      "room": 0,
+      "inRealScale": true
+    },
+    {
+      "id": "dunkleosteus",
+      "name": "Dunkleosteus",
+      "room": 2,
+      "inRealScale": true
+    },
+    {
+      "id": "land-plants",
+      "name": "Thực vật trên cạn sơ khai",
+      "room": 2,
+      "inRealScale": false
+    },
+    {
+      "id": "fern-fossil",
+      "name": "Lá hóa thạch",
+      "room": 3,
+      "inRealScale": true
+    },
+    {
+      "id": "lepidodendron",
+      "name": "Lepidodendron",
+      "room": 3,
+      "inRealScale": false
+    },
+    {
+      "id": "permi-boundary",
+      "name": "Địa tầng cuối Permi",
+      "room": 4,
+      "inRealScale": false
+    },
+    {
+      "id": "early-dino-track",
+      "name": "Dấu chân khủng long cổ",
+      "room": 5,
+      "inRealScale": true
+    },
+    {
+      "id": "rhamphorhynchus",
+      "name": "Rhamphorhynchus",
+      "room": 6,
+      "inRealScale": true
+    },
+    {
+      "id": "trex-tooth",
+      "name": "Răng T. rex",
+      "room": 7,
+      "inRealScale": true
+    },
+    {
+      "id": "pteranodon",
+      "name": "Pteranodon",
+      "room": 7,
+      "inRealScale": false
+    },
+    {
+      "id": "quetzalcoatlus",
+      "name": "Quetzalcoatlus",
+      "room": 7,
+      "inRealScale": false
+    },
+    {
+      "id": "ammonite",
+      "name": "Cúc đá",
+      "room": 8,
+      "inRealScale": true
+    },
+    {
+      "id": "megalodon",
+      "name": "Otodus megalodon",
+      "room": 8,
+      "inRealScale": false
+    },
+    {
+      "id": "meteorite",
+      "name": "Mẫu thiên thạch đại diện",
+      "room": 9,
+      "inRealScale": false
+    },
+    {
+      "id": "kpg-layer",
+      "name": "Địa tầng K–Pg",
+      "room": 9,
+      "inRealScale": false
+    },
+    {
+      "id": "chicxulub",
+      "name": "Cấu trúc Chicxulub",
+      "room": 9,
+      "inRealScale": false
+    },
+    {
+      "id": "dino-eggs",
+      "name": "Trứng khủng long hóa thạch",
+      "room": 9,
+      "inRealScale": false
+    },
+    {
+      "id": "mammoth",
+      "name": "Voi ma mút lông dài",
+      "room": 10,
+      "inRealScale": false
+    },
+    {
+      "id": "mammoth-tusk",
+      "name": "Ngà voi ma mút",
+      "room": 10,
+      "inRealScale": true
+    },
+    {
+      "id": "smilodon",
+      "name": "Smilodon",
+      "room": 10,
+      "inRealScale": false
+    },
+    {
+      "id": "woolly-rhino",
+      "name": "Tê giác lông",
+      "room": 10,
+      "inRealScale": false
+    },
+    {
+      "id": "hominin-skull",
+      "name": "Hộp sọ hominin",
+      "room": 11,
+      "inRealScale": true
+    },
+    {
+      "id": "stone-tool",
+      "name": "Công cụ đá",
+      "room": 11,
+      "inRealScale": true
+    },
+    {
+      "id": "homo-erectus",
+      "name": "Homo erectus",
+      "room": 11,
+      "inRealScale": false
+    },
+    {
+      "id": "homo-sapiens",
+      "name": "Homo sapiens",
+      "room": 11,
+      "inRealScale": false
+    }
+  ],
+  "pageErrors": [],
+  "failedRequests": []
+}
