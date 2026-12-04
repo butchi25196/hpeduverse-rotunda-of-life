@@ -1,0 +1,6951 @@
+{
+  "note": "Đo bằng glTF-Transform (đã giải nén Draco). Bounds theo hệ tọa độ glTF Y-up, đơn vị file gốc.",
+  "generated": "2026-12-03T03:03:06.085Z",
+  "assets": {
+    "assets/architecture/arch.glb": {
+      "status": "ok",
+      "bytes": 4941240,
+      "worldMin": [
+        -0.394,
+        0,
+        -0.111
+      ],
+      "worldMax": [
+        0.394,
+        1,
+        0.111
+      ],
+      "size": [
+        0.788,
+        1,
+        0.223
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 2,
+      "triangles": 1842140,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/case.glb": {
+      "status": "ok",
+      "bytes": 484516,
+      "worldMin": [
+        -1.065,
+        0.012,
+        -1.065
+      ],
+      "worldMax": [
+        1.065,
+        2.621,
+        1.065
+      ],
+      "size": [
+        2.131,
+        2.609,
+        2.131
+      ],
+      "center": [
+        0,
+        1.316,
+        0
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 724,
+      "primitivesWithoutUV": 1,
+      "primitivesWithoutNormals": 0,
+      "nodes": 7,
+      "materials": [
+        {
+          "name": "VitriMat",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Architectural_Glass",
+          "baseColor": [
+            0.657,
+            0.768,
+            0.846,
+            0.25
+          ],
+          "metal": 0.036205192139380546,
+          "rough": 0.13695007461417857,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular",
+        "KHR_materials_transmission"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/coffer.glb": {
+      "status": "ok",
+      "bytes": 1606500,
+      "worldMin": [
+        -12.661,
+        12.899,
+        -12.516
+      ],
+      "worldMax": [
+        11.822,
+        25.329,
+        12.23
+      ],
+      "size": [
+        24.482,
+        12.43,
+        24.746
+      ],
+      "center": [
+        -0.42,
+        19.114,
+        -0.143
+      ],
+      "meshes": 15,
+      "primitives": 15,
+      "triangles": 331267,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 15,
+      "nodes": 18,
+      "materials": [
+        {
+          "name": "RomePantheon01_Model_9RomePantheon01_Model_9_u1_v1",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "RomePantheon01_Model_9RomePantheon01_Model_9_u2_v1",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_unlit"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/column-base.glb": {
+      "status": "ok",
+      "bytes": 8294784,
+      "worldMin": [
+        -0.363,
+        0,
+        -0.089
+      ],
+      "worldMax": [
+        -0.188,
+        0.068,
+        0.088
+      ],
+      "size": [
+        0.174,
+        0.068,
+        0.178
+      ],
+      "center": [
+        -0.276,
+        0.034,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 61176,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "extensions": [],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/column-capital.glb": {
+      "status": "ok",
+      "bytes": 21358268,
+      "worldMin": [
+        -0.394,
+        0.508,
+        -0.111
+      ],
+      "worldMax": [
+        -0.166,
+        0.679,
+        0.111
+      ],
+      "size": [
+        0.227,
+        0.171,
+        0.223
+      ],
+      "center": [
+        -0.28,
+        0.594,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 515435,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "extensions": [],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/column-full.glb": {
+      "status": "ok",
+      "bytes": 28485604,
+      "worldMin": [
+        -0.394,
+        0,
+        -0.111
+      ],
+      "worldMax": [
+        -0.166,
+        0.679,
+        0.111
+      ],
+      "size": [
+        0.227,
+        0.679,
+        0.223
+      ],
+      "center": [
+        -0.28,
+        0.34,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 712419,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "extensions": [],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/column-shaft.glb": {
+      "status": "ok",
+      "bytes": 11673052,
+      "worldMin": [
+        -0.344,
+        0.068,
+        -0.07
+      ],
+      "worldMax": [
+        -0.208,
+        0.508,
+        0.069
+      ],
+      "size": [
+        0.136,
+        0.44,
+        0.139
+      ],
+      "center": [
+        -0.276,
+        0.288,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 144028,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "extensions": [],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/column.glb": {
+      "status": "ok",
+      "bytes": 6047068,
+      "worldMin": [
+        -1.722,
+        -0.014,
+        -1.722
+      ],
+      "worldMax": [
+        1.722,
+        20.401,
+        1.722
+      ],
+      "size": [
+        3.444,
+        20.415,
+        3.444
+      ],
+      "center": [
+        0,
+        10.193,
+        0
+      ],
+      "meshes": 25,
+      "primitives": 25,
+      "triangles": 2596044,
+      "primitivesWithoutUV": 25,
+      "primitivesWithoutNormals": 0,
+      "nodes": 29,
+      "materials": [
+        {
+          "name": "Material.001",
+          "baseColor": [
+            0.315,
+            0.315,
+            0.315,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/cornice.glb": {
+      "status": "ok",
+      "bytes": 121248,
+      "worldMin": [
+        0,
+        0,
+        -0.063
+      ],
+      "worldMax": [
+        2,
+        0.141,
+        0
+      ],
+      "size": [
+        2,
+        0.141,
+        0.063
+      ],
+      "center": [
+        1,
+        0.07,
+        -0.031
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 45925,
+      "primitivesWithoutUV": 1,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "",
+          "baseColor": [
+            0.604,
+            0.604,
+            0.604,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/film-camera.glb": {
+      "status": "ok",
+      "bytes": 10659628,
+      "worldMin": [
+        -0.409,
+        0.004,
+        -0.241
+      ],
+      "worldMax": [
+        0.432,
+        1.765,
+        0.234
+      ],
+      "size": [
+        0.841,
+        1.761,
+        0.475
+      ],
+      "center": [
+        0.012,
+        0.884,
+        -0.004
+      ],
+      "meshes": 256,
+      "primitives": 256,
+      "triangles": 443084,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 525,
+      "materials": [
+        {
+          "name": "Camera_body_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Tripod_Wood_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Tripod_legs_metal_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "Film_Mat_1002",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Film_Mat_1003",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Film_Mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Hood_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Hood_mat_1002",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Hood_support_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Camera_low_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Lenses_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "Lenses_mat_1002",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "Vizor_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Vizor_mat_1002",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "Camera_sides1_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Motor_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "Motor_mat_1002",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Camera_f_and_B_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Camera_plate_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Plate_support_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "screws_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Camera_small_knobs_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Camera_small_knobs_1002",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "glass_mat_1001",
+          "baseColor": [
+            0.023,
+            0.022,
+            0.022,
+            1
+          ],
+          "metal": 1,
+          "rough": 0,
+          "maps": [
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "Top_main_tripod_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Tripod_support_mat_1001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/floor-uplight.glb": {
+      "status": "ok",
+      "bytes": 441728,
+      "worldMin": [
+        -0.207,
+        -1,
+        -1.067
+      ],
+      "worldMax": [
+        0.207,
+        0.09,
+        -0.227
+      ],
+      "size": [
+        0.413,
+        1.09,
+        0.84
+      ],
+      "center": [
+        0,
+        -0.455,
+        -0.647
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 1260,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 4,
+      "materials": [
+        {
+          "name": "Spotlight_Big",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Occlusion",
+            "Emissive"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/main-door.glb": {
+      "status": "ok",
+      "bytes": 598664,
+      "worldMin": [
+        -1.062,
+        0.003,
+        -0.057
+      ],
+      "worldMax": [
+        1.062,
+        2.67,
+        0.057
+      ],
+      "size": [
+        2.124,
+        2.667,
+        0.113
+      ],
+      "center": [
+        0,
+        1.337,
+        0
+      ],
+      "meshes": 6,
+      "primitives": 6,
+      "triangles": 6408,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 12,
+      "materials": [
+        {
+          "name": "Wood",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Glass",
+          "baseColor": [
+            0.8,
+            0.8,
+            0.8,
+            0.25
+          ],
+          "metal": 0,
+          "rough": 0,
+          "maps": [
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/paleo-fieldbook.glb": {
+      "status": "ok",
+      "bytes": 2791404,
+      "worldMin": [
+        -0.176,
+        -0.001,
+        -0.143
+      ],
+      "worldMax": [
+        0.227,
+        0.192,
+        0.279
+      ],
+      "size": [
+        0.403,
+        0.193,
+        0.422
+      ],
+      "center": [
+        0.026,
+        0.096,
+        0.068
+      ],
+      "meshes": 5,
+      "primitives": 5,
+      "triangles": 5432,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 13,
+      "materials": [
+        {
+          "name": "Magnifier",
+          "baseColor": [
+            0.912,
+            0.978,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "Open_book_Mat",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Occlusion"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Book_3_Mat",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Occlusion"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Book_2_Mat",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Occlusion"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Book_1_Mat",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Occlusion"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/research-desk.glb": {
+      "status": "ok",
+      "bytes": 1661600,
+      "worldMin": [
+        -3.661,
+        -4.128,
+        -1.973
+      ],
+      "worldMax": [
+        3.661,
+        3.809,
+        6.426
+      ],
+      "size": [
+        7.323,
+        7.936,
+        8.399
+      ],
+      "center": [
+        0,
+        -0.16,
+        2.226
+      ],
+      "meshes": 12,
+      "primitives": 12,
+      "triangles": 56514,
+      "primitivesWithoutUV": 1,
+      "primitivesWithoutNormals": 0,
+      "nodes": 27,
+      "materials": [
+        {
+          "name": "Chair",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "WritingDesk",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Paper",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.8211145618000169,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Candle",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "MetallicRoughness",
+            "Emissive"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Candle.001",
+          "baseColor": [
+            0.8,
+            0.8,
+            0.8,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.8211145618000169,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Book",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Quill_Inkwell",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_emissive_strength"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/track-spot.glb": {
+      "status": "ok",
+      "bytes": 47348,
+      "worldMin": [
+        -0.087,
+        -0.383,
+        -0.098
+      ],
+      "worldMax": [
+        0.155,
+        0,
+        0.098
+      ],
+      "size": [
+        0.242,
+        0.383,
+        0.196
+      ],
+      "center": [
+        0.034,
+        -0.192,
+        0
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 276,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 7,
+      "materials": [
+        {
+          "name": "Spotlight",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Emissive"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/wall-sconce.glb": {
+      "status": "ok",
+      "bytes": 536012,
+      "worldMin": [
+        -3.29,
+        -3.463,
+        -1.221
+      ],
+      "worldMax": [
+        1.282,
+        1.357,
+        1.221
+      ],
+      "size": [
+        4.572,
+        4.82,
+        2.442
+      ],
+      "center": [
+        -1.004,
+        -1.053,
+        0
+      ],
+      "meshes": 8,
+      "primitives": 8,
+      "triangles": 59986,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 19,
+      "materials": [
+        {
+          "name": "Material.001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/01/anomalocaris-fossil.glb": {
+      "status": "ok",
+      "bytes": 11258736,
+      "worldMin": [
+        -0.34,
+        0,
+        -0.034
+      ],
+      "worldMax": [
+        0.34,
+        1,
+        0.034
+      ],
+      "size": [
+        0.681,
+        1,
+        0.068
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4722100,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_70f43692-dcd0-4a13-b970-a0444d898223",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/01/anomalocaris-wall-fossil.glb": {
+      "status": "ok",
+      "bytes": 6759924,
+      "worldMin": [
+        -0.257,
+        0,
+        -0.05
+      ],
+      "worldMax": [
+        0.257,
+        0.713,
+        0.05
+      ],
+      "size": [
+        0.514,
+        0.713,
+        0.1
+      ],
+      "center": [
+        0,
+        0.356,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 3,
+      "triangles": 2721150,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_e13e832c-2938-405e-8670-1fd57d757ad4",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/01/anomalocaris.glb": {
+      "status": "ok",
+      "bytes": 3136732,
+      "worldMin": [
+        -0.131,
+        -0.21,
+        -0.36
+      ],
+      "worldMax": [
+        1.138,
+        0.21,
+        0.387
+      ],
+      "size": [
+        1.268,
+        0.42,
+        0.746
+      ],
+      "center": [
+        0.504,
+        0,
+        0.014
+      ],
+      "meshes": 5,
+      "primitives": 5,
+      "triangles": 480992,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 9,
+      "materials": [
+        {
+          "name": "Material",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/01/hallucigenia.glb": {
+      "status": "ok",
+      "bytes": 998584,
+      "worldMin": [
+        -0.154,
+        -12.31,
+        -5.46
+      ],
+      "worldMax": [
+        8.694,
+        11.641,
+        5.331
+      ],
+      "size": [
+        8.848,
+        23.951,
+        10.79
+      ],
+      "center": [
+        4.27,
+        -0.334,
+        -0.064
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 50396,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 118,
+      "materials": [
+        {
+          "name": "Hallucigenia",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Occlusion"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular"
+      ],
+      "animations": 1,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/01/opabinia.glb": {
+      "status": "ok",
+      "bytes": 1123484,
+      "worldMin": [
+        -1.228,
+        1.871,
+        -4.823
+      ],
+      "worldMax": [
+        1.467,
+        4.224,
+        4.325
+      ],
+      "size": [
+        2.695,
+        2.353,
+        9.148
+      ],
+      "center": [
+        0.12,
+        3.048,
+        -0.249
+      ],
+      "meshes": 14,
+      "primitives": 14,
+      "triangles": 344064,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 24,
+      "materials": [
+        {
+          "name": "Material.009",
+          "baseColor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Material",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Material.006",
+          "baseColor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Material.007",
+          "baseColor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Material.004",
+          "baseColor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Material.005",
+          "baseColor": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_clearcoat"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/01/trilobite-wall-fossil.glb": {
+      "status": "ok",
+      "bytes": 11936124,
+      "worldMin": [
+        -0.39,
+        0,
+        -0.08
+      ],
+      "worldMax": [
+        0.39,
+        1,
+        0.08
+      ],
+      "size": [
+        0.779,
+        1,
+        0.161
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4842560,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_3bab31c3-5f3a-4248-a0db-e66638bf7c89",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/01/trilobite.glb": {
+      "status": "ok",
+      "bytes": 1752616,
+      "worldMin": [
+        -22.769,
+        -21.967,
+        18.227
+      ],
+      "worldMax": [
+        37.375,
+        25.972,
+        39.645
+      ],
+      "size": [
+        60.144,
+        47.938,
+        21.418
+      ],
+      "center": [
+        7.303,
+        2.003,
+        28.936
+      ],
+      "meshes": 6,
+      "primitives": 6,
+      "triangles": 284878,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 8,
+      "materials": [
+        {
+          "name": "material_0",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/02/acanthostega.glb": {
+      "status": "ok",
+      "bytes": 11390832,
+      "worldMin": [
+        -0.243,
+        0,
+        -0.5
+      ],
+      "worldMax": [
+        0.243,
+        0.234,
+        0.5
+      ],
+      "size": [
+        0.485,
+        0.234,
+        1
+      ],
+      "center": [
+        0,
+        0.117,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4995900,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_6746df8c-b135-4fbd-a477-587559d722e2",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/02/dunkleosteus-fossil.glb": {
+      "status": "ok",
+      "bytes": 12625900,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.265
+      ],
+      "worldMax": [
+        0.5,
+        0.758,
+        0.265
+      ],
+      "size": [
+        1,
+        0.758,
+        0.529
+      ],
+      "center": [
+        0,
+        0.379,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4965436,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_eabc233a-dcb1-4b76-891c-e13dac1a144b",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/02/dunkleosteus.glb": {
+      "status": "ok",
+      "bytes": 11449712,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.206
+      ],
+      "worldMax": [
+        0.5,
+        0.33,
+        0.206
+      ],
+      "size": [
+        1,
+        0.33,
+        0.412
+      ],
+      "center": [
+        0,
+        0.165,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4757234,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_c95561c3-6d9b-4ffd-9c51-b8df23e58460",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/02/tiktaalik.glb": {
+      "status": "ok",
+      "bytes": 453948,
+      "worldMin": [
+        -3.936,
+        0.035,
+        -14.021
+      ],
+      "worldMax": [
+        3.94,
+        3.281,
+        10.569
+      ],
+      "size": [
+        7.876,
+        3.247,
+        24.591
+      ],
+      "center": [
+        0.002,
+        1.658,
+        -1.726
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 60444,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 48,
+      "materials": [
+        {
+          "name": "material",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/03/arthropleura-wall-fossil.glb": {
+      "status": "ok",
+      "bytes": 5038068,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.041
+      ],
+      "worldMax": [
+        0.5,
+        0.595,
+        0.041
+      ],
+      "size": [
+        1,
+        0.595,
+        0.081
+      ],
+      "center": [
+        0,
+        0.297,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 2,
+      "triangles": 1966454,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_60195176-dbf4-42fe-95b0-41bcbf5f29a9",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/03/arthropleura.glb": {
+      "status": "ok",
+      "bytes": 1158804,
+      "worldMin": [
+        -0.062,
+        0.001,
+        -0.321
+      ],
+      "worldMax": [
+        0.062,
+        0.058,
+        0.376
+      ],
+      "size": [
+        0.125,
+        0.057,
+        0.697
+      ],
+      "center": [
+        0,
+        0.03,
+        0.027
+      ],
+      "meshes": 18,
+      "primitives": 18,
+      "triangles": 312496,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 20,
+      "materials": [
+        {
+          "name": "body",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/03/coal-specimen.glb": {
+      "status": "ok",
+      "bytes": 2792796,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.477
+      ],
+      "worldMax": [
+        0.5,
+        0.841,
+        0.479
+      ],
+      "size": [
+        1,
+        0.841,
+        0.956
+      ],
+      "center": [
+        0,
+        0.421,
+        0.001
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 981582,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_mat_bc6eb536-6265-4358-99f4-f24675530a93",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/03/fern-fossil.glb": {
+      "status": "ok",
+      "bytes": 2232824,
+      "worldMin": [
+        -1.888,
+        -0.802,
+        -13.589
+      ],
+      "worldMax": [
+        1.91,
+        0.055,
+        -9.884
+      ],
+      "size": [
+        3.797,
+        0.857,
+        3.705
+      ],
+      "center": [
+        0.011,
+        -0.374,
+        -11.736
+      ],
+      "meshes": 8,
+      "primitives": 8,
+      "triangles": 817922,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 8,
+      "nodes": 10,
+      "materials": [
+        {
+          "name": "Geol101_Frond1",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_unlit"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/03/lepidodendron-fossil.glb": {
+      "status": "ok",
+      "bytes": 379816,
+      "worldMin": [
+        -1.443,
+        -0.578,
+        -7.799
+      ],
+      "worldMax": [
+        1.365,
+        0.466,
+        -7.557
+      ],
+      "size": [
+        2.808,
+        1.044,
+        0.243
+      ],
+      "center": [
+        -0.039,
+        -0.056,
+        -7.678
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 128884,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 2,
+      "nodes": 4,
+      "materials": [
+        {
+          "name": "LF_6",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_unlit"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/03/lepidodendron.glb": {
+      "status": "ok",
+      "bytes": 12373036,
+      "worldMin": [
+        -0.365,
+        0,
+        -0.343
+      ],
+      "worldMax": [
+        0.365,
+        1,
+        0.343
+      ],
+      "size": [
+        0.731,
+        1,
+        0.687
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4795780,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_1006fd81-1e21-4f12-904e-6210d29f6525",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/03/meganeura-wall-fossil.glb": {
+      "status": "ok",
+      "bytes": 5227908,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.122
+      ],
+      "worldMax": [
+        0.5,
+        0.744,
+        0.122
+      ],
+      "size": [
+        1,
+        0.744,
+        0.244
+      ],
+      "center": [
+        0,
+        0.372,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 2,
+      "triangles": 1978306,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_b897670e-9b74-418a-ac13-cfecd9f8828e",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/03/meganeura.glb": {
+      "status": "ok",
+      "bytes": 833056,
+      "worldMin": [
+        -0.005,
+        0,
+        -0.004
+      ],
+      "worldMax": [
+        0.005,
+        0.003,
+        0.002
+      ],
+      "size": [
+        0.01,
+        0.003,
+        0.006
+      ],
+      "center": [
+        0,
+        0.002,
+        -0.001
+      ],
+      "meshes": 9,
+      "primitives": 9,
+      "triangles": 51530,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 69,
+      "materials": [
+        {
+          "name": "claws",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.862336,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "hair",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.887365,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "wings",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.909686,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "material",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.989448,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        },
+        {
+          "name": "skin",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.726459,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "sting",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.871275,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "appendage",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.894517,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "antennae",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.882002,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "eyes",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.651369,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/04/dimetrodon-skeleton.glb": {
+      "status": "ok",
+      "bytes": 13004944,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.185
+      ],
+      "worldMax": [
+        0.5,
+        0.589,
+        0.185
+      ],
+      "size": [
+        1,
+        0.589,
+        0.37
+      ],
+      "center": [
+        0,
+        0.295,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4822582,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_mat_a386a2a7-719b-442f-ba1f-f815966a3122",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/04/dimetrodon.glb": {
+      "status": "ok",
+      "bytes": 492856,
+      "worldMin": [
+        -0.071,
+        0,
+        -0.32
+      ],
+      "worldMax": [
+        0.071,
+        0.188,
+        0.133
+      ],
+      "size": [
+        0.143,
+        0.189,
+        0.453
+      ],
+      "center": [
+        0,
+        0.094,
+        -0.094
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 19879,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 189,
+      "materials": [
+        {
+          "name": "material_0",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/04/edaphosaurus.glb": {
+      "status": "ok",
+      "bytes": 12202060,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.183
+      ],
+      "worldMax": [
+        0.5,
+        0.498,
+        0.183
+      ],
+      "size": [
+        1,
+        0.498,
+        0.367
+      ],
+      "center": [
+        0,
+        0.249,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4732632,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_mat_ffd947dc-7a49-4a10-8b51-12df8b8d9a0f",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/04/glossopteris-fossil.glb": {
+      "status": "ok",
+      "bytes": 12941152,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.225
+      ],
+      "worldMax": [
+        0.5,
+        0.714,
+        0.225
+      ],
+      "size": [
+        1,
+        0.714,
+        0.451
+      ],
+      "center": [
+        0,
+        0.357,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4781036,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_mat_a5d8d7cb-68db-47e0-9838-bd5632c103fa",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/04/inostrancevia.glb": {
+      "status": "ok",
+      "bytes": 5323104,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.169
+      ],
+      "worldMax": [
+        0.5,
+        0.441,
+        0.168
+      ],
+      "size": [
+        1,
+        0.441,
+        0.337
+      ],
+      "center": [
+        0,
+        0.221,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 2,
+      "triangles": 1916060,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_mat_78a8be40-94b7-4ddd-8c33-0690eda1d66e",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/04/lystrosaurus.glb": {
+      "status": "ok",
+      "bytes": 243224,
+      "worldMin": [
+        -0.004,
+        0.653,
+        -0.01
+      ],
+      "worldMax": [
+        0.004,
+        0.663,
+        0.019
+      ],
+      "size": [
+        0.007,
+        0.01,
+        0.028
+      ],
+      "center": [
+        0,
+        0.658,
+        0.004
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 31996,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 86,
+      "materials": [
+        {
+          "name": "claws",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/05/coelophysis.glb": {
+      "status": "ok",
+      "bytes": 11054140,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.267
+      ],
+      "worldMax": [
+        0.5,
+        0.486,
+        0.267
+      ],
+      "size": [
+        1,
+        0.486,
+        0.535
+      ],
+      "center": [
+        0,
+        0.243,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4765078,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_00838ec3-2503-492d-bfeb-12a5cde82e46",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/05/early-dino-track.glb": {
+      "status": "ok",
+      "bytes": 7218884,
+      "worldMin": [
+        -20.224,
+        -1.28,
+        -19.955
+      ],
+      "worldMax": [
+        18.752,
+        4.834,
+        17.566
+      ],
+      "size": [
+        38.977,
+        6.114,
+        37.522
+      ],
+      "center": [
+        -0.736,
+        1.777,
+        -1.195
+      ],
+      "meshes": 19,
+      "primitives": 19,
+      "triangles": 1202466,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 21,
+      "materials": [
+        {
+          "name": "material_0",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            512,
+            512
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/05/plateosaurus-skeleton.glb": {
+      "status": "ok",
+      "bytes": 3082076,
+      "worldMin": [
+        -4.42,
+        -3.106,
+        -6.566
+      ],
+      "worldMax": [
+        3.96,
+        1.88,
+        2.325
+      ],
+      "size": [
+        8.38,
+        4.986,
+        8.891
+      ],
+      "center": [
+        -0.23,
+        -0.613,
+        -2.12
+      ],
+      "meshes": 4,
+      "primitives": 4,
+      "triangles": 249357,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 6,
+      "materials": [
+        {
+          "name": "material_0",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "Normal",
+            "Occlusion"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_pbrSpecularGlossiness"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/05/plateosaurus.glb": {
+      "status": "ok",
+      "bytes": 506504,
+      "worldMin": [
+        -0.348,
+        -3.372,
+        -1.722
+      ],
+      "worldMax": [
+        0.348,
+        2.646,
+        0.008
+      ],
+      "size": [
+        0.697,
+        6.019,
+        1.73
+      ],
+      "center": [
+        0,
+        -0.363,
+        -0.857
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 52350,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 102,
+      "materials": [
+        {
+          "name": "Plateosaurus_Alt",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.8854909037662265,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/06/archaeopteryx-fossil.glb": {
+      "status": "ok",
+      "bytes": 5845608,
+      "worldMin": [
+        -18.497,
+        2.275,
+        26.757
+      ],
+      "worldMax": [
+        26.545,
+        59.866,
+        29.852
+      ],
+      "size": [
+        45.041,
+        57.591,
+        3.095
+      ],
+      "center": [
+        4.024,
+        31.07,
+        28.305
+      ],
+      "meshes": 12,
+      "primitives": 12,
+      "triangles": 922922,
+      "primitivesWithoutUV": 12,
+      "primitivesWithoutNormals": 0,
+      "nodes": 14,
+      "materials": [
+        {
+          "name": "material_0",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [],
+      "extensions": [
+        "KHR_draco_mesh_compression",
+        "KHR_materials_pbrSpecularGlossiness"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/06/archaeopteryx.glb": {
+      "status": "ok",
+      "bytes": 1215468,
+      "worldMin": [
+        -0.744,
+        -0.004,
+        -1.105
+      ],
+      "worldMax": [
+        1.381,
+        0.952,
+        1.103
+      ],
+      "size": [
+        2.125,
+        0.956,
+        2.208
+      ],
+      "center": [
+        0.318,
+        0.474,
+        -0.001
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 24118,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 146,
+      "materials": [
+        {
+          "name": "Skin",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Feather",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.8211145618000169,
+          "maps": [
+            "BaseColor",
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 1,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/06/brachiosaurus.glb": {
+      "status": "ok",
+      "bytes": 801684,
+      "worldMin": [
+        -636.129,
+        0,
+        19.493
+      ],
+      "worldMax": [
+        -536.581,
+        55.896,
+        34.349
+      ],
+      "size": [
+        99.548,
+        55.896,
+        14.857
+      ],
+      "center": [
+        -586.355,
+        27.948,
+        26.921
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 18356,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 9,
+      "materials": [
+        {
+          "name": "Studioskbrachiosaurusadultsmd0011Mtl",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Studioskbrachiosaurusadultsmd1Mtl",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor",
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/06/ceratosaurus.glb": {
+      "status": "ok",
+      "bytes": 803280,
+      "worldMin": [
+        59.751,
+        0.11,
+        94.777
+      ],
+      "worldMax": [
+        64.303,
+        11.464,
+        131.772
+      ],
+      "size": [
+        4.552,
+        11.354,
+        36.995
+      ],
+      "center": [
+        62.027,
+        5.787,
+        113.274
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 17466,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 4,
+      "materials": [
+        {
+          "name": "Studioceratosmd0011Mtl",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Studioceratosmd1Mtl",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor",
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/06/stegosaurus.glb": {
+      "status": "ok",
+      "bytes": 641800,
+      "worldMin": [
+        -608.694,
+        0,
+        163.897
+      ],
+      "worldMax": [
+        -566.292,
+        17.188,
+        169.855
+      ],
+      "size": [
+        42.402,
+        17.188,
+        5.958
+      ],
+      "center": [
+        -587.493,
+        8.594,
+        166.876
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 13778,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 4,
+      "materials": [
+        {
+          "name": "Studioskstegosaurusadultsmd0011Mtl",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor",
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Studioskstegosaurusadultsmd1Mtl",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/07/ankylosaurus.glb": {
+      "status": "ok",
+      "bytes": 665864,
+      "worldMin": [
+        -1.022,
+        -1.926,
+        -2.554
+      ],
+      "worldMax": [
+        1.023,
+        0.227,
+        4.818
+      ],
+      "size": [
+        2.045,
+        2.153,
+        7.372
+      ],
+      "center": [
+        0,
+        -0.849,
+        1.132
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 58600,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 92,
+      "materials": [
+        {
+          "name": "Material_007",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/07/trex-skeleton.glb": {
+      "status": "ok",
+      "bytes": 1904768,
+      "worldMin": [
+        -47.822,
+        -1.404,
+        -5.281
+      ],
+      "worldMax": [
+        22.647,
+        19.758,
+        5.657
+      ],
+      "size": [
+        70.469,
+        21.162,
+        10.938
+      ],
+      "center": [
+        -12.587,
+        9.177,
+        0.188
+      ],
+      "meshes": 3,
+      "primitives": 3,
+      "triangles": 96616,
+      "primitivesWithoutUV": 1,
+      "primitivesWithoutNormals": 0,
+      "nodes": 5,
+      "materials": [
+        {
+          "name": "t-rex-50K_Material_u1_v1",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Occlusion"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "t-rex-50K_Material_u1_v1_NONE",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/07/trex-tooth.glb": {
+      "status": "ok",
+      "bytes": 2511404,
+      "worldMin": [
+        -49.81,
+        -21.28,
+        -14.494
+      ],
+      "worldMax": [
+        69.541,
+        34.64,
+        27.976
+      ],
+      "size": [
+        119.352,
+        55.92,
+        42.47
+      ],
+      "center": [
+        9.865,
+        6.68,
+        6.741
+      ],
+      "meshes": 8,
+      "primitives": 8,
+      "triangles": 767632,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 10,
+      "materials": [
+        {
+          "name": "material_0",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/07/trex.glb": {
+      "status": "ok",
+      "bytes": 922716,
+      "worldMin": [
+        -47.223,
+        -0.98,
+        -328.82
+      ],
+      "worldMax": [
+        47.025,
+        153.173,
+        194.058
+      ],
+      "size": [
+        94.248,
+        154.154,
+        522.878
+      ],
+      "center": [
+        -0.099,
+        76.096,
+        -67.381
+      ],
+      "meshes": 3,
+      "primitives": 3,
+      "triangles": 45126,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 178,
+      "materials": [
+        {
+          "name": "Trex_adult_PHP",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.5,
+          "maps": [
+            "BaseColor",
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/07/triceratops.glb": {
+      "status": "ok",
+      "bytes": 517096,
+      "worldMin": [
+        -1.934,
+        -0.002,
+        -3.763
+      ],
+      "worldMax": [
+        -0.017,
+        3.373,
+        4.407
+      ],
+      "size": [
+        1.917,
+        3.375,
+        8.17
+      ],
+      "center": [
+        -0.975,
+        1.685,
+        0.322
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 40224,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 95,
+      "materials": [
+        {
+          "name": "Triceratops_Prorsus_M",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/08/ammonite.glb": {
+      "status": "ok",
+      "bytes": 2148448,
+      "worldMin": [
+        -0.032,
+        -0.021,
+        0
+      ],
+      "worldMax": [
+        0.03,
+        0.023,
+        0.038
+      ],
+      "size": [
+        0.062,
+        0.044,
+        0.038
+      ],
+      "center": [
+        -0.001,
+        0.001,
+        0.019
+      ],
+      "meshes": 3,
+      "primitives": 3,
+      "triangles": 299982,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 5,
+      "materials": [
+        {
+          "name": "Ammonite_8_LP_u1_v1",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/08/mosasaurus-skeleton.glb": {
+      "status": "ok",
+      "bytes": 12493416,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.23
+      ],
+      "worldMax": [
+        0.5,
+        0.257,
+        0.23
+      ],
+      "size": [
+        1,
+        0.257,
+        0.459
+      ],
+      "center": [
+        0,
+        0.129,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4939116,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_038f5bdc-ea10-4859-a7ad-0fcb87fb7b20",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/09/kpg-layer.glb": {
+      "status": "ok",
+      "bytes": 13031476,
+      "worldMin": [
+        -0.398,
+        0,
+        -0.14
+      ],
+      "worldMax": [
+        0.398,
+        1,
+        0.14
+      ],
+      "size": [
+        0.796,
+        1,
+        0.28
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4959124,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_c448e146-4fb2-419a-89a7-dce61758bfd2",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/09/meteorite.glb": {
+      "status": "ok",
+      "bytes": 861808,
+      "worldMin": [
+        -160.032,
+        -26.298,
+        -80.359
+      ],
+      "worldMax": [
+        158.755,
+        376.721,
+        64.703
+      ],
+      "size": [
+        318.787,
+        403.019,
+        145.062
+      ],
+      "center": [
+        -0.638,
+        175.211,
+        -7.828
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 200000,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 4,
+      "materials": [
+        {
+          "name": "material_0",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0.17839213740061347,
+          "rough": 0.5479111989474579,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_specular"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/10/mammoth-skeleton.glb": {
+      "status": "ok",
+      "bytes": 11813636,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.14
+      ],
+      "worldMax": [
+        0.5,
+        0.578,
+        0.14
+      ],
+      "size": [
+        1,
+        0.578,
+        0.281
+      ],
+      "center": [
+        0,
+        0.289,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4785494,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_9141bc4b-b97b-41c0-9be6-87994aea2354",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/10/mammoth-tusk.glb": {
+      "status": "ok",
+      "bytes": 774460,
+      "worldMin": [
+        -632.079,
+        -650.182,
+        -19.979
+      ],
+      "worldMax": [
+        296.981,
+        -277.315,
+        518.462
+      ],
+      "size": [
+        929.06,
+        372.866,
+        538.44
+      ],
+      "center": [
+        -167.549,
+        -463.749,
+        249.242
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 187746,
+      "primitivesWithoutUV": 2,
+      "primitivesWithoutNormals": 0,
+      "nodes": 4,
+      "materials": [
+        {
+          "name": "material_0",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/10/mammoth.glb": {
+      "status": "ok",
+      "bytes": 1530728,
+      "worldMin": [
+        -2.905,
+        -0.001,
+        -0.717
+      ],
+      "worldMax": [
+        2.898,
+        3.061,
+        0.717
+      ],
+      "size": [
+        5.803,
+        3.061,
+        1.435
+      ],
+      "center": [
+        -0.004,
+        1.53,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 8685,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 51,
+      "materials": [
+        {
+          "name": "CH_NPC_MOB_Mammoth_A01_MI_ERC",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 13,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/11/hominin-skull.glb": {
+      "status": "ok",
+      "bytes": 11688064,
+      "worldMin": [
+        -819.308,
+        -99.127,
+        -127.439
+      ],
+      "worldMax": [
+        572.507,
+        107.088,
+        101.459
+      ],
+      "size": [
+        1391.815,
+        206.216,
+        228.898
+      ],
+      "center": [
+        -123.4,
+        3.981,
+        -12.99
+      ],
+      "meshes": 86,
+      "primitives": 86,
+      "triangles": 1601259,
+      "primitivesWithoutUV": 86,
+      "primitivesWithoutNormals": 0,
+      "nodes": 112,
+      "materials": [
+        {
+          "name": "Scene_-_Root",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 0.6,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/11/homo-erectus-bust.glb": {
+      "status": "ok",
+      "bytes": 13001924,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.179
+      ],
+      "worldMax": [
+        0.5,
+        0.566,
+        0.179
+      ],
+      "size": [
+        1,
+        0.566,
+        0.358
+      ],
+      "center": [
+        0,
+        0.283,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4837738,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_353a0923-4e8f-4e23-a9e2-814f1bcc4928",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/11/homo-erectus.glb": {
+      "status": "ok",
+      "bytes": 11355952,
+      "worldMin": [
+        -0.204,
+        0,
+        -0.108
+      ],
+      "worldMax": [
+        0.203,
+        1,
+        0.108
+      ],
+      "size": [
+        0.407,
+        1,
+        0.217
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4961204,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_66aab7e0-6a35-48c8-b3e9-ba97636fa655",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/11/homo-sapiens-bust.glb": {
+      "status": "ok",
+      "bytes": 12872816,
+      "worldMin": [
+        -0.5,
+        0,
+        -0.21
+      ],
+      "worldMax": [
+        0.5,
+        0.589,
+        0.21
+      ],
+      "size": [
+        1,
+        0.589,
+        0.42
+      ],
+      "center": [
+        0,
+        0.295,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4860614,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_3fa5a798-1289-4a22-95fc-f09c9dd491c3",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/11/homo-sapiens.glb": {
+      "status": "ok",
+      "bytes": 10844524,
+      "worldMin": [
+        -0.17,
+        0,
+        -0.095
+      ],
+      "worldMax": [
+        0.17,
+        1,
+        0.095
+      ],
+      "size": [
+        0.341,
+        1,
+        0.189
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4852080,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_665c5475-3dc9-4440-aff2-f73dd337e805",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/exhibits/11/stone-tool.glb": {
+      "status": "ok",
+      "bytes": 509712,
+      "worldMin": [
+        3.457,
+        -100.072,
+        22.253
+      ],
+      "worldMax": [
+        29.001,
+        -41.003,
+        37.424
+      ],
+      "size": [
+        25.544,
+        59.07,
+        15.171
+      ],
+      "center": [
+        16.229,
+        -70.538,
+        29.839
+      ],
+      "meshes": 3,
+      "primitives": 3,
+      "triangles": 83142,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 5,
+      "materials": [
+        {
+          "name": "Fused_Mesh",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Emissive"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/models/human-reference.glb": {
+      "status": "ok",
+      "bytes": 9669588,
+      "worldMin": [
+        -0.153,
+        0,
+        -0.125
+      ],
+      "worldMax": [
+        0.153,
+        0.981,
+        0.125
+      ],
+      "size": [
+        0.305,
+        0.981,
+        0.251
+      ],
+      "center": [
+        0,
+        0.49,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4854628,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_38ca8442-6525-44c2-9d78-5566f45dba2f",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/rewards/04-dimetrodon-skull.glb": {
+      "status": "ok",
+      "bytes": 12193604,
+      "worldMin": [
+        -0.3,
+        0,
+        -0.5
+      ],
+      "worldMax": [
+        0.3,
+        0.686,
+        0.5
+      ],
+      "size": [
+        0.599,
+        0.686,
+        1
+      ],
+      "center": [
+        0,
+        0.343,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4666534,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_mat_c3eaac20-ad16-4d65-a636-d2cacbca0c40",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/rewards/trex-skeleton-grouped.glb": {
+      "status": "ok",
+      "bytes": 1553332,
+      "worldMin": [
+        -8.018,
+        -4.755,
+        4.578
+      ],
+      "worldMax": [
+        -2.582,
+        -1.321,
+        12.781
+      ],
+      "size": [
+        5.436,
+        3.434,
+        8.203
+      ],
+      "center": [
+        -5.3,
+        -3.038,
+        8.679
+      ],
+      "meshes": 4,
+      "primitives": 4,
+      "triangles": 250240,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 6,
+      "materials": [
+        {
+          "name": "dyno_tex_Material_u1_v1",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 0.39023185250945525,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/skeletons/brachiosaurus-skeleton.glb": {
+      "status": "ok",
+      "bytes": 11555220,
+      "worldMin": [
+        -0.478,
+        0,
+        -0.115
+      ],
+      "worldMax": [
+        0.503,
+        1,
+        0.156
+      ],
+      "size": [
+        0.98,
+        1,
+        0.272
+      ],
+      "center": [
+        0.013,
+        0.5,
+        0.02
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4737402,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 1,
+      "materials": [
+        {
+          "name": "tripo_material_5bd69f4c-c09e-4dbb-8e0a-0944c4362026",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    }
+  }
+}

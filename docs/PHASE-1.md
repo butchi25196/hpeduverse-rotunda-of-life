@@ -1,5 +1,7 @@
 # Lệnh triển khai giai đoạn 1 — Architecture & Asset Integration
 
+> **Cập nhật 2026-12-01:** lộ trình chia lại thành 3 phase (xem `docs/ROADMAP.md`). Mục 3 dưới đây (phòng 06/07 và template 11 phòng) chuyển sang **Phase 2**. Các quyết định Phase 1 mới (cột modular, bỏ `coffer.glb`/`cornice.glb` khỏi sảnh, mái vòm/entablature procedural, Brachiosaurus ×1.8, tốc độ ×1.5, màn hình tải dùng chung, design tokens) ghi trong `CLAUDE.md` và ưu tiên hơn các dòng tương ứng bên dưới.
+
 ## 0. Kiểm tra dự án và tài nguyên (thực hiện trước khi sửa)
 1. Sao lưu baseline/commit nếu đang dùng git. Không ghi đè GLB hoặc texture gốc, không ghi đè module HPEduVerse khác.
 2. Chạy `python tools/audit-assets.py` tại root (Windows cũng có thể dùng `py tools/audit-assets.py`). Báo cáo `asset-audit.json` ghi đường dẫn thiếu, có file, header không hợp lệ. Đây không phải xác nhận mesh hiển thị đúng. 77 mục đánh dấu Đã tải/tạo, 67 Chưa có; trạng thái thực tế quyết định nạp. Kiểm tra GLB bằng GLTFLoader, Box3, mesh/material count, orientation, triangle count, texture size; đọc kích thước ảnh sau khi decode; ghi ra báo cáo ngắn, không đưa nội dung binary vào context. Không yêu cầu người dùng xác nhận từng mục.

@@ -1,0 +1,969 @@
+{
+  "note": "Đo bằng glTF-Transform (đã giải nén Draco). Bounds theo hệ tọa độ glTF Y-up, đơn vị file gốc.",
+  "generated": "2026-12-01T03:39:31.866Z",
+  "assets": {
+    "assets/architecture/coffer.glb": {
+      "status": "ok",
+      "bytes": 1606500,
+      "worldMin": [
+        -12.661,
+        12.899,
+        -12.516
+      ],
+      "worldMax": [
+        11.822,
+        25.329,
+        12.23
+      ],
+      "size": [
+        24.482,
+        12.43,
+        24.746
+      ],
+      "center": [
+        -0.42,
+        19.114,
+        -0.143
+      ],
+      "meshes": 15,
+      "primitives": 15,
+      "triangles": 331267,
+      "materials": [
+        {
+          "name": "RomePantheon01_Model_9RomePantheon01_Model_9_u1_v1",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "RomePantheon01_Model_9RomePantheon01_Model_9_u2_v1",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [
+            "BaseColor"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_unlit"
+      ],
+      "animations": 0
+    },
+    "assets/architecture/column.glb": {
+      "status": "ok",
+      "bytes": 6047068,
+      "worldMin": [
+        -1.722,
+        -0.014,
+        -1.722
+      ],
+      "worldMax": [
+        1.722,
+        20.401,
+        1.722
+      ],
+      "size": [
+        3.444,
+        20.415,
+        3.444
+      ],
+      "center": [
+        0,
+        10.193,
+        0
+      ],
+      "meshes": 25,
+      "primitives": 25,
+      "triangles": 2596044,
+      "materials": [
+        {
+          "name": "Material.001",
+          "baseColor": [
+            0.315,
+            0.315,
+            0.315,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0
+    },
+    "assets/architecture/arch.glb": {
+      "status": "ok",
+      "bytes": 4941240,
+      "worldMin": [
+        -0.394,
+        0,
+        -0.111
+      ],
+      "worldMax": [
+        0.394,
+        1,
+        0.111
+      ],
+      "size": [
+        0.788,
+        1,
+        0.223
+      ],
+      "center": [
+        0,
+        0.5,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 2,
+      "triangles": 1842140,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_volume"
+      ],
+      "animations": 0
+    },
+    "assets/architecture/main-door.glb": {
+      "status": "ok",
+      "bytes": 598664,
+      "worldMin": [
+        -1.062,
+        0.003,
+        -0.057
+      ],
+      "worldMax": [
+        1.062,
+        2.67,
+        0.057
+      ],
+      "size": [
+        2.124,
+        2.667,
+        0.113
+      ],
+      "center": [
+        0,
+        1.337,
+        0
+      ],
+      "meshes": 6,
+      "primitives": 6,
+      "triangles": 6408,
+      "materials": [
+        {
+          "name": "Wood",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        },
+        {
+          "name": "Glass",
+          "baseColor": [
+            0.8,
+            0.8,
+            0.8,
+            0.25
+          ],
+          "metal": 0,
+          "rough": 0,
+          "maps": [
+            "Normal"
+          ],
+          "doubleSided": true,
+          "alpha": "BLEND"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression",
+        "KHR_materials_transmission"
+      ],
+      "animations": 0
+    },
+    "assets/architecture/cornice.glb": {
+      "status": "ok",
+      "bytes": 121248,
+      "worldMin": [
+        0,
+        0,
+        -0.063
+      ],
+      "worldMax": [
+        2,
+        0.141,
+        0
+      ],
+      "size": [
+        2,
+        0.141,
+        0.063
+      ],
+      "center": [
+        1,
+        0.07,
+        -0.031
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 45925,
+      "materials": [
+        {
+          "name": "",
+          "baseColor": [
+            0.604,
+            0.604,
+            0.604,
+            1
+          ],
+          "metal": 0,
+          "rough": 1,
+          "maps": [],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [],
+      "extensions": [
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0
+    },
+    "assets/architecture/wall-sconce.glb": {
+      "status": "ok",
+      "bytes": 536012,
+      "worldMin": [
+        -3.29,
+        -3.463,
+        -1.221
+      ],
+      "worldMax": [
+        1.282,
+        1.357,
+        1.221
+      ],
+      "size": [
+        4.572,
+        4.82,
+        2.442
+      ],
+      "center": [
+        -1.004,
+        -1.053,
+        0
+      ],
+      "meshes": 8,
+      "primitives": 8,
+      "triangles": 59986,
+      "materials": [
+        {
+          "name": "Material.001",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0
+    },
+    "assets/architecture/track-spot.glb": {
+      "status": "ok",
+      "bytes": 47348,
+      "worldMin": [
+        -0.087,
+        -0.383,
+        -0.098
+      ],
+      "worldMax": [
+        0.155,
+        0,
+        0.098
+      ],
+      "size": [
+        0.242,
+        0.383,
+        0.196
+      ],
+      "center": [
+        0.034,
+        -0.192,
+        0
+      ],
+      "meshes": 2,
+      "primitives": 2,
+      "triangles": 276,
+      "primitivesWithoutUV": 0,
+      "primitivesWithoutNormals": 0,
+      "nodes": 7,
+      "materials": [
+        {
+          "name": "Spotlight",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Emissive"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0,
+      "generator": "glTF-Transform v4.5.1"
+    },
+    "assets/architecture/floor-uplight.glb": {
+      "status": "ok",
+      "bytes": 441728,
+      "worldMin": [
+        -0.207,
+        -1,
+        -1.067
+      ],
+      "worldMax": [
+        0.207,
+        0.09,
+        -0.227
+      ],
+      "size": [
+        0.413,
+        1.09,
+        0.84
+      ],
+      "center": [
+        0,
+        -0.455,
+        -0.647
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 1260,
+      "materials": [
+        {
+          "name": "Spotlight_Big",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness",
+            "Occlusion",
+            "Emissive"
+          ],
+          "doubleSided": true,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0
+    },
+    "assets/skeletons/brachiosaurus-skeleton.glb": {
+      "status": "ok",
+      "bytes": 11555220,
+      "worldMin": [
+        -0.478,
+        0,
+        -0.115
+      ],
+      "worldMax": [
+        0.503,
+        1,
+        0.156
+      ],
+      "size": [
+        0.98,
+        1,
+        0.272
+      ],
+      "center": [
+        0.013,
+        0.5,
+        0.02
+      ],
+      "meshes": 1,
+      "primitives": 5,
+      "triangles": 4737402,
+      "materials": [
+        {
+          "name": "tripo_material_5bd69f4c-c09e-4dbb-8e0a-0944c4362026",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        },
+        {
+          "mime": "image/webp",
+          "size": [
+            1024,
+            1024
+          ]
+        }
+      ],
+      "extensions": [
+        "EXT_texture_webp",
+        "KHR_draco_mesh_compression"
+      ],
+      "animations": 0
+    },
+    "assets/architecture/column-full.glb": {
+      "status": "ok",
+      "bytes": 28485604,
+      "worldMin": [
+        -0.394,
+        0,
+        -0.111
+      ],
+      "worldMax": [
+        -0.166,
+        0.679,
+        0.111
+      ],
+      "size": [
+        0.227,
+        0.679,
+        0.223
+      ],
+      "center": [
+        -0.28,
+        0.34,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 712419,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "extensions": [],
+      "animations": 0
+    },
+    "assets/architecture/column-base.glb": {
+      "status": "ok",
+      "bytes": 8294784,
+      "worldMin": [
+        -0.363,
+        0,
+        -0.089
+      ],
+      "worldMax": [
+        -0.188,
+        0.068,
+        0.088
+      ],
+      "size": [
+        0.174,
+        0.068,
+        0.178
+      ],
+      "center": [
+        -0.276,
+        0.034,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 61176,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "extensions": [],
+      "animations": 0
+    },
+    "assets/architecture/column-shaft.glb": {
+      "status": "ok",
+      "bytes": 11673052,
+      "worldMin": [
+        -0.344,
+        0.068,
+        -0.07
+      ],
+      "worldMax": [
+        -0.208,
+        0.508,
+        0.069
+      ],
+      "size": [
+        0.136,
+        0.44,
+        0.139
+      ],
+      "center": [
+        -0.276,
+        0.288,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 144028,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "extensions": [],
+      "animations": 0
+    },
+    "assets/architecture/column-capital.glb": {
+      "status": "ok",
+      "bytes": 21358268,
+      "worldMin": [
+        -0.394,
+        0.508,
+        -0.111
+      ],
+      "worldMax": [
+        -0.166,
+        0.679,
+        0.111
+      ],
+      "size": [
+        0.227,
+        0.171,
+        0.223
+      ],
+      "center": [
+        -0.28,
+        0.594,
+        0
+      ],
+      "meshes": 1,
+      "primitives": 1,
+      "triangles": 515435,
+      "materials": [
+        {
+          "name": "tripo_material_56c9bc10-8106-45bb-b7c0-c890da2edfdb",
+          "baseColor": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "metal": 1,
+          "rough": 1,
+          "maps": [
+            "BaseColor",
+            "Normal",
+            "MetallicRoughness"
+          ],
+          "doubleSided": false,
+          "alpha": "OPAQUE"
+        }
+      ],
+      "textures": [
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/jpeg",
+          "size": [
+            4096,
+            4096
+          ]
+        },
+        {
+          "mime": "image/png",
+          "size": [
+            4096,
+            4096
+          ]
+        }
+      ],
+      "extensions": [],
+      "animations": 0
+    }
+  }
+}

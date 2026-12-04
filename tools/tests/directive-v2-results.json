@@ -1,0 +1,411 @@
+{
+  "date": "2026-12-03T04:44:46.098Z",
+  "pass": 29,
+  "total": 29,
+  "results": [
+    {
+      "n": "Sảnh: không còn cổng/nhãn/điểm bản đồ My Museum",
+      "ok": true,
+      "d": {
+        "poi": [
+          "trilobite",
+          "early-dino-track",
+          "ammonite",
+          "hominin-skull"
+        ],
+        "portalText": [],
+        "portalNames": []
+      }
+    },
+    {
+      "n": "Lối tắt HUD: \"Bảo tàng của tôi — My Museum\", đếm 3/12 hồ sơ đạt",
+      "ok": true,
+      "d": {
+        "label": "Bảo tàng của tôi — My Museum: 3/12 hồ sơ đạt, có thành quả mới",
+        "text": "3/12 hồ sơ đạt",
+        "icon": "<svg class=\"hp-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" focusable=\"false\"><p"
+      }
+    },
+    {
+      "n": "Mở My Museum không di chuyển camera, không đổi không gian",
+      "ok": true,
+      "d": {
+        "before": {
+          "zone": 0,
+          "mode": "gallery",
+          "x": 0,
+          "y": 2.1,
+          "z": 15.1,
+          "yaw": 0,
+          "pitch": 0.04
+        },
+        "after": {
+          "zone": 0,
+          "mode": "gallery",
+          "x": 0,
+          "y": 2.1,
+          "z": 15.1,
+          "yaw": 0,
+          "pitch": 0.04
+        }
+      }
+    },
+    {
+      "n": "My Museum có 5 mục: tổng quan, 12 kỷ vật, Legacy, thành tích, chứng nhận",
+      "ok": true,
+      "d": [
+        "Tổng quan hành trình",
+        "12 kỷ vật khoa học",
+        "Legacy of Life",
+        "Thành tựu",
+        "Chứng nhận"
+      ]
+    },
+    {
+      "n": "Ghé phòng mới không làm tăng số đếm My Museum",
+      "ok": true,
+      "d": "3/12 hồ sơ đạt"
+    },
+    {
+      "n": "\"Về vị trí ban đầu\" không dùng chung biểu tượng với \"Giếng trời\"",
+      "ok": true,
+      "d": {
+        "same": false
+      }
+    },
+    {
+      "n": "Bản đồ: chú giải 4 mục, cổng đã đạt có dấu ✓ và tên truy cập",
+      "ok": true,
+      "d": {
+        "legend": 4,
+        "done": [
+          {
+            "n": "1",
+            "badge": true,
+            "label": "Cổng phòng 01 — đã đạt hồ sơ"
+          },
+          {
+            "n": "2",
+            "badge": true,
+            "label": "Cổng phòng 02 — đã đạt hồ sơ"
+          },
+          {
+            "n": "3",
+            "badge": true,
+            "label": "Cổng phòng 03 — đã đạt hồ sơ"
+          }
+        ]
+      }
+    },
+    {
+      "n": "Giao diện di sản: token Antique Leather #39271D",
+      "ok": true,
+      "d": "#39271D"
+    },
+    {
+      "n": "Sảnh 00: 4 tủ kính tiêu bản tiêu biểu đã nạp, mẫu nằm trong lòng tủ (cao ≤ 1,3 m, đáy 0,72 m)",
+      "ok": true,
+      "d": [
+        [
+          "trilobite",
+          0.72,
+          1.12
+        ],
+        [
+          "early-dino-track",
+          0.72,
+          0.16
+        ],
+        [
+          "ammonite",
+          0.72,
+          0.85
+        ],
+        [
+          "hominin-skull",
+          0.72,
+          0.32
+        ]
+      ]
+    },
+    {
+      "n": "Sảnh 00: Brachiosaurus giữ ×1.8 đã chốt (không phóng thêm)",
+      "ok": true,
+      "d": {
+        "enlarge": 1.8,
+        "top": 23.06,
+        "size": [
+          22.46,
+          22.46,
+          4.67
+        ]
+      }
+    },
+    {
+      "n": "L và O độc lập: đủ 4 tổ hợp bật/tắt",
+      "ok": true,
+      "d": [
+        [
+          true,
+          true
+        ],
+        [
+          true,
+          false
+        ],
+        [
+          false,
+          true
+        ],
+        [
+          false,
+          false
+        ]
+      ]
+    },
+    {
+      "n": "Sảnh: mọi bộ đèn có nguồn sáng thật, đạt kiểm tra ở cả 4 tổ hợp",
+      "ok": true,
+      "d": [
+        [
+          25,
+          25,
+          []
+        ],
+        [
+          25,
+          25,
+          []
+        ],
+        [
+          25,
+          25,
+          []
+        ],
+        [
+          25,
+          25,
+          []
+        ]
+      ]
+    },
+    {
+      "n": "Tắt đèn chiếu (L) tắt hẳn ánh sáng đèn, không chỉ mặt phát sáng",
+      "ok": true,
+      "d": [
+        25,
+        25,
+        0,
+        0
+      ]
+    },
+    {
+      "n": "Sảnh: có đèn tủ kính thật cho 4 tủ tiêu bản",
+      "ok": true,
+      "d": [
+        "hallcase00-case-00",
+        "hallcase00-case-01",
+        "hallcase00-case-02",
+        "hallcase00-case-03"
+      ]
+    },
+    {
+      "n": "Phòng 01/03/07/11: đèn trần, tủ kính, bàn đều là nguồn sáng thật và đạt",
+      "ok": true,
+      "d": [
+        {
+          "r": 1,
+          "fixtures": 15,
+          "ok": 15,
+          "kinds": [
+            "đèn hắt kiến trúc (ẩn)",
+            "đèn trần rọi hiện vật",
+            "đèn trần rọi lối đi",
+            "đèn tủ kính",
+            "đèn tuýp dài (mẫu treo tường)",
+            "đèn bàn nghiên cứu"
+          ]
+        },
+        {
+          "r": 3,
+          "fixtures": 17,
+          "ok": 17,
+          "kinds": [
+            "đèn hắt kiến trúc (ẩn)",
+            "đèn trần rọi hiện vật",
+            "đèn trần rọi lối đi",
+            "đèn tủ kính",
+            "đèn tuýp dài (mẫu treo tường)",
+            "đèn bàn nghiên cứu"
+          ]
+        },
+        {
+          "r": 7,
+          "fixtures": 15,
+          "ok": 15,
+          "kinds": [
+            "đèn hắt kiến trúc (ẩn)",
+            "đèn trần rọi hiện vật",
+            "đèn trần rọi lối đi",
+            "đèn tủ kính",
+            "đèn tuýp dài (mẫu treo tường)",
+            "đèn bàn nghiên cứu"
+          ]
+        },
+        {
+          "r": 11,
+          "fixtures": 16,
+          "ok": 16,
+          "kinds": [
+            "đèn hắt kiến trúc (ẩn)",
+            "đèn trần rọi hiện vật",
+            "đèn trần rọi lối đi",
+            "đèn tủ kính",
+            "đèn tuýp dài (mẫu treo tường)",
+            "đèn bàn nghiên cứu"
+          ]
+        }
+      ]
+    },
+    {
+      "n": "Trạng thái đèn giữ nguyên khi chuyển phòng (tắt ở phòng 11 → vẫn tắt ở phòng 05)",
+      "ok": true,
+      "d": {
+        "spots": false,
+        "ok": 15,
+        "n": 15
+      }
+    },
+    {
+      "n": "PaleoDex T. rex: mặc định là mô hình phục dựng sinh vật (trex.glb)",
+      "ok": true,
+      "d": {
+        "mode": "life",
+        "path": "assets/exhibits/07/trex.glb"
+      }
+    },
+    {
+      "n": "PaleoDex: chỉ hiện chế độ có tệp hợp lệ (phục dựng, bộ xương, răng)",
+      "ok": true,
+      "d": [
+        "life",
+        "skeleton",
+        "tooth"
+      ]
+    },
+    {
+      "n": "Trình xem 3D vẽ được khung hình (dùng renderer chính, không lỗi)",
+      "ok": true,
+      "d": {
+        "frames": 4,
+        "error": null
+      }
+    },
+    {
+      "n": "Đổi chế độ sang bộ xương",
+      "ok": true,
+      "d": {
+        "mode": "skeleton",
+        "loaded": true
+      }
+    },
+    {
+      "n": "So sánh người 1,80 m theo kích thước khoa học (12 m), không theo tỉ lệ trưng bày",
+      "ok": true,
+      "d": {
+        "human": 1.8,
+        "specimen": 12,
+        "axis": "length",
+        "humanRaw": 0.981
+      }
+    },
+    {
+      "n": "Trình xem không đổi camera tham quan",
+      "ok": true,
+      "d": {
+        "before": {
+          "zone": 0,
+          "mode": "gallery",
+          "x": 0,
+          "y": 2.1,
+          "z": 15.1,
+          "yaw": 0,
+          "pitch": 0.04
+        },
+        "after": {
+          "zone": 0,
+          "mode": "gallery",
+          "x": 0,
+          "y": 2.1,
+          "z": 15.1,
+          "yaw": 0,
+          "pitch": 0.04
+        }
+      }
+    },
+    {
+      "n": "Legacy (5/12): trạng thái Collecting, nút PHỤC DỰNG T. REX bị khóa, không tự chạy",
+      "ok": true,
+      "d": {
+        "btn": "PHỤC DỰNG T. REX",
+        "disabled": true,
+        "overlay": false
+      }
+    },
+    {
+      "n": "Legacy (12/12): trạng thái Ready, nút PHỤC DỰNG T. REX bấm được, chưa tự chạy",
+      "ok": true,
+      "d": {
+        "btn": "PHỤC DỰNG T. REX",
+        "disabled": false
+      }
+    },
+    {
+      "n": "Legacy Assembling: hạ nhạc nền (duck) và có nút Bỏ qua",
+      "ok": true,
+      "d": {
+        "ducks0": null,
+        "ducks": null,
+        "skip": true
+      }
+    },
+    {
+      "n": "Phòng 01: hiện vật nhỏ phóng có kiểm soát, riêng từng món (Anomalocaris 2,4 m, Hallucigenia 1,2 m × GALLERY_SCALE)",
+      "ok": true,
+      "d": {
+        "a": 3.53,
+        "h": 1.77
+      }
+    },
+    {
+      "n": "Phòng 04: hộp sọ Dimetrodon (assets/rewards/04-dimetrodon-skull.glb) nạp trong tủ kính, không vượt lòng tủ",
+      "ok": true,
+      "d": {
+        "tri": 4666534,
+        "min": [
+          -17.163,
+          0.72,
+          12.103
+        ],
+        "max": [
+          -15.837,
+          1.629,
+          12.897
+        ]
+      }
+    },
+    {
+      "n": "Nhãn ghi tỉ lệ phóng to so với kích thước tham chiếu; dữ liệu khoa học giữ nguyên (3,5 cm)",
+      "ok": true,
+      "d": {
+        "note": "Phóng to ≈ ×37 (dài tham chiếu ≈ 3,5 cm)",
+        "sci": 0.035
+      }
+    },
+    {
+      "n": "Không có lỗi JavaScript trong toàn bộ test V2.0",
+      "ok": true,
+      "d": []
+    }
+  ]
+}

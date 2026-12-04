@@ -1,0 +1,163 @@
+{
+ "info": {
+  "tier": "low",
+  "loaded": [
+   "LT-01",
+   "AR-04",
+   "AR-08",
+   "AR-01",
+   "AR-03",
+   "AR-07",
+   "AR-05",
+   "AR-02",
+   "SK-01"
+  ],
+  "failed": [],
+  "dome": {
+   "scale": 1.3739,
+   "rimRadius": 17,
+   "base": 10.3,
+   "top": 27.38,
+   "sourceSize": [
+    24.482,
+    12.43,
+    24.746
+   ],
+   "triangles": 139941,
+   "url": "assets-derived/low/architecture/coffer.glb"
+  },
+  "arch": {
+   "scale": 7,
+   "size": [
+    5.51,
+    7,
+    1.56
+   ],
+   "opening": {
+    "width": 2.66,
+    "spring": 4.7,
+    "top": 6.03
+   },
+   "triangles": 79991,
+   "url": "assets-derived/low/architecture/arch.glb"
+  },
+  "column": {
+   "scale": 0.49,
+   "diameter": 1.69,
+   "triangles": 12752,
+   "url": "assets-derived/low/architecture/column.glb"
+  },
+  "cornice": {
+   "scale": 2.29,
+   "segments": 24,
+   "height": 0.32,
+   "triangles": 6744,
+   "url": "assets-derived/low/architecture/cornice.glb"
+  },
+  "door": {
+   "scale": 1.252,
+   "size": [
+    2.66,
+    3.34,
+    0.14
+   ],
+   "triangles": 6408
+  },
+  "sconce": {
+   "scale": 0.197,
+   "count": 24,
+   "triangles": 4068
+  },
+  "skeleton": {
+   "scale": 12.004,
+   "rotationY": -0.281,
+   "size": [
+    12,
+    12,
+    2.5
+   ],
+   "triangles": 159990,
+   "url": "assets-derived/low/skeletons/brachiosaurus-skeleton.glb"
+  },
+  "lights": 4,
+  "placeholders": []
+ },
+ "perf": {
+  "01-loi-vao-cong-chinh": {
+   "calls": 60,
+   "triangles": 1323365,
+   "geometries": 39,
+   "textures": 40,
+   "programs": 12,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "3 FPS · 1.323.365 △",
+   "lights": 4,
+   "tier": "low"
+  },
+  "02-goc-nghieng-bo-xuong": {
+   "calls": 61,
+   "triangles": 1323367,
+   "geometries": 39,
+   "textures": 45,
+   "programs": 12,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "3 FPS · 1.323.367 △",
+   "lights": 4,
+   "tier": "low"
+  },
+  "03-cong-06-jura": {
+   "calls": 35,
+   "triangles": 677102,
+   "geometries": 39,
+   "textures": 45,
+   "programs": 12,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "4 FPS · 677.102 △",
+   "lights": 4,
+   "tier": "low"
+  },
+  "04-cong-chinh-nhin-tu-trong": {
+   "calls": 55,
+   "triangles": 853501,
+   "geometries": 46,
+   "textures": 53,
+   "programs": 15,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "3 FPS · 853.501 △",
+   "lights": 4,
+   "tier": "low"
+  },
+  "05-mai-vom-coffer": {
+   "calls": 34,
+   "triangles": 581447,
+   "geometries": 47,
+   "textures": 53,
+   "programs": 16,
+   "pixelRatio": 0.82,
+   "size": [
+    873,
+    683
+   ],
+   "metric": "9 FPS · 581.447 △",
+   "lights": 4,
+   "tier": "low"
+  }
+ },
+ "errs": []
+}

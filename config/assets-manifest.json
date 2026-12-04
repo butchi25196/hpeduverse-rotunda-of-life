@@ -1,8 +1,16 @@
 {
   "source": "checklist-v7.xlsx, 4 nhóm tài nguyên; trạng thái do người dùng đánh dấu, chưa kiểm tra file thực tế",
-  "revision": "phase1-v5-v7",
-  "count": 144,
-  "reportedAvailable": 77,
+  "revision": "phase1-v5-v7+phase1-2026-12-01+phase1-2026-12-02c",
+  "count": 180,
+  "reportedAvailable": 115,
+  "roadmap": {
+    "P1": "Nền tảng · sảnh Rotunda · đồ hoạ, ánh sáng, vật liệu · UI/UX (design tokens, menu sách, HUD, màn hình tải) · điều khiển",
+    "P2": "11 phòng trưng bày · hiện vật · PaleoDex · thước phim · âm thanh · tham quan có hướng dẫn",
+    "P3": "Giáo dục · Sổ giám định cổ sinh · Legacy of Life · My Museum · thành tích · chứng nhận · tối ưu · phát hành"
+  },
+  "derived": {
+    "assets/architecture/column-modular.glb": "Chỉ tồn tại trong assets-derived/<tier>/ — gộp AR-01B/C/D (tools/derive-column-modular.mjs). Không phải tài nguyên nguồn."
+  },
   "assets": [
     {
       "id": "AR-01",
@@ -15,7 +23,59 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Đầu cột Corinthian và chân cột có hình học nổi; một mẫu lặp lại. Giữ UV/PBR. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ."
+      "notes": "Đầu cột Corinthian và chân cột có hình học nổi; một mẫu lặp lại. Giữ UV/PBR. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ. [Phase 1 – 2026-12-01] Thay bằng bộ cột modular AR-01B/C/D qua ColumnFactory; column.glb chỉ còn là fallback khi bộ modular lỗi."
+    },
+    {
+      "id": "AR-01F",
+      "group": "Kiến trúc GLB",
+      "location": "Chung",
+      "name": "Cột Corinthian nguyên khối (tham chiếu)",
+      "priority": "P0",
+      "format": "GLB",
+      "path": "assets/architecture/column-full.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": "Người dùng bổ sung 2026-12-01",
+      "license": null,
+      "notes": "Chỉ dùng đối chiếu hình dáng/tỉ lệ khi lắp ráp modular; không đặt vào cảnh. Cùng hệ toạ độ với arch.glb."
+    },
+    {
+      "id": "AR-01B",
+      "group": "Kiến trúc GLB",
+      "location": "Chung",
+      "name": "Chân cột Corinthian (module)",
+      "priority": "P0",
+      "format": "GLB",
+      "path": "assets/architecture/column-base.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": "Người dùng bổ sung 2026-12-01",
+      "license": null,
+      "notes": "Module chân cột, y 0–0.068 (hệ toạ độ arch.glb). Không kéo giãn. Dẫn xuất gộp: assets-derived/<tier>/architecture/column-modular.glb."
+    },
+    {
+      "id": "AR-01C",
+      "group": "Kiến trúc GLB",
+      "location": "Chung",
+      "name": "Thân cột Corinthian có rãnh khía (module)",
+      "priority": "P0",
+      "format": "GLB",
+      "path": "assets/architecture/column-shaft.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": "Người dùng bổ sung 2026-12-01",
+      "license": null,
+      "notes": "Module thân cột, y 0.068–0.508. Bộ phận DUY NHẤT được kéo theo chiều cao; UV trụ theo mét lập trình. Dẫn xuất gộp column-modular.glb."
+    },
+    {
+      "id": "AR-01D",
+      "group": "Kiến trúc GLB",
+      "location": "Chung",
+      "name": "Đầu cột Corinthian (module)",
+      "priority": "P0",
+      "format": "GLB",
+      "path": "assets/architecture/column-capital.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": "Người dùng bổ sung 2026-12-01",
+      "license": null,
+      "notes": "Module đầu cột acanthus/volute, y 0.508–0.679. Không kéo giãn. Dẫn xuất gộp column-modular.glb."
     },
     {
       "id": "AR-02",
@@ -54,7 +114,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Một đoạn phào hoa văn nổi, có thể lặp; phào trơn Claude tự dựng. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ."
+      "notes": "Một đoạn phào hoa văn nổi, có thể lặp; phào trơn Claude tự dựng. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ. [Phase 1 – 2026-12-01] KHÔNG còn đặt trong sảnh: entablature/phào tròn liên tục dựng procedural (LatheGeometry). File giữ nguyên, không xoá."
     },
     {
       "id": "AR-07",
@@ -68,6 +128,19 @@
       "source": null,
       "license": null,
       "notes": "Một mẫu đèn tường đồng cổ có thân, chụp và vật liệu tách. Mesh đèn không thay nguồn sáng Three.js. Cần tích hợp GLB vào V5; không tải thêm map nếu đã đủ."
+    },
+    {
+      "id": "AR-06",
+      "group": "Kiến trúc GLB",
+      "location": "Sảnh",
+      "name": "Đèn hắt sàn (floor uplight)",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/architecture/floor-uplight.glb",
+      "reportedStatus": "Đã tải/tạo",
+      "source": null,
+      "license": null,
+      "notes": "Có sẵn trong repo, bổ sung vào manifest 02/12 (Phase 1 hoàn thiện). Draco + WebP, ~1.3k tam giác. Chỉ là hình dáng: ánh sáng do SpotLight lập trình (bộ xương) + chùm sáng giả rẻ (cột)."
     },
     {
       "id": "AR-12",
@@ -119,7 +192,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Người dùng xác nhận đã có GLB mái vòm coffer.glb. Kiểm tra thực tế: nếu toàn mái, lắp một lần; nếu module, lặp phù hợp hình học. Không giả định kích thước hay topology. Ưu tiên tích hợp vào sảnh."
+      "notes": "Người dùng xác nhận đã có GLB mái vòm coffer.glb. Kiểm tra thực tế: nếu toàn mái, lắp một lần; nếu module, lặp phù hợp hình học. Không giả định kích thước hay topology. Ưu tiên tích hợp vào sảnh. [Phase 1 – 2026-12-01] KHÔNG còn đặt trong sảnh: mái vòm coffer + oculus dựng procedural (src/hall/HallArchitecture.js). File giữ nguyên, không xoá."
     },
     {
       "id": "AR-08",
@@ -551,6 +624,19 @@
       "notes": "Chỉ bổ sung nếu GLB chưa có vật liệu phù hợp. Bộ map đồng bộ; normal OpenGL +Y; basecolor sRGB, data linear; medallion UV riêng. Chỉ lấy nếu GLB chưa có PBR phù hợp; không mua/tải trùng. Tên các map: textures/tile-vintage/normal.png; roughness.png; ao.png; metalness.png (nếu cần, cùng thư mục). AI chỉ tạo BaseColor."
     },
     {
+      "id": "TX-19",
+      "group": "Vật liệu và ánh sáng",
+      "location": "Sảnh",
+      "name": "Dải nối mái vòm (dome frieze)",
+      "priority": "P1",
+      "format": "WebP",
+      "path": "assets/textures/ornament/dome-frieze.webp",
+      "reportedStatus": "Đã có (người dùng bổ sung 02/12)",
+      "source": null,
+      "license": null,
+      "notes": "Dải texture tại chỗ tiếp xúc mái vòm – entablature (RotundaHall.#buildDomeFrieze). Chỉ có basecolor (2172×724, WebP); chưa có normal/roughness — khi có, đặt cùng thư mục với tên dome-frieze-normal.png / dome-frieze-roughness.png."
+    },
+    {
       "id": "MU-P01",
       "group": "Vật liệu và ánh sáng",
       "location": "01",
@@ -665,7 +751,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Tái sử dụng/cắt bố cục từ panorama cùng phòng; không bắt buộc tạo ảnh riêng."
+      "notes": "Tái sử dụng/cắt bố cục từ panorama cùng phòng; không bắt buộc tạo ảnh riêng. [Kiểm kê 02/12 đợt 3: file thật mang đuôi .webp.webp, trùng byte với panorama; không tự đổi tên.]"
     },
     {
       "id": "MU-P10",
@@ -678,7 +764,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "Tái sử dụng/cắt bố cục từ panorama cùng phòng; không bắt buộc tạo ảnh riêng."
+      "notes": "Tái sử dụng/cắt bố cục từ panorama cùng phòng; không bắt buộc tạo ảnh riêng. [Kiểm kê 02/12 đợt 3: file thật mang đuôi .webp.webp, trùng byte với panorama; không tự đổi tên.]"
     },
     {
       "id": "MU-P11",
@@ -847,7 +933,7 @@
       "reportedStatus": "Đã tải/tạo",
       "source": null,
       "license": null,
-      "notes": "BẮT BUỘC cho Legacy of Life. Một GLB 12 node PART_01_PELVIS…PART_12_TAIL_DISTAL; bảo toàn tư thế/vật liệu; giá đỡ riêng. Có thể lấy cùng GLB nguồn SK-04 rồi tạo bản grouped, không tải hai mẫu khác nhau."
+      "notes": "BẮT BUỘC cho Legacy of Life. Một GLB 12 node PART_01_PELVIS…PART_12_TAIL_DISTAL; bảo toàn tư thế/vật liệu; giá đỡ riêng. Có thể lấy cùng GLB nguồn SK-04 rồi tạo bản grouped, không tải hai mẫu khác nhau. [Kiểm kê 02/12 đợt 3: file có 6 node/4 mesh, KHÔNG có 12 node PART_01–PART_12 → chưa ghép từng mảnh được; cần xuất lại, giữ tên file.] [02/12/2026] HỦY yêu cầu xuất lại (Master Directive 11): Legacy of Life dùng 12 ảnh assets/rewards/trex-parts/ + assets/exhibits/07/trex-skeleton.glb. File giữ nguyên, không còn được dùng."
     },
     {
       "id": "M-05-coelophysis",
@@ -1875,6 +1961,443 @@
       "source": null,
       "license": null,
       "notes": "Tường bên; có thể dùng ảnh mẫu có nguồn nếu chưa có GLB. Không gắn nhãn hóa thạch cho mô hình giả; kiểm tra mẫu và niên đại. Ảnh dự phòng: assets/exhibits/11/homo-sapiens-wall-fossil.webp; dùng ảnh mẫu vật thật có giấy phép, không dùng AI giả lập ảnh hóa thạch thật."
+    },
+    {
+      "id": "AU-BGM",
+      "group": "Âm thanh",
+      "location": "Toàn bảo tàng",
+      "name": "Nhạc nền The Rotunda of Life",
+      "priority": "P0",
+      "format": "MP3",
+      "path": "assets/audio/music/bgm-rotunda-of-life.mp3",
+      "reportedStatus": "Đã tải/tạo",
+      "source": null,
+      "license": null,
+      "notes": "Nhạc nền DUY NHẤT (02/12). AudioManager phát lặp, không khởi động lại khi chuyển phòng; giảm khi thuyết minh; dừng khi phát phim."
+    },
+    {
+      "id": "SFX-01",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Bấm nút",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-click.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-02",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Mở giao diện",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-panel-open.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-03",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Đóng giao diện",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-panel-close.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-04",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Trả lời đúng",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-answer-correct.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-05",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Trả lời chưa đúng",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-answer-incorrect.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-06",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Đóng dấu giám định",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-fieldbook-stamp.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-07",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Nhận kỷ vật / mảnh xương",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-reward-unlock.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-08",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Hoàn thành / chứng nhận",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-completion.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-09",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Phục dựng T. rex",
+      "priority": "P1",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-trex-assembly.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "SFX-10",
+      "group": "Âm thanh UI chính thức",
+      "location": "Giao diện",
+      "name": "Cột mốc thành tựu",
+      "priority": "P2",
+      "format": "MP3",
+      "path": "assets/audio/ui/sfx-achievement.mp3",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Bộ 10 SFX chính thức (Master Directive 13.3). Checklist ghi assets/audio/sfx/ nhưng file người dùng đưa vào assets/audio/ui/; dùng đường dẫn thực tế, không di chuyển file."
+    },
+    {
+      "id": "RW-PART-01",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 01 — Hộp sọ",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-01-skull.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 01 của Legacy of Life, mở khi đạt giám định không gian 00 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-02",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 02 — Hàm dưới",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-02-mandible.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 02 của Legacy of Life, mở khi đạt giám định không gian 01 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-03",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 03 — Đốt sống cổ",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-03-neck.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 03 của Legacy of Life, mở khi đạt giám định không gian 02 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-04",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 04 — Đốt sống lưng",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-04-dorsal-spine.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 04 của Legacy of Life, mở khi đạt giám định không gian 03 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-05",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 05 — Lồng ngực",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-05-rib-cage.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 05 của Legacy of Life, mở khi đạt giám định không gian 04 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-06",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 06 — Đai vai",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-06-shoulder-girdle.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 06 của Legacy of Life, mở khi đạt giám định không gian 05 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-07",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 07 — Chi trước trái",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-07-left-arm.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 07 của Legacy of Life, mở khi đạt giám định không gian 06 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-08",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 08 — Chi trước phải",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-08-right-arm.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 08 của Legacy of Life, mở khi đạt giám định không gian 07 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-09",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 09 — Khung chậu",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-09-pelvis.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 09 của Legacy of Life, mở khi đạt giám định không gian 08 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-10",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 10 — Chi sau trái",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-10-left-leg.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 10 của Legacy of Life, mở khi đạt giám định không gian 09 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-11",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 11 — Chi sau phải",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-11-right-leg.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 11 của Legacy of Life, mở khi đạt giám định không gian 10 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "RW-PART-12",
+      "group": "Ảnh kỷ vật",
+      "location": "My Museum",
+      "name": "Mảnh 12 — Xương đuôi",
+      "priority": "P1",
+      "format": "WEBP",
+      "path": "assets/rewards/trex-parts/part-12-tail.webp",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Mảnh 12 của Legacy of Life, mở khi đạt giám định không gian 11 (Master Directive 11.1). Ảnh minh hoạ, không phải ảnh chụp mẫu thật."
+    },
+    {
+      "id": "M-03-coal-specimen",
+      "group": "Hiện vật 3D",
+      "location": "03",
+      "name": "Mẫu than đá",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/exhibits/03/coal-specimen.glb",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Tích hợp Phase 2 WP-C qua src/data/exhibits.js. Mô hình (Tripo/AI theo checklist), không phải mẫu thật."
+    },
+    {
+      "id": "M-03-lepidodendron-fossil",
+      "group": "Hiện vật 3D",
+      "location": "03",
+      "name": "Hóa thạch thân cây Lepidodendron",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/exhibits/03/lepidodendron-fossil.glb",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Tích hợp Phase 2 WP-C qua src/data/exhibits.js. Mô hình (Tripo/AI theo checklist), không phải mẫu thật."
+    },
+    {
+      "id": "M-04-edaphosaurus",
+      "group": "Hiện vật 3D",
+      "location": "04",
+      "name": "Edaphosaurus — phục dựng sống",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/exhibits/04/edaphosaurus.glb",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Tích hợp Phase 2 WP-C qua src/data/exhibits.js. Mô hình (Tripo/AI theo checklist), không phải mẫu thật."
+    },
+    {
+      "id": "M-04-inostrancevia",
+      "group": "Hiện vật 3D",
+      "location": "04",
+      "name": "Inostrancevia — phục dựng sống",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/exhibits/04/inostrancevia.glb",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Tích hợp Phase 2 WP-C qua src/data/exhibits.js. Mô hình (Tripo/AI theo checklist), không phải mẫu thật."
+    },
+    {
+      "id": "M-04-glossopteris-fossil",
+      "group": "Hiện vật 3D",
+      "location": "04",
+      "name": "Hóa thạch lá Glossopteris",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/exhibits/04/glossopteris-fossil.glb",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Tích hợp Phase 2 WP-C qua src/data/exhibits.js. Mô hình (Tripo/AI theo checklist), không phải mẫu thật."
+    },
+    {
+      "id": "M-11-homo-erectus-bust",
+      "group": "Hiện vật 3D",
+      "location": "11",
+      "name": "Chân dung Homo erectus",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/exhibits/11/homo-erectus-bust.glb",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Tích hợp Phase 2 WP-C qua src/data/exhibits.js. Mô hình (Tripo/AI theo checklist), không phải mẫu thật."
+    },
+    {
+      "id": "M-11-homo-sapiens-bust",
+      "group": "Hiện vật 3D",
+      "location": "11",
+      "name": "Chân dung Homo sapiens",
+      "priority": "P1",
+      "format": "GLB",
+      "path": "assets/exhibits/11/homo-sapiens-bust.glb",
+      "reportedStatus": "Đã thu thập",
+      "source": null,
+      "license": null,
+      "notes": "Tích hợp Phase 2 WP-C qua src/data/exhibits.js. Mô hình (Tripo/AI theo checklist), không phải mẫu thật."
     }
-  ]
+  ],
+  "phase2Collection": {
+    "workbook": "docs/HPEduVerse_Resource_Collection_Phase2.xlsx",
+    "generator": "tools/build-resource-workbook.py",
+    "exhibitPlan": "docs/PHASE-2-EXHIBIT-PLAN.md",
+    "missingReference": "docs/HPEduVerse_Danh_muc_tai_nguyen_bo_sung.xlsx (không có trong repository, chưa đối chiếu)"
+  },
+  "retiredUiSfx": {
+    "note": "02/12/2026: người dùng đã xoá 36 file assets/audio/ui/ui-*.mp3 và Master Directive mục 13.3 yêu cầu không khôi phục. Bỏ khỏi danh sách assets; giữ id để đối chiếu.",
+    "ids": [
+      "SFX-answer-correct",
+      "SFX-answer-incorrect",
+      "SFX-answer-select",
+      "SFX-artifact-unlock",
+      "SFX-back",
+      "SFX-bone-piece-unlock",
+      "SFX-book-close",
+      "SFX-book-open",
+      "SFX-bookmark",
+      "SFX-certificate",
+      "SFX-click",
+      "SFX-collection-complete",
+      "SFX-collection-open",
+      "SFX-compare",
+      "SFX-confirm",
+      "SFX-disabled",
+      "SFX-enter-museum",
+      "SFX-enter-room",
+      "SFX-fieldbook-open",
+      "SFX-film-close",
+      "SFX-film-open",
+      "SFX-hover",
+      "SFX-inspect",
+      "SFX-loading-ready",
+      "SFX-milestone",
+      "SFX-move-target",
+      "SFX-notification",
+      "SFX-page-turn",
+      "SFX-panel-close",
+      "SFX-panel-open",
+      "SFX-pass",
+      "SFX-retry",
+      "SFX-return-hall",
+      "SFX-submit",
+      "SFX-toggle-off",
+      "SFX-toggle-on"
+    ]
+  }
 }
