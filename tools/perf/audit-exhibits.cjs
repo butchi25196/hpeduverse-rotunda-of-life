@@ -16,11 +16,16 @@ const OUT = process.env.OUT || 'docs/audit/exhibits-audit.json';
 const SHOTS = process.env.SHOTS || 'docs/audit/exhibits';
 const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
 const SIZE_TOL = 0.15, GAP_TOL = 0.01;
+// Giai đoạn 5: mặt bằng phòng. Lối đi giữa bệ/tủ (mét thật, đo giữa hai mép bệ, không tính vòng an toàn 0,45 đơn vị).
+const AISLE_MIN = 3, AISLE_WALL = 1.5, WALL_BAND = 2, WALL_CLEAR = 0.3;
+// Đảo trưng bày (bệ/tủ giữa phòng) cách nhau ≥ AISLE_MIN; vật sát tường (cột, tủ tường, bàn, máy quay: mép ngoài cách tường < WALL_BAND) cách đảo ≥ AISLE_WALL; hai vật sát tường không xét.
+const ZONES = process.env.ROOMS ? process.env.ROOMS.split(',').map(Number) : [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
 (async () => {
   const root = path.resolve(__dirname, '../..');
   const { realScale } = await import(pathToFileURL(path.join(root, 'src/data/realScale.js')).href);
   const { species } = await import(pathToFileURL(path.join(root, 'src/data/species.js')).href);
+  const { PHASE5_ROOMS } = await import(pathToFileURL(path.join(root, 'src/data/roomDims.js')).href);
   fs.mkdirSync(SHOTS, { recursive: true });
 
   const b = await chromium.launch({ args: ARGS });
@@ -37,7 +42,7 @@ const SIZE_TOL = 0.15, GAP_TOL = 0.01;
   await waitLoad();
 
   const rooms = [];
-  for (let zone = 0; zone <= 11; zone++) {
+  for (const zone of ZONES) {
     if (zone === 0) await p.evaluate(() => window.rotundaLearning.act.hall());
     else await p.evaluate((k) => window.rotundaLearning.act.room(k), zone);
     await waitLoad();
@@ -49,7 +54,7 @@ const SIZE_TOL = 0.15, GAP_TOL = 0.01;
       // nhãn tỉ lệ trên biển tên (Giai đoạn 4): scaleNote dùng chung realScale
       const notes = {};
       if (window.rotundaScaleNote) for (const o of ex.loaded) notes[o.slot] = window.rotundaScaleNote(o.slot);
-      return { ex, ws: cam.worldScale, mounts: [], notes };
+      return { ex, ws: cam.worldScale, mounts: [], notes, layout: window.rotundaRoomLayout ? window.rotundaRoomLayout() : null };
     });
     const shot = path.join(SHOTS, `room-${String(zone).padStart(2, '0')}.jpg`);
     await p.screenshot({ path: shot, type: 'jpeg', quality: 70 });
@@ -109,19 +114,64 @@ const SIZE_TOL = 0.15, GAP_TOL = 0.01;
         items[i].warnings.push(msg); items[j].warnings.push(`giao nhau (AABB) với ${items[i].id}: ${vol.toFixed(3)} m³`);
       }
     }
+    // Giai đoạn 5 · mặt bằng: hiện vật nằm trong tường/dưới trần; lối đi giữa bệ/tủ.
+    let layout = null;
+    const dim = data.layout?.dim;
+    if (dim) {
+      const converted = PHASE5_ROOMS.includes(zone);
+      const ceil = (x, z) => { if (!dim.vault) return dim.H; const r = z < 0 ? Math.hypot(x, z) : Math.abs(x), q = Math.min(1, r / dim.R); return dim.H + dim.vault.rise * Math.sqrt(1 - q * q); };
+      const inside = (x, z) => Math.abs(x) <= dim.R - WALL_CLEAR * ws && z <= dim.D - WALL_CLEAR * ws && (z >= 0 || Math.hypot(x, z) <= dim.R - WALL_CLEAR * ws);
+      for (const it of items) {
+        const A = it.aabb, cs = [[A.min[0], A.min[2]], [A.max[0], A.min[2]], [A.min[0], A.max[2]], [A.max[0], A.max[2]]];
+        const bad = [];
+        if (cs.some(([x, z]) => !inside(x, z))) bad.push('chạm/xuyên tường');
+        // trần phẳng: so đỉnh hộp bao; mái vòm: hộp bao phóng đại ở góc, dùng kết quả khớp trần theo từng đỉnh lưới (fitCeiling)
+        if (!dim.vault) { const top = A.max[1] - dim.H; if (top > 0) bad.push(`xuyên trần ${(top / ws).toFixed(2)} m`); }
+        else if (it.limitedBy === 'ceiling') bad.push(`bị thu nhỏ để vừa mái vòm (×${it.ratio})`);
+        for (const m of bad) (converted ? it.errors : it.warnings).push(`mặt bằng: ${m}`);
+        if (converted) delete it.deferred; // phòng đã chuyển roomConfig: không còn "chờ Giai đoạn 5"
+      }
+      const ring = 0.45; // vòng an toàn addPlinth/caseDisplay quanh mép (đơn vị cảnh)
+      const obs = (data.layout.obstacles || []).filter((o) => !o.r).map((o) => ({ x: o.x, z: o.z, rx: Math.max(0, o.rx - ring), rz: Math.max(0, o.rz - ring), tag: o.tag }));
+      const nearWall = (o) => Math.abs(o.x) + o.rx > dim.R - WALL_BAND * ws || o.z + o.rz > dim.D - WALL_BAND * ws || (o.z - o.rz < 0 && Math.hypot(Math.abs(o.x) + o.rx, Math.abs(Math.min(0, o.z - o.rz))) > dim.R - WALL_BAND * ws);
+      for (const o of obs) o.wall = nearWall(o);
+      const aisles = [];
+      for (let i = 0; i < obs.length; i++) for (let j = i + 1; j < obs.length; j++) {
+        const a = obs[i], c = obs[j];
+        if (a.wall && c.wall) continue;
+        const gx = Math.abs(a.x - c.x) - a.rx - c.rx, gz = Math.abs(a.z - c.z) - a.rz - c.rz;
+        const gap = (gx > 0 && gz > 0 ? Math.hypot(gx, gz) : Math.max(gx, gz)) / ws;
+        const need = a.wall || c.wall ? AISLE_WALL : AISLE_MIN;
+        aisles.push({ a: i, b: j, gap: +gap.toFixed(2), need });
+      }
+      const close = aisles.filter((g) => g.gap < g.need - 0.005).sort((p, q) => p.gap - q.gap);
+      const outside = obs.filter((o) => !o.wall && [[o.x - o.rx, o.z - o.rz], [o.x + o.rx, o.z - o.rz], [o.x - o.rx, o.z + o.rz], [o.x + o.rx, o.z + o.rz]].some(([x, z]) => !inside(x, z)));
+      layout = {
+        converted,
+        size_m: { width: +(2 * dim.R / ws).toFixed(1), depth: +((dim.R + dim.D) / ws).toFixed(1), wall: +(dim.H / ws).toFixed(1), top: +((dim.H + (dim.vault?.rise || 0)) / ws).toFixed(1) },
+        fit: dim.fit || null,
+        obstacles: obs.length,
+        minAisle_m: aisles.length ? Math.min(...aisles.map((g) => g.gap)) : null,
+        narrow: close.map((g) => ({ gap_m: g.gap, need_m: g.need, a: obs[g.a], b: obs[g.b] })),
+        outside: outside.length,
+      };
+      layout.errors = converted ? close.length + outside.length : 0;
+      layout.warnings = converted ? 0 : close.length + outside.length;
+    }
     for (const it of items) delete it.aabb;
-    const errors = items.reduce((a, it) => a + it.errors.length, 0);
+    const errors = items.reduce((a, it) => a + it.errors.length, 0) + (layout?.errors || 0);
     const deferred = items.filter((it) => it.deferred).map((it) => ({ id: it.id, why: it.deferred }));
-    rooms.push({ zone, worldScale: +ws.toFixed(4), screenshot: shot, slots: data.ex.slots.length, loaded: items.length, errors, deferred, items, missingModels: data.ex.slots.filter((s) => !s.repo && !s.supplied).map((s) => s.id) });
+    rooms.push({ zone, worldScale: +ws.toFixed(4), layout, screenshot: shot, slots: data.ex.slots.length, loaded: items.length, errors, deferred, items, missingModels: data.ex.slots.filter((s) => !s.repo && !s.supplied).map((s) => s.id) });
     console.log(`Không gian ${String(zone).padStart(2, '0')}: ${items.length} mô hình, ${errors} lỗi${deferred.length ? `, ${deferred.length} chờ Giai đoạn 5` : ''}`);
     for (const it of items) for (const e of it.errors) console.log(`   ✗ ${it.id}: ${e}`);
+    if (layout) console.log(`   mặt bằng ${layout.converted ? '(roomConfig)' : '(V5 cũ)'}: ${layout.size_m.width}×${layout.size_m.depth} m, tường ${layout.size_m.wall} m, đỉnh ${layout.size_m.top} m · lối đi hẹp nhất ${layout.minAisle_m} m · ${layout.narrow.length} lối hẹp hơn quy định · ${layout.outside} vật cản ngoài tường`);
   }
 
   const unmeasured = species.filter((s) => s.size === 1 && !s.measure).map((s) => ({ id: s.id, name: s.name, room: s.room, inRealScale: !!realScale[s.id] }));
   const out = {
     when: new Date().toISOString(),
-    note: 'Giai đoạn 4: kích thước theo realScale.js qua normalizeExhibit (chế độ trưng bày cho khủng long lớn). Đo bằng AABB trên SwiftShader; giao nhau/góc nghiêng là ước lượng.',
-    thresholds: { size: SIZE_TOL, gap_m: GAP_TOL },
+    note: 'Giai đoạn 5: thêm kiểm tra mặt bằng (trong tường, dưới trần, lối giữa các đảo trưng bày ≥ 3 m, giữa đảo và vật sát tường ≥ 1,5 m; chỉ tính lỗi ở phòng đã chuyển roomConfig). Giai đoạn 4: kích thước theo realScale.js qua normalizeExhibit (chế độ trưng bày cho khủng long lớn). Đo bằng AABB trên SwiftShader; giao nhau/góc nghiêng là ước lượng.',
+    thresholds: { size: SIZE_TOL, gap_m: GAP_TOL, aisle_m: AISLE_MIN, aisleWall_m: AISLE_WALL, wallBand_m: WALL_BAND },
     totals: { rooms: rooms.length, models: rooms.reduce((a, r) => a + r.loaded, 0), errors: rooms.reduce((a, r) => a + r.errors, 0) },
     rooms,
     unmeasuredSpecies: unmeasured,

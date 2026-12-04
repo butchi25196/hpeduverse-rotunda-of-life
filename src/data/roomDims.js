@@ -1,0 +1,94 @@
+/**
+ * Giai đoạn 5 · Kích thước phòng trưng bày theo `roomConfig` (src/data/realScale.js).
+ *
+ * roomConfig ghi bằng MÉT THẬT; hình học phòng dựng bằng đơn vị cảnh, 1 m thật = WORLD_SCALE đơn vị
+ * (mốc cửa 3,0 đơn vị ≙ 2,2 m). Mặt bằng phòng: nửa tròn hậu cung bán kính R (z < 0) + phần chữ nhật 2R × D (0 ≤ z ≤ D),
+ * cửa ra ở z = D. Nên: rộng = 2R, sâu = R + D, tường = H, đỉnh vòm = H + vault.rise.
+ *
+ * Bộ số cũ (V5, định cỡ theo hiện vật 03/12) giữ trong LEGACY_GALLERY_DIMS. `?roomsize=0` trên URL quay về bộ cũ (rollback).
+ * Áp dần: PHASE5_ROOMS là các phòng đã chuyển (⏸ duyệt ảnh phòng 01, 06, 07 trước khi làm các phòng còn lại).
+ */
+import { roomConfig } from './realScale.js';
+import { WORLD_SCALE } from './exhibits.js';
+
+/** V5 · 03/12 (đơn vị cảnh). Không xoá: là bản rollback. */
+export const LEGACY_GALLERY_DIMS = {
+  1: { R: 17, D: 18, H: 9 },
+  2: { R: 18, D: 18, H: 9 },
+  3: { R: 18, D: 18, H: 14 },
+  4: { R: 20, D: 19, H: 10 },
+  5: { R: 22, D: 20, H: 11 },
+  6: { R: 32, D: 28, H: 16, vault: { rise: 16 } },
+  7: { R: 26, D: 22, H: 12 },
+  8: { R: 22, D: 19, H: 11 },
+  9: { R: 16, D: 18, H: 9 },
+  10: { R: 20, D: 19, H: 10 },
+  11: { R: 17, D: 18, H: 9 },
+};
+
+/** Phòng đã chuyển sang roomConfig. */
+export const PHASE5_ROOMS = [1, 6, 7];
+
+/**
+ * Điều chỉnh có lý do khi roomConfig không chứa nổi hiện vật đã chốt (mét thật). Ghi rõ để người duyệt thấy.
+ * Phòng 06: roomConfig giả định Brachiosaurus cao ≈ 13 m; 04/12 đã chốt bộ xương dài 22 m giữ cổ dựng → cao ≈ 22,4 m.
+ * Quy tắc của roomConfig: trần ≥ hiện vật cao nhất + 3–4 m → đỉnh vòm 27 m (tường giữ 12 m như roomConfig).
+ */
+export const ROOM_FIT = {
+  6: { depth: 48, domeTop: 27, why: 'bộ xương Brachiosaurus 22 m cổ dựng cao ≈ 22,4 m (trần ≥ hiện vật + 3–4 m → đỉnh vòm 27 m); Brachiosaurus phục dựng dài 26 m đặt dọc lối giữa cần sâu 48 m' },
+  7: { depth: 40, why: 'bộ xương T. rex dài 15,4 m đặt dọc lối giữa, chừa lối 3 m tới hậu cung và tới cửa → sâu 40 m' },
+};
+
+/**
+ * Bố trí hiện vật (mét thật, gốc ở tâm hậu cung, +z hướng ra cửa; x âm = bên trái khi đứng ở cửa nhìn vào).
+ * Hiện vật lớn đặt dọc hai bên lối giữa (along: 'z'; yaw ±90° chọn theo hướng gốc của từng GLB để đầu quay ra cửa), lối giữa rộng ≈ 5–7 m nhìn thẳng tới hiện vật chính ở hậu cung.
+ * Khóa = id ô trưng bày (slot). Hiện vật chính và tủ hóa thạch giữ cách đặt chung.
+ */
+export const ROOM_LAYOUT = {
+  1: {
+    trilobite: { x: -4.5, z: 2 },
+    hallucigenia: { x: 4.5, z: 2 },
+    opabinia: { x: 4.5, z: 8 },
+  },
+  6: {
+    brachiosaurus: { x: -6, z: 11, along: 'z', yaw: -Math.PI / 2 },
+    stegosaurus: { x: 5.8, z: 3.5, along: 'z', yaw: -Math.PI / 2 },
+    ceratosaurus: { x: 5.8, z: 17.5, along: 'z' },
+    archaeopteryx: { x: 13, z: 4 },
+    rhamphorhynchus: { x: 13, z: 13 },
+  },
+  7: {
+    'trex-skeleton': { x: -5.6, z: 9.6, along: 'z', yaw: -Math.PI / 2 },
+    triceratops: { x: 9.2, z: 3.2 },
+    ankylosaurus: { x: 8.3, z: 10.5 },
+    pteranodon: { x: 8, z: 16.9 },
+    quetzalcoatlus: { x: -12.6, z: 12, along: 'z' },
+  },
+};
+
+/** Vị trí đặt riêng cho một ô trưng bày (mét thật) ở phòng đã chuyển, hoặc null. */
+export function roomLayout(zone, slotId) {
+  if (!roomsizeEnabled() || !PHASE5_ROOMS.includes(zone)) return null;
+  return ROOM_LAYOUT[zone]?.[slotId] || null;
+}
+
+export function roomsizeEnabled() {
+  try { return new URLSearchParams(globalThis.location?.search || '').get('roomsize') !== '0'; } catch { return true; }
+}
+
+/** Kích thước một phòng theo roomConfig, đổi sang đơn vị cảnh. */
+export function dimsFromConfig(zone, ws = WORLD_SCALE) {
+  const c = { ...(roomConfig[zone] || roomConfig.default), ...(ROOM_FIT[zone] || {}) };
+  const R = +(c.width / 2 * ws).toFixed(2);
+  const D = +(c.depth * ws - R).toFixed(2);
+  const H = +(c.wallHeight * ws).toFixed(2);
+  const out = { R, D, H, config: { width: c.width, depth: c.depth, wallHeight: c.wallHeight, domeTop: c.domeTop }, fit: ROOM_FIT[zone]?.why || null };
+  if (c.domeTop > c.wallHeight) out.vault = { rise: +((c.domeTop - c.wallHeight) * ws).toFixed(2) };
+  return out;
+}
+
+/** Kích thước phòng đang dùng (đơn vị cảnh). */
+export function galleryDims(zone) {
+  if (roomsizeEnabled() && PHASE5_ROOMS.includes(zone)) return dimsFromConfig(zone);
+  return { ...(LEGACY_GALLERY_DIMS[zone] || { R: 20, D: 20, H: 9.5 }) };
+}
