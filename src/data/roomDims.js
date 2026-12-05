@@ -35,8 +35,8 @@ export const PHASE5_ROOMS = [1, 6, 7];
  * Quy tắc của roomConfig: trần ≥ hiện vật cao nhất + 3–4 m → đỉnh vòm 27 m (tường giữ 12 m như roomConfig).
  */
 export const ROOM_FIT = {
-  6: { depth: 48, domeTop: 27, why: 'bộ xương Brachiosaurus 22 m cổ dựng cao ≈ 22,4 m (trần ≥ hiện vật + 3–4 m → đỉnh vòm 27 m); Brachiosaurus phục dựng dài 26 m đặt dọc lối giữa cần sâu 48 m' },
-  7: { depth: 40, why: 'bộ xương T. rex dài 15,4 m đặt dọc lối giữa, chừa lối 3 m tới hậu cung và tới cửa → sâu 40 m' },
+  6: { depth: 53, domeTop: 27, why: 'bộ xương Brachiosaurus 22 m cổ dựng cao ≈ 22,9 m (trần ≥ hiện vật + 3–4 m → đỉnh vòm 27 m); Brachiosaurus phục dựng trưng bày ×1,5 dài 31,5 m đặt dọc lối giữa cần sâu 53 m' },
+  7: { width: 40, depth: 42, why: 'trưng bày ×1,5: bộ xương T. rex dài 18,5 m đặt dọc lối giữa (sâu 42 m), Triceratops 12,8 m đặt ngang bên phải cách tường ≥ 3 m (rộng 40 m)' },
 };
 
 /**
@@ -51,18 +51,31 @@ export const ROOM_LAYOUT = {
     opabinia: { x: 4.5, z: 8 },
   },
   6: {
-    brachiosaurus: { x: -6, z: 11, along: 'z', yaw: -Math.PI / 2 },
-    stegosaurus: { x: 5.8, z: 3.5, along: 'z', yaw: -Math.PI / 2 },
-    ceratosaurus: { x: 5.8, z: 17.5, along: 'z' },
+    brachiosaurus: { x: -6, z: 13.4, along: 'z', yaw: -Math.PI / 2 },
+    stegosaurus: { x: 5.8, z: 4.4, along: 'z', yaw: -Math.PI / 2 },
+    ceratosaurus: { x: 5.8, z: 19.6, along: 'z' },
     archaeopteryx: { x: 13, z: 4 },
     rhamphorhynchus: { x: 13, z: 13 },
   },
   7: {
-    'trex-skeleton': { x: -5.6, z: 9.6, along: 'z', yaw: -Math.PI / 2 },
-    triceratops: { x: 9.2, z: 3.2 },
-    ankylosaurus: { x: 8.3, z: 10.5 },
-    pteranodon: { x: 8, z: 16.9 },
+    'trex-skeleton': { x: -5.6, z: 11, along: 'z', yaw: -Math.PI / 2 },
+    triceratops: { x: 9.8, z: 3.5 },
+    ankylosaurus: { x: 8.7, z: 10.8 },
+    pteranodon: { x: 8, z: 17.2 },
     quetzalcoatlus: { x: -12.6, z: 12, along: 'z' },
+  },
+};
+
+/**
+ * 05/12 (Nghia duyệt "phóng to có nhãn"): hệ số phóng riêng trong phòng, nhãn tự ghi "Mô hình phóng to ×N · thật dài …".
+ * lift = độ cao cột đỡ (mét thật) để mẫu "đang bơi". Chỉ áp trong phòng đó; sảnh và PaleoDex giữ kích thước theo realScale.
+ */
+export const ROOM_BOOST = {
+  1: {
+    anomalocaris: { boost: 5, lift: 0.9 }, // 38 cm -> 1,9 m
+    trilobite: { boost: 8 },               // 9 cm -> 72 cm
+    hallucigenia: { boost: 20 },           // 3,5 cm -> 70 cm
+    opabinia: { boost: 10 },               // 7 cm -> 70 cm
   },
 };
 
