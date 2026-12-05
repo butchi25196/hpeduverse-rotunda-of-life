@@ -25,7 +25,7 @@ export const realScale = {
   'timeline-map':  { axis: 'length', realSize: 1.2, boost: 1.0, pose: 'in-case', mount: 'easel' },
 
   // ── 01 Cambri ─────────────────────────────────────────────
-  'trilobite':     { axis: 'length', realSize: 0.2,   boost: 1.0, pose: 'lying-flat', mount: 'cradle' },
+  'trilobite':     { axis: 'length', realSize: 0.09,  boost: 1.0, pose: 'lying-flat', mount: 'cradle', note: '05/12: 20 cm -> 9 cm theo Olenoides serratus (Burgess Shale, tới 9 cm), Nghia duyệt' },
   'anomalocaris':  { axis: 'length', realSize: 0.38,  boost: 1.0, pose: 'mounted',    mount: 'pin' },
   'hallucigenia':  { axis: 'length', realSize: 0.035, boost: 6,   pose: 'mounted',    mount: 'pin', label: 'Mô hình phóng to ×6' },
   'opabinia':      { axis: 'length', realSize: 0.07,  boost: 4,   pose: 'mounted',    mount: 'pin', label: 'Mô hình phóng to ×4' },
@@ -131,7 +131,7 @@ export const roomConfig = {
 export const grandeurConfig = {
   // 1. Chế độ trình diễn: phóng to khủng long lớn. Mặc định TẮT ở chế độ học tập.
   //    Khi bật: biển tên ghi "Kích thước thật: 12,3 m · Trưng bày ×1,25".
-  showcaseMode: { enabledByDefault: false, bigAnimalBoost: 1.25 },
+  showcaseMode: { enabledByDefault: false, bigAnimalBoost: 1.5 }, // 05/12 Nghia chọn phương án C: ×1,5 (bật mặc định trong normalizeExhibit, ?showcase=0 tắt)
 
   // 2. Camera
   camera: {
