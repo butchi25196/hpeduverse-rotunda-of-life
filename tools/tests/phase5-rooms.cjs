@@ -1,4 +1,4 @@
-// Giai đoạn 5 (04/12): kích thước phòng 01, 06, 07 theo roomConfig (mét thật × WORLD_SCALE), bố trí dọc lối giữa, ?roomsize=0 quay về V5.
+// Giai đoạn 5–6 (04–05/12): kích thước 11 phòng theo roomConfig (+ ROOM_FIT), camera FOV 48° và điểm vào tự căn (mét thật × WORLD_SCALE), bố trí dọc lối giữa, ?roomsize=0 quay về V5.
 // Chạy: npx vite build && npx vite preview --port 4173 ; node tools/tests/phase5-rooms.cjs   (URL=…, SHOTS=thư mục ảnh)
 const { chromium } = require('playwright');
 const path = require('path');
@@ -40,6 +40,8 @@ const T = (n, c, d) => { results.push({ n, ok: !!c, d }); console.log((c ? 'PASS
     const out = ex.loaded.filter((o) => Math.abs(o.min[0]) > L.dim.R || Math.abs(o.max[0]) > L.dim.R || o.max[2] > L.dim.D);
     T(`Phòng ${String(z).padStart(2, '0')}: mọi hiện vật nằm trong tường`, !out.length, out.map((o) => o.slot));
     T(`Phòng ${String(z).padStart(2, '0')}: bản đồ mini vẽ theo kích thước mới`, map > 0, { svg: map });
+    // Giai đoạn 6: camera mắt người
+    T(`Phòng ${String(z).padStart(2, '0')}: camera FOV 48°, điểm vào thấy trọn hiện vật chính`, L.fov === 48 && !!L.spawn?.fits && L.spawn.pitch >= 0, { fov: L.fov, spawn: L.spawn && { d_m: L.spawn.d_m, fits: L.spawn.fits, id: L.spawn.id } });
     if (z === 6) {
       const br = ex.loaded.find((o) => o.slot === 'brachiosaurus');
       T('Phòng 06: Brachiosaurus phục dựng đặt dọc lối giữa (trục dài theo z)', br && (br.max[2] - br.min[2]) > 4 * (br.max[0] - br.min[0]), br && { x: m(br.max[0] - br.min[0], ws), z: m(br.max[2] - br.min[2], ws) });
@@ -52,10 +54,8 @@ const T = (n, c, d) => { results.push({ n, ok: !!c, d }); console.log((c ? 'PASS
     }
     if (SHOTS) { fs.mkdirSync(SHOTS, { recursive: true }); await p.screenshot({ path: path.join(SHOTS, `room-${String(z).padStart(2, '0')}.jpg`), type: 'jpeg', quality: 80 }); }
   }
-  // Phòng chưa chuyển giữ nguyên V5
-  await room(2);
-  let { L } = await state();
-  T('Phòng 02 (chưa chuyển): giữ kích thước V5', JSON.stringify({ R: L.dim.R, D: L.dim.D, H: L.dim.H }) === JSON.stringify(LEGACY_GALLERY_DIMS[2]), L.dim);
+  T('Cả 11 phòng đã chuyển sang roomConfig', PHASE5_ROOMS.length === 11, PHASE5_ROOMS);
+  let L;
   // Rollback
   await open(URL + (URL.includes('?') ? '&' : '?') + 'roomsize=0');
   await room(6);

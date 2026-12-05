@@ -70,7 +70,8 @@ const ZONES = process.env.ROOMS ? process.env.ROOMS.split(',').map(Number) : [0,
       const rs = realScale[id] || (/-skeleton$/.test(id) && realScale[id.replace(/-skeleton$/, '')] ? { ...realScale[id.replace(/-skeleton$/, '')], mount: 'armature', pose: 'mounted' } : null);
       const it = { id, path: m.path, dims_m: [+dx.toFixed(3), +dy.toFixed(3), +dz.toFixed(3)], boostInScene: m.boost, errors: [], warnings: [] };
       // khoảng hở với mặt đỡ (slot.y)
-      if (typeof m.slotY === 'number') {
+      // ảnh hóa thạch treo trong tủ kính tường: không có mặt đỡ, không xét lơ lửng
+      if (typeof m.slotY === 'number' && !m.wallImage) {
         const gap = (m.min[1] - m.slotY) / ws;
         it.gap_m = +gap.toFixed(3);
         if (gap > GAP_TOL) it.errors.push(`lơ lửng ${(gap * 100).toFixed(1)} cm`);

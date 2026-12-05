@@ -1,4 +1,4 @@
-# Giai đoạn 5 · Kích thước phòng (phần 1: phòng 01, 06, 07) ⏸
+# Giai đoạn 5 · Kích thước phòng (11 phòng)
 
 Ngày 04/12/2026. Đây là điểm dừng ⏸ của brief: ảnh trước/sau phòng 01, 06, 07, chờ duyệt rồi mới làm 8 phòng còn lại.
 
@@ -49,6 +49,26 @@ Vì vậy các phòng vốn đã gần đúng roomConfig. Cảm giác "khủng l
 - Bệ của Pteranodon, Quetzalcoatlus (phòng 07) và Rhamphorhynchus (phòng 06) vẫn trống vì chưa có GLB.
 - Hướng đầu con vật (yaw ±90°) chọn theo từng GLB, dựa trên ảnh chụp.
 
-## Việc còn lại của Giai đoạn 5 (sau khi duyệt)
+## Phần 2 · 8 phòng còn lại (05/12)
 
-Chuyển 8 phòng còn lại: 02, 03, 04, 05, 08, 09, 10, 11, cùng cách làm và cùng audit.
+Nghia nhận xét 04/12 "nhiều phòng quá rộng so với số lượng hiện vật", nên kích thước 8 phòng này thu theo số và cỡ hiện vật, ghi lý do trong `ROOM_FIT`:
+
+| Phòng | Trước (V5, mét thật) | Sau | Lý do |
+|---|---|---|---|
+| 02 | 26,4 × 26,4 m, tường 6,6 m, trần phẳng | 22 × 24 m, tường 7 m, vòm 10 m | Dunkleosteus + 2 mẫu nhỏ + 3 tủ |
+| 03 | 26,4 × 26,4 m, tường 10,3 m, trần phẳng | 28 × 28 m, tường 10 m, vòm 14 m | 3 cây Lepidodendron cao 9,3 m, tán ≈ 6,7 m không chạm tường |
+| 04 | 29,4 × 28,6 m, tường 7,3 m | 26 × 28 m, tường 8 m, vòm 12 m | 5 con vật Permi + tủ |
+| 05 | 32,2 × 30,8 m, tường 8,1 m | 26 × 30 m, tường 8 m, vòm 12 m | Plateosaurus đặt dọc lối giữa |
+| 08 | 32,2 × 30 m, tường 8,1 m | 30 × 34 m, tường 9 m, vòm 14 m | bộ xương Mosasaurus ×1,5 dài 18 m ở hậu cung; 4 bệ chờ GLB |
+| 09 | 23,4 × 24,9 m, tường 6,6 m | 20 × 22 m, tường 8 m, vòm 12 m | chỉ 2 hiện vật + 1 tủ tường |
+| 10 | 29,4 × 28,6 m, tường 7,3 m | 26 × 28 m, tường 8 m, vòm 12 m | voi ma mút đặt dọc lối giữa |
+| 11 | 25 × 25,7 m, tường 6,6 m | 22 × 24 m, tường 7 m, vòm 10 m | chủ yếu hộp sọ, tượng bán thân |
+
+- `ROOM_LAYOUT` cho phòng 03, 04, 05, 08, 10: hiện vật lớn hai bên lối giữa 5–10 m. Phòng 02, 09, 11 giữ bố cục chung (đã đạt audit).
+- Bộ xương Mosasaurus căn theo hộp bao (`bboxCenter`), không theo vây. Trước đây căn theo vây làm bộ xương lệch 2,4 m sang phải và chạm vách hậu cung.
+- Cây Lepidodendron ở góc (`lepidodendron-grove-a/b`) đặt theo `ROOM_LAYOUT`. Cây trên bệ dùng bệ 5 m (`w`), không kéo bệ dài theo chiều cao cây.
+- Audit bỏ qua kiểm tra "lơ lửng" cho ảnh hóa thạch treo trong tủ tường (`wallImage`).
+
+Kết quả: audit 8 phòng 0 lỗi; `tools/tests/phase5-rooms.cjs` 61/61 PASS (11 phòng, thêm kiểm tra FOV 48° và điểm vào thấy trọn hiện vật chính). Ảnh từ cửa, trước/sau: `docs/perf/phase-5/8-phong-a.jpg`, `8-phong-b.jpg`.
+
+Còn trống vì chưa có GLB: phòng 08 (Mosasaurus phục dựng, Ichthyosaurus, Plesiosaurus, Megalodon), phòng 09 (hố Chicxulub, trứng khủng long), phòng 10 (Smilodon, tê giác lông mượt), phòng 02 (thực vật trên cạn), phòng 04 (ranh giới Permi).
