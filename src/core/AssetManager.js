@@ -8,6 +8,20 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
 
 const MANIFEST_URL = 'config/assets-manifest.json';
+
+/**
+ * 08/12 (Nghia: "megalodon bị quá tối màu"): sửa vật liệu lỗi xuất tệp ngay khi nạp, không đụng tệp GLB gốc.
+ * megalodon.glb ghi metallic = 1, roughness = 1 và không có bản đồ kim loại -> three.js coi da cá mập là KIM LOẠI thô:
+ * không còn ánh sáng khuếch tán, chỉ phản xạ môi trường mờ nên gần như đen. Trả về da sinh vật (phi kim, hơi ướt bóng),
+ * lọc texture sắc hơn khi nhìn xiên, nâng nhẹ vùng lưng sẫm để không bị "đen đặc" dưới đèn phòng biển.
+ */
+const MATERIAL_FIX = {
+  'assets/exhibits/08/megalodon.glb': (m) => {
+    m.metalness = 0; m.roughness = 0.46; m.envMapIntensity = 0.9;
+    if (m.map) { m.map.anisotropy = 8; m.emissiveMap = m.map; m.emissive = new THREE.Color(0x2a2e33); m.emissiveIntensity = 1; }
+    m.needsUpdate = true;
+  },
+};
 const DERIVED_REPORT_URL = 'assets-derived/derive-report.json';
 
 export class AssetManager {
@@ -87,6 +101,8 @@ export class AssetManager {
       g.scene.traverse((o) => { if (o.isMesh) tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; });
       g.userData.triangles = Math.round(tris);
       g.userData.url = url;
+      const fix = MATERIAL_FIX[path];
+      if (fix) { const done = new Set(); g.scene.traverse((o) => { if (!o.isMesh) return; for (const m of Array.isArray(o.material) ? o.material : [o.material]) if (m && !done.has(m)) { done.add(m); fix(m); } }); g.userData.materialFix = true; }
       this.#set(key, 'loaded', url, `${Math.round(tris).toLocaleString('vi-VN')} △`);
       return g;
     });
