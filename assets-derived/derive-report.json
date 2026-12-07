@@ -1,6 +1,6 @@
 {
   "note": "Bản dẫn xuất từ assets/ bằng meshoptimizer simplify + Draco. Nguồn giữ nguyên.",
-  "generated": "2026-12-02T18:38:00.303Z",
+  "generated": "2026-12-07T15:31:09.094Z",
   "assets": {
     "low:assets/architecture/column.glb": {
       "sourceTriangles": 2596044,
@@ -889,7 +889,66 @@
         0.1908,
         0.2289
       ]
+    },
+    "low:assets/exhibits/00/timeline-map.glb": {
+      "sourceTriangles": 4843752,
+      "triangles": 89976,
+      "bytes": 626516
+    },
+    "high:assets/exhibits/00/timeline-map.glb": {
+      "sourceTriangles": 4843752,
+      "triangles": 249991,
+      "bytes": 1237864
+    },
+    "low:assets/exhibits/02/dunkleosteus-skeleton.glb": {
+      "sourceTriangles": 4912950,
+      "triangles": 119998,
+      "bytes": 724936
+    },
+    "high:assets/exhibits/02/dunkleosteus-skeleton.glb": {
+      "sourceTriangles": 4912950,
+      "triangles": 349986,
+      "bytes": 1500548
+    },
+    "low:assets/exhibits/10/megatherium.glb": {
+      "sourceTriangles": 4723898,
+      "triangles": 109999,
+      "bytes": 625692
+    },
+    "high:assets/exhibits/10/megatherium.glb": {
+      "sourceTriangles": 4723898,
+      "triangles": 299998,
+      "bytes": 1283116
+    },
+    "low:assets/exhibits/10/woolly-rhino.glb": {
+      "sourceTriangles": 4863502,
+      "triangles": 109877,
+      "bytes": 951828
+    },
+    "high:assets/exhibits/10/woolly-rhino.glb": {
+      "sourceTriangles": 4863502,
+      "triangles": 299706,
+      "bytes": 1631556
+    },
+    "low:assets/exhibits/11/hearth.glb": {
+      "sourceTriangles": 4870778,
+      "triangles": 69973,
+      "bytes": 567044
+    },
+    "high:assets/exhibits/11/hearth.glb": {
+      "sourceTriangles": 4870778,
+      "triangles": 199996,
+      "bytes": 1059248
+    },
+    "low:assets/architecture/film-camera.glb": {
+      "sourceTriangles": 443084,
+      "triangles": 76405,
+      "bytes": 8892952
+    },
+    "high:assets/architecture/film-camera.glb": {
+      "sourceTriangles": 443084,
+      "triangles": 161274,
+      "bytes": 9456144
     }
-  },
-  "skullsGenerated": "2026-12-04T04:39:45.085Z"
+  }
 }

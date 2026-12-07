@@ -183,8 +183,10 @@ body .menuBrand img { height: 46px; }
    Khung 3D chiếm toàn viewport; menu/hồ sơ/thiết lập là ngăn kéo overlay (src/ui/HudShell.js).
    ===================================================================================== */
 :root {
-  --font-display: Georgia, 'Noto Serif', 'Times New Roman', serif;           /* đủ dấu tiếng Việt */
-  --font-ui: 'Segoe UI', 'Noto Sans', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif;
+  /* 07/12: font tự host phải đứng ĐẦU. Georgia (Windows) thiếu chữ có hai dấu (ố, ầ, ề, ằ…) nên trình duyệt ghép ô + dấu
+     từ font khác -> "Hô` sơ", "đâ´t". Noto Serif / Be Vietnam Pro tự host có đủ bảng chữ tiếng Việt. */
+  --font-display: 'Noto Serif', Georgia, 'Times New Roman', serif;
+  --font-ui: 'Be Vietnam Pro', 'Segoe UI', 'Noto Sans', Roboto, 'Helvetica Neue', Arial, system-ui, sans-serif;
   --hud-bg: #20150ee0;
   --hud-line: #b08d554d;
   --hud-gap: 16px;
@@ -881,3 +883,25 @@ html:not(.hp-dev) .dev-only { display: none !important; }
 .hp-home-link { display: inline-flex; align-items: center; flex: none; border-radius: 6px; cursor: pointer; text-decoration: none; transition: opacity .15s; }
 .hp-home-link:hover { opacity: .82; }
 .hp-home-link:focus-visible { outline: 2px solid var(--coral, #FF6036); outline-offset: 3px; }
+
+/* ---------- 07/12 · Hồ sơ hiện vật: khung xem không tràn cột; không gian so sánh 3D toàn màn hình ---------- */
+.hp-dex-grid > *, .profileVisual, .hp-viewer { min-width: 0; }
+.hp-viewer-stage { min-height: 0; width: 100%; } /* min-height 240px + aspect-ratio ép bề ngang 384px -> tràn sang cột chữ */
+.hp-viewer-immersive-btn { justify-self: start; display: inline-flex; align-items: center; gap: 8px; margin-top: 2px; padding: 9px 14px; font: 600 13.5px/1.2 var(--font-ui); color: #fff; background: var(--hp-coral); border: 1px solid var(--hp-coral); border-radius: 999px; cursor: pointer; }
+.hp-viewer-immersive-btn:hover { filter: brightness(1.08); }
+.hp-viewer-immersive-btn span { font-size: 16px; line-height: 1; }
+.hp-imm { position: fixed; inset: 0; z-index: 400; background: #120c08; color: var(--heritage-ivory); font-family: var(--font-ui); }
+.hp-imm .hp-viewer-stage.is-immersive { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border: 0; border-radius: 0; box-shadow: none; }
+.hp-imm .hp-viewer-stage.is-immersive .hp-viewer-tools { display: none; }
+.hp-imm-top { position: absolute; left: 16px; right: 16px; top: 16px; display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; pointer-events: none; }
+.hp-imm-top > * { pointer-events: auto; background: #20150ee6; border: 1px solid #b08d5566; border-radius: var(--radius-m, 10px); padding: 10px 14px; }
+.hp-imm-eyebrow { font: 600 11px/1.2 var(--font-ui); letter-spacing: .12em; color: var(--brass-light); }
+.hp-imm h2 { margin: 4px 0 0; font: 600 22px/1.25 var(--font-display); color: var(--heritage-ivory); }
+.hp-imm-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+.hp-imm-tools button { padding: 8px 12px; font: 600 13px/1.1 var(--font-ui); border-radius: 999px; cursor: pointer; }
+.hp-imm-tools button[aria-pressed="true"] { background: var(--heritage-parchment, #e9dcc0); color: var(--heritage-ink, #2b1d15); border-color: var(--heritage-brass); }
+.hp-imm-tools .hp-imm-exit { background: var(--hp-coral); border-color: var(--hp-coral); color: #fff; }
+.hp-imm-hint, .hp-imm-note { position: absolute; left: 50%; transform: translateX(-50%); margin: 0; padding: 8px 14px; border-radius: 999px; background: #20150ee0; border: 1px solid #b08d5555; font: 500 13px/1.3 var(--font-ui); text-align: center; max-width: calc(100vw - 32px); pointer-events: none; }
+.hp-imm-hint { bottom: 54px; }
+.hp-imm-note { bottom: 14px; font-size: 12px; color: var(--museum-muted, #cbb998); }
+@media (max-width: 720px) { .hp-imm-top { flex-direction: column; } .hp-imm h2 { font-size: 18px; } }

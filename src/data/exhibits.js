@@ -17,6 +17,8 @@ export const KIND_LABEL = {
   bust: 'Mô hình hộp sọ và chân dung phục dựng (mô mềm là giả định)',
   tool: 'Mô hình công cụ đá',
   meteorite: 'Mẫu thiên thạch đại diện (không phải mảnh Chicxulub)',
+  map: 'Mô hình bản đồ dòng thời gian',
+  feature: 'Mô hình di tích khảo cổ (minh họa)',
 };
 
 /** slotId (id vị trí của V5) -> GLB trong kho. */
@@ -63,6 +65,9 @@ export const REPO_MODELS = {
   // Sảnh / studio so sánh
   'brachiosaurus-skeleton': { path: 'assets/skeletons/brachiosaurus-skeleton.glb', kind: 'skeleton' },
   'human-reference': { path: 'assets/models/human-reference.glb', kind: 'reconstruction', height: true, studioOnly: true },
+  // 07/12: các GLB Nghia tải lên 04/12 trước đây chưa nạp (bản dẫn xuất Low/High cho tệp ≈ 4,8 triệu tam giác: npm run derive-assets).
+  'timeline-map': { path: 'assets/exhibits/00/timeline-map.glb', kind: 'map' },
+  'film-camera': { path: 'assets/architecture/film-camera.glb', kind: 'prop', prop: true },
   // 01 Cambri
   anomalocaris: { path: 'assets/exhibits/01/anomalocaris.glb', kind: 'reconstruction', size: 2.4, displayPrev: 1.2 },
   trilobite: { path: 'assets/exhibits/01/trilobite.glb', kind: 'cast', size: 1.4, displayPrev: 0.9 },
@@ -76,6 +81,7 @@ export const REPO_MODELS = {
   tiktaalik: { path: 'assets/exhibits/02/tiktaalik.glb', kind: 'reconstruction' },
   acanthostega: { path: 'assets/exhibits/02/acanthostega.glb', kind: 'reconstruction', size: 1.3, displayPrev: 0.6 },
   'dunkleosteus-fossil': { path: 'assets/exhibits/02/dunkleosteus-fossil.glb', kind: 'cast', size: 0.95, displayPrev: 0.62 },
+  'dunkleosteus-skeleton': { path: 'assets/exhibits/02/dunkleosteus-skeleton.glb', kind: 'skeleton' },
   // 03 Than Đá
   arthropleura: { path: 'assets/exhibits/03/arthropleura.glb', kind: 'reconstruction', size: 2.6, displayPrev: 2 },
   meganeura: { path: 'assets/exhibits/03/meganeura.glb', kind: 'reconstruction', size: 1.4, displayPrev: 0.65, scaleNote: 'Phóng to ≈ ×2,3 (sải cánh tham chiếu 0,65 m)' },
@@ -107,6 +113,7 @@ export const REPO_MODELS = {
   stegosaurus: { path: 'assets/exhibits/06/stegosaurus.glb', kind: 'reconstruction' },
   ceratosaurus: { path: 'assets/exhibits/06/ceratosaurus.glb', kind: 'reconstruction' },
   archaeopteryx: { path: 'assets/exhibits/06/archaeopteryx.glb', kind: 'reconstruction', size: 1.0, displayPrev: 0.5 },
+  rhamphorhynchus: { path: 'assets/exhibits/06/rhamphorhynchus.glb', kind: 'reconstruction' },
   'archaeopteryx-fossil': { path: 'assets/exhibits/06/archaeopteryx-fossil.glb', kind: 'cast', size: 0.62,
     defect: 'Không có texture và UV (12/12 primitive), vật liệu specular-glossiness: hiển thị thành tấm trắng. Cần xuất lại; tủ để trống.' },
   // 07 Phấn Trắng
@@ -114,16 +121,28 @@ export const REPO_MODELS = {
   trex: { path: 'assets/exhibits/07/trex.glb', kind: 'reconstruction' },
   triceratops: { path: 'assets/exhibits/07/triceratops.glb', kind: 'reconstruction' },
   ankylosaurus: { path: 'assets/exhibits/07/ankylosaurus.glb', kind: 'reconstruction' },
+  pteranodon: { path: 'assets/exhibits/07/pteranodon.glb', kind: 'reconstruction' },
+  quetzalcoatlus: { path: 'assets/exhibits/07/quetzalcoatlus.glb', kind: 'reconstruction' },
+  'triceratops-skull': { path: 'assets/exhibits/07/triceratops-skull.glb', kind: 'cast' },
   'trex-tooth': { path: 'assets/exhibits/07/trex-tooth.glb', kind: 'cast', size: 0.62, displayPrev: 0.45, scaleNote: 'Phóng to (răng thật dài tới ≈ 30 cm kể cả chân răng)' },
   // 08 Đại dương
   'mosasaurus-skeleton': { path: 'assets/exhibits/08/mosasaurus-skeleton.glb', kind: 'skeleton' },
   ammonite: { path: 'assets/exhibits/08/ammonite.glb', kind: 'cast', size: 1.2, displayPrev: 0.9 },
+  mosasaurus: { path: 'assets/exhibits/08/mosasaurus.glb', kind: 'reconstruction' },
+  ichthyosaurus: { path: 'assets/exhibits/08/icthyosaurus.glb', kind: 'reconstruction' }, // tên tệp gốc viết "icthyosaurus", giữ nguyên
+  plesiosaurus: { path: 'assets/exhibits/09/plesiosaurus.glb', kind: 'reconstruction' }, // tệp nằm trong 09/, loài thuộc phòng 08
+  megalodon: { path: 'assets/exhibits/08/megalodon.glb', kind: 'reconstruction' },
+  'megalodon-tooth': { path: 'assets/exhibits/08/megalodon-tooth.glb', kind: 'cast' },
   // 09 K–Pg
   meteorite: { path: 'assets/exhibits/09/meteorite.glb', kind: 'meteorite', size: 1.8, displayPrev: 1.0, scaleNote: 'Mô hình trưng bày, không theo kích thước một mẫu thật' },
   'kpg-layer': { path: 'assets/exhibits/09/kpg-layer.glb', kind: 'rock' },
+  'dino-eggs': { path: 'assets/exhibits/09/dino-eggs.glb', kind: 'cast' },
   // 10 Kỷ Băng hà
   'mammoth-skeleton': { path: 'assets/exhibits/10/mammoth-skeleton.glb', kind: 'skeleton' },
   mammoth: { path: 'assets/exhibits/10/mammoth.glb', kind: 'reconstruction' },
+  smilodon: { path: 'assets/exhibits/10/smilodon.glb', kind: 'reconstruction' },
+  'woolly-rhino': { path: 'assets/exhibits/10/woolly-rhino.glb', kind: 'reconstruction' },
+  megatherium: { path: 'assets/exhibits/10/megatherium.glb', kind: 'reconstruction' },
   'mammoth-tusk': { path: 'assets/exhibits/10/mammoth-tusk.glb', kind: 'cast', size: 2.2, displayPrev: 0.62, scaleNote: 'Thu nhỏ (ngà thật dài tới ≈ 4 m)' },
   // 11 Tiến hóa loài người
   'homo-erectus': { path: 'assets/exhibits/11/homo-erectus.glb', kind: 'reconstruction', height: true, size: 1.6 },
@@ -135,6 +154,7 @@ export const REPO_MODELS = {
   // Mục 'hominin-skull' giữ làm id hồ sơ/tủ; mô hình hiển thị là các mục `skull-*` theo SKULL_SETS bên dưới.
   'hominin-skull': { path: 'assets/exhibits/11/hominin-skull.glb', kind: 'cast', size: 2.15, set: 'hominin-skull', scaleNote: 'Kích thước thật · so sánh hình thái, không phải chuỗi tổ tiên thẳng hàng' },
   ...Object.fromEntries(SKULLS.map(([id]) => [`skull-${id}`, { path: `assets/exhibits/11/skulls/${id}.glb`, kind: 'cast', native: true, derivedOnly: true }])),
+  hearth: { path: 'assets/exhibits/11/hearth.glb', kind: 'feature' },
   'stone-tool': { path: 'assets/exhibits/11/stone-tool.glb', kind: 'tool', size: 0.42, displayPrev: 0.3, scaleNote: 'Phóng to để quan sát vết ghè' },
 };
 
@@ -144,7 +164,7 @@ export const REPO_MODELS = {
  */
 import { species as speciesList } from './species.js';
 import { realScale } from './realScale.js';
-import { realScaleNote, realSpec } from '../scene/normalizeExhibit.js';
+import { realScaleNote, realSpec, zoneDisplayBoost, effectiveBoost } from '../scene/normalizeExhibit.js';
 
 export const EXTRA_SPECIES = [
   { id: 'coal-specimen', name: 'Mẫu than đá', size: 0.5, measure: false, room: 3, fossil: true, source: '', review: true,
@@ -157,6 +177,18 @@ export const EXTRA_SPECIES = [
     fact: 'Gorgonopsid săn mồi lớn cuối kỷ Permi. Thuộc nhóm synapsid, không phải khủng long; biến mất trong đại tuyệt chủng cuối Permi.' },
   { id: 'glossopteris-fossil', name: 'Lá Glossopteris', size: 0.5, measure: false, room: 4, fossil: true, source: '', review: true,
     fact: 'Glossopteris là thực vật có hạt phổ biến ở kỷ Permi. Hóa thạch lá của nó có mặt trên nhiều lục địa từng thuộc Gondwana, một bằng chứng cổ điển cho trôi dạt lục địa. Đây là mô hình, không phải mẫu thật.' },
+  // 07/12: mục mới cho GLB tải lên 04/12. Nội dung bản nháp (review), số đo kèm nguồn trong realScale.js.
+  { id: 'triceratops-skull', name: 'Hộp sọ Triceratops', size: 2, measure: true, room: 7, fossil: true, review: true,
+    source: 'https://www.nhm.ac.uk/discover/dino-directory/triceratops.html',
+    fact: 'Hộp sọ Triceratops với ba sừng, mỏ như mỏ vẹt và diềm xương lớn là một trong những hộp sọ lớn nhất của động vật trên cạn. Đây là mô hình, không phải mẫu thật.' },
+  { id: 'megalodon-tooth', name: 'Răng Megalodon', size: 0.18, measure: true, room: 8, fossil: true, review: true,
+    source: 'https://www.nhm.ac.uk/discover/megalodon--the-truth-about-the-largest-shark-that-ever-lived.html',
+    fact: 'Tên megalodon nghĩa là "răng lớn": răng của loài cá mập này dài tới khoảng 18 cm. Phần lớn hiểu biết về megalodon đến từ răng và đốt sống hóa thạch vì bộ xương sụn hiếm khi hóa thạch. Đây là mô hình, không phải mẫu thật.' },
+  { id: 'megatherium', name: 'Megatherium (lười đất khổng lồ)', size: 6, measure: true, room: 10, review: true,
+    source: 'https://en.wikipedia.org/wiki/Megatherium',
+    fact: 'Lười đất khổng lồ ở Nam Mỹ thời Pleistocen, dài khoảng 6 m, nặng ngang một con voi; có thể đứng trên hai chân sau để với lá cây. Họ hàng còn sống là các loài lười cây nhỏ.' },
+  { id: 'hearth', name: 'Bếp lửa thời tiền sử', size: 1, measure: false, room: 11, fossil: true, review: true, source: '',
+    fact: 'Mô hình minh họa một bếp lửa của người tiền sử. Dùng lửa có kiểm soát giúp nấu chín thức ăn, sưởi ấm và xua thú dữ, là một bước quan trọng trong tiến hóa loài người; niên đại bằng chứng sớm nhất vẫn đang được tranh luận.' },
   { id: 'archaeopteryx-fossil', name: 'Phiến đá Archaeopteryx', size: 0.6, measure: false, room: 6, fossil: true, source: '', review: true,
     fact: 'Mô hình phiến đá vôi kiểu Solnhofen (Đức, Jura muộn) với dấu lông vũ. Archaeopteryx là dạng chuyển tiếp mang cả đặc điểm bò sát và chim. Đây là mô hình, không phải mẫu thật.' },
 ];
@@ -168,7 +200,7 @@ export const ROOM11_BUSTS = [
 ];
 
 /** Phòng có bộ xương thật trong kho cho bệ chính (V5 cũ gán cả phòng 02 nhưng kho chưa có dunkleosteus-skeleton). */
-export const SKELETON_ROOMS = [4, 5, 6, 7, 8, 10];
+export const SKELETON_ROOMS = [2, 4, 5, 6, 7, 8, 10]; // 07/12: phòng 02 có bộ xương Dunkleosteus (GLB 04/12)
 
 /**
  * Ghi chú tỉ lệ trên nhãn (V2.0 §18): ưu tiên ghi chú viết tay; nếu loài có số đo khoa học thì tính tỉ lệ trưng bày / thật.
@@ -187,6 +219,8 @@ export const GALLERY_SCALE = WORLD_SCALE * DISPLAY_GRANDEUR;
 export function scaleNote(id) {
   // Giai đoạn 4: hiện vật có trong realScale.js dùng chung realSize (kích thước thật / trưng bày ×N / mô hình phóng to ×N).
   if (realSpec(id)) return realScaleNote(id);
+  const zb = zoneDisplayBoost(id);
+  if (zb > 1) return `Mô hình phóng to ×${(Math.round(zb * 100) / 100).toLocaleString('vi-VN')} để trưng bày`;
   const m = REPO_MODELS[id]; if (!m) return '';
   if (m.scaleNote) return m.scaleNote;
   const sp = speciesList.find((x) => x.id === id);
@@ -226,11 +260,28 @@ const SPECIES_EXTRA = {
   'homo-erectus': [['skull', 'skull-homo-erectus']],
   'homo-sapiens': [['skull', 'skull-homo-sapiens']],
   mammoth: [['tusk', 'mammoth-tusk']],
+  triceratops: [['skull', 'triceratops-skull']],
+  megalodon: [['tooth', 'megalodon-tooth']],
   lepidodendron: [['fossil', 'lepidodendron-fossil']],
 };
 const MODE_LABEL = { life: 'Phục dựng sinh vật', skeleton: 'Bộ xương', fossil: 'Hóa thạch', wall: 'Hóa thạch phiến', tooth: 'Răng hóa thạch', tusk: 'Ngà', skull: 'Hộp sọ', bust: 'Chân dung', specimen: 'Mẫu vật' };
 const MODE_ORDER = ['life', 'skeleton', 'fossil', 'wall', 'tooth', 'tusk', 'skull', 'bust', 'specimen'];
 /** Loài trong hồ sơ (s: bản ghi species) -> danh sách chế độ quan sát có tài nguyên hợp lệ, phục dựng sống đứng đầu. */
+/** 07/12: số đo hiển thị trong hồ sơ — một nguồn với PaleoDex 3D và "So sánh với người 1,80 m" (realScale trước, species.js sau),
+ *  để hồ sơ không ghi 2,5 m trong khi khung so sánh và biển tên ghi 2,7 m. display: hệ số phóng trong phòng trưng bày (nếu có);
+ *  roomBoost = ROOM_BOOST của phòng chứa hiện vật (truyền từ v5-app để tránh vòng import). */
+export function referenceSize(s, roomBoost = 0) {
+  if (!s) return null;
+  const id = s.id === 'brachiosaurus-skeleton' ? 'brachiosaurus' : s.id;
+  const rs = realScale[id];
+  const size = rs ? rs.realSize : (s.measure && s.size > 0 ? s.size : null);
+  if (!(size > 0)) return null;
+  const word = rs?.axis === 'height' ? 'Chiều cao' : rs?.axis === 'wingspan' ? 'Sải cánh' : 'Chiều dài';
+  const fmt = (v) => (v < 1 ? `${Math.round(v * 1000) / 10} cm` : `${Math.round(v * 100) / 100} m`).replace('.', ',');
+  const b = roomBoost > 1 ? roomBoost : rs ? effectiveBoost(id) : 1;
+  return { size, word, text: fmt(size), display: b > 1.001 ? `phóng to ×${String(Math.round(b * 100) / 100).replace('.', ',')} (${fmt(size * b)})` : '' };
+}
+
 export function speciesModes(s) {
   if (!s) return [];
   const id = s.id === 'brachiosaurus-skeleton' ? 'brachiosaurus' : s.id;

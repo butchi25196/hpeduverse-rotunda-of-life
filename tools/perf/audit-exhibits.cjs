@@ -94,7 +94,8 @@ const ZONES = process.env.ROOMS ? process.env.ROOMS.split(',').map(Number) : [0,
         if (it.limitedBy === 'ceiling') it.deferred = `thu nhỏ để vừa trần phòng (×${(measured / expected).toFixed(2)}) — chờ Giai đoạn 5 (nâng vòm / roomConfig)`;
         else if (it.limitedBy === 'maxHeight') { const mh = rs.maxHeight * ((real?.boost || 1) / (rs.boost || 1)); if (Math.abs(dy / mh - 1) > SIZE_TOL) it.errors.push(`cao ${dy.toFixed(2)} m so với maxHeight ${mh.toFixed(2)} m`); }
         else if (Math.abs(measured / expected - 1) > SIZE_TOL) it.errors.push(`kích thước ${measured.toFixed(2)} m so với ${expected.toFixed(2)} m (×${(measured / expected).toFixed(2)})`);
-        if (rs.maxHeight && dy > rs.maxHeight * ((real?.boost || rs.boost || 1) / (rs.boost || 1)) * 1.02) it.errors.push(`cao ${dy.toFixed(2)} m > maxHeight ${rs.maxHeight} m`);
+        // 07/12: levelOnFeet nghiêng thân cho bốn chân chạm sàn làm hộp bao cao thêm (feetLevelGain) — không tính là sai tỉ lệ
+        if (rs.maxHeight && dy / (m.feetLevelGain || 1) > rs.maxHeight * ((real?.boost || rs.boost || 1) / (rs.boost || 1)) * ((m.feetLevelGain || 1) > 1 ? 1.06 : 1.02)) it.errors.push(`cao ${dy.toFixed(2)} m > maxHeight ${rs.maxHeight} m`);
         if (rs.pose === 'lying-flat' && thin !== 1) it.errors.push('phiến không nằm ngang (trục mỏng nhất không phải trục đứng)');
         if (rs.pose === 'on-easel' && thin === 1) it.warnings.push('phiến đang nằm phẳng, pose yêu cầu giá nghiêng');
         if (rs.mount && rs.mount !== 'none' && !(real?.mounted || data.mounts.includes(id))) it.errors.push(`thiếu giá đỡ (${rs.mount})`);
@@ -166,6 +167,8 @@ const ZONES = process.env.ROOMS ? process.env.ROOMS.split(',').map(Number) : [0,
     console.log(`Không gian ${String(zone).padStart(2, '0')}: ${items.length} mô hình, ${errors} lỗi${deferred.length ? `, ${deferred.length} chờ Giai đoạn 5` : ''}`);
     for (const it of items) for (const e of it.errors) console.log(`   ✗ ${it.id}: ${e}`);
     if (layout) console.log(`   mặt bằng ${layout.converted ? '(roomConfig)' : '(V5 cũ)'}: ${layout.size_m.width}×${layout.size_m.depth} m, tường ${layout.size_m.wall} m, đỉnh ${layout.size_m.top} m · lối đi hẹp nhất ${layout.minAisle_m} m · ${layout.narrow.length} lối hẹp hơn quy định · ${layout.outside} vật cản ngoài tường`);
+    // 07/12: in rõ từng lối hẹp (mét thật, tâm vật cản) để sửa ROOM_LAYOUT/ROOM_FIT nhanh
+    if (layout) for (const g of layout.narrow) { const f = (o) => `${o.tag || '?'}(${(o.x / ws).toFixed(1)}, ${(o.z / ws).toFixed(1)}) ±${(o.rx / ws).toFixed(1)}×${(o.rz / ws).toFixed(1)}`; console.log(`     · ${g.gap_m} < ${g.need_m} m: ${f(g.a)} ↔ ${f(g.b)}`); }
   }
 
   const unmeasured = species.filter((s) => s.size === 1 && !s.measure).map((s) => ({ id: s.id, name: s.name, room: s.room, inRealScale: !!realScale[s.id] }));
