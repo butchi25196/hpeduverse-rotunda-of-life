@@ -176,7 +176,7 @@ const audit = (p) => p.evaluate(() => window.rotundaLightAudit());
     const g = (id) => ex.loaded.find((o) => o.slot === id);
     const len = (o) => o && +Math.max(o.max[0] - o.min[0], o.max[2] - o.min[2]).toFixed(2);
     // Giai đoạn 4 (04/12): kích thước thật theo realScale × WORLD_SCALE (đổi đơn vị); mẫu rất nhỏ phóng có nhãn (Hallucigenia ×6).
-    T('Phòng 01: kích thước theo realScale (Anomalocaris 0,38 m; Hallucigenia 3,5 cm × 6) × WORLD_SCALE', Math.abs(len(g('anomalocaris')) - 0.38 * 3 / 2.2) < 0.02 && Math.abs(len(g('hallucigenia')) - 0.035 * 6 * 3 / 2.2) < 0.02, { a: len(g('anomalocaris')), h: len(g('hallucigenia')) });
+    T('Phòng 01: realScale × hệ số phóng có nhãn 05/12 (Anomalocaris 0,38 m ×5; Hallucigenia 3,5 cm ×20) × WORLD_SCALE', Math.abs(len(g('anomalocaris')) - 0.38 * 5 * 3 / 2.2) < 0.03 && Math.abs(len(g('hallucigenia')) - 0.035 * 20 * 3 / 2.2) < 0.03, { a: len(g('anomalocaris')), h: len(g('hallucigenia')) });
     await p.evaluate(() => window.rotundaLearning.act.room(4)); await waitLoad(p);
     const sk4 = (await p.evaluate(() => window.rotundaExhibits())).loaded.find((o) => o.slot === 'dimetrodon-skull');
     // V2.1 WP-A04: tủ phòng dùng case.glb — mẫu đặt trên bục trong tủ (mặt 1,195), lòng kính tới 2,62 → mẫu ≤ 1,25 (cùng dung sai).
