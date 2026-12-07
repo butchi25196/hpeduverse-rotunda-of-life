@@ -148,7 +148,7 @@ const museumView = {
   certificate(d) {
     const c = certificateStatus(d.saved);
     return `<div class="hp-empty hp-cert-intro"><b>${c.eligible ? 'Bạn đã đủ điều kiện nhận chứng nhận Nhà cổ sinh vật học HPEduVerse' : 'Chứng nhận chưa mở'}</b>
-      <p>${c.eligible ? 'Điền họ tên và lớp để tạo văn bản vinh danh; có thể in hoặc lưu PDF.' : `Điều kiện: đạt 12/12 hồ sơ giám định. Hiện ${c.passed}/12; còn thiếu không gian ${c.missing.map(num).join(', ')}.`}</p>${bar(c.passed, 12)}
+      <p>${c.eligible ? 'Giấy chứng nhận ghi họ tên và ngày sinh bạn đã ghi danh trước khi giám định; có thể sửa thông tin, in hoặc lưu PDF khổ A4 ngang.' : `Điều kiện: đạt 12/12 hồ sơ giám định. Hiện ${c.passed}/12; còn thiếu không gian ${c.missing.map(num).join(', ')}.`}</p>${bar(c.passed, 12)}
       <button type="button" class="primary" data-cert ${c.eligible ? '' : 'disabled'}>Tạo giấy chứng nhận</button>
       <p class="hp-meta-line">Phục dựng T. rex không phải điều kiện kiến thức; thiếu tài nguyên trình diễn không làm mất quyền nhận chứng nhận.</p></div>`;
   },

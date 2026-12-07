@@ -1045,3 +1045,80 @@ body .dexTile.is-locked:hover { border-style: solid; border-color: var(--brass);
 body .dexTile.is-locked:hover b { color: #e6d6b8; }
 .hp-dex-lock { position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; opacity: .7; }
 .hp-dex-lock svg { width: 100%; height: 100%; fill: none; stroke: #b9a888; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- 08/12 (Nghia) · Ghi danh trước khi giám định ---------- */
+.hp-stu h2 { margin: 6px 0 8px; }
+.hp-stu-form { display: grid; gap: 6px; margin-top: 12px; }
+.hp-stu-form label { font: 600 13px/1.3 var(--font-ui); color: var(--brass-light); margin-top: 6px; }
+.hp-stu-form label small { color: var(--museum-muted, #b9a888); font-weight: 400; }
+.hp-stu-form .req { color: var(--hp-coral, #ff6036); }
+.hp-stu-form input { margin-top: 0; font-size: 15px; }
+.hp-stu-form input[type="date"] { color-scheme: dark; }
+.hp-stu-form button[type="submit"] { margin-top: 12px; }
+.hp-stu-err { margin: 4px 0 0; padding: 8px 12px; border-radius: 8px; background: #ff60361f; border: 1px solid #ff603680; color: #ffd2c4; font-size: 13px; }
+
+/* ---------- 08/12 (Nghia) · Giấy chứng nhận HPEduVerse — The Rotunda of Life ----------
+   A4 ngang (tỉ lệ 1,414), cỡ chữ theo đơn vị cqw nên khung xem và bản in giống hệt nhau. Giấy da + khung đồng kép +
+   cúc đá bốn góc + hình khắc hoá thạch chìm; chữ Navy; con dấu đỏ HPEduVerse đóng chéo ở góc phải. */
+body .dialog article:has(.hp-cert) { width: min(1040px, 100%); }
+.hp-cert-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 14px; }
+body .certificate.hp-cert {
+  --ink: #0b2b4d; --brass-c: #8a6a35; --brass-l: #c9a66a;
+  container-type: inline-size; position: relative; isolation: isolate; aspect-ratio: 1.414; margin: 0; padding: 0;
+  display: flex; flex-direction: column; align-items: center; text-align: center; overflow: hidden;
+  border: 0; border-radius: 3px; color: var(--ink); font-family: var(--font-display);
+  background:
+    radial-gradient(ellipse at 50% 45%, #fdf6e3 0%, #f2e3c2 62%, #dcc59a 100%),
+    url(../../assets/ui/parchment.webp) center/cover;
+  background-blend-mode: multiply;
+  box-shadow: 0 18px 50px #0009, inset 0 0 0 0.9cqw #7a5a28, inset 0 0 0 1.15cqw #e9d6a8, inset 0 0 0 1.35cqw #8a6a35, inset 0 0 6cqw #a9824733;
+  -webkit-print-color-adjust: exact; print-color-adjust: exact;
+}
+/* hình khắc hoá thạch chìm (ammonite + đốt sống) */
+.hp-cert::before {
+  content: ''; position: absolute; inset: 18% 16% 20%; z-index: -1; opacity: .12; mix-blend-mode: multiply;
+  background: url(../../assets/ui/fossil-engraving.webp) center/contain no-repeat; filter: sepia(.4);
+}
+.hp-cert-frame { position: absolute; inset: 2.6cqw; border: 0.18cqw solid var(--brass-c); outline: 0.1cqw solid #c9a66a99; outline-offset: -0.7cqw; pointer-events: none; }
+.hp-cert-corner { position: absolute; width: 5.2cqw; height: 5.2cqw; fill: #f6ead0; stroke: var(--brass-c); stroke-width: 1.2; stroke-linecap: round; }
+.hp-cert-corner .r { stroke-width: .7; }
+.hp-cert-corner.tl { left: 1.6cqw; top: 1.6cqw; } .hp-cert-corner.tr { right: 1.6cqw; top: 1.6cqw; transform: scaleX(-1); }
+.hp-cert-corner.bl { left: 1.6cqw; bottom: 1.6cqw; transform: scaleY(-1); } .hp-cert-corner.br { right: 1.6cqw; bottom: 1.6cqw; transform: scale(-1); }
+.hp-cert-head { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 2cqw; padding: 5cqw 7.5cqw 0; }
+.hp-cert-logo { height: 5.4cqw; width: auto; }
+.hp-cert-module { display: grid; text-align: right; gap: .3cqw; }
+.hp-cert-module span { font: 700 1.05cqw/1.2 var(--font-ui); letter-spacing: .28em; color: #d24a2a; }
+.hp-cert-module b { font: 600 1.45cqw/1.2 var(--font-display); color: var(--ink); }
+.hp-cert-title { margin-top: 2.2cqw; }
+body .dialog .hp-cert h2, .hp-cert h2 { margin: 0; font: 700 5.6cqw/1 var(--font-display); letter-spacing: .14em; text-transform: uppercase; color: var(--ink); text-shadow: 0 .12cqw 0 #fff8; }
+.hp-cert-rank { display: flex; align-items: center; justify-content: center; gap: 1.4cqw; margin: 1.1cqw 0 0; font: 600 1.7cqw/1.2 var(--font-ui); letter-spacing: .3em; text-transform: uppercase; color: var(--brass-c); }
+.hp-cert-rank span { width: 7cqw; height: .16cqw; background: linear-gradient(90deg, transparent, var(--brass-c)); }
+.hp-cert-rank span:last-child { transform: scaleX(-1); }
+.hp-cert-to { margin: 2.4cqw 0 0; font: italic 400 1.7cqw/1 var(--font-display); color: #5b4a33; }
+.hp-cert-name { margin: .8cqw 0 0; padding: 0 3cqw .6cqw; font: italic 700 5cqw/1.15 var(--font-display); color: var(--ink); border-bottom: .14cqw solid var(--brass-l); min-width: 40cqw; }
+.hp-cert-meta { margin: .9cqw 0 0; font: 500 1.6cqw/1.3 var(--font-ui); color: #3d3326; }
+.hp-cert-body { max-width: 68cqw; margin: 1.6cqw 0 0; font: 400 1.75cqw/1.5 var(--font-display); color: #2f271d; }
+.hp-cert-body b { color: var(--ink); }
+.hp-cert-eras { display: flex; gap: .9cqw; justify-content: center; list-style: none; margin: 1.8cqw 0 0; padding: 0; }
+.hp-cert-eras li { width: 3.3cqw; height: 3.3cqw; border-radius: 50%; display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 30%, #23466f, #0b2b4d); box-shadow: 0 0 0 .2cqw #c9a66a, 0 .25cqw .5cqw #0004; }
+.hp-cert-eras li span { font: 700 1.15cqw/1 var(--font-ui); color: #f3e3bd; }
+.hp-cert-eras li:first-child { background: radial-gradient(circle at 38% 30%, #ff7a55, #d24a2a); }
+.hp-cert-foot { position: relative; width: 100%; margin-top: auto; padding: 0 8cqw 5.4cqw; display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; gap: 2cqw; }
+.hp-cert-issue { display: grid; grid-template-columns: auto 1fr; column-gap: 1.2cqw; row-gap: .4cqw; text-align: left; font: 500 1.3cqw/1.25 var(--font-ui); color: #5b4a33; }
+.hp-cert-issue b { color: var(--ink); font-weight: 700; }
+.hp-cert-issue .mono { font-family: ui-monospace, 'Cascadia Mono', Consolas, monospace; letter-spacing: .04em; }
+.hp-cert-slogan { margin: 0; font: italic 500 1.45cqw/1.2 var(--font-display); color: var(--brass-c); white-space: nowrap; }
+.hp-cert-sealbox { position: relative; justify-self: end; width: 20cqw; text-align: center; }
+.hp-cert-sealbox > span { display: block; padding-top: .6cqw; border-top: .12cqw solid var(--brass-l); font: 600 1.2cqw/1.2 var(--font-ui); letter-spacing: .18em; text-transform: uppercase; color: #5b4a33; }
+.hp-seal { position: absolute; right: 2cqw; bottom: 1.2cqw; width: 15.5cqw; height: 15.5cqw; transform: rotate(-14deg); opacity: .9; mix-blend-mode: multiply; }
+.hp-cert-credit { position: absolute; left: 0; right: 0; bottom: 3.1cqw; margin: 0; font: 500 1.05cqw/1 var(--font-ui); color: #7a6a52; letter-spacing: .02em; }
+
+@media print {
+  @page { size: A4 landscape; margin: 0; }
+  /* chỉ in tờ giấy: ẩn mọi thứ khác (HUD, canvas, bản đồ…) bất kể nằm ở đâu trong DOM */
+  html:has(.hp-cert), body:has(.hp-cert) { height: 210mm !important; overflow: hidden !important; background: #fff !important; }
+  body:has(.hp-cert) * { visibility: hidden !important; }
+  body:has(.hp-cert) .hp-cert, body:has(.hp-cert) .hp-cert * { visibility: visible !important; }
+  body .certificate.hp-cert { position: fixed !important; left: 0; top: 0; z-index: 9999; width: 297mm; height: 210mm; aspect-ratio: auto; box-shadow: inset 0 0 0 2.7mm #7a5a28, inset 0 0 0 3.45mm #e9d6a8, inset 0 0 0 4mm #8a6a35; border-radius: 0; break-inside: avoid; }
+}
