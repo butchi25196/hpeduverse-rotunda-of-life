@@ -139,7 +139,7 @@ export function orientForPose(obj, id) {
 }
 
 /** Hệ số scale theo realScale (sau khi đã xoay). u: đơn vị cảnh / mét. Trả về { k, limitedBy, expected, measuredAxis }. */
-export function realScaleFactor(id, box, u) {
+export function realScaleFactor(id, box, u, heightGain = 1) {
   const rs = realSpec(id); if (!rs) return null;
   const d = box.getSize(new THREE.Vector3());
   const b = effectiveBoost(id);
@@ -147,8 +147,54 @@ export function realScaleFactor(id, box, u) {
   if (!(measured > 0)) return null;
   let k = (rs.realSize * b * u) / measured, limitedBy = null;
   // maxHeight theo cùng tỉ lệ trưng bày (chế độ trưng bày nâng cả trần chiều cao theo b / boost gốc).
-  if (rs.maxHeight) { const mh = rs.maxHeight * (b / (rs.boost || 1)) * u; if (d.y * k > mh) { k = mh / d.y; limitedBy = 'maxHeight'; } }
+  // heightGain: phần cao thêm do levelOnFeet nghiêng thân cho chân chạm sàn — không phải lỗi tỉ lệ, không tính vào maxHeight.
+  if (rs.maxHeight) { const mh = rs.maxHeight * (b / (rs.boost || 1)) * u, dy = d.y / (heightGain || 1), tol = heightGain > 1 ? 1.06 : 1; /* nghiêng thân làm hộp bao cao thêm vài % (cổ nhô lên): dung sai 6 % */ if (dy * k > mh * tol) { k = mh / dy; limitedBy = 'maxHeight'; } }
   return { k, limitedBy, expected: rs.realSize * b, boost: b, axis: rs.axis };
+}
+
+/**
+ * 07/12 (Nghia: "khủng long cổ dài đang lỗi 2 chân sau bị nhấc lên khỏi mặt đất"): một số GLB phục dựng đứng bốn chân
+ * bị nghiêng sẵn trong file (Brachiosaurus: chân sau cao hơn chân trước ≈ 3,5 % chiều cao, tức ≈ 0,6 m khi dài 31,5 m).
+ * Đặt hiện vật theo đáy hộp bao thì chỉ chân trước chạm bệ. Hàm này tìm hai cụm chân thấp nhất cách nhau dọc trục dài
+ * (trước/sau), rồi xoay quanh trục ngang cho cả hai cùng chạm mặt đỡ. Chỉ áp cho pose 'standing'; bỏ qua hai đầu mút
+ * (mõm, chóp đuôi) và chỉ xoay khi lệch rõ (> 0,4°), tối đa 10°. Gọi SAU orientForPose, TRƯỚC khi đo hộp bao / scale.
+ * Trả về góc đã xoay (độ) hoặc 0.
+ */
+export function levelOnFeet(obj, id) {
+  const rs = realSpec(id); if (!rs || rs.pose !== 'standing' || rs.levelFeet === false) return 0;
+  const pts = samplePoints(obj, 20000); if (pts.length < 50) return 0;
+  const mn = new THREE.Vector3(Infinity, Infinity, Infinity), mx = new THREE.Vector3(-Infinity, -Infinity, -Infinity);
+  for (const p of pts) { mn.min(p); mx.max(p); }
+  const ex = mx.x - mn.x, ez = mx.z - mn.z, H = mx.y - mn.y; if (!(H > 0)) return 0;
+  const long = ex >= ez ? 'x' : 'z', Lmin = long === 'x' ? mn.x : mn.z, L = long === 'x' ? ex : ez;
+  const N = 24, bins = Array.from({ length: N }, () => ({ y: Infinity, l: 0 }));
+  for (const p of pts) {
+    const l = long === 'x' ? p.x : p.z, i = Math.min(N - 1, Math.max(0, Math.floor((l - Lmin) / L * N)));
+    if (p.y < bins[i].y) bins[i] = { y: p.y, l };
+  }
+  const inner = (i) => i >= 2 && i <= N - 3; // bỏ mõm / chóp đuôi
+  let g = -1; for (let i = 0; i < N; i++) if (inner(i) && (g < 0 || bins[i].y < bins[g].y)) g = i;
+  if (g < 0) return 0;
+  let h = -1;
+  for (let i = 0; i < N; i++) {
+    if (!inner(i) || Math.abs(i - g) < 4) continue;
+    const isMin = bins[i].y <= bins[i - 1].y && bins[i].y <= bins[i + 1].y;
+    if (!isMin || bins[i].y - bins[g].y > 0.12 * H) continue;
+    if (h < 0 || bins[i].y < bins[h].y) h = i;
+  }
+  if (h < 0) return 0;
+  const dy = bins[h].y - bins[g].y, dl = bins[h].l - bins[g].l;
+  let ang = Math.atan2(dy, Math.abs(dl)); if (ang < 0.4 * Math.PI / 180) return 0;
+  ang = Math.min(ang, 10 * Math.PI / 180);
+  // Xoay quanh trục ngang vuông góc trục dài, chọn chiều làm cụm chân h hạ xuống.
+  const axis = long === 'x' ? new THREE.Vector3(0, 0, 1) : new THREE.Vector3(1, 0, 0);
+  const h0 = new THREE.Box3().setFromObject(obj, true).getSize(new THREE.Vector3()).y;
+  const sgn = (long === 'x' ? -1 : 1) * Math.sign(dl); // quay +z: điểm ở +x đi lên; quay +x: điểm ở +z đi xuống
+  obj.rotateOnWorldAxis(axis, sgn * ang);
+  obj.updateMatrixWorld(true);
+  obj.userData.feetLevelDeg = +(sgn * ang * 180 / Math.PI).toFixed(2);
+  obj.userData.feetLevelGain = h0 > 0 ? new THREE.Box3().setFromObject(obj, true).getSize(new THREE.Vector3()).y / h0 : 1;
+  return obj.userData.feetLevelDeg;
 }
 
 /** Nghiêng phiến trên giá: đỉnh ngả ra sau (−Z) displayConfig.easelAngleDeg. Gọi SAU khi scale. */

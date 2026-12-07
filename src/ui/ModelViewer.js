@@ -166,12 +166,19 @@ export function mountModelViewer(container, { modes, initial } = {}) {
         wrap.scale.setScalar(1 / Math.max(d.x, d.y, d.z)); // quan sát: chuẩn hoá về 1 đơn vị
         items.push(wrap);
       }
-      // Đặt chân lên sàn, xếp cạnh nhau theo trục X.
-      let x = 0; const gap = compare ? (imm.on ? 0.9 : 0.35) : 0;
-      for (const it of items) {
-        let bb = bounds(it); const c = bb.getCenter(new THREE.Vector3()), s = bb.getSize(new THREE.Vector3());
-        it.position.set(x - bb.min.x - (c.x - bb.min.x) + s.x / 2, -bb.min.y, -c.z); x += s.x + gap * Math.max(1, s.y);
-        stage.add(it);
+      // Đặt chân lên sàn. 07/12 (Nghia: "khi mở so sánh người thì cho người gần lại vật"): người đứng SÁT mẫu.
+      // Mẫu cao (≥ 1,2 m): người đứng ngay trước thân, cạnh chân, ở khoảng 70 % chiều dài -> thấy ngay chiều cao so với người.
+      // Mẫu thấp / nhỏ: người đứng ngay đầu mút mẫu, cách 0,3 m (đứng trước sẽ che mất mẫu).
+      for (const it of items) { const bb = bounds(it), c = bb.getCenter(new THREE.Vector3()); it.position.set(-c.x, -bb.min.y, -c.z); stage.add(it); }
+      if (items.length > 1) {
+        const sb = bounds(items[0]), ss = sb.getSize(new THREE.Vector3()), hb = bounds(items[1]), hs = hb.getSize(new THREE.Vector3());
+        const human = items[1];
+        if (ss.y >= 1.2 && ss.x >= 1.5) {
+          human.position.x += (sb.min.x + ss.x * 0.7) - (hb.min.x + hb.max.x) / 2;
+          human.position.z += (sb.max.z + 0.25 + hs.z / 2) - (hb.min.z + hb.max.z) / 2;
+        } else {
+          human.position.x += (sb.max.x + 0.3 + hs.x / 2) - (hb.min.x + hb.max.x) / 2;
+        }
       }
       const all = bounds(stage), cs = all.getCenter(new THREE.Vector3());
       stage.position.x = -cs.x; const sphere = bounds(stage).getBoundingSphere(new THREE.Sphere());
@@ -192,7 +199,7 @@ export function mountModelViewer(container, { modes, initial } = {}) {
           if (sci.axis !== 'height') {
             const step = real > 40 ? 5 : 1, tz = wb.max.z + 0.6;
             extras.add(floorTape(wb.min.x, wb.max.x, tz, step));
-            const tl = labelSprite(`Thước ${fmtM(real)} · vạch ${step} m`, 0.03); tl.position.set(wb.max.x, 0.15, tz + 0.3); extras.add(tl);
+            const tl = labelSprite(`Thước ${fmtM(real)} · vạch ${step} m`, 0.03); tl.position.set((wb.min.x + wb.max.x) / 2, 0.15, tz + 0.3); extras.add(tl);
           }
           placeEye(bounds(stage));
         }

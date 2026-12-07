@@ -37,13 +37,13 @@ export const PHASE5_ROOMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 export const ROOM_FIT = {
   6: { depth: 53, domeTop: 27, why: 'bộ xương Brachiosaurus 22 m cổ dựng cao ≈ 22,9 m (trần ≥ hiện vật + 3–4 m → đỉnh vòm 27 m); Brachiosaurus phục dựng trưng bày ×1,5 dài 31,5 m đặt dọc lối giữa cần sâu 53 m' },
   // 05/12 (Nghia: "nhiều phòng quá rộng so với số lượng hiện vật"): thu theo số và cỡ hiện vật, không theo roomConfig chung.
-  2: { width: 28, depth: 28, why: '07/12 phóng to: Dunkleosteus ×1,5 dài 9 m ở hậu cung, Tiktaalik ×2 (5,4 m) và Acanthostega ×6 (3,6 m) hai bên lối giữa, cách tủ tường ≥ 1,5 m' },
+  2: { width: 28, depth: 32, why: '07/12: bộ xương Dunkleosteus ×1,5 (9 m) ở hậu cung, Dunkleosteus phục dựng 9 m "đang bơi" dọc lối giữa bên trái, Tiktaalik ×2 (5,4 m) và Acanthostega ×6 (3,6 m) bên phải' },
   3: { width: 28, depth: 28, wallHeight: 10, domeTop: 14, why: 'rừng than đá: 3 cây Lepidodendron cao 9,3 m, tán ≈ 6,7 m (tường 10 m, vòm 14 m, rộng 28 m để tán không chạm tường)' },
   4: { width: 26, depth: 28, why: '5 con vật Permi + tủ: thu hẹp cho đầy phòng' },
   5: { width: 30, depth: 34, why: '07/12 phóng to: bộ xương Plateosaurus ×1,5 dài 10,5 m ở hậu cung không chạm tường; Plateosaurus phục dựng 10,5 m dọc lối giữa, Coelophysis ×2 (6 m)' },
-  8: { width: 30, depth: 34, wallHeight: 9, domeTop: 14, why: 'bộ xương Mosasaurus ×1,5 dài ≈ 18 m ở hậu cung cần rộng 30 m' },
+  8: { width: 36, depth: 52, wallHeight: 9, domeTop: 14, why: '07/12: bộ xương Mosasaurus ×1,5 (18 m) ở hậu cung; Mosasaurus phục dựng 18 m và Megalodon 15 m "đang bơi" dọc hai bên lối giữa; Ichthyosaurus, Plesiosaurus' },
   9: { width: 20, depth: 22, why: 'chỉ 2 hiện vật + 1 tủ tường: phòng nhỏ nhất' },
-  10: { width: 26, depth: 32, why: '07/12 phóng to: voi ma mút và bộ xương ×1,35 (dài ≈ 7,3 m, cao ≈ 4,5 m); sâu 32 m để voi ma mút và tê giác lông dài đứng nối tiếp dọc lối giữa' },
+  10: { width: 28, depth: 38, why: '07/12: voi ma mút và bộ xương ×1,35 (dài ≈ 7,3 m, cao ≈ 4,5 m); tê giác lông dài và Megatherium ×1,35, Smilodon ×2 hai bên lối giữa' },
   11: { width: 22, depth: 24, why: 'chủ yếu hộp sọ và tượng bán thân: phòng nhỏ' },
   7: { width: 40, depth: 42, why: 'trưng bày ×1,5: bộ xương T. rex dài 18,5 m đặt dọc lối giữa (sâu 42 m), Triceratops 12,8 m đặt ngang bên phải cách tường ≥ 3 m (rộng 40 m)' },
 };
@@ -60,8 +60,9 @@ export const ROOM_LAYOUT = {
     opabinia: { x: 4.5, z: 8 },
   },
   2: {
-    tiktaalik: { x: -5, z: 2 },
-    acanthostega: { x: 5, z: 3 },
+    dunkleosteus: { x: -6.5, z: 9, along: 'z' },
+    tiktaalik: { x: 6, z: 2 },
+    acanthostega: { x: 6, z: 13 },
   },
   6: {
     brachiosaurus: { x: -6, z: 13.4, along: 'z', yaw: -Math.PI / 2 },
@@ -88,22 +89,24 @@ export const ROOM_LAYOUT = {
   },
   8: {
     'mosasaurus-skeleton': { bboxCenter: true }, // bộ xương bơi: căn theo hộp bao, không theo vây
-    mosasaurus: { x: -7, z: 8.5, along: 'z' },
-    ammonite: { x: 3.5, z: 3 },
-    ichthyosaurus: { x: 9.5, z: 0 },
-    plesiosaurus: { x: 9.5, z: 7.5 },
-    megalodon: { x: 8.5, z: 14.5 },
+    mosasaurus: { x: -8.5, z: 14, along: 'z' },
+    ammonite: { x: -8.5, z: 29 },
+    ichthyosaurus: { x: 7, z: 4 },
+    plesiosaurus: { x: 6, z: 30 },
+    megalodon: { x: 9, z: 17, along: 'z' },
   },
   10: {
-    mammoth: { x: -5, z: 4.5, along: 'z' },
-    'woolly-rhino': { x: -5.5, z: 14.5, along: 'z' },
-    smilodon: { x: 5.5, z: 7 },
+    mammoth: { x: -5.5, z: 5, along: 'z' },
+    'woolly-rhino': { x: -5.5, z: 17, along: 'z' },
+    smilodon: { x: 6, z: 5 },
+    megatherium: { x: 6, z: 16, along: 'z' },
   },
   7: {
     'trex-skeleton': { x: -5.6, z: 11, along: 'z', yaw: -Math.PI / 2 },
     triceratops: { x: 9.8, z: 3.5 },
     ankylosaurus: { x: 8.7, z: 10.8 },
-    pteranodon: { x: 8, z: 17.2 },
+    pteranodon: { x: 8, z: 18 },
+    'triceratops-skull': { x: -12.5, z: 2.5 },
     quetzalcoatlus: { x: -12.6, z: 12, along: 'z' },
   },
 };
@@ -126,7 +129,8 @@ export const ROOM_BOOST = {
     opabinia: { boost: 30 },                // 7 cm -> 2,1 m
   },
   2: {
-    dunkleosteus: { boost: 1.5 },           // 6 m -> 9 m
+    dunkleosteus: { boost: 1.5, lift: 1.2 }, // 6 m -> 9 m, "đang bơi" trên khung thép
+    'dunkleosteus-skeleton': { boost: 1.5 },
     tiktaalik: { boost: 2 },                // 2,7 m -> 5,4 m
     acanthostega: { boost: 6 },             // 60 cm -> 3,6 m
   },
@@ -148,9 +152,17 @@ export const ROOM_BOOST = {
   },
   6: {
     archaeopteryx: { boost: 6, lift: 1.3 }, // 50 cm -> 3 m
+    rhamphorhynchus: { boost: 2, lift: 1.8 }, // sải cánh 1,8 m -> 3,6 m, bay trên cột
+  },
+  7: {
+    pteranodon: { lift: 3.2 },              // sải cánh 6 m, kích thước thật, bay trên cột
+    quetzalcoatlus: { lift: 2.6 },          // sải cánh 10 m, kích thước thật
   },
   8: {
     ammonite: { boost: 8 },                 // 30 cm -> 2,4 m (mô hình cúc đá khổng lồ đứng)
+    ichthyosaurus: { boost: 2.5, lift: 1.4 }, // 2 m -> 5 m, "đang bơi"
+    plesiosaurus: { boost: 2, lift: 1.4 },  // 3,5 m -> 7 m
+    megalodon: { lift: 1 },                 // 15 m, kích thước thật, "đang bơi" (vây lớn: đỉnh ≈ 7,5 m, dưới trần 9 m)
   },
   9: {
     meteorite: { boost: 1.6 },
@@ -158,6 +170,9 @@ export const ROOM_BOOST = {
   10: {
     mammoth: { boost: 1.35 },
     'mammoth-skeleton': { boost: 1.35 },
+    'woolly-rhino': { boost: 1.35 },        // 3,5 m -> 4,7 m
+    megatherium: { boost: 1.35 },           // 6 m -> 8,1 m
+    smilodon: { boost: 2 },                 // 1,75 m -> 3,5 m
   },
 };
 

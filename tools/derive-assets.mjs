@@ -58,6 +58,13 @@ const TARGETS = {
   'assets/exhibits/06/archaeopteryx-fossil.glb': { low: 60000, high: 200000 },
   'assets/exhibits/07/trex-tooth.glb': { low: 40000, high: 150000 },
   'assets/exhibits/09/kpg-layer.glb': { low: 60000, high: 200000 },
+  // 07/12: GLB Nghia tải lên 04/12 (≈ 4,7–4,9 triệu tam giác, 11–14 MB) và máy quay phim (443k tam giác, 76 texture) — trước chưa nạp.
+  'assets/exhibits/00/timeline-map.glb': { low: 90000, high: 250000 },
+  'assets/exhibits/02/dunkleosteus-skeleton.glb': { low: 120000, high: 350000 },
+  'assets/exhibits/10/megatherium.glb': { low: 110000, high: 300000 },
+  'assets/exhibits/10/woolly-rhino.glb': { low: 110000, high: 300000 },
+  'assets/exhibits/11/hearth.glb': { low: 70000, high: 200000 },
+  'assets/architecture/film-camera.glb': { low: 60000, high: 160000, keepMeshes: true },
 };
 
 const countTris = (doc) => doc.getRoot().listMeshes().reduce((n, m) => n + m.listPrimitives().reduce((k, p) => k + Math.floor((p.getIndices()?.getCount() ?? p.getAttribute('POSITION').getCount()) / 3), 0), 0);

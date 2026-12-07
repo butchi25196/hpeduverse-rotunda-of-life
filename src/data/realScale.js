@@ -69,6 +69,10 @@ export const realScale = {
   'trex-skeleton': { axis: 'length', realSize: 12.3, boost: BIG_ANIMAL_BOOST, pose: 'mounted', mount: 'armature', note: 'Tách khỏi T. rex phục dựng, không cho giao nhau.' },
   'triceratops':   { axis: 'length', realSize: 8.5,  boost: BIG_ANIMAL_BOOST, pose: 'standing', mount: 'plinth' },
   'ankylosaurus':  { axis: 'length', realSize: 7,    boost: BIG_ANIMAL_BOOST, pose: 'standing', mount: 'plinth', note: 'Đang chìm 2,1 m dưới sàn và bị nhân đôi.' },
+  // 07/12: số đo cho GLB mới (nguồn ghi kèm, chờ người phụ trách nội dung duyệt)
+  'pteranodon':    { axis: 'wingspan', realSize: 6, boost: 1.0, pose: 'mounted', mount: 'pin', note: 'AMNH: sải cánh tới ≈ 6 m (P. longiceps). https://www.amnh.org/explore/ology/ology-cards/358-pteranodon-longiceps' },
+  'quetzalcoatlus': { axis: 'wingspan', realSize: 10, boost: 1.0, pose: 'mounted', mount: 'pin', note: 'Britannica: Q. northropi sải cánh tới 11 m; ước tính phổ biến 10–11 m. https://www.britannica.com/animal/Quetzalcoatlus' },
+  'triceratops-skull': { axis: 'length', realSize: 2.0, boost: 1.0, pose: 'mounted', mount: 'cradle', note: 'Hộp sọ trưởng thành dài ≈ 2 m (mẫu lớn nhất tới ≈ 2,5 m). NHM: một trong những hộp sọ lớn nhất của động vật trên cạn.' },
   'trex-tooth':    { axis: 'length', realSize: 0.30, boost: 1.0, pose: 'in-case', mount: 'pin', note: 'Đang dài 0,91 m, nghiêng 58°.' },
 
   // ── 08 Đại dương ──────────────────────────────────────────
@@ -76,12 +80,18 @@ export const realScale = {
   'mosasaurus':    { axis: 'length', realSize: 12,  boost: BIG_ANIMAL_BOOST, pose: 'mounted', mount: 'armature' },
   'ichthyosaurus': { axis: 'length', realSize: 2,   boost: 1.0, pose: 'mounted', mount: 'armature' },
   'plesiosaurus':  { axis: 'length', realSize: 3.5, boost: 1.0, pose: 'mounted', mount: 'armature' },
+  'megalodon':     { axis: 'length', realSize: 15, boost: 1.0, pose: 'mounted', mount: 'armature', note: 'NHM: ước tính 15–18 m; lấy mức thận trọng 15 m. https://www.nhm.ac.uk/discover/megalodon--the-truth-about-the-largest-shark-that-ever-lived.html' },
+  'megalodon-tooth': { axis: 'length', realSize: 0.18, boost: 1.0, pose: 'mounted', mount: 'pin', note: 'NHM: răng dài tới 18 cm.' },
 
   // ── 10 Thú có vú ──────────────────────────────────────────
+  'smilodon':      { axis: 'length', realSize: 1.75, boost: 1.0, pose: 'standing', mount: 'plinth', note: 'S. fatalis dài ≈ 1,75 m (mõm–mông), vai cao ≈ 1 m. San Diego Zoo Wildlife Alliance fact sheet.' },
+  'woolly-rhino':  { axis: 'length', realSize: 3.5, boost: 1.0, pose: 'standing', mount: 'plinth', note: 'Dài 3,0–3,8 m, vai cao ≈ 2 m (New World Encyclopedia / IRF); lấy 3,5 m.' },
+  'megatherium':   { axis: 'length', realSize: 6, boost: 1.0, pose: 'standing', mount: 'plinth', note: 'M. americanum dài ≈ 6 m. https://en.wikipedia.org/wiki/Megatherium' },
   'mammoth-tusk':  { axis: 'length', realSize: 2.6, boost: 1.0, pose: 'in-case', mount: 'twin-cradle', note: 'Đang 1,33 m, lơ lửng 31 cm, nghiêng 47°.' },
 
   // ── 11 Con người ──────────────────────────────────────────
   'hominin-skull': { axis: 'length', realSize: 0.2,  boost: 1.0, pose: 'in-case', mount: 'cradle', note: '04/12: GLB gốc là dãy 12 hộp sọ; đã tách thành từng hộp sọ (skull-* trong exhibits.js), mỗi hộp sọ kích thước thật theo GLB dẫn xuất.' },
+  'hearth':        { axis: 'length', realSize: 1.0, boost: 1.0, pose: 'mounted', mount: 'cradle', note: 'Mô hình minh họa bếp lửa, đường kính ≈ 1 m (không phải số đo một di chỉ cụ thể).' },
   'stone-tool':    { axis: 'length', realSize: 0.18, boost: 1.0, pose: 'lying-flat', mount: 'cradle', note: 'Đang dựng đứng 78°.' },
 };
 

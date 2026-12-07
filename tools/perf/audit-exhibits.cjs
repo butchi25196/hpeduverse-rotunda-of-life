@@ -94,7 +94,8 @@ const ZONES = process.env.ROOMS ? process.env.ROOMS.split(',').map(Number) : [0,
         if (it.limitedBy === 'ceiling') it.deferred = `thu nhỏ để vừa trần phòng (×${(measured / expected).toFixed(2)}) — chờ Giai đoạn 5 (nâng vòm / roomConfig)`;
         else if (it.limitedBy === 'maxHeight') { const mh = rs.maxHeight * ((real?.boost || 1) / (rs.boost || 1)); if (Math.abs(dy / mh - 1) > SIZE_TOL) it.errors.push(`cao ${dy.toFixed(2)} m so với maxHeight ${mh.toFixed(2)} m`); }
         else if (Math.abs(measured / expected - 1) > SIZE_TOL) it.errors.push(`kích thước ${measured.toFixed(2)} m so với ${expected.toFixed(2)} m (×${(measured / expected).toFixed(2)})`);
-        if (rs.maxHeight && dy > rs.maxHeight * ((real?.boost || rs.boost || 1) / (rs.boost || 1)) * 1.02) it.errors.push(`cao ${dy.toFixed(2)} m > maxHeight ${rs.maxHeight} m`);
+        // 07/12: levelOnFeet nghiêng thân cho bốn chân chạm sàn làm hộp bao cao thêm (feetLevelGain) — không tính là sai tỉ lệ
+        if (rs.maxHeight && dy / (m.feetLevelGain || 1) > rs.maxHeight * ((real?.boost || rs.boost || 1) / (rs.boost || 1)) * ((m.feetLevelGain || 1) > 1 ? 1.06 : 1.02)) it.errors.push(`cao ${dy.toFixed(2)} m > maxHeight ${rs.maxHeight} m`);
         if (rs.pose === 'lying-flat' && thin !== 1) it.errors.push('phiến không nằm ngang (trục mỏng nhất không phải trục đứng)');
         if (rs.pose === 'on-easel' && thin === 1) it.warnings.push('phiến đang nằm phẳng, pose yêu cầu giá nghiêng');
         if (rs.mount && rs.mount !== 'none' && !(real?.mounted || data.mounts.includes(id))) it.errors.push(`thiếu giá đỡ (${rs.mount})`);
