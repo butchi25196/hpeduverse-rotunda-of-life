@@ -84,7 +84,7 @@ export function initHud() {
   nav.classList.add('hp-drawer', 'hp-drawer-left');
   nav.setAttribute('aria-label', 'Điều hướng bảo tàng');
   const navHead = drawerHead('The Rotunda of Life', 'HPEduVerse', 'navClose');
-  navHead.h.insertAdjacentHTML('afterbegin', '<img class="hp-drawer-logo" src="brand/01_Logo_PNG_Trong_Suot/HP_Symbol_White_Coral_Transparent.png" alt="" aria-hidden="true">');
+  navHead.h.insertAdjacentHTML('afterbegin', '<a class="hp-home-link" href="https://hpeduverse.io.vn/" title="Về trang chủ HPEduVerse" aria-label="Về trang chủ HPEduVerse"><img class="hp-drawer-logo" src="brand/01_Logo_PNG_Trong_Suot/HP_Symbol_White_Coral_Transparent.png" alt="" aria-hidden="true"></a>'); // 07/12: bấm logo -> trang chủ HPEduVerse
   nav.prepend(navHead.h);
   // Nhóm "Học tập" và "Tài nguyên" (gom các nút trước đây rải trên thanh tiêu đề).
   // V2.0 mục 13: mỗi nhóm là một chương của "mục lục sổ nghiên cứu" — có biểu tượng riêng, thu gọn/mở rộng được (nhớ trạng thái).
