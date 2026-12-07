@@ -876,3 +876,8 @@ html:not(.hp-dev) .dev-only { display: none !important; }
 .hp-central-facts dd { margin: 0; }
 .hp-central-list { margin: 6px 0 12px; padding-left: 20px; line-height: 1.55; }
 .hp-digital-note { opacity: .85; }
+
+/* 07/12: logo HPEduVerse (sổ tay, ngăn Menu, thanh tiêu đề cũ) dẫn về trang chủ https://hpeduverse.io.vn/ */
+.hp-home-link { display: inline-flex; align-items: center; flex: none; border-radius: 6px; cursor: pointer; text-decoration: none; transition: opacity .15s; }
+.hp-home-link:hover { opacity: .82; }
+.hp-home-link:focus-visible { outline: 2px solid var(--coral, #FF6036); outline-offset: 3px; }
