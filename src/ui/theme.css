@@ -905,3 +905,67 @@ html:not(.hp-dev) .dev-only { display: none !important; }
 .hp-imm-hint { bottom: 54px; }
 .hp-imm-note { bottom: 14px; font-size: 12px; color: var(--museum-muted, #cbb998); }
 @media (max-width: 720px) { .hp-imm-top { flex-direction: column; } .hp-imm h2 { font-size: 18px; } }
+
+/* 08/12 · Nút marker dưới chân hiện vật: luôn hiện (kể cả chế độ ẩn nhãn), bấm để mở hồ sơ PaleoDex. */
+body #hotspots .hotspot.hp-marker,
+body.hp-immersive:not(.hp-show-labels) #hotspots .hotspot.hp-marker {
+  visibility: visible; pointer-events: auto; width: 28px; height: 28px; max-width: none; padding: 0; border-radius: 50%;
+  background: radial-gradient(circle at 50% 50%, #fff 0 22%, var(--hp-coral, #ff6036) 23% 58%, #fff 59% 66%, transparent 67%);
+  border: 0; box-shadow: 0 0 0 3px #ff603640, 0 4px 12px #0007; transform: translate(-50%, -50%);
+  animation: hpMarkerPulse 2.4s ease-in-out infinite;
+}
+body #hotspots .hotspot.hp-marker:hover, body #hotspots .hotspot.hp-marker:focus-visible {
+  background: radial-gradient(circle at 50% 50%, #fff 0 24%, var(--hp-navy, #0b2b4d) 25% 58%, #fff 59% 66%, transparent 67%);
+  transform: translate(-50%, -50%) scale(1.18); animation: none;
+}
+@keyframes hpMarkerPulse { 0%, 100% { box-shadow: 0 0 0 3px #ff603640, 0 4px 12px #0007; } 50% { box-shadow: 0 0 0 9px #ff603610, 0 4px 12px #0007; } }
+@media (prefers-reduced-motion: reduce) { body #hotspots .hotspot.hp-marker { animation: none; } }
+
+/* ---------- 08/12 (Nghia: "đổ màu nền phần thông tin sáng hơn nhưng vẫn giữ phong cách") ----------
+   Hồ sơ PaleoDex: nền giấy da sáng (sổ khảo cổ), chữ mực Navy, viền đồng giữ phong cách bảo tàng. Chỉ áp cho hộp thoại hồ sơ. */
+body .dialog article:has(.hp-dex-grid) {
+  background: linear-gradient(180deg, #fbf6ec, #f1e7d4 55%, #eadcc2); color: #2a2018;
+  border: 1px solid #b08d55aa; border-top: 3px solid var(--brass);
+}
+body .dialog article:has(.hp-dex-grid) h2, body .dialog article:has(.hp-dex-grid) h3 { color: var(--hp-navy, #0B2B4D); }
+body .dialog article:has(.hp-dex-grid) .eyebrow.gold, body .dialog article:has(.hp-dex-grid) .hp-imm-eyebrow { color: #8a6a35; }
+body .dialog article:has(.hp-dex-grid) .muted, body .dialog article:has(.hp-dex-grid) .tiny,
+body .dialog article:has(.hp-dex-grid) .hp-viewer-kind, body .dialog article:has(.hp-dex-grid) .hp-viewer-scale { color: #5d5142; }
+body .dialog article:has(.hp-dex-grid) .tag { color: #6d5228; border-color: #b08d55; background: #b08d551f; }
+body .dialog article:has(.hp-dex-grid) .discoveryBox,
+body .dialog article:has(.hp-dex-grid) .profileVisual { background: linear-gradient(145deg, #fffaf1, #f3e9d6); border: 1px solid #c9ad7a; color: #2a2018; }
+body .dialog article:has(.hp-dex-grid) .discoveryBox dt { color: #8a6a35; font-weight: 600; }
+body .dialog article:has(.hp-dex-grid) a { color: var(--hp-navy, #0B2B4D); }
+body .dialog article:has(.hp-dex-grid) button:not(.primary):not(.hp-viewer-immersive-btn):not(.close) { background: #fffaf1; color: var(--hp-navy, #0B2B4D); border-color: #b08d55; }
+body .dialog article:has(.hp-dex-grid) button:not(.primary):not(.hp-viewer-immersive-btn):not(.close):hover { background: #f3e6cc; }
+body .dialog article:has(.hp-dex-grid) .hp-viewer-modes button[aria-selected="true"] { background: var(--hp-navy, #0B2B4D); color: #fff; border-color: var(--hp-navy, #0B2B4D); }
+body .dialog article:has(.hp-dex-grid) .hp-viewer-compare { border-color: #b08d55; background: #fffaf1aa; }
+body .dialog article:has(.hp-dex-grid) .close { background: #fffaf1; color: var(--hp-navy, #0B2B4D); border-color: #b08d55; }
+.hp-viewer-stage { background: #c9d3db; border-color: #b08d55; }
+.hp-viewer-state { color: #0B2B4D; text-shadow: none; }
+.hp-viewer-tools { background: #fffaf1e6; border-color: #b08d55; }
+.hp-viewer-tools button { background: #fffaf1; color: #0B2B4D; }
+
+/* Không gian so sánh: vòm sáng -> bảng điều khiển trắng ngà, chữ Navy; chú giải số đo và hướng quan sát tách khỏi hiện vật. */
+.hp-imm { background: #c9d3db; color: #0B2B4D; }
+.hp-imm-top > *, .hp-imm-views, .hp-imm-legend { background: #fffaf1eb; border: 1px solid #b08d5599; border-radius: var(--radius-m, 10px); box-shadow: 0 6px 18px #0b2b4d22; }
+.hp-imm h2 { color: #0B2B4D; }
+.hp-imm .hp-imm-eyebrow { color: #8a6a35; }
+.hp-imm-tools button, .hp-imm-views button { background: #fffaf1; color: #0B2B4D; border: 1px solid #b08d55; }
+.hp-imm-tools button[aria-pressed="true"], .hp-imm-views button[aria-pressed="true"] { background: #0B2B4D; color: #fff; border-color: #0B2B4D; }
+.hp-imm-tools .hp-imm-exit { background: var(--hp-coral); border-color: var(--hp-coral); color: #fff; }
+.hp-imm-hint, .hp-imm-note { background: #fffaf1e6; color: #0B2B4D; border: 1px solid #b08d5566; }
+.hp-imm-note { color: #5d5142; }
+.hp-imm-views { position: absolute; right: 16px; top: 50%; transform: translateY(-50%); display: grid; gap: 6px; padding: 10px; min-width: 132px; }
+.hp-imm-views button { padding: 7px 10px; font: 600 12.5px/1.1 var(--font-ui); border-radius: 8px; cursor: pointer; text-align: left; }
+.hp-imm-legend { position: absolute; left: 16px; bottom: 96px; max-width: min(380px, 44vw); padding: 10px 14px; font: 500 13px/1.45 var(--font-ui); }
+.hp-imm-legend:empty { display: none; }
+.hp-imm-legend ul { margin: 6px 0 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.hp-imm-legend small { color: #5d5142; }
+.hp-imm-legend .sw { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 3px; }
+.hp-imm-legend .sw-spec { background: #b9a88a; }
+.hp-imm-legend .sw-human { background: #f6f4ef; border: 1px solid #8f8778; border-radius: 50%; }
+.hp-imm-legend .sw-pole { background: linear-gradient(90deg, #0B2B4D 50%, #FF6036 50%); }
+.hp-imm-legend .sw-tape { background: #FF6036; height: 4px; vertical-align: 3px; }
+.hp-imm-legend .sw-grid { background: repeating-linear-gradient(90deg, #0B2B4D55 0 1px, transparent 1px 4px), #e2ddd3; }
+@media (max-width: 720px) { .hp-imm-views { top: auto; bottom: 150px; transform: none; grid-template-columns: repeat(3, auto); } .hp-imm-legend { bottom: 220px; max-width: 70vw; } }

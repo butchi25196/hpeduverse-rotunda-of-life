@@ -43,9 +43,9 @@ export const ROOM_FIT = {
   5: { width: 30, depth: 34, why: '07/12 phóng to: bộ xương Plateosaurus ×1,5 dài 10,5 m ở hậu cung không chạm tường; Plateosaurus phục dựng 10,5 m dọc lối giữa, Coelophysis ×2 (6 m)' },
   8: { width: 36, depth: 52, wallHeight: 9, domeTop: 14, why: '07/12: bộ xương Mosasaurus ×1,5 (18 m) ở hậu cung; Mosasaurus phục dựng 18 m và Megalodon 15 m "đang bơi" dọc hai bên lối giữa; Ichthyosaurus, Plesiosaurus' },
   9: { width: 20, depth: 22, why: 'chỉ 2 hiện vật + 1 tủ tường: phòng nhỏ nhất' },
-  10: { width: 28, depth: 38, why: '07/12: voi ma mút và bộ xương ×1,35 (dài ≈ 7,3 m, cao ≈ 4,5 m); tê giác lông dài và Megatherium ×1,35, Smilodon ×2 hai bên lối giữa' },
+  10: { width: 30, depth: 44, wallHeight: 10, domeTop: 14, why: '08/12 (Nghia): voi ma mút phục dựng ×1,7 so với trước (dài ≈ 11,5 m, cao ≈ 6–7 m) dọc lối giữa bên trái — sâu 44 m, tường 10 m. Trước đó: ' + '07/12: voi ma mút và bộ xương ×1,35 (dài ≈ 7,3 m, cao ≈ 4,5 m); tê giác lông dài và Megatherium ×1,35, Smilodon ×2 hai bên lối giữa' },
   11: { width: 22, depth: 24, why: 'chủ yếu hộp sọ và tượng bán thân: phòng nhỏ' },
-  7: { width: 40, depth: 42, why: 'trưng bày ×1,5: bộ xương T. rex dài 18,5 m đặt dọc lối giữa (sâu 42 m), Triceratops 12,8 m đặt ngang bên phải cách tường ≥ 3 m (rộng 40 m)' },
+  7: { width: 46, depth: 60, wallHeight: 11, domeTop: 17, why: '08/12 (Nghia): T. rex ×1,875 (23 m) trên tiểu cảnh hậu cung; Triceratops ×1,875 (16 m) và Ankylosaurus ×1,725 (12 m) đặt ngang bên phải; Quetzalcoatlus ×2 (sải cánh 20 m) đứng trên bệ dọc vách trái; bộ xương T. rex 18,5 m dọc lối giữa — sâu 60 m, rộng 46 m' },
 };
 
 /**
@@ -65,9 +65,9 @@ export const ROOM_LAYOUT = {
     acanthostega: { x: 6, z: 13 },
   },
   6: {
-    brachiosaurus: { x: -6, z: 13.4, along: 'z', yaw: -Math.PI / 2 },
-    stegosaurus: { x: 5.8, z: 4.4, along: 'z', yaw: -Math.PI / 2 },
-    ceratosaurus: { x: 5.8, z: 19.6, along: 'z' },
+    brachiosaurus: { x: -6, z: 13.4, along: 'z' },
+    stegosaurus: { x: 6.4, z: 6.5, along: 'z' },   // 08/12: ×2,25 (20 m) — lùi khỏi bệ chính ở hậu cung
+    ceratosaurus: { x: 6.4, z: 24, along: 'z' },
     archaeopteryx: { x: 13, z: 4 },
     rhamphorhynchus: { x: 14.5, z: 13 },
   },
@@ -96,18 +96,21 @@ export const ROOM_LAYOUT = {
     megalodon: { x: 9, z: 17, along: 'z' },
   },
   10: {
-    mammoth: { x: -5.5, z: 5, along: 'z' },
-    'woolly-rhino': { x: -5.5, z: 17, along: 'z' },
-    smilodon: { x: 6, z: 5 },
-    megatherium: { x: 6, z: 16, along: 'z' },
+    mammoth: { x: -6, z: 8, along: 'z' },           // 08/12: dài ≈ 11,5 m
+    'woolly-rhino': { x: -6, z: 21, along: 'z' },
+    smilodon: { x: 6.5, z: 5 },
+    megatherium: { x: 6.5, z: 17, along: 'z' },
   },
   7: {
-    'trex-skeleton': { x: -5.6, z: 11, along: 'z', yaw: -Math.PI / 2 },
-    triceratops: { x: 9.8, z: 3.5 },
-    ankylosaurus: { x: 8.7, z: 10.8 },
-    pteranodon: { x: 8, z: 18 },
-    'triceratops-skull': { x: -12.5, z: 2.5 },
-    quetzalcoatlus: { x: -12.6, z: 12, along: 'z' },
+    'trex-skeleton': { x: -6.5, z: 13, along: 'z' },
+    triceratops: { x: 11.5, z: 4 },                 // ngang, đầu hướng lối giữa
+    ankylosaurus: { x: 11, z: 15.5 },
+    pteranodon: { x: 11, z: 26 },
+    'triceratops-skull': { x: -15.5, z: 32 },
+    quetzalcoatlus: { x: -15.5, z: 11, along: 'z' }, // sải cánh 20 m dọc vách trái, hai chân chạm mặt bệ
+  },
+  9: {
+    'dino-eggs': { x: 7.4, z: 7.2 },                // 08/12: tách khỏi máy quay phim ở góc cửa trái
   },
 };
 
@@ -151,12 +154,20 @@ export const ROOM_BOOST = {
     coelophysis: { boost: 2 },              // 3 m -> 6 m
   },
   6: {
+    stegosaurus: { boost: 2.25 },           // 08/12 (Nghia): ×1,5 so với trước (×1,5 -> ×2,25) · 9 m -> 20,3 m
     archaeopteryx: { boost: 6, lift: 1.3 }, // 50 cm -> 3 m
     rhamphorhynchus: { boost: 2, lift: 1.8 }, // sải cánh 1,8 m -> 3,6 m, bay trên cột
   },
   7: {
+    // 08/12 (Nghia): tăng so với trước — T. rex ×1,25, Triceratops ×1,25, Ankylosaurus ×1,15 (trên nền ×1,5 của chế độ trưng bày),
+    // hộp sọ Triceratops ×2,5, răng T. rex ×1,5, Quetzalcoatlus ×2 và hai chân chạm mặt bệ (ground: không cột đỡ).
+    trex: { boost: 1.875 },                 // 12,3 m -> 23 m
+    triceratops: { boost: 1.875 },          // 8,5 m -> 15,9 m
+    ankylosaurus: { boost: 1.725 },         // 7 m -> 12,1 m
+    'triceratops-skull': { boost: 2.5 },    // 2 m -> 5 m
+    'trex-tooth': { boost: 1.5 },           // 30 cm -> 45 cm
     pteranodon: { lift: 3.2 },              // sải cánh 6 m, kích thước thật, bay trên cột
-    quetzalcoatlus: { lift: 2.6 },          // sải cánh 10 m, kích thước thật
+    quetzalcoatlus: { boost: 2, ground: true }, // sải cánh 10 m -> 20 m, đứng trên bệ
   },
   8: {
     ammonite: { boost: 8 },                 // 30 cm -> 2,4 m (mô hình cúc đá khổng lồ đứng)
@@ -168,7 +179,7 @@ export const ROOM_BOOST = {
     meteorite: { boost: 1.6 },
   },
   10: {
-    mammoth: { boost: 1.35 },
+    mammoth: { boost: 2.3 },                // 08/12 (Nghia): ×1,7 so với trước (×1,35 -> ×2,3)
     'mammoth-skeleton': { boost: 1.35 },
     'woolly-rhino': { boost: 1.35 },        // 3,5 m -> 4,7 m
     megatherium: { boost: 1.35 },           // 6 m -> 8,1 m

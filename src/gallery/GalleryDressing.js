@@ -342,34 +342,52 @@ export function dressGallery({ group, zone, tier, dim: { R, D, H, vault }, dress
   lights.forEach((l, i) => { l.userData.fixture = { id: `room${String(zone).padStart(2, '0')}-cove-${i}`, room: zone, kind: 'đèn hắt kiến trúc (ẩn)', target: i ? 'tường cửa' : 'tranh vách bán nguyệt' }; });
   // V2.0 mục 20: đèn nhấn hiện vật = CHÍNH các bộ đèn đã dựng (9 đèn trần, dải đèn tủ kính, đèn bàn), mỗi bộ một nguồn sáng thật.
   // Thay 3 spot "vô hình" cũ (nhấn bệ chính, nhấn giữa phòng, đèn cửa) vốn không gắn với bộ đèn nào.
-  const fx = fixtureLights(fixtures || [], targets || [], { room: zone });
+  // 08/12: hiện vật trên bệ có đèn rọi RIÊNG (exhibitSpots bên dưới) -> đèn trần chỉ còn rọi lối đi (không cộng dồn vào hiện vật).
+  const plinthTargets = (targets || []).filter((t) => !dress.plinths.some((pl) => Math.abs(t.x - pl.x) < pl.w / 2 + 0.3 && Math.abs(t.z - pl.z) < pl.dep / 2 + 0.3));
+  const fx = fixtureLights(fixtures || [], plinthTargets, { room: zone });
   lights.push(...fx.lights);
-  // V2.1 WP-A02/A06/A08: bệ có cờ diorama → lớp tiểu cảnh + vòng cột chắn đồng/nhung + 2 đèn rọi tiểu cảnh có thân đèn thật
-  // (đầu và thân sinh vật được chiếu rõ; tỉ lệ nhấn ≈ 3:1 so với đèn trần chung ≈ 15 lx). Không tăng ambient toàn cảnh.
-  info.dioramas = [];
-  for (const pl of dress.plinths) {
-    if (!pl.diorama) continue;
-    const d = habitatDiorama({ x: pl.x, z: pl.z, w: pl.w, dep: pl.dep, palette: pl.diorama.palette, tier, seed: `room${zone}` });
-    root.add(d.group);
-    const off = STANCHION_OFFSET_M * WORLD_SCALE, a = pl.w / 2 + off, b = pl.dep / 2 + off;
-    const st = heritageStanchions({ points: [[pl.x - a, pl.z - b], [pl.x + a, pl.z - b], [pl.x + a, pl.z + b], [pl.x - a, pl.z + b]], variant: 'brass', ws: WORLD_SCALE, spacing: 2.0 });
-    root.add(st.group);
-    const mh = (pl.diorama.modelL || pl.w) * (pl.diorama.heightRatio || 0.3), aimY = 0.57 + mh * 0.62, Hl = (vault ? H + vault.rise * 0.5 : H) - 0.7;
-    const can = new THREE.CylinderGeometry(0.16, 0.22, 0.34, 16), stem = new THREE.CylinderGeometry(0.02, 0.02, 0.6, 6), lensMat = galleryMaterial('lamp'), lampBodies = new THREE.Group();
-    [-1, 1].forEach((sx, i) => {
-      const pos = [pl.x + sx * pl.w * 0.24, Hl, pl.z + pl.dep / 2 + Math.min(7, R * 0.28)], tgt = [pl.x + sx * pl.w * 0.24, aimY, pl.z];
-      const dist = Math.hypot(pos[0] - tgt[0], pos[1] - tgt[1], pos[2] - tgt[2]), cd = Math.round(45 * dist * dist);
-      const l = new THREE.SpotLight(0xfff0d8, cd, 0, 0.42, 0.65, 2); l.position.set(...pos); l.target.position.set(...tgt);
+  // V2.1 WP-A02/A06 · 08/12 (Nghia): mọi sinh vật phục dựng sống trên cạn đứng trên tiểu cảnh đất đá cây cỏ theo kỷ, rào chắn INOX;
+  // các bệ mở còn lại (bộ xương, mẫu lớn, sinh vật biển/bay trên cột) có cọc chắn đồng + dây nhung. Tủ kính không cần.
+  info.dioramas = []; info.barriers = 0;
+  const lampBodies = new THREE.Group(), can = new THREE.CylinderGeometry(0.16, 0.22, 0.34, 16), stem = new THREE.CylinderGeometry(0.02, 0.02, 0.6, 6), lensMat = galleryMaterial('lamp');
+  const ceilAt = (x, z) => { if (!vault) return H; const r = z < 0 ? Math.hypot(x, z) : Math.abs(x), q = Math.min(1, r / R); return H + vault.rise * Math.sqrt(1 - q * q); };
+  info.exhibitSpots = [];
+  dress.plinths.forEach((pl, pi) => {
+    const off = pl.posts ?? 0.45 * WORLD_SCALE, a = pl.w / 2 + off, b = pl.dep / 2 + off;
+    const ring = [[pl.x - a, pl.z - b], [pl.x + a, pl.z - b], [pl.x + a, pl.z + b], [pl.x - a, pl.z + b]];
+    if (pl.diorama) {
+      const long = pl.dep > pl.w, keep = { hx: pl.w * (long ? 0.28 : 0.4), hz: pl.dep * (long ? 0.4 : 0.28) };
+      const d = habitatDiorama({ x: pl.x, z: pl.z, w: pl.w, dep: pl.dep, keep, palette: pl.diorama.palette, tier, seed: `room${zone}-${pi}` });
+      root.add(d.group);
+      const st = heritageStanchions({ points: ring, variant: 'inox', ws: WORLD_SCALE, spacing: 2.0 });
+      root.add(st.group); info.barriers++;
+      info.dioramas.push({ id: pl.id, x: +pl.x.toFixed(2), z: +pl.z.toFixed(2), w: +pl.w.toFixed(2), dep: +pl.dep.toFixed(2), ...d.info, stanchions: st.group.userData.stanchions });
+    } else if (!pl.stand && pl.posts) {
+      const st = heritageStanchions({ points: ring, variant: 'brass', ws: WORLD_SCALE, spacing: 2.0 });
+      root.add(st.group); info.barriers++;
+    }
+    // Đèn rọi riêng cho hiện vật: 1 đèn; hiện vật dài 2–3 đèn trải dọc trục dài, đặt cao phía lối đi, chùm đủ rộng phủ trọn hiện vật.
+    const L = Math.max(pl.w, pl.dep), along = pl.dep > pl.w ? 'z' : 'x', n = Math.min(tier === 'high' ? 3 : 3, L > 22 ? 3 : L > 9 ? 2 : 1);
+    const mh = pl.diorama ? Math.max(1.2, (pl.diorama.modelL || L) * (pl.diorama.heightRatio || 0.35)) : (pl.estH || Math.max(1.2, L * 0.35));
+    const aimY = 0.57 + Math.min(mh * 0.5, 6), seg = L / n;
+    // Phía chiếu: bệ ngang -> từ phía cửa (+z); bệ dọc -> từ phía lối giữa (về x = 0).
+    const side = along === 'x' ? [0, 1] : [pl.x > 0.5 ? -1 : pl.x < -0.5 ? 1 : 0, pl.x === 0 ? 1 : 0];
+    for (let k = 0; k < n; k++) {
+      const t = -L / 2 + seg * (k + 0.5), tx = pl.x + (along === 'x' ? t : 0), tz = pl.z + (along === 'z' ? t : 0);
+      const reach = Math.min(R * 0.3, 5 + mh * 0.6), px = tx + side[0] * reach, pz = tz + side[1] * reach, py = ceilAt(px, pz) - 0.7;
+      const dist = Math.hypot(px - tx, py - aimY, pz - tz), cover = Math.max(seg * 0.62, mh * 0.62, Math.min(pl.w, pl.dep) * 0.6);
+      const angle = Math.min(0.9, Math.max(0.3, Math.atan(cover / dist) * 1.15)), cd = Math.round(24 * dist * dist / Math.max(1, n * 0.6)); // 08/12: 40 -> 24, đất tiểu cảnh và bệ trắng bị cháy sáng
+      const l = new THREE.SpotLight(0xfff0d8, cd, 0, angle, 0.5, 2); l.position.set(px, py, pz); l.target.position.set(tx, aimY, tz);
       l.userData.power = cd; l.userData.layer = 'accent';
-      l.userData.fixture = { id: `room${String(zone).padStart(2, '0')}-diorama-${i}`, room: zone, kind: 'đèn rọi tiểu cảnh', target: i ? 'thân và đuôi sinh vật' : 'đầu và thân trước sinh vật' };
-      lights.push(l);
-      const body = new THREE.Mesh(can, bronze); body.position.set(pos[0], pos[1] + 0.05, pos[2]); body.lookAt(...tgt); body.rotateX(Math.PI / 2); lampBodies.add(body);
-      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.15, 16), lensMat); lens.position.copy(body.position); lens.lookAt(...tgt); lens.translateZ(0.18); lampBodies.add(lens);
-      const rod = new THREE.Mesh(stem, bronze); rod.position.set(pos[0], pos[1] + 0.45, pos[2]); lampBodies.add(rod);
-    });
-    root.add(mergeStatic([lampBodies], 'diorama-key-lamps')); can.dispose(); stem.dispose();
-    info.dioramas.push({ x: +pl.x.toFixed(2), z: +pl.z.toFixed(2), w: +pl.w.toFixed(2), dep: +pl.dep.toFixed(2), ...d.info, stanchions: st.group.userData.stanchions, ring: [+(a * 2).toFixed(2), +(b * 2).toFixed(2)], keyLights: 2 });
-  }
+      l.userData.fixture = { id: `room${String(zone).padStart(2, '0')}-exhibit-${pi}-${k}`, room: zone, kind: 'đèn rọi hiện vật', target: `${pl.id || 'bệ ' + pi} (${k + 1}/${n})` };
+      lights.push(l); info.exhibitSpots.push({ id: pl.id, k, n });
+      const body = new THREE.Mesh(can, bronze); body.position.set(px, py + 0.05, pz); body.lookAt(tx, aimY, tz); body.rotateX(Math.PI / 2); lampBodies.add(body);
+      const lens = new THREE.Mesh(new THREE.CircleGeometry(0.15, 16), lensMat); lens.position.copy(body.position); lens.lookAt(tx, aimY, tz); lens.translateZ(0.18); lampBodies.add(lens);
+      const rodH = Math.max(0.3, ceilAt(px, pz) - (py + 0.2)), rod = new THREE.Mesh(stem, bronze); rod.scale.y = rodH / 0.6; rod.position.set(px, py + 0.2 + rodH / 2, pz); lampBodies.add(rod);
+    }
+  });
+  if (lampBodies.children.length) root.add(mergeStatic([lampBodies], 'exhibit-spot-lamps'));
+  can.dispose(); stem.dispose();
   // V2.1 WP-A04: tủ kính GLB cho mẫu nhỏ; nếu GLB lỗi → hộp kính thủ tục (vật liệu kính chung), không chặn phòng.
   const glbList = dress.cases.filter((c) => c.glb);
   const caseReady = !glbList.length ? Promise.resolve() : glbCases(glbList, { tier }).then(({ group: cg, info: ci }) => {
@@ -416,13 +434,15 @@ function v21Material(id) {
       case 'dark-bronze': return new THREE.MeshStandardMaterial({ name: 'v21:dark-bronze', color: V21_COLORS.darkBronze, metalness: 0.8, roughness: 0.45, envMapIntensity: 0.9 });
       case 'inox': return new THREE.MeshStandardMaterial({ name: 'v21:brushed-inox', color: V21_COLORS.inox, metalness: 1, roughness: 0.34, envMapIntensity: 0.9 });
       case 'velvet': return new THREE.MeshPhysicalMaterial({ name: 'v21:burgundy-velvet', color: V21_COLORS.velvet, roughness: 0.86, metalness: 0, sheen: 1, sheenColor: new THREE.Color(0xb3505f), sheenRoughness: 0.55, side: THREE.DoubleSide });
-      case 'soil': return new THREE.MeshStandardMaterial({ name: 'v21:diorama-soil', vertexColors: true, roughness: 0.97, metalness: 0 });
+      case 'soil': return new THREE.MeshStandardMaterial({ name: 'v21:diorama-soil', color: 0x8a8378, vertexColors: true, roughness: 0.97, metalness: 0, envMapIntensity: 0.35 }); // 08/12: đất dưới đèn rọi bị bạc -> nhân tối + giảm phản xạ môi trường
       case 'rock': return new THREE.MeshStandardMaterial({ name: 'v21:diorama-rock', color: 0x5f5850, roughness: 0.93, flatShading: true });
       case 'fern': return new THREE.MeshStandardMaterial({ name: 'v21:fern', color: 0x4a6a34, roughness: 0.78, side: THREE.DoubleSide, vertexColors: true });
       case 'conifer': return new THREE.MeshStandardMaterial({ name: 'v21:conifer', color: 0x35522f, roughness: 0.85, flatShading: true });
       case 'bark': return new THREE.MeshStandardMaterial({ name: 'v21:bark', color: 0x5a4330, roughness: 0.95, flatShading: true });
       case 'shrub': return new THREE.MeshStandardMaterial({ name: 'v21:flowering-shrub', color: 0x46663a, roughness: 0.85, flatShading: true });
       case 'blossom': return new THREE.MeshStandardMaterial({ name: 'v21:blossom', color: 0xe8dcc0, roughness: 0.7 });
+      case 'grass': return new THREE.MeshStandardMaterial({ name: 'v21:steppe-grass', color: 0xb9a66a, roughness: 0.85, side: THREE.DoubleSide, vertexColors: true });
+      case 'rail': return new THREE.MeshStandardMaterial({ name: 'v21:inox-rail', color: V21_COLORS.inox, metalness: 1, roughness: 0.22, envMapIntensity: 1.1 });
       default: return null;
     }
   });
@@ -463,12 +483,14 @@ export function heritageStanchions({ points, closed = true, variant = 'brass', w
   for (let i = 0; i < total; i++) {
     const a = posts[i], b = posts[(i + 1) % posts.length];
     if (skip.includes(i)) continue; // lối vào cụm trưng bày (nếu có)
-    const pts = []; for (let t = 0; t <= 12; t++) { const u = t / 12; pts.push(new THREE.Vector3(a[0] + (b[0] - a[0]) * u, ropeY - sag * ws * 4 * u * (1 - u), a[1] + (b[1] - a[1]) * u)); }
-    ropes.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.017 * ws, 6, false));
+    // 08/12: rào INOX = hai thanh ống thẳng (tay vịn + thanh giữa) giữa các cọc; biến thể đồng giữ dây nhung võng.
+    if (variant === 'inox') { for (const yy of [ropeY, H * 0.5]) ropes.push(new THREE.TubeGeometry(new THREE.LineCurve3(new THREE.Vector3(a[0], yy, a[1]), new THREE.Vector3(b[0], yy, b[1])), 1, 0.016 * ws, 8, false)); }
+    else { const pts = []; for (let t = 0; t <= 12; t++) { const u = t / 12; pts.push(new THREE.Vector3(a[0] + (b[0] - a[0]) * u, ropeY - sag * ws * 4 * u * (1 - u), a[1] + (b[1] - a[1]) * u)); }
+    ropes.push(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.017 * ws, 6, false)); }
     segments.push([a[0], a[1], b[0], b[1]]);
     for (const [p, q] of [[a, b], [b, a]]) { const d = Math.atan2(q[0] - p[0], q[1] - p[1]); const h = hookG.clone(); h.rotateY(d + Math.PI / 2); h.translate(p[0] + Math.sin(d) * 0.045 * ws, ropeY + 0.01 * ws, p[1] + Math.cos(d) * 0.045 * ws); hooks.push(h); }
   }
-  if (ropes.length) { const rope = new THREE.Mesh(BufferGeometryUtils.mergeGeometries(ropes, false), v21Material('velvet')); rope.name = 'velvet-rope'; group.add(rope); ropes.forEach((g) => g.dispose()); }
+  if (ropes.length) { const rope = new THREE.Mesh(BufferGeometryUtils.mergeGeometries(ropes, false), v21Material(variant === 'inox' ? 'rail' : 'velvet')); rope.name = variant === 'inox' ? 'inox-rail' : 'velvet-rope'; group.add(rope); ropes.forEach((g) => g.dispose()); }
   if (hooks.length) { const hk = new THREE.Mesh(BufferGeometryUtils.mergeGeometries(hooks, false), metal); group.add(hk); hooks.forEach((g) => g.dispose()); }
   group.userData.stanchions = { variant, posts: posts.length, spacing: +(S / ws).toFixed(2), height, sag };
   return { group, posts: posts.map(([x, z]) => [x, z]), segments };
@@ -492,6 +514,24 @@ function fernGeometry() {
   });
 }
 
+/** 08/12 · Bụi cỏ thảo nguyên băng hà (Pleistocen): 9 lá mảnh cong, gốc tại 0 — instance cho tiểu cảnh phòng 10/11. */
+function grassGeometry() {
+  return sharedGeo('v21-grass', () => {
+    const parts = [];
+    for (let i = 0; i < 9; i++) {
+      const a = (i / 9) * Math.PI * 2 + (i % 2) * 0.4, len = 0.45 + (i % 4) * 0.08, lean = 0.12 + (i % 3) * 0.06, segs = 4, pos = [], col = [], idx = [];
+      for (let k = 0; k <= segs; k++) {
+        const u = k / segs, w = 0.025 * (1 - u) + 0.003, r = lean * u * u, y = len * u;
+        const cx = Math.cos(a) * r, cz = Math.sin(a) * r, px = -Math.sin(a) * w, pz = Math.cos(a) * w, gC = 0.65 + 0.35 * u;
+        pos.push(cx - px, y, cz - pz, cx + px, y, cz + pz); col.push(0.62 * gC, 0.6 * gC, 0.36 * gC, 0.7 * gC, 0.66 * gC, 0.4 * gC);
+        if (k < segs) { const b = k * 2; idx.push(b, b + 2, b + 1, b + 1, b + 2, b + 3); }
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute('color', new THREE.Float32BufferAttribute(col, 3)); g.setIndex(idx); g.computeVertexNormals(); parts.push(g);
+    }
+    const m = BufferGeometryUtils.mergeGeometries(parts, false); parts.forEach((g) => g.dispose()); return m;
+  });
+}
+
 /**
  * WP-A02 · Tiểu cảnh sinh cảnh trên bệ cổ điển (chân bệ do V5 dựng). Chỉ cho hiện vật PHỤC DỰNG; bộ xương/hóa thạch giữ bệ cổ điển.
  * x,z,w,dep: bệ (đơn vị cảnh); y0: mặt trên chân bệ; keep: vùng chân sinh vật giữ phẳng (không có cây che giải phẫu);
@@ -504,7 +544,7 @@ export function habitatDiorama({ x, z, w, dep, y0 = 0.46, keep = { hx: w * 0.36,
   // 1) Lớp đất/trầm tích: lưới dịch chuyển nhẹ, mép vát xuống viền bệ, vùng chân giữ phẳng ở cao độ mặt bệ trưng bày (+0,11).
   const sx = Math.max(8, Math.round(w * 1.6)), sz = Math.max(6, Math.round(dep * 1.6)), iw = w - 0.24, id = dep - 0.24;
   const g = new THREE.PlaneGeometry(iw, id, sx, sz).rotateX(-Math.PI / 2);
-  const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color(), dry = new THREE.Color(0x5e4c36), wet = new THREE.Color(0x3b2f22), ochre = new THREE.Color(0x76603f);
+  const p = g.attributes.position, col = new Float32Array(p.count * 3), c = new THREE.Color(), SOIL = { pleistocene: [0x7a6c52, 0x4f4535, 0x8d8466], permian: [0x7a5236, 0x4a3122, 0x9a6a40], triassic: [0x7d5838, 0x4b3424, 0x93683d] }[palette] || [0x5e4c36, 0x3b2f22, 0x76603f], dry = new THREE.Color(SOIL[0]), wet = new THREE.Color(SOIL[1]), ochre = new THREE.Color(SOIL[2]);
   for (let i = 0; i < p.count; i++) {
     const vx = p.getX(i), vz = p.getZ(i);
     const edge = Math.min(1, Math.min(iw / 2 - Math.abs(vx), id / 2 - Math.abs(vz)) / 0.9);
@@ -532,9 +572,11 @@ export function habitatDiorama({ x, z, w, dep, y0 = 0.46, keep = { hx: w * 0.36,
   const placedR = scatter(nRock, 0.6, (vx, vz, k) => { const s = 0.18 + R() * (vz < 0 ? 0.75 : 0.4); E.set(R() * 0.4, R() * 6.28, R() * 0.4); Q.setFromEuler(E); S.set(s * (1 + R() * 0.6), s, s * (1 + R() * 0.4)); P.set(x + vx, ground(vx, vz) - s * 0.25, z + vz); M.compose(P, Q, S); rocks.setMatrixAt(k, M); });
   rocks.count = placedR; rocks.instanceMatrix.needsUpdate = true; group.add(rocks); info.components.push(`${placedR} đá`);
   // 3) Dương xỉ (thấp ≤ 0,8 m thật): mép trước thưa, phía sau dày, không vào vùng chân.
-  const nFern = tier === 'low' ? Math.round(Math.min(40, w * 1.2)) : Math.round(Math.min(70, w * 2)), ferns = inst(fernGeometry(), v21Material('fern'), nFern, 'diorama-ferns');
-  const placedF = scatter(nFern, 0.9, (vx, vz, k) => { const front = vz > id * 0.18, s = (front ? 0.55 : 0.75) + R() * (front ? 0.25 : 0.55); E.set(0, R() * 6.28, 0); Q.setFromEuler(E); S.set(s, s * (0.8 + R() * 0.4), s); P.set(x + vx, ground(vx, vz) - 0.02, z + vz); M.compose(P, Q, S); ferns.setMatrixAt(k, M); });
-  ferns.count = placedF; ferns.instanceMatrix.needsUpdate = true; group.add(ferns); info.components.push(`${placedF} cụm dương xỉ`);
+  const ice = palette === 'pleistocene', nFern = tier === 'low' ? Math.round(Math.min(40, w * 1.2)) : Math.round(Math.min(70, w * 2)), ferns = inst(ice ? grassGeometry() : fernGeometry(), v21Material(ice ? 'grass' : 'fern'), ice ? nFern * 2 : nFern, ice ? 'diorama-grass' : 'diorama-ferns');
+  const placedF = scatter(ice ? nFern * 2 : nFern, ice ? 0.5 : 0.9, (vx, vz, k) => { const front = vz > id * 0.18, s = (front ? 0.55 : 0.75) + R() * (front ? 0.25 : 0.55); E.set(0, R() * 6.28, 0); Q.setFromEuler(E); S.set(s, s * (0.8 + R() * 0.4), s); P.set(x + vx, ground(vx, vz) - 0.02, z + vz); M.compose(P, Q, S); ferns.setMatrixAt(k, M); });
+  ferns.count = placedF; ferns.instanceMatrix.needsUpdate = true; group.add(ferns); info.components.push(ice ? `${placedF} bụi cỏ thảo nguyên` : `${placedF} cụm dương xỉ`);
+  // Gỗ đổ phía sau (mọi kỷ trừ thảo nguyên băng hà): tạo chiều sâu, không che sinh vật.
+  if (!ice && !palette.startsWith('cretaceous')) { const log = new THREE.Mesh(sharedGeo('v21-log', () => new THREE.CylinderGeometry(0.22, 0.28, 1, 9).rotateZ(Math.PI / 2)), v21Material('bark')); const lx = -iw * 0.28, lz = -id / 2 + 0.7; log.scale.set(Math.min(4.5, iw * 0.22), 1, 1); log.rotation.y = 0.18; log.position.set(x + lx, ground(lx, lz) + 0.16, z + lz); group.add(log); info.components.push('1 thân gỗ đổ'); }
   // 4) Bụi cây có hoa thấp (thực vật có hoa đã lan rộng trong Phấn Trắng) — chỉ ở góc sau.
   if (palette.startsWith('cretaceous')) {
     const shG = sharedGeo('v21-shrub', () => new THREE.IcosahedronGeometry(0.5, 1)), blG = sharedGeo('v21-blossom', () => new THREE.IcosahedronGeometry(0.06, 0));

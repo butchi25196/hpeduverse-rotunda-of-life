@@ -227,6 +227,7 @@ const part = (g, m, name) => { const o = new THREE.Mesh(GEO[g], mat(m)); o.name 
 
 /** Độ nâng (đơn vị cảnh) giá đỡ tạo ra giữa mặt đỡ và đáy hiện vật. */
 export function mountLift(id, u) {
+  if (zoneOv(id)?.ground) return 0; // 08/12: đứng thẳng trên mặt bệ (không cột/chốt đỡ)
   if (zoneOv(id)?.lift) return zoneOv(id).lift * u; // cột đỡ cao: mẫu "đang bơi"
   const m = realSpec(id)?.mount;
   if (m === 'cradle') return 0.02 * u;
@@ -253,7 +254,7 @@ function bellyY(pts, b, axisX, xs, minUp) {
  * Trả về Group tên "mount:<id>" (null nếu mount là 'plinth'/'none' hoặc không có realScale).
  */
 export function buildMount(obj, id, supportY, u) {
-  const rs = realSpec(id); if (!rs || !rs.mount || rs.mount === 'none' || rs.mount === 'plinth') return null;
+  const rs = realSpec(id); if (!rs || !rs.mount || rs.mount === 'none' || rs.mount === 'plinth' || zoneOv(id)?.ground) return null;
   const g = new THREE.Group(); g.name = 'mount:' + id; g.userData.mountFor = id; g.userData.mount = rs.mount;
   obj.updateMatrixWorld(true);
   const b = new THREE.Box3().setFromObject(obj, true), s = b.getSize(new THREE.Vector3()), c = b.getCenter(new THREE.Vector3());
