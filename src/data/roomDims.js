@@ -1,0 +1,145 @@
+/**
+ * Giai đoạn 5 · Kích thước phòng trưng bày theo `roomConfig` (src/data/realScale.js).
+ *
+ * roomConfig ghi bằng MÉT THẬT; hình học phòng dựng bằng đơn vị cảnh, 1 m thật = WORLD_SCALE đơn vị
+ * (mốc cửa 3,0 đơn vị ≙ 2,2 m). Mặt bằng phòng: nửa tròn hậu cung bán kính R (z < 0) + phần chữ nhật 2R × D (0 ≤ z ≤ D),
+ * cửa ra ở z = D. Nên: rộng = 2R, sâu = R + D, tường = H, đỉnh vòm = H + vault.rise.
+ *
+ * Bộ số cũ (V5, định cỡ theo hiện vật 03/12) giữ trong LEGACY_GALLERY_DIMS. `?roomsize=0` trên URL quay về bộ cũ (rollback).
+ * Áp dần: PHASE5_ROOMS là các phòng đã chuyển (⏸ duyệt ảnh phòng 01, 06, 07 trước khi làm các phòng còn lại).
+ */
+import { roomConfig } from './realScale.js';
+import { WORLD_SCALE } from './exhibits.js';
+
+/** V5 · 03/12 (đơn vị cảnh). Không xoá: là bản rollback. */
+export const LEGACY_GALLERY_DIMS = {
+  1: { R: 17, D: 18, H: 9 },
+  2: { R: 18, D: 18, H: 9 },
+  3: { R: 18, D: 18, H: 14 },
+  4: { R: 20, D: 19, H: 10 },
+  5: { R: 22, D: 20, H: 11 },
+  6: { R: 32, D: 28, H: 16, vault: { rise: 16 } },
+  7: { R: 26, D: 22, H: 12 },
+  8: { R: 22, D: 19, H: 11 },
+  9: { R: 16, D: 18, H: 9 },
+  10: { R: 20, D: 19, H: 10 },
+  11: { R: 17, D: 18, H: 9 },
+};
+
+/** Phòng đã chuyển sang roomConfig. */
+export const PHASE5_ROOMS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+
+/**
+ * Điều chỉnh có lý do khi roomConfig không chứa nổi hiện vật đã chốt (mét thật). Ghi rõ để người duyệt thấy.
+ * Phòng 06: roomConfig giả định Brachiosaurus cao ≈ 13 m; 04/12 đã chốt bộ xương dài 22 m giữ cổ dựng → cao ≈ 22,4 m.
+ * Quy tắc của roomConfig: trần ≥ hiện vật cao nhất + 3–4 m → đỉnh vòm 27 m (tường giữ 12 m như roomConfig).
+ */
+export const ROOM_FIT = {
+  6: { depth: 53, domeTop: 27, why: 'bộ xương Brachiosaurus 22 m cổ dựng cao ≈ 22,9 m (trần ≥ hiện vật + 3–4 m → đỉnh vòm 27 m); Brachiosaurus phục dựng trưng bày ×1,5 dài 31,5 m đặt dọc lối giữa cần sâu 53 m' },
+  // 05/12 (Nghia: "nhiều phòng quá rộng so với số lượng hiện vật"): thu theo số và cỡ hiện vật, không theo roomConfig chung.
+  2: { width: 22, depth: 24, why: 'ít hiện vật (Dunkleosteus 6 m + 2 mẫu nhỏ + 3 tủ): thu hẹp cho đầy phòng' },
+  3: { width: 28, depth: 28, wallHeight: 10, domeTop: 14, why: 'rừng than đá: 3 cây Lepidodendron cao 9,3 m, tán ≈ 6,7 m (tường 10 m, vòm 14 m, rộng 28 m để tán không chạm tường)' },
+  4: { width: 26, depth: 28, why: '5 con vật Permi + tủ: thu hẹp cho đầy phòng' },
+  5: { width: 26, depth: 30, why: 'Plateosaurus phục dựng + bộ xương ×1,5 dài ≈ 10 m: giữ sâu 30 m, thu hẹp ngang' },
+  8: { width: 30, depth: 34, wallHeight: 9, domeTop: 14, why: 'bộ xương Mosasaurus ×1,5 dài ≈ 18 m ở hậu cung cần rộng 30 m' },
+  9: { width: 20, depth: 22, why: 'chỉ 2 hiện vật + 1 tủ tường: phòng nhỏ nhất' },
+  10: { width: 26, depth: 28, why: 'voi ma mút + bộ xương + ngà + tủ hộp sọ: thu hẹp cho đầy phòng' },
+  11: { width: 22, depth: 24, why: 'chủ yếu hộp sọ và tượng bán thân: phòng nhỏ' },
+  7: { width: 40, depth: 42, why: 'trưng bày ×1,5: bộ xương T. rex dài 18,5 m đặt dọc lối giữa (sâu 42 m), Triceratops 12,8 m đặt ngang bên phải cách tường ≥ 3 m (rộng 40 m)' },
+};
+
+/**
+ * Bố trí hiện vật (mét thật, gốc ở tâm hậu cung, +z hướng ra cửa; x âm = bên trái khi đứng ở cửa nhìn vào).
+ * Hiện vật lớn đặt dọc hai bên lối giữa (along: 'z'; yaw ±90° chọn theo hướng gốc của từng GLB để đầu quay ra cửa), lối giữa rộng ≈ 5–7 m nhìn thẳng tới hiện vật chính ở hậu cung.
+ * Khóa = id ô trưng bày (slot). Hiện vật chính và tủ hóa thạch giữ cách đặt chung.
+ */
+export const ROOM_LAYOUT = {
+  1: {
+    trilobite: { x: -4.5, z: 2 },
+    hallucigenia: { x: 4.5, z: 2 },
+    opabinia: { x: 4.5, z: 8 },
+  },
+  6: {
+    brachiosaurus: { x: -6, z: 13.4, along: 'z', yaw: -Math.PI / 2 },
+    stegosaurus: { x: 5.8, z: 4.4, along: 'z', yaw: -Math.PI / 2 },
+    ceratosaurus: { x: 5.8, z: 19.6, along: 'z' },
+    archaeopteryx: { x: 13, z: 4 },
+    rhamphorhynchus: { x: 13, z: 13 },
+  },
+  3: {
+    'lepidodendron-grove-a': { x: -8, z: 0 },
+    'lepidodendron-grove-b': { x: 8, z: 0 },
+    lepidodendron: { x: 6, z: 8, w: 5 }, // cây trên bệ: bệ 5 m, tán ở trên cao
+    meganeura: { x: -6.5, z: 8 },
+  },
+  4: {
+    dimetrodon: { x: -5, z: 1 },
+    edaphosaurus: { x: -5, z: 7.5 },
+    lystrosaurus: { x: 5, z: 1 },
+    inostrancevia: { x: 5, z: 7.5 },
+  },
+  5: {
+    plateosaurus: { x: -5.5, z: 7, along: 'z' },
+    coelophysis: { x: 5.5, z: 0.5 },
+  },
+  8: {
+    'mosasaurus-skeleton': { bboxCenter: true }, // bộ xương bơi: căn theo hộp bao, không theo vây
+    mosasaurus: { x: -7, z: 8.5, along: 'z' },
+    ammonite: { x: 3.5, z: 3 },
+    ichthyosaurus: { x: 9.5, z: 0 },
+    plesiosaurus: { x: 9.5, z: 7.5 },
+    megalodon: { x: 8.5, z: 14.5 },
+  },
+  10: {
+    mammoth: { x: -5, z: 2, along: 'z' },
+    'woolly-rhino': { x: -5.5, z: 11, along: 'z' },
+    smilodon: { x: 5.5, z: 7 },
+  },
+  7: {
+    'trex-skeleton': { x: -5.6, z: 11, along: 'z', yaw: -Math.PI / 2 },
+    triceratops: { x: 9.8, z: 3.5 },
+    ankylosaurus: { x: 8.7, z: 10.8 },
+    pteranodon: { x: 8, z: 17.2 },
+    quetzalcoatlus: { x: -12.6, z: 12, along: 'z' },
+  },
+};
+
+/**
+ * 05/12 (Nghia duyệt "phóng to có nhãn"): hệ số phóng riêng trong phòng, nhãn tự ghi "Mô hình phóng to ×N · thật dài …".
+ * lift = độ cao cột đỡ (mét thật) để mẫu "đang bơi". Chỉ áp trong phòng đó; sảnh và PaleoDex giữ kích thước theo realScale.
+ */
+export const ROOM_BOOST = {
+  1: {
+    anomalocaris: { boost: 5, lift: 0.9 }, // 38 cm -> 1,9 m
+    trilobite: { boost: 8 },               // 9 cm -> 72 cm
+    hallucigenia: { boost: 20 },           // 3,5 cm -> 70 cm
+    opabinia: { boost: 10 },               // 7 cm -> 70 cm
+  },
+};
+
+/** Vị trí đặt riêng cho một ô trưng bày (mét thật) ở phòng đã chuyển, hoặc null. */
+export function roomLayout(zone, slotId) {
+  if (!roomsizeEnabled() || !PHASE5_ROOMS.includes(zone)) return null;
+  return ROOM_LAYOUT[zone]?.[slotId] || null;
+}
+
+export function roomsizeEnabled() {
+  try { return new URLSearchParams(globalThis.location?.search || '').get('roomsize') !== '0'; } catch { return true; }
+}
+
+/** Kích thước một phòng theo roomConfig, đổi sang đơn vị cảnh. */
+export function dimsFromConfig(zone, ws = WORLD_SCALE) {
+  const c = { ...(roomConfig[zone] || roomConfig.default), ...(ROOM_FIT[zone] || {}) };
+  const R = +(c.width / 2 * ws).toFixed(2);
+  const D = +(c.depth * ws - R).toFixed(2);
+  const H = +(c.wallHeight * ws).toFixed(2);
+  const out = { R, D, H, config: { width: c.width, depth: c.depth, wallHeight: c.wallHeight, domeTop: c.domeTop }, fit: ROOM_FIT[zone]?.why || null };
+  if (c.domeTop > c.wallHeight) out.vault = { rise: +((c.domeTop - c.wallHeight) * ws).toFixed(2) };
+  return out;
+}
+
+/** Kích thước phòng đang dùng (đơn vị cảnh). */
+export function galleryDims(zone) {
+  if (roomsizeEnabled() && PHASE5_ROOMS.includes(zone)) return dimsFromConfig(zone);
+  return { ...(LEGACY_GALLERY_DIMS[zone] || { R: 20, D: 20, H: 9.5 }) };
+}

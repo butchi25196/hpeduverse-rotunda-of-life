@@ -294,3 +294,26 @@ export function pilotScaleNote(sizeM, boost) {
 }
 /** QA: FOV dọc thử nghiệm (?fov=50..70); null = giữ mặc định 68°. */
 export function qaFov() { const v = parseFloat(qp().get('fov')); return v >= 40 && v <= 75 ? v : null; }
+
+/**
+ * 05/12 · Hóa thạch treo tường dạng ảnh (.webp) — cách hiển thị Nghia duyệt 03/12 (tấm phẳng trong tủ kính treo tường,
+ * khung dùng chung). Dùng khi ô `<loài>-wall-fossil` chưa có GLB. Đường dẫn lấy đúng tên file trong repo.
+ */
+export const WALL_IMAGES = {
+  'dunkleosteus-wall-fossil': 'assets/exhibits/02/dunkleosteus-wall-fossil.webp',
+  'tiktaalik-wall-fossil': 'assets/exhibits/02/tiktaalik-wall-fossil.webp',
+  'dimetrodon-wall-fossil': 'assets/exhibits/04/dimetrodon-wall-fossil.webp',
+  'lystrosaurus-wall-fossil': 'assets/exhibits/04/lystrosaurus-wall-fossil.webp',
+  'coelophysis-wall-fossil': 'assets/exhibits/05/coelophysis-wall-fossil.webp',
+  'plateosaurus-wall-fossil': 'assets/exhibits/05/plateosaurus-wall-fossil.webp',
+  'brachiosaurus-wall-fossil': 'assets/exhibits/06/brachiosaurus-wall-fossil.webp',
+  'stegosaurus-wall-fossil': 'assets/exhibits/06/stegosaurus-wall-fossil.webp',
+  'trex-wall-fossil': 'assets/exhibits/07/trex-wall-fossil.webp',
+  'triceratops-wall-fossil': 'assets/exhibits/07/triceratops-wall-fossil.webp',
+  'ammonite-wall-fossil': 'assets/exhibits/08/ammonite-wall-fossil.webp',
+  'mosasaurus-wall-fossil': 'assets/exhibits/08/mosasaurus-wall-fossil.webp',
+  'meteorite-wall-fossil': 'assets/exhibits/09/meteorite-wall-fossil.webp',
+  'mammoth-wall-fossil': 'assets/exhibits/10/mammoth-wall-fossil.webp',
+  'smilodon-wall-fossil': 'assets/exhibits/10/smilodon-wall-fossil.webp',
+  'homo-erectus-wall-fossil': 'assets/exhibits/11/homo-erectus-wall.webp',
+};

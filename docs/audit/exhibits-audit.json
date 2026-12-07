@@ -1,9 +1,12 @@
 {
-  "when": "2026-12-04T07:03:19.491Z",
-  "note": "Giai đoạn 4: kích thước theo realScale.js qua normalizeExhibit (chế độ trưng bày cho khủng long lớn). Đo bằng AABB trên SwiftShader; giao nhau/góc nghiêng là ước lượng.",
+  "when": "2026-12-04T08:54:34.942Z",
+  "note": "Giai đoạn 5: thêm kiểm tra mặt bằng (trong tường, dưới trần, lối giữa các đảo trưng bày ≥ 3 m, giữa đảo và vật sát tường ≥ 1,5 m; chỉ tính lỗi ở phòng đã chuyển roomConfig). Giai đoạn 4: kích thước theo realScale.js qua normalizeExhibit (chế độ trưng bày cho khủng long lớn). Đo bằng AABB trên SwiftShader; giao nhau/góc nghiêng là ước lượng.",
   "thresholds": {
     "size": 0.15,
-    "gap_m": 0.01
+    "gap_m": 0.01,
+    "aisle_m": 3,
+    "aisleWall_m": 1.5,
+    "wallBand_m": 2
   },
   "totals": {
     "rooms": 12,
@@ -14,6 +17,7 @@
     {
       "zone": 0,
       "worldScale": 1,
+      "layout": null,
       "screenshot": "docs/audit/exhibits/room-00.jpg",
       "slots": 7,
       "loaded": 6,
@@ -138,6 +142,22 @@
     {
       "zone": 1,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": true,
+        "size_m": {
+          "width": 22,
+          "depth": 26,
+          "wall": 7,
+          "top": 10
+        },
+        "fit": null,
+        "obstacles": 15,
+        "minAisle_m": 2.7,
+        "narrow": [],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 0
+      },
       "screenshot": "docs/audit/exhibits/room-01.jpg",
       "slots": 7,
       "loaded": 7,
@@ -168,7 +188,7 @@
           "id": "trilobite",
           "path": "assets/exhibits/01/trilobite.glb",
           "dims_m": [
-            0.199,
+            0.2,
             0.07,
             0.147
           ],
@@ -181,8 +201,8 @@
           "realSize": 0.2,
           "boost": 1,
           "axis": "length",
-          "measured_m": 0.199,
-          "ratio": 0.997
+          "measured_m": 0.2,
+          "ratio": 1.001
         },
         {
           "id": "hallucigenia",
@@ -202,15 +222,15 @@
           "boost": 6,
           "axis": "length",
           "measured_m": 0.21,
-          "ratio": 0.999
+          "ratio": 1.002
         },
         {
           "id": "opabinia",
           "path": "assets/exhibits/01/opabinia.glb",
           "dims_m": [
-            0.277,
+            0.276,
             0.071,
-            0.082
+            0.081
           ],
           "boostInScene": 1,
           "errors": [],
@@ -221,8 +241,8 @@
           "realSize": 0.07,
           "boost": 4,
           "axis": "length",
-          "measured_m": 0.277,
-          "ratio": 0.99
+          "measured_m": 0.276,
+          "ratio": 0.987
         },
         {
           "id": "anomalocaris-fossil",
@@ -278,6 +298,22 @@
     {
       "zone": 2,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": false,
+        "size_m": {
+          "width": 26.4,
+          "depth": 26.4,
+          "wall": 6.6,
+          "top": 6.6
+        },
+        "fit": null,
+        "obstacles": 15,
+        "minAisle_m": 2.02,
+        "narrow": [],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 0
+      },
       "screenshot": "docs/audit/exhibits/room-02.jpg",
       "slots": 7,
       "loaded": 4,
@@ -370,6 +406,59 @@
     {
       "zone": 3,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": false,
+        "size_m": {
+          "width": 26.4,
+          "depth": 26.4,
+          "wall": 10.3,
+          "top": 10.3
+        },
+        "fit": null,
+        "obstacles": 18,
+        "minAisle_m": 0.4,
+        "narrow": [
+          {
+            "gap_m": 0.4,
+            "need_m": 1.5,
+            "a": {
+              "x": 9.1,
+              "z": 1,
+              "rx": 8.1,
+              "rz": 2.9,
+              "wall": true
+            },
+            "b": {
+              "x": 13.32,
+              "z": -3.6,
+              "rx": 1.1500000000000001,
+              "rz": 1.1500000000000001,
+              "wall": false
+            }
+          },
+          {
+            "gap_m": 2.53,
+            "need_m": 3,
+            "a": {
+              "x": -9.18,
+              "z": 1,
+              "rx": 0.9272727272727272,
+              "rz": 0.6909090909090909,
+              "wall": false
+            },
+            "b": {
+              "x": -13.32,
+              "z": -3.6,
+              "rx": 1.1500000000000001,
+              "rz": 1.1500000000000001,
+              "wall": false
+            }
+          }
+        ],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 2
+      },
       "screenshot": "docs/audit/exhibits/room-03.jpg",
       "slots": 10,
       "loaded": 10,
@@ -539,7 +628,8 @@
           "errors": [],
           "warnings": [
             "chưa có trong realScale.js",
-            "giao nhau (AABB) với meganeura: 0.044 m³"
+            "giao nhau (AABB) với meganeura: 0.044 m³",
+            "mặt bằng: chạm/xuyên tường"
           ],
           "gap_m": 0,
           "thinAxis": "z"
@@ -556,7 +646,8 @@
           "errors": [],
           "warnings": [
             "chưa có trong realScale.js",
-            "giao nhau (AABB) với lepidodendron: 89.004 m³"
+            "giao nhau (AABB) với lepidodendron: 89.004 m³",
+            "mặt bằng: chạm/xuyên tường"
           ],
           "gap_m": 0,
           "thinAxis": "z"
@@ -567,6 +658,42 @@
     {
       "zone": 4,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": false,
+        "size_m": {
+          "width": 29.3,
+          "depth": 28.6,
+          "wall": 7.3,
+          "top": 7.3
+        },
+        "fit": null,
+        "obstacles": 19,
+        "minAisle_m": 1.45,
+        "narrow": [
+          {
+            "gap_m": 1.45,
+            "need_m": 1.5,
+            "a": {
+              "x": 10.4,
+              "z": 10,
+              "rx": 2.9863636363636363,
+              "rz": 1.4545454545454546,
+              "wall": false
+            },
+            "b": {
+              "x": 16.5,
+              "z": 12.5,
+              "rx": 1.1300000000000001,
+              "rz": 1.1300000000000001,
+              "tag": "case",
+              "wall": true
+            }
+          }
+        ],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 1
+      },
       "screenshot": "docs/audit/exhibits/room-04.jpg",
       "slots": 11,
       "loaded": 8,
@@ -734,6 +861,42 @@
     {
       "zone": 5,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": false,
+        "size_m": {
+          "width": 32.3,
+          "depth": 30.8,
+          "wall": 8.1,
+          "top": 8.1
+        },
+        "fit": null,
+        "obstacles": 15,
+        "minAisle_m": 0.91,
+        "narrow": [
+          {
+            "gap_m": 0.91,
+            "need_m": 1.5,
+            "a": {
+              "x": -11.22,
+              "z": 1,
+              "rx": 5.372727272727272,
+              "rz": 2.409090909090909,
+              "wall": false
+            },
+            "b": {
+              "x": -18.5,
+              "z": 5.5,
+              "rx": 1.1300000000000001,
+              "rz": 1.1300000000000001,
+              "tag": "case",
+              "wall": true
+            }
+          }
+        ],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 1
+      },
       "screenshot": "docs/audit/exhibits/room-05.jpg",
       "slots": 7,
       "loaded": 5,
@@ -844,51 +1007,61 @@
     {
       "zone": 6,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": true,
+        "size_m": {
+          "width": 40,
+          "depth": 48,
+          "wall": 12,
+          "top": 27
+        },
+        "fit": "bộ xương Brachiosaurus 22 m cổ dựng cao ≈ 22,4 m (trần ≥ hiện vật + 3–4 m → đỉnh vòm 27 m); Brachiosaurus phục dựng dài 26 m đặt dọc lối giữa cần sâu 48 m",
+        "obstacles": 17,
+        "minAisle_m": 3.23,
+        "narrow": [],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 0
+      },
       "screenshot": "docs/audit/exhibits/room-06.jpg",
       "slots": 9,
       "loaded": 5,
       "errors": 0,
-      "deferred": [
-        {
-          "id": "brachiosaurus-skeleton",
-          "why": "thu nhỏ để vừa trần phòng (×0.90) — chờ Giai đoạn 5 (nâng vòm / roomConfig)"
-        }
-      ],
+      "deferred": [],
       "items": [
         {
           "id": "brachiosaurus-skeleton",
           "path": "assets/skeletons/brachiosaurus-skeleton.glb",
           "dims_m": [
-            19.895,
-            20.291,
-            5.513
+            22,
+            22.437,
+            6.097
           ],
           "boostInScene": 1,
           "errors": [],
           "warnings": [],
           "gap_m": 0,
           "thinAxis": "z",
-          "limitedBy": "ceiling",
+          "limitedBy": null,
           "realSize": 22,
           "boost": 1,
           "axis": "length",
-          "measured_m": 19.895,
-          "ratio": 0.904,
-          "deferred": "thu nhỏ để vừa trần phòng (×0.90) — chờ Giai đoạn 5 (nâng vòm / roomConfig)"
+          "measured_m": 22,
+          "ratio": 1
         },
         {
           "id": "brachiosaurus",
           "path": "assets/exhibits/06/brachiosaurus.glb",
           "dims_m": [
-            26.25,
+            3.917,
             14.739,
-            3.917
+            26.25
           ],
           "boostInScene": 1,
           "errors": [],
           "warnings": [],
           "gap_m": 0,
-          "thinAxis": "z",
+          "thinAxis": "x",
           "limitedBy": null,
           "realSize": 21,
           "boost": 1.1,
@@ -900,40 +1073,40 @@
           "id": "stegosaurus",
           "path": "assets/exhibits/06/stegosaurus.glb",
           "dims_m": [
-            11.249,
+            1.581,
             4.561,
-            1.581
+            11.25
           ],
           "boostInScene": 1,
           "errors": [],
           "warnings": [],
           "gap_m": 0,
-          "thinAxis": "z",
+          "thinAxis": "x",
           "limitedBy": null,
           "realSize": 9,
           "boost": 1.1,
           "axis": "length",
-          "measured_m": 11.249,
+          "measured_m": 11.25,
           "ratio": 1
         },
         {
           "id": "ceratosaurus",
           "path": "assets/exhibits/06/ceratosaurus.glb",
           "dims_m": [
-            7.501,
+            0.923,
             2.302,
-            0.923
+            7.5
           ],
           "boostInScene": 1,
           "errors": [],
           "warnings": [],
           "gap_m": 0,
-          "thinAxis": "z",
+          "thinAxis": "x",
           "limitedBy": null,
           "realSize": 6,
           "boost": 1.1,
           "axis": "length",
-          "measured_m": 7.501,
+          "measured_m": 7.5,
           "ratio": 1
         },
         {
@@ -967,6 +1140,22 @@
     {
       "zone": 7,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": true,
+        "size_m": {
+          "width": 36,
+          "depth": 40,
+          "wall": 10,
+          "top": 15
+        },
+        "fit": "bộ xương T. rex dài 15,4 m đặt dọc lối giữa, chừa lối 3 m tới hậu cung và tới cửa → sâu 40 m",
+        "obstacles": 17,
+        "minAisle_m": 2,
+        "narrow": [],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 0
+      },
       "screenshot": "docs/audit/exhibits/room-07.jpg",
       "slots": 9,
       "loaded": 5,
@@ -997,15 +1186,15 @@
           "id": "trex-skeleton",
           "path": "assets/exhibits/07/trex-skeleton.glb",
           "dims_m": [
-            15.375,
+            2.386,
             4.617,
-            2.386
+            15.375
           ],
           "boostInScene": 1,
           "errors": [],
           "warnings": [],
           "gap_m": 0,
-          "thinAxis": "z",
+          "thinAxis": "x",
           "limitedBy": null,
           "realSize": 12.3,
           "boost": 1.1,
@@ -1039,7 +1228,7 @@
           "dims_m": [
             10.625,
             4.444,
-            2.515
+            2.516
           ],
           "boostInScene": 1,
           "errors": [],
@@ -1084,6 +1273,41 @@
     {
       "zone": 8,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": false,
+        "size_m": {
+          "width": 32.3,
+          "depth": 30.1,
+          "wall": 8.1,
+          "top": 8.1
+        },
+        "fit": null,
+        "obstacles": 17,
+        "minAisle_m": 1.15,
+        "narrow": [
+          {
+            "gap_m": 1.15,
+            "need_m": 1.5,
+            "a": {
+              "x": 0,
+              "z": -10.120000000000001,
+              "rx": 11.327272727272726,
+              "rz": 3.74,
+              "wall": false
+            },
+            "b": {
+              "x": -16.200000000000003,
+              "z": -4.18,
+              "rx": 3.300000000000001,
+              "rz": 2.9,
+              "wall": true
+            }
+          }
+        ],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 1
+      },
       "screenshot": "docs/audit/exhibits/room-08.jpg",
       "slots": 9,
       "loaded": 2,
@@ -1144,6 +1368,22 @@
     {
       "zone": 9,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": false,
+        "size_m": {
+          "width": 23.5,
+          "depth": 24.9,
+          "wall": 6.6,
+          "top": 6.6
+        },
+        "fit": null,
+        "obstacles": 13,
+        "minAisle_m": 10.02,
+        "narrow": [],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 0
+      },
       "screenshot": "docs/audit/exhibits/room-09.jpg",
       "slots": 5,
       "loaded": 2,
@@ -1192,6 +1432,41 @@
     {
       "zone": 10,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": false,
+        "size_m": {
+          "width": 29.3,
+          "depth": 28.6,
+          "wall": 7.3,
+          "top": 7.3
+        },
+        "fit": null,
+        "obstacles": 16,
+        "minAisle_m": 1.16,
+        "narrow": [
+          {
+            "gap_m": 1.16,
+            "need_m": 1.5,
+            "a": {
+              "x": -10.2,
+              "z": 1,
+              "rx": 4.281818181818181,
+              "rz": 1.9727272727272729,
+              "wall": false
+            },
+            "b": {
+              "x": -16.5,
+              "z": 5.5,
+              "rx": 2.2227272727272727,
+              "rz": 0.95,
+              "wall": true
+            }
+          }
+        ],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 1
+      },
       "screenshot": "docs/audit/exhibits/room-10.jpg",
       "slots": 10,
       "loaded": 6,
@@ -1306,6 +1581,22 @@
     {
       "zone": 11,
       "worldScale": 1.3636,
+      "layout": {
+        "converted": false,
+        "size_m": {
+          "width": 24.9,
+          "depth": 25.7,
+          "wall": 6.6,
+          "top": 6.6
+        },
+        "fit": null,
+        "obstacles": 15,
+        "minAisle_m": 3.25,
+        "narrow": [],
+        "outside": 0,
+        "errors": 0,
+        "warnings": 0
+      },
       "screenshot": "docs/audit/exhibits/room-11.jpg",
       "slots": 14,
       "loaded": 12,

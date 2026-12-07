@@ -12,6 +12,8 @@ import { realScale, BIG_ANIMAL_BOOST, grandeurConfig, displayConfig } from '../d
 const qp = () => { try { return new URLSearchParams(globalThis.location?.search || ''); } catch { return new URLSearchParams(); } };
 /** Chế độ trưng bày cho khủng long lớn: bật mặc định (quyết định 04/12), ?showcase=0 để tắt. */
 export const SHOWCASE = (() => { const v = qp().get('showcase'); return v === null ? true : v !== '0'; })();
+/** Xem thử hệ số trưng bày khác: ?showcase=1.5 (chỉ để so sánh ảnh, mặc định theo grandeurConfig). */
+const SHOWCASE_BOOST = (() => { const v = parseFloat(qp().get('showcase')); return v > 1 && v <= 3 ? v : null; })();
 
 /** Mục realScale cho một id slot (null nếu chưa có). Bộ xương chưa có mục riêng dùng số đo của chính loài đó
  *  (cùng một con vật, ví dụ mosasaurus-skeleton -> mosasaurus), giá đỡ khung thép. */
@@ -21,11 +23,17 @@ export const realSpec = (id) => {
   return base ? { ...base, pose: 'mounted', mount: 'armature', derivedFrom: id.replace(/-skeleton$/, '') } : null;
 };
 
+/** 05/12: hệ số phóng riêng theo phòng (ví dụ phòng 01 phóng to mẫu nhỏ có nhãn). Đặt khi vào phòng, null ở sảnh/studio. */
+let ZONE_OVERRIDE = null;
+export function setZoneOverrides(map) { ZONE_OVERRIDE = map || null; }
+const zoneOv = (id) => (ZONE_OVERRIDE && ZONE_OVERRIDE[id]) || null;
+
 /** Hệ số hiển thị thực dùng trong cảnh cho id (gồm chế độ trưng bày). */
 export function effectiveBoost(id) {
   const rs = realSpec(id); if (!rs) return 1;
+  if (zoneOv(id)?.boost) return zoneOv(id).boost;
   const b = rs.boost || 1;
-  if (SHOWCASE && grandeurConfig.showcaseMode && b === BIG_ANIMAL_BOOST) return grandeurConfig.showcaseMode.bigAnimalBoost;
+  if (SHOWCASE && grandeurConfig.showcaseMode && b === BIG_ANIMAL_BOOST) return SHOWCASE_BOOST || grandeurConfig.showcaseMode.bigAnimalBoost;
   return b;
 }
 const fmtNum = (v) => (v >= 10 ? Math.round(v * 10) / 10 : Math.round(v * 100) / 100).toLocaleString('vi-VN');
@@ -36,7 +44,7 @@ export function realScaleNote(id) {
   const rs = realSpec(id); if (!rs) return '';
   const real = `${AXIS_WORD[rs.axis] || 'dài'} ${fmtLen(rs.realSize)}`;
   const b = effectiveBoost(id);
-  if (b > 1.2 && rs.boost > 1.2) return `${rs.label || `Mô hình phóng to ×${fmtNum(b)}`} · thật ${real}`;
+  if (b > 1.2 && (rs.boost > 1.2 || zoneOv(id)?.boost)) return `${(!zoneOv(id) && rs.label) || `Mô hình phóng to ×${fmtNum(b)}`} · thật ${real}`;
   if (b > 1.001) return `Kích thước thật: ${real} · Trưng bày ×${fmtNum(b)}`;
   return `Kích thước thật · ${real}`;
 }
@@ -165,6 +173,7 @@ const part = (g, m, name) => { const o = new THREE.Mesh(GEO[g], mat(m)); o.name 
 
 /** Độ nâng (đơn vị cảnh) giá đỡ tạo ra giữa mặt đỡ và đáy hiện vật. */
 export function mountLift(id, u) {
+  if (zoneOv(id)?.lift) return zoneOv(id).lift * u; // cột đỡ cao: mẫu "đang bơi"
   const m = realSpec(id)?.mount;
   if (m === 'cradle') return 0.02 * u;
   if (m === 'pin') return 0.08 * u;
