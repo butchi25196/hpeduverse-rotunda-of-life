@@ -166,6 +166,8 @@ const ZONES = process.env.ROOMS ? process.env.ROOMS.split(',').map(Number) : [0,
     console.log(`Không gian ${String(zone).padStart(2, '0')}: ${items.length} mô hình, ${errors} lỗi${deferred.length ? `, ${deferred.length} chờ Giai đoạn 5` : ''}`);
     for (const it of items) for (const e of it.errors) console.log(`   ✗ ${it.id}: ${e}`);
     if (layout) console.log(`   mặt bằng ${layout.converted ? '(roomConfig)' : '(V5 cũ)'}: ${layout.size_m.width}×${layout.size_m.depth} m, tường ${layout.size_m.wall} m, đỉnh ${layout.size_m.top} m · lối đi hẹp nhất ${layout.minAisle_m} m · ${layout.narrow.length} lối hẹp hơn quy định · ${layout.outside} vật cản ngoài tường`);
+    // 07/12: in rõ từng lối hẹp (mét thật, tâm vật cản) để sửa ROOM_LAYOUT/ROOM_FIT nhanh
+    if (layout) for (const g of layout.narrow) { const f = (o) => `${o.tag || '?'}(${(o.x / ws).toFixed(1)}, ${(o.z / ws).toFixed(1)}) ±${(o.rx / ws).toFixed(1)}×${(o.rz / ws).toFixed(1)}`; console.log(`     · ${g.gap_m} < ${g.need_m} m: ${f(g.a)} ↔ ${f(g.b)}`); }
   }
 
   const unmeasured = species.filter((s) => s.size === 1 && !s.measure).map((s) => ({ id: s.id, name: s.name, room: s.room, inRealScale: !!realScale[s.id] }));

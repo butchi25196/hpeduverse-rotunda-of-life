@@ -28,6 +28,14 @@ let ZONE_OVERRIDE = null;
 export function setZoneOverrides(map) { ZONE_OVERRIDE = map || null; }
 const zoneOv = (id) => (ZONE_OVERRIDE && ZONE_OVERRIDE[id]) || null;
 
+/** 07/12 (Nghia: "kích thước các vật trong phòng trưng bày phải thật hoành tráng"): hệ số phóng theo phòng cho hiện vật
+ *  CHƯA có số đo trong realScale (mammoth, thiên thạch…). Chỉ nhân cỡ hiển thị, không suy ra số đo thật; nhãn ghi "Mô hình phóng to ×N". */
+export function zoneDisplayBoost(id) {
+  if (realSpec(id)) return 1;
+  const b = zoneOv(id)?.boost;
+  return b > 1 ? b : 1;
+}
+
 /** Hệ số hiển thị thực dùng trong cảnh cho id (gồm chế độ trưng bày). */
 export function effectiveBoost(id) {
   const rs = realSpec(id); if (!rs) return 1;

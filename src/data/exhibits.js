@@ -144,7 +144,7 @@ export const REPO_MODELS = {
  */
 import { species as speciesList } from './species.js';
 import { realScale } from './realScale.js';
-import { realScaleNote, realSpec } from '../scene/normalizeExhibit.js';
+import { realScaleNote, realSpec, zoneDisplayBoost, effectiveBoost } from '../scene/normalizeExhibit.js';
 
 export const EXTRA_SPECIES = [
   { id: 'coal-specimen', name: 'Mẫu than đá', size: 0.5, measure: false, room: 3, fossil: true, source: '', review: true,
@@ -187,6 +187,8 @@ export const GALLERY_SCALE = WORLD_SCALE * DISPLAY_GRANDEUR;
 export function scaleNote(id) {
   // Giai đoạn 4: hiện vật có trong realScale.js dùng chung realSize (kích thước thật / trưng bày ×N / mô hình phóng to ×N).
   if (realSpec(id)) return realScaleNote(id);
+  const zb = zoneDisplayBoost(id);
+  if (zb > 1) return `Mô hình phóng to ×${(Math.round(zb * 100) / 100).toLocaleString('vi-VN')} để trưng bày`;
   const m = REPO_MODELS[id]; if (!m) return '';
   if (m.scaleNote) return m.scaleNote;
   const sp = speciesList.find((x) => x.id === id);
@@ -231,6 +233,21 @@ const SPECIES_EXTRA = {
 const MODE_LABEL = { life: 'Phục dựng sinh vật', skeleton: 'Bộ xương', fossil: 'Hóa thạch', wall: 'Hóa thạch phiến', tooth: 'Răng hóa thạch', tusk: 'Ngà', skull: 'Hộp sọ', bust: 'Chân dung', specimen: 'Mẫu vật' };
 const MODE_ORDER = ['life', 'skeleton', 'fossil', 'wall', 'tooth', 'tusk', 'skull', 'bust', 'specimen'];
 /** Loài trong hồ sơ (s: bản ghi species) -> danh sách chế độ quan sát có tài nguyên hợp lệ, phục dựng sống đứng đầu. */
+/** 07/12: số đo hiển thị trong hồ sơ — một nguồn với PaleoDex 3D và "So sánh với người 1,80 m" (realScale trước, species.js sau),
+ *  để hồ sơ không ghi 2,5 m trong khi khung so sánh và biển tên ghi 2,7 m. display: hệ số phóng trong phòng trưng bày (nếu có);
+ *  roomBoost = ROOM_BOOST của phòng chứa hiện vật (truyền từ v5-app để tránh vòng import). */
+export function referenceSize(s, roomBoost = 0) {
+  if (!s) return null;
+  const id = s.id === 'brachiosaurus-skeleton' ? 'brachiosaurus' : s.id;
+  const rs = realScale[id];
+  const size = rs ? rs.realSize : (s.measure && s.size > 0 ? s.size : null);
+  if (!(size > 0)) return null;
+  const word = rs?.axis === 'height' ? 'Chiều cao' : rs?.axis === 'wingspan' ? 'Sải cánh' : 'Chiều dài';
+  const fmt = (v) => (v < 1 ? `${Math.round(v * 1000) / 10} cm` : `${Math.round(v * 100) / 100} m`).replace('.', ',');
+  const b = roomBoost > 1 ? roomBoost : rs ? effectiveBoost(id) : 1;
+  return { size, word, text: fmt(size), display: b > 1.001 ? `phóng to ×${String(Math.round(b * 100) / 100).replace('.', ',')} (${fmt(size * b)})` : '' };
+}
+
 export function speciesModes(s) {
   if (!s) return [];
   const id = s.id === 'brachiosaurus-skeleton' ? 'brachiosaurus' : s.id;
