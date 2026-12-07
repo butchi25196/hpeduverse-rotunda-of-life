@@ -49,7 +49,11 @@ export const SKULL_SETS = {
 const SKULL_LENGTH = { thrinaxodon: 0.088, morganucodon: 0.031, notharctus: 0.07, aegyptopithecus: 0.093, proconsul: 0.118, 'sahelanthropus-tchadensis': 0.161, 'australopithecus-afarensis': 0.159, 'homo-habilis': 0.173, 'homo-erectus': 0.21, 'jebel-irhoud': 0.207, 'homo-neanderthalensis': 0.229, 'homo-sapiens': 0.219 };
 export const skullLen = (slotId) => SKULL_LENGTH[slotId.replace(/^skull-/, '')] || 0.2;
 /** Hộp sọ quá nhỏ để nhìn trong tủ (realScale: mẫu rất nhỏ được phóng to và PHẢI ghi nhãn). Morganucodon dài 3,1 cm. */
-export const SKULL_BOOST = { 'skull-morganucodon': 3 };
+export const SKULL_BOOST = {
+  'skull-morganucodon': 3,
+  // 08/12 (Nghia: "hộp sọ các loài linh trưởng còn quá nhỏ, tăng gấp 2,5 lần") — tủ phòng 10, nhãn ghi "mô hình phóng to ×2,5".
+  'skull-notharctus': 2.5, 'skull-aegyptopithecus': 2.5, 'skull-proconsul': 2.5,
+};
 /** Hộp sọ không thuộc nhánh người: trưng bày ở phòng hợp niên đại (04/12, theo đề xuất điều phối):
  *  Thrinaxodon (cynodont, Tam Điệp sớm, sống sót qua ranh giới Permi–Tam Điệp) -> phòng 04; Morganucodon (thú sơ khai, Tam Điệp muộn) -> 05;
  *  Notharctus, Aegyptopithecus, Proconsul (linh trưởng / vượn Tân Sinh) -> 10. [nhãn tủ, danh sách slot]. */
@@ -282,15 +286,27 @@ export function referenceSize(s, roomBoost = 0) {
   return { size, word, text: fmt(size), display: b > 1.001 ? `phóng to ×${String(Math.round(b * 100) / 100).replace('.', ',')} (${fmt(size * b)})` : '' };
 }
 
+/** Số đo có nguồn chỉ cho khung "So sánh với người 1,80 m" (mô hình phục dựng chưa có realScale). */
+const COMPARE_SIZE = {
+  // Wikipedia "Woolly mammoth" (lead): con đực cao vai 2,67–3,49 m; lấy 3 m (trong khoảng), đo đỉnh lưng-vai của mô hình.
+  mammoth: { size: 3, axis: 'height', range: 'cao vai con đực 2,67–3,49 m' },
+  // Smithsonian Human Origins, Homo erectus: "Height: Ranges from … 145 - 185 cm"; lấy 1,65 m (giữa khoảng).
+  'homo-erectus': { size: 1.65, axis: 'height', range: 'cao 1,45–1,85 m' },
+};
+
 export function speciesModes(s) {
   if (!s) return [];
   const id = s.id === 'brachiosaurus-skeleton' ? 'brachiosaurus' : s.id;
   const out = [], add = (key, mid) => {
     const m = repoModel(mid); if (!m || out.some((o) => o.path === m.path)) return;
     // Giai đoạn 4: PaleoDex đọc chung realSize (realScale.js) khi có; nếu không, số đo khoa học trong species.js.
-    const rs = realScale[mid] || realScale[id];
-    const sci = (key === 'life' || key === 'skeleton') && rs && rs.axis !== 'wingspan' ? { size: rs.realSize, axis: rs.axis === 'height' ? 'height' : 'length', review: !!s.review }
-      : (key === 'life' || key === 'skeleton') && s.measure && s.size > 0 ? { size: s.size, axis: m.height ? 'height' : 'length', review: !!s.review } : null;
+    // 08/12 (Nghia: "toàn bộ sinh vật phục dựng phải so sánh được với kích thước con người"): thêm sải cánh (thằn lằn bay,
+    // côn trùng bay) và COMPARE_SIZE (số đo có nguồn, chỉ dùng cho khung so sánh, không đổi cỡ trưng bày trong phòng).
+    const rs = realScale[mid] || realScale[id], cs = key === 'life' ? COMPARE_SIZE[id] : null;
+    const body = key === 'life' || key === 'skeleton';
+    const sci = body && rs ? { size: rs.realSize, axis: rs.axis === 'height' ? 'height' : rs.axis === 'wingspan' ? 'wingspan' : 'length', review: !!s.review }
+      : body && s.measure && s.size > 0 ? { size: s.size, axis: m.height ? 'height' : 'length', review: !!s.review }
+      : cs ? { size: cs.size, axis: cs.axis, range: cs.range, review: false } : null;
     out.push({ key, label: MODE_LABEL[key], id: mid, path: m.path, kind: KIND_LABEL[m.kind], scientific: sci, speciesName: s.name });
   };
   const own = REPO_MODELS[id];

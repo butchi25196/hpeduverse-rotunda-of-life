@@ -29,25 +29,9 @@ export const viewerCovers = () => [...views].some((v) => v.covers?.());
 const EYE = 1.6; // tầm mắt người xem (m), như camera tham quan
 const fmtM = (v) => (v < 1 ? `${Math.round(v * 100)} cm` : `${(Math.round(v * (v >= 10 ? 10 : 100)) / (v >= 10 ? 10 : 100)).toLocaleString('vi-VN')} m`);
 
-/** Nhãn chữ nổi trong cảnh (sprite) cỡ CỐ ĐỊNH trên màn hình (không phình to khi đứng gần): h ≈ tỉ lệ chiều cao khung. */
-function labelSprite(text, h = 0.042, { color = '#f2ebdd', bg = 'rgba(32,21,14,0.82)', border = '#d9bd86' } = {}) {
-  const c = document.createElement('canvas'), g = c.getContext('2d'), fs = 56, pad = 22;
-  g.font = `600 ${fs}px "Be Vietnam Pro", "Segoe UI", sans-serif`;
-  const w = Math.ceil(g.measureText(text).width) + pad * 2, hh = fs + pad * 1.4;
-  c.width = w; c.height = hh;
-  g.font = `600 ${fs}px "Be Vietnam Pro", "Segoe UI", sans-serif`;
-  g.fillStyle = bg; g.strokeStyle = border; g.lineWidth = 4;
-  const r = 18; g.beginPath(); g.roundRect ? g.roundRect(2, 2, w - 4, hh - 4, r) : g.rect(2, 2, w - 4, hh - 4); g.fill(); g.stroke();
-  g.fillStyle = color; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(text, w / 2, hh / 2 + 2);
-  const tex = new THREE.CanvasTexture(c); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
-  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, depthTest: false, transparent: true, sizeAttenuation: false }));
-  s.scale.set(h * w / hh, h, 1); s.renderOrder = 10;
-  return s;
-}
-
 /** Thước dây trên sàn dọc chiều dài [x0, x1] ở z, vạch mỗi `step` mét. */
 function floorTape(x0, x1, z, step) {
-  const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: 0xd9bd86 }), dark = new THREE.MeshBasicMaterial({ color: 0x20150e });
+  const g = new THREE.Group(), mat = new THREE.MeshBasicMaterial({ color: 0xff6036 }), dark = new THREE.MeshBasicMaterial({ color: 0x0b2b4d });
   const L = x1 - x0, band = new THREE.Mesh(new THREE.BoxGeometry(L, 0.012, 0.09), mat);
   band.position.set((x0 + x1) / 2, 0.008, z); g.add(band);
   for (let i = 0; i <= Math.floor(L / step + 1e-6); i++) {
@@ -57,6 +41,86 @@ function floorTape(x0, x1, z, step) {
   }
   for (const x of [x0, x1]) { const end = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.02, 0.5), mat); end.position.set(x, 0.012, z + 0.1); g.add(end); }
   return g;
+}
+
+/**
+ * 08/12 (Nghia: "không gian có chiều sâu hơn, trong không gian hình bán cầu úp ngược"): vòm bán cầu úp ngược sáng màu kiểu
+ * phòng thí nghiệm / cung thiên văn — trời vòm chuyển sắc từ ngà (đỉnh) xuống xám xanh (chân vòm), lưới kinh–vĩ tuyến mờ,
+ * sàn tròn sáng có vòng cự ly mỗi 5 m (khi so sánh theo mét). Một mesh vòm + một sàn + hai LineSegments: rẻ trên UHD 620.
+ */
+const DOME_TOP = new THREE.Color(0xf4efe6), DOME_HORIZON = new THREE.Color(0xc9d3db), FLOOR_C = 0xe2ddd3, NAVY = 0x0b2b4d;
+function buildDome(R, metric) {
+  const g = new THREE.Group(); g.name = 'compare-dome';
+  const geo = new THREE.SphereGeometry(R, 48, 18, 0, Math.PI * 2, 0, Math.PI / 2);
+  const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
+  for (let i = 0; i < pos.count; i++) { c.lerpColors(DOME_HORIZON, DOME_TOP, Math.pow(Math.max(0, pos.getY(i) / R), 0.6)); c.toArray(col, i * 3); }
+  geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+  g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })));
+  // lưới kinh–vĩ tuyến của vòm (gợi chiều sâu và độ cong)
+  const v = [], seg = 64;
+  for (let k = 1; k <= 4; k++) { const a = (k / 5) * Math.PI / 2, rr = R * 0.995 * Math.cos(a), y = R * 0.995 * Math.sin(a);
+    for (let i = 0; i < seg; i++) { const t0 = i / seg * Math.PI * 2, t1 = (i + 1) / seg * Math.PI * 2; v.push(Math.cos(t0) * rr, y, Math.sin(t0) * rr, Math.cos(t1) * rr, y, Math.sin(t1) * rr); } }
+  for (let m = 0; m < 16; m++) { const t = m / 16 * Math.PI * 2;
+    for (let i = 0; i < 12; i++) { const a0 = i / 12 * Math.PI / 2, a1 = (i + 1) / 12 * Math.PI / 2, r9 = R * 0.995;
+      v.push(Math.cos(t) * Math.cos(a0) * r9, Math.sin(a0) * r9, Math.sin(t) * Math.cos(a0) * r9, Math.cos(t) * Math.cos(a1) * r9, Math.sin(a1) * r9, Math.sin(t) * Math.cos(a1) * r9); } }
+  const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: NAVY, transparent: true, opacity: 0.08, fog: false, depthWrite: false })));
+  const floorM = new THREE.Mesh(new THREE.CircleGeometry(R, 72), new THREE.MeshStandardMaterial({ color: FLOOR_C, roughness: 0.92 }));
+  floorM.rotation.x = -Math.PI / 2; floorM.receiveShadow = false; g.add(floorM);
+  if (metric) { // vòng cự ly mỗi 5 m quanh tâm mẫu
+    const rv = [];
+    for (let r = 5; r < R * 0.95; r += 5) for (let i = 0; i < 96; i++) { const t0 = i / 96 * Math.PI * 2, t1 = (i + 1) / 96 * Math.PI * 2; rv.push(Math.cos(t0) * r, 0.004, Math.sin(t0) * r, Math.cos(t1) * r, 0.004, Math.sin(t1) * r); }
+    const rg = new THREE.BufferGeometry(); rg.setAttribute('position', new THREE.Float32BufferAttribute(rv, 3));
+    g.add(new THREE.LineSegments(rg, new THREE.LineBasicMaterial({ color: NAVY, transparent: true, opacity: 0.28 })));
+  }
+  return g;
+}
+function disposeTree(o) { o?.traverse((n) => { n.geometry?.dispose(); n.material?.dispose?.(); }); }
+
+/** Cột thước chiều cao (vạch mỗi 1 m, vạch đậm mỗi 5 m) dựng cạnh người: đọc chiều cao mẫu so với người. */
+function heightPole(h) {
+  const g = new THREE.Group(), H = Math.max(2, Math.ceil(h)), navy = new THREE.MeshBasicMaterial({ color: NAVY }), coral = new THREE.MeshBasicMaterial({ color: 0xff6036 });
+  const pole = new THREE.Mesh(new THREE.BoxGeometry(0.05, H, 0.05), navy); pole.position.y = H / 2; g.add(pole);
+  for (let i = 1; i <= H; i++) { const major = i % 5 === 0, t = new THREE.Mesh(new THREE.BoxGeometry(major ? 0.34 : 0.2, 0.035, 0.035), major ? coral : navy); t.position.set((major ? 0.34 : 0.2) / 2, i, 0); g.add(t); }
+  return g;
+}
+/** 08/12 (Nghia: "xóa trắng trơn mặt của ma nơ canh"): một vật liệu trắng mờ đồng nhất cho cả người tham chiếu — không còn
+ *  texture mắt, mũi, miệng; không đụng tệp GLB gốc (chỉ thay vật liệu trên bản clone). */
+const MANNEQUIN = new THREE.MeshStandardMaterial({ color: 0xf6f4ef, roughness: 0.82, metalness: 0 });
+// Mặt của human-reference.glb được tạc thẳng vào lưới (mắt, mũi, miệng), nên chỉ đổi vật liệu chưa đủ: phần đầu (từ cằm lên)
+// được kéo dần về một khối trứng nhẵn như đầu ma-nơ-canh trưng bày. Làm trên BẢN SAO hình học, tính một lần rồi dùng lại.
+const blankGeo = new WeakMap();
+function blankMannequin(o) {
+  o.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(o, true), H = box.max.y - box.min.y, top = box.max.y;
+  const neck = top - 0.135 * H, band = 0.025 * H, v = new THREE.Vector3();
+  // hộp bao phần đầu (bỏ dải cằm/cổ để vai không làm phình bề ngang)
+  const hb = new THREE.Box3();
+  o.traverse((n) => { if (!n.isMesh || blankGeo.has(n.geometry)) return; const pa = n.geometry.attributes.position;
+    for (let i = 0; i < pa.count; i += 7) { v.fromBufferAttribute(pa, i).applyMatrix4(n.matrixWorld); if (v.y > top - 0.1 * H) hb.expandByPoint(v); } });
+  const c = hb.isEmpty() ? null : new THREE.Vector3((hb.min.x + hb.max.x) / 2, top - 0.0675 * H, (hb.min.z + hb.max.z) / 2);
+  const r = c && new THREE.Vector3(Math.max(0.02 * H, (hb.max.x - hb.min.x) / 2 * 0.92), 0.0675 * H, Math.max(0.02 * H, (hb.max.z - hb.min.z) / 2 * 0.92));
+  o.traverse((n) => {
+    if (!n.isMesh) return;
+    n.material = MANNEQUIN; n.castShadow = false;
+    if (blankGeo.has(n.geometry)) { n.geometry = blankGeo.get(n.geometry); return; }
+    const src = n.geometry; if (!c) { blankGeo.set(src, src); return; }
+    const g = src.clone(); g.deleteAttribute('color');
+    const pa = g.attributes.position, na = g.attributes.normal, inv = n.matrixWorld.clone().invert(), nm = new THREE.Matrix3().getNormalMatrix(inv);
+    const d = new THREE.Vector3(), q = new THREE.Vector3(), nn = new THREE.Vector3();
+    let touched = false;
+    for (let i = 0; i < pa.count; i++) {
+      v.fromBufferAttribute(pa, i).applyMatrix4(n.matrixWorld); if (v.y <= neck) continue;
+      const t = Math.min(1, (v.y - neck) / band), w = t * t * (3 - 2 * t);
+      d.set((v.x - c.x) / r.x, (v.y - c.y) / r.y, (v.z - c.z) / r.z); if (d.lengthSq() < 1e-8) continue; d.normalize();
+      q.set(c.x + d.x * r.x, c.y + d.y * r.y, c.z + d.z * r.z);
+      v.lerp(q, w).applyMatrix4(inv); pa.setXYZ(i, v.x, v.y, v.z);
+      if (na) { nn.set(d.x / r.x, d.y / r.y, d.z / r.z).normalize().applyMatrix3(nm).normalize(); q.fromBufferAttribute(na, i).lerp(nn, w).normalize(); na.setXYZ(i, q.x, q.y, q.z); }
+      touched = true;
+    }
+    if (touched) { pa.needsUpdate = true; if (na) na.needsUpdate = true; g.computeBoundingBox(); g.computeBoundingSphere(); blankGeo.set(src, g); n.geometry = g; }
+    else { g.dispose(); blankGeo.set(src, src); }
+  });
 }
 
 const tier = () => host?.tier?.() || 'low';
@@ -97,18 +161,23 @@ export function mountModelViewer(container, { modes, initial } = {}) {
 
   const stageEl = container.querySelector('.hp-viewer-stage'), immBtn = container.querySelector('[data-v=immersive]');
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x2a221b);
+  scene.background = DOME_HORIZON.clone();
   const hemi = new THREE.HemisphereLight(0xfff4e2, 0x3a2e24, 1.1);
   const key = new THREE.DirectionalLight(0xfff0dc, 2.2); key.position.set(3, 5, 4);
   const rim = new THREE.DirectionalLight(0xd8e4ff, 0.9); rim.position.set(-4, 3, -3);
   scene.add(hemi, key, rim);
-  const floor = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshStandardMaterial({ color: 0x4a3b2e, roughness: 0.9 }));
-  floor.rotation.x = -Math.PI / 2; scene.add(floor);
+  let dome = null, domeKey = '';
+  /** Vòm bán cầu bán kính R (m khi so sánh, đơn vị chuẩn hoá khi chỉ quan sát); dựng lại chỉ khi đổi cỡ. */
+  const setDome = (R, metric) => {
+    const k = `${R.toFixed(2)}|${metric}`; if (k === domeKey) return; domeKey = k;
+    if (dome) { scene.remove(dome); disposeTree(dome); }
+    dome = buildDome(R, metric); scene.add(dome);
+  };
   let grid = null;
   /** Lưới sàn: ô 1 m thật khi so sánh (lưới cũ co theo mẫu nên ô không còn là 1 m); ô 1/4 khung khi chỉ quan sát. */
   const setGrid = (size, cells) => {
     if (grid) { scene.remove(grid); grid.geometry.dispose(); grid.material.dispose(); }
-    grid = new THREE.GridHelper(size, cells, 0xd9b77a, 0x9a8058); grid.material.transparent = true; grid.material.opacity = 0.55; grid.position.y = 0.002; scene.add(grid);
+    grid = new THREE.GridHelper(size, cells, NAVY, 0x5d7186); grid.material.transparent = true; grid.material.opacity = 0.32; grid.position.y = 0.003; scene.add(grid);
   };
   setGrid(2, 2);
   const stage = new THREE.Group(); scene.add(stage);
@@ -117,7 +186,7 @@ export function mountModelViewer(container, { modes, initial } = {}) {
   const orbit = { yaw: 0.6, pitch: 0.18, dist: 3, target: new THREE.Vector3(), home: null, spin: false };
   let mode = null, serial = 0, frame = { r: 1, h: 1 }, loaded = false, lastErr = null, compare = false, measured = null;
   // Không gian so sánh toàn màn hình: walk = đứng ở tầm mắt người; false = xoay quanh (toàn cảnh).
-  const imm = { on: false, walk: true, overlay: null, fsMine: false, eye: new THREE.Vector3(0, EYE, 6), yaw: 0, pitch: 0, keys: new Set(), group: null, homeEye: null };
+  const imm = { on: false, walk: true, view: null, overlay: null, fsMine: false, eye: new THREE.Vector3(0, EYE, 6), yaw: 0, pitch: 0, keys: new Set(), group: null, homeEye: null };
 
   const fit = (radius, center) => {
     frame = { r: radius, h: center.y };
@@ -125,11 +194,15 @@ export function mountModelViewer(container, { modes, initial } = {}) {
     orbit.dist = radius / Math.sin(THREE.MathUtils.degToRad(camera.fov / 2)) * 0.8; // khung chặt hơn: hình cầu bao của mẫu dài (đuôi) làm mẫu trông nhỏ
     orbit.home = { yaw: 0.6, pitch: 0.18, dist: orbit.dist };
     orbit.yaw = 0.6; orbit.pitch = 0.18;
+    // Vòm: đủ rộng để lùi xa nhìn toàn cảnh (chiều sâu), lưới vuông nằm gọn trong sàn tròn (cạnh ≤ R·√2).
+    const R = compare ? Math.max(imm.on ? 30 : 12, radius * (imm.on ? 5 : 3.2)) : Math.max(2.5, radius * 3.2);
+    setDome(R, compare);
     let g = Math.max(2, Math.ceil(radius * 2.6));
-    if (compare) { g = Math.ceil((imm.on ? Math.max(30, radius * 7) : g) / 2) * 2; setGrid(g, g); } // ô đúng 1 m
+    if (compare) { g = Math.ceil(Math.min(R * 1.35, imm.on ? Math.max(24, radius * 4) : g) / 2) * 2; setGrid(g, g); } // ô đúng 1 m
     else setGrid(g, 4);
-    floor.scale.setScalar(g * 0.6);
-    camera.near = Math.max(0.005, radius / 200); camera.far = Math.max(radius * 60, 200); camera.updateProjectionMatrix();
+    frame.dome = R;
+    scene.fog = imm.on ? new THREE.Fog(DOME_HORIZON.getHex(), R * 0.45, R * 1.6) : null; // phối cảnh không khí: xa thì nhạt dần
+    camera.near = Math.max(0.005, radius / 200); camera.far = Math.max(R * 3, 200); camera.updateProjectionMatrix();
   };
 
   async function load(m) {
@@ -157,7 +230,7 @@ export function mountModelViewer(container, { modes, initial } = {}) {
         wrap.scale.setScalar(sci.size / len);
         const hg = await assets.gltf(HUMAN_REFERENCE.path, { tier: tier() });
         if (token !== serial) return;
-        const human = new THREE.Group(); human.add(cloneSkinned(hg.scene));
+        const human = new THREE.Group(); human.add(cloneSkinned(hg.scene)); blankMannequin(human);
         const hb = bounds(human), hh = hb.getSize(new THREE.Vector3()).y;
         human.scale.setScalar(HUMAN_REFERENCE.height / hh);
         human.userData.rawHeight = hh;
@@ -189,21 +262,28 @@ export function mountModelViewer(container, { modes, initial } = {}) {
         const human = items[1];
         const hs = bounds(human).getSize(new THREE.Vector3()), ws = bounds(wrap).getSize(new THREE.Vector3());
         measured = { human: +hs.y.toFixed(3), specimen: +(sci.axis === 'height' ? ws.y : Math.max(ws.x, ws.z)).toFixed(3), axis: sci.axis, humanRaw: +human.userData.rawHeight.toFixed(3) };
-        // Nhãn và thước: chỉ trong không gian toàn màn hình (khung nhỏ quá chật).
+        // 08/12 (Nghia: "đừng để nhãn ghi chú đè lên hiện vật"): không còn nhãn nổi trong cảnh. Số đo đưa vào bảng chú giải
+        // HTML ở góc màn hình; trong cảnh chỉ còn thước sàn (trước mặt mẫu) và cột thước chiều cao (phía ngoài người).
         if (imm.on) {
           const wb = bounds(wrap), hb2 = bounds(human), sz = wb.getSize(new THREE.Vector3());
           const real = sci.axis === 'height' ? sz.y : Math.max(sz.x, sz.z);
-          const hl = labelSprite('Người 1,80 m', 0.036); hl.position.set((hb2.min.x + hb2.max.x) / 2, hb2.max.y + 0.25, (hb2.min.z + hb2.max.z) / 2); extras.add(hl);
-          const sl = labelSprite(`${m.speciesName || 'Sinh vật'} · ${sci.axis === 'height' ? 'cao' : 'dài'} ${fmtM(real)}`, 0.046);
-          sl.position.set((wb.min.x + wb.max.x) / 2, wb.max.y + Math.max(0.3, sz.y * 0.12), (wb.min.z + wb.max.z) / 2); extras.add(sl);
-          if (sci.axis !== 'height') {
-            const step = real > 40 ? 5 : 1, tz = wb.max.z + 0.6;
-            extras.add(floorTape(wb.min.x, wb.max.x, tz, step));
-            const tl = labelSprite(`Thước ${fmtM(real)} · vạch ${step} m`, 0.03); tl.position.set((wb.min.x + wb.max.x) / 2, 0.15, tz + 0.3); extras.add(tl);
-          }
+          const step = real > 40 ? 5 : 1;
+          if (sci.axis !== 'height') extras.add(floorTape(wb.min.x, wb.max.x, wb.max.z + 0.6, step));
+          // cột thước đứng ngoài đầu mút trái của nhóm, trên vạch trước của mẫu: không che hiện vật ở góc nhìn mặc định
+          const pole = heightPole(Math.max(sz.y, 2));
+          pole.position.set(Math.min(hb2.min.x, wb.min.x) - 0.7, 0, wb.max.z); pole.rotation.y = Math.PI;
+          extras.add(pole);
+          const word = sci.axis === 'height' ? 'Cao' : sci.axis === 'wingspan' ? 'Sải cánh' : 'Dài';
+          setLegend([
+            [`<i class="sw sw-spec"></i><b>${esc(m.speciesName || 'Sinh vật')}</b> · ${word.toLowerCase()} ${fmtM(real)}${sci.range ? ` <small>(${esc(sci.range)})</small>` : ''}`],
+            [`<i class="sw sw-human"></i>Ma-nơ-canh người cao 1,80 m · ${(real / 1.8).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} lần`],
+            [`<i class="sw sw-pole"></i>Cột thước: vạch 1 m, vạch cam mỗi 5 m`],
+            sci.axis !== 'height' ? [`<i class="sw sw-tape"></i>Thước sàn ${fmtM(real)} · vạch ${step} m`] : null,
+            [`<i class="sw sw-grid"></i>Lưới sàn ô 1 m · vòng tròn cách nhau 5 m`],
+          ]);
           placeEye(bounds(stage));
         }
-        scaleEl.textContent = `Người tham chiếu cao 1,80 m${DEV_MODE ? ` (mô hình gốc cao ${human.userData.rawHeight.toFixed(2)} đơn vị, đã chuẩn hóa)` : ''}. ${m.speciesName || 'Sinh vật'}: ${sci.axis === 'height' ? 'cao' : 'dài'} khoảng ${String(sci.size).replace('.', ',')} m theo dữ liệu tham khảo${DEV_MODE && sci.review ? ' (chờ duyệt khoa học)' : ''}. Lưới 1 m.`;
+        scaleEl.textContent = `Người tham chiếu cao 1,80 m${DEV_MODE ? ` (mô hình gốc cao ${human.userData.rawHeight.toFixed(2)} đơn vị, đã chuẩn hóa)` : ''}. ${m.speciesName || 'Sinh vật'}: ${sci.axis === 'height' ? 'cao' : sci.axis === 'wingspan' ? 'sải cánh' : 'dài'} khoảng ${String(sci.size).replace('.', ',')} m${sci.range ? ` (${sci.range})` : ''}. Lưới 1 m.`;
       } else scaleEl.textContent = '';
       loaded = true; state.hidden = true;
     } catch (e) {
@@ -218,9 +298,9 @@ export function mountModelViewer(container, { modes, initial } = {}) {
   /** Đứng ở tầm mắt người phía trước nhóm (mẫu + người), lùi vừa đủ để thấy trọn bề ngang. */
   function placeEye(all) {
     const c = all.getCenter(new THREE.Vector3()), s = all.getSize(new THREE.Vector3());
-    const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * Math.max(0.5, camera.aspect || 1.6));
+    const hf = 2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(camera.fov) / 2) * Math.max(0.5, imm.on ? innerWidth / Math.max(1, innerHeight) : (camera.aspect || 1.6)));
     const vf = THREE.MathUtils.degToRad(camera.fov);
-    let d = Math.max(3, (s.x / 2) / Math.tan(hf / 2) * 1.12, (s.y - EYE) / Math.tan(vf / 2 * 0.85));
+    let d = Math.max(3, (s.x / 2) / Math.tan(hf / 2) * 1.32, (s.y - EYE) / Math.tan(vf / 2 * 0.85));
     d = Math.min(d, 90);
     imm.eye.set(c.x, EYE, all.max.z + d * 0.92);
     imm.yaw = 0; imm.pitch = THREE.MathUtils.clamp(Math.atan((s.y / 2 - EYE) / d), -0.3, 0.6);
@@ -240,9 +320,21 @@ export function mountModelViewer(container, { modes, initial } = {}) {
     const o = imm.overlay; if (!o) return;
     o.querySelector('[data-imm=walk]').setAttribute('aria-pressed', String(imm.walk));
     o.querySelector('[data-imm=orbit]').setAttribute('aria-pressed', String(!imm.walk));
+    o.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(!imm.walk && b.dataset.view === imm.view)));
     o.querySelector('.hp-imm-hint').textContent = imm.walk
-      ? 'Bạn đang đứng ở tầm mắt 1,6 m · Kéo chuột để nhìn quanh · W A S D hoặc mũi tên để đi · Shift đi nhanh · Cuộn để tiến/lùi'
-      : 'Toàn cảnh · Kéo chuột để xoay · Cuộn để phóng to/thu nhỏ';
+      ? 'Tầm mắt 1,6 m · Bấm lên sàn để đứng tại đó · Kéo chuột để nhìn quanh · W A S D / mũi tên để đi · Shift đi nhanh'
+      : 'Toàn cảnh · Kéo chuột để xoay quanh hiện vật · Cuộn để lại gần / ra xa · Chọn hướng nhìn ở thanh bên phải';
+  }
+  /** Chú giải số đo (HTML, không đè lên hiện vật). */
+  function setLegend(rows) {
+    const el = imm.overlay?.querySelector('.hp-imm-legend'); if (!el) return;
+    el.innerHTML = `<div class="hp-imm-eyebrow">CHÚ GIẢI SỐ ĐO</div><ul>${rows.filter(Boolean).map((r) => `<li>${r[0]}</li>`).join('')}</ul>`;
+  }
+  /** Hướng nhìn đặt sẵn (xoay quanh tâm nhóm mẫu + người). */
+  const VIEWS = { front: { yaw: 0, pitch: 0.12 }, quarter: { yaw: 0.75, pitch: 0.28 }, side: { yaw: Math.PI / 2, pitch: 0.12 }, back: { yaw: Math.PI, pitch: 0.14 }, top: { yaw: 0.3, pitch: 1.28 } };
+  function setView(k) {
+    const v = VIEWS[k]; if (!v || !orbit.home) return;
+    imm.walk = false; imm.view = k; orbit.yaw = v.yaw; orbit.pitch = v.pitch; orbit.dist = orbit.home.dist * (k === 'top' ? 1.15 : 1); orbit.spin = false; syncImmUi();
   }
   async function enterImmersive() {
     if (imm.on || !mode?.scientific) return;
@@ -251,13 +343,18 @@ export function mountModelViewer(container, { modes, initial } = {}) {
     o.className = 'hp-imm'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Không gian so sánh kích thước 3D');
     o.innerHTML = `<div class="hp-imm-top"><div><div class="hp-imm-eyebrow">SO SÁNH KÍCH THƯỚC THẬT</div><h2>${esc(mode.speciesName || 'Hiện vật')} và người cao 1,80 m</h2></div>
       <div class="hp-imm-tools" role="toolbar"><button type="button" data-imm="walk" aria-pressed="true">Tầm mắt người</button><button type="button" data-imm="orbit" aria-pressed="false">Nhìn toàn cảnh</button><button type="button" data-imm="home">Về chỗ đứng</button><button type="button" data-imm="exit" class="hp-imm-exit">Thoát · Esc</button></div></div>
-      <p class="hp-imm-hint"></p><p class="hp-imm-note">Kích thước khoa học (không phóng to như trong phòng trưng bày). Lưới sàn ô 1 m.</p>`;
+      <nav class="hp-imm-views" aria-label="Chọn hướng quan sát"><div class="hp-imm-eyebrow">HƯỚNG QUAN SÁT</div><button type="button" data-view="front">Chính diện</button><button type="button" data-view="quarter">Góc ¾</button><button type="button" data-view="side">Bên hông</button><button type="button" data-view="back">Phía sau</button><button type="button" data-view="top">Từ trên cao</button><button type="button" data-imm="spin" aria-pressed="false">Xoay tự động</button></nav>
+      <aside class="hp-imm-legend" aria-live="polite"></aside>
+      <p class="hp-imm-hint"></p><p class="hp-imm-note">Kích thước thật theo số đo khoa học (không phóng to như trong phòng trưng bày).</p>`;
     document.body.appendChild(o); o.insertBefore(stageEl, o.firstChild); imm.overlay = o;
     stageEl.classList.add('is-immersive');
     o.querySelector('[data-imm=walk]').onclick = () => { imm.walk = true; syncImmUi(); };
     o.querySelector('[data-imm=orbit]').onclick = () => { imm.walk = false; if (orbit.home) Object.assign(orbit, orbit.home); syncImmUi(); };
     o.querySelector('[data-imm=home]').onclick = () => { if (imm.homeEye) { imm.eye.x = imm.homeEye.x; imm.eye.z = imm.homeEye.z; imm.yaw = imm.homeEye.yaw; imm.pitch = imm.homeEye.pitch; } imm.walk = true; syncImmUi(); };
     o.querySelector('[data-imm=exit]').onclick = () => exitImmersive();
+    o.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => setView(b.dataset.view); });
+    const spinB = o.querySelector('[data-imm=spin]');
+    spinB.onclick = () => { if (imm.walk) setView(imm.view || 'quarter'); orbit.spin = !orbit.spin; spinB.setAttribute('aria-pressed', String(orbit.spin)); };
     window.addEventListener('keydown', onImmKey, true); window.addEventListener('keyup', onImmKey, true);
     imm.fsMine = false;
     if (!document.fullscreenElement && document.fullscreenEnabled && document.documentElement.requestFullscreen) {
@@ -291,9 +388,24 @@ export function mountModelViewer(container, { modes, initial } = {}) {
   canvas.addEventListener('pointerdown', (e) => { drag = { x: e.clientX, y: e.clientY }; canvas.setPointerCapture(e.pointerId); orbit.spin = false; spinBtn.setAttribute('aria-pressed', 'false'); });
   canvas.addEventListener('pointermove', (e) => { if (!drag) return;
     if (imm.on && imm.walk) { imm.yaw -= (e.clientX - drag.x) * 0.004; imm.pitch = THREE.MathUtils.clamp(imm.pitch - (e.clientY - drag.y) * 0.004, -1.2, 1.35); drag = { x: e.clientX, y: e.clientY }; return; }
+    if (imm.on) imm.view = null;
     orbit.yaw -= (e.clientX - drag.x) * 0.008; orbit.pitch = THREE.MathUtils.clamp(orbit.pitch + (e.clientY - drag.y) * 0.006, -0.2, 1.35); drag = { x: e.clientX, y: e.clientY }; });
+  // 08/12 (Nghia: "có thể chọn vị trí quan sát trong không gian"): bấm (không kéo) lên sàn ở chế độ tầm mắt -> đứng tại đó,
+  // quay mặt về phía hiện vật.
+  const ray = new THREE.Raycaster(), ndc = new THREE.Vector2(), ground = new THREE.Plane(new THREE.Vector3(0, 1, 0), 0), hit = new THREE.Vector3();
+  let downAt = null;
+  canvas.addEventListener('pointerdown', (e) => { downAt = { x: e.clientX, y: e.clientY }; });
+  canvas.addEventListener('pointerup', (e) => {
+    if (!imm.on || !imm.walk || !downAt || Math.hypot(e.clientX - downAt.x, e.clientY - downAt.y) > 5) return;
+    const r = canvas.getBoundingClientRect(); ndc.set(((e.clientX - r.left) / r.width) * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+    ray.setFromCamera(ndc, camera); if (!ray.ray.intersectPlane(ground, hit)) return;
+    const lim = (frame.dome || 30) * 0.85, d = Math.hypot(hit.x, hit.z); if (d > lim) hit.multiplyScalar(lim / d);
+    imm.eye.set(hit.x, EYE, hit.z);
+    const t = new THREE.Vector3(); bounds(stage).getCenter(t);
+    imm.yaw = Math.atan2(-(t.x - hit.x), -(t.z - hit.z)); imm.pitch = 0.05;
+  });
   const end = () => { drag = null; }; canvas.addEventListener('pointerup', end); canvas.addEventListener('pointercancel', end);
-  const zoom = (f) => { orbit.dist = THREE.MathUtils.clamp(orbit.dist * f, frame.r * 0.35, frame.r * 8); };
+  const zoom = (f) => { orbit.dist = THREE.MathUtils.clamp(orbit.dist * f, frame.r * 0.35, Math.min(frame.r * 8, (frame.dome || 1e9) * 0.9)); };
   canvas.addEventListener('wheel', (e) => { e.preventDefault(); e.stopPropagation();
     if (imm.on && imm.walk) { const st = Math.max(0.4, frame.r * 0.08) * (e.deltaY > 0 ? -1 : 1); imm.eye.x -= Math.sin(imm.yaw) * st; imm.eye.z -= Math.cos(imm.yaw) * st; return; }
     zoom(e.deltaY > 0 ? 1.12 : 1 / 1.12); }, { passive: false });
@@ -337,7 +449,7 @@ export function mountModelViewer(container, { modes, initial } = {}) {
         imm.yaw += turn * dt * 1.4;
         imm.eye.x += (-Math.sin(imm.yaw) * f + Math.cos(imm.yaw) * sd) * sp;
         imm.eye.z += (-Math.cos(imm.yaw) * f - Math.sin(imm.yaw) * sd) * sp;
-        const lim = Math.max(15, frame.r * 4); imm.eye.x = THREE.MathUtils.clamp(imm.eye.x, -lim, lim); imm.eye.z = THREE.MathUtils.clamp(imm.eye.z, -lim, lim);
+        const lim = (frame.dome || 30) * 0.85, dd = Math.hypot(imm.eye.x, imm.eye.z); if (dd > lim) { imm.eye.x *= lim / dd; imm.eye.z *= lim / dd; } // trong vòm
         camera.position.copy(imm.eye);
         camera.rotation.set(imm.pitch, imm.yaw, 0, 'YXZ');
       } else {
@@ -355,9 +467,12 @@ export function mountModelViewer(container, { modes, initial } = {}) {
       renderer.toneMappingExposure = exp; renderer.shadowMap.enabled = shadow;
       frames++;
     },
-    destroy() { exitImmersive(); document.removeEventListener('fullscreenchange', onFs); views.delete(view); serial++; stage.clear(); extras.clear(); floor.geometry.dispose(); floor.material.dispose(); grid.geometry.dispose(); grid.material.dispose(); },
+    destroy() { exitImmersive(); document.removeEventListener('fullscreenchange', onFs); views.delete(view); serial++; stage.clear(); extras.clear(); disposeTree(dome); grid.geometry.dispose(); grid.material.dispose(); },
     report() { return { mode: mode?.key || null, path: mode?.path || null, loaded, error: lastErr, compare: compare && measured ? measured : compare, frames, size: [canvas.width, canvas.height], modes: usable.map((m) => m.key), camera: { yaw: +orbit.yaw.toFixed(3), dist: +orbit.dist.toFixed(3) }, immersive: imm.on ? { walk: imm.walk, eye: imm.eye.toArray().map((v) => +v.toFixed(2)), fov: camera.fov, fs: !!document.fullscreenElement } : null }; },
     covers: () => imm.on,
+    /** Kiểm thử (dev): đặt tầm mắt trong không gian so sánh. */
+    look(x, y, z, yaw = 0, pitch = 0) { if (!imm.on) return false; imm.walk = true; imm.eye.set(x, y, z); imm.yaw = yaw; imm.pitch = pitch; syncImmUi(); return true; },
+    humanBox() { const h = stage.children[1]; return h ? bounds(h).min.toArray().concat(bounds(h).max.toArray()).map((v) => +v.toFixed(2)) : null; },
     enterImmersive, exitImmersive,
     setMode,
   };
@@ -379,3 +494,4 @@ export function openModelViewer({ title, modes, initial, note = '', returnTo = n
 }
 
 if (typeof window !== 'undefined') window.rotundaViewer = () => viewerReport();
+if (typeof window !== 'undefined' && DEV_MODE) window.rotundaViewerView = () => [...views][0] || null;
