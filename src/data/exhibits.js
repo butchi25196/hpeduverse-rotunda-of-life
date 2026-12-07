@@ -286,6 +286,10 @@ export function referenceSize(s, roomBoost = 0) {
   return { size, word, text: fmt(size), display: b > 1.001 ? `phóng to ×${String(Math.round(b * 100) / 100).replace('.', ',')} (${fmt(size * b)})` : '' };
 }
 
+/** 08/12 (Nghia: "tăng size Archaeopteryx trong không gian so sánh lên gấp 2"): mẫu quá nhỏ cạnh người 1,80 m được PHÓNG TO
+ *  trong khung so sánh và LUÔN ghi nhãn "phóng to ×N" kèm kích thước thật (cùng nguyên tắc nhãn với phòng trưng bày). */
+export const COMPARE_BOOST = { archaeopteryx: 2 };
+
 /** Số đo có nguồn chỉ cho khung "So sánh với người 1,80 m" (mô hình phục dựng chưa có realScale). */
 const COMPARE_SIZE = {
   // Wikipedia "Woolly mammoth" (lead): con đực cao vai 2,67–3,49 m; lấy 3 m (trong khoảng), đo đỉnh lưng-vai của mô hình.
@@ -307,6 +311,7 @@ export function speciesModes(s) {
     const sci = body && rs ? { size: rs.realSize, axis: rs.axis === 'height' ? 'height' : rs.axis === 'wingspan' ? 'wingspan' : 'length', review: !!s.review }
       : body && s.measure && s.size > 0 ? { size: s.size, axis: m.height ? 'height' : 'length', review: !!s.review }
       : cs ? { size: cs.size, axis: cs.axis, range: cs.range, review: false } : null;
+    if (sci && key === 'life' && COMPARE_BOOST[id] > 1) sci.boost = COMPARE_BOOST[id];
     out.push({ key, label: MODE_LABEL[key], id: mid, path: m.path, kind: KIND_LABEL[m.kind], scientific: sci, speciesName: s.name });
   };
   const own = REPO_MODELS[id];

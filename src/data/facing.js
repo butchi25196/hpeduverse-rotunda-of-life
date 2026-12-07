@@ -17,13 +17,16 @@ export const HEAD_X = {
   // 05
   plateosaurus: -1, 'plateosaurus-skeleton': 1, coelophysis: -1,
   // 06
-  brachiosaurus: 1, stegosaurus: -1, ceratosaurus: -1, archaeopteryx: 1, rhamphorhynchus: 1,
+  // 08/12 (Nghia: "Stegosaurus đầu phải hướng ra cửa phòng"): ảnh chụp từ cửa cho thấy đầu ở +X chuẩn (−1 làm đuôi quay ra cửa).
+  brachiosaurus: 1, stegosaurus: 1, ceratosaurus: -1, archaeopteryx: 1, rhamphorhynchus: 1,
   // 07
   trex: 1, 'trex-skeleton': 1, triceratops: 1, ankylosaurus: 1, pteranodon: 1, quetzalcoatlus: 'z+', 'triceratops-skull': 1,
   // 08
   mosasaurus: 1, 'mosasaurus-skeleton': 1, ichthyosaurus: 1, plesiosaurus: 1, megalodon: 1,
   // 10
-  mammoth: 1, 'mammoth-skeleton': 1, 'woolly-rhino': -1, megatherium: -1, smilodon: 1,
+  // 08/12 (Nghia: "Smilodon mặt bị hướng vào trong rồi, xoay ngược lại"): thân Smilodon trong tệp GLB nằm XIÊN ≈ 33° so với
+  // trục X chuẩn (đo bằng ảnh chụp từ trên xuống), nên ±1 làm đầu chĩa chéo vào phía hậu cung. Ghi góc thật { deg } của đầu.
+  mammoth: 1, 'mammoth-skeleton': 1, 'woolly-rhino': -1, megatherium: -1, smilodon: { deg: 33 },
 };
 /** Hướng đầu trong khung chuẩn [hx, hz]; 'z+'/'z-' = đầu VUÔNG GÓC trục dài (thằn lằn bay dang cánh: trục dài là sải cánh). */
 export function headDir(id) {
@@ -31,6 +34,7 @@ export function headDir(id) {
   if (v === 1 || v === -1) return [v, 0];
   if (v === 'z+') return [0, 1];
   if (v === 'z-') return [0, -1];
+  if (v && typeof v.deg === 'number') { const r = v.deg * Math.PI / 180; return [Math.cos(r), Math.sin(r)]; } // mô hình xiên trong tệp
   return null;
 }
 /** Đầu vuông góc trục dài: đặt dọc lối giữa thì cho đầu nhìn vào lối giữa (cánh dọc theo lối), không quay ngang chắn lối. */

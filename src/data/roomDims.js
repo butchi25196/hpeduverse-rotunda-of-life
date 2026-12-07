@@ -91,14 +91,14 @@ export const ROOM_LAYOUT = {
     'mosasaurus-skeleton': { bboxCenter: true }, // bộ xương bơi: căn theo hộp bao, không theo vây
     mosasaurus: { x: -8.5, z: 14, along: 'z' },
     ammonite: { x: -8.5, z: 29 },
-    ichthyosaurus: { x: 7, z: 4 },
+    ichthyosaurus: { x: 8, z: 4 },                 // 08/12: dài 7,5 m -> lùi ra 1 m để lối giữa vẫn thoáng
     plesiosaurus: { x: 6, z: 30 },
     megalodon: { x: 9, z: 17, along: 'z' },
   },
   10: {
     mammoth: { x: -6, z: 8, along: 'z' },           // 08/12: dài ≈ 11,5 m
     'woolly-rhino': { x: -6, z: 21, along: 'z' },
-    smilodon: { x: 6.5, z: 5 },
+    smilodon: { x: 6.5, z: 5, face: [-0.94, 0.34] }, // 08/12: mặt nhìn ra lối giữa, chếch ≈ 20° về phía cửa (khách bước vào thấy mặt)
     megatherium: { x: 6.5, z: 17, along: 'z' },
   },
   7: {
@@ -155,7 +155,7 @@ export const ROOM_BOOST = {
   },
   6: {
     stegosaurus: { boost: 2.25 },           // 08/12 (Nghia): ×1,5 so với trước (×1,5 -> ×2,25) · 9 m -> 20,3 m
-    archaeopteryx: { boost: 6, lift: 1.3 }, // 50 cm -> 3 m
+    archaeopteryx: { boost: 6, ground: true }, // 50 cm -> 3 m · 08/12 (Nghia): chân chạm mặt bệ (bỏ cột nâng 1,3 m)
     rhamphorhynchus: { boost: 2, lift: 1.8 }, // sải cánh 1,8 m -> 3,6 m, bay trên cột
   },
   7: {
@@ -171,7 +171,7 @@ export const ROOM_BOOST = {
   },
   8: {
     ammonite: { boost: 8 },                 // 30 cm -> 2,4 m (mô hình cúc đá khổng lồ đứng)
-    ichthyosaurus: { boost: 2.5, lift: 1.4 }, // 2 m -> 5 m, "đang bơi"
+    ichthyosaurus: { boost: 3.75, lift: 1.4 }, // 08/12 (Nghia): ×1,5 so với trước (×2,5 -> ×3,75) · 2 m -> 7,5 m, "đang bơi"
     plesiosaurus: { boost: 2, lift: 1.4 },  // 3,5 m -> 7 m
     megalodon: { lift: 1 },                 // 15 m, kích thước thật, "đang bơi" (vây lớn: đỉnh ≈ 7,5 m, dưới trần 9 m)
   },

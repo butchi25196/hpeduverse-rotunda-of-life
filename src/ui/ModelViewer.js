@@ -48,12 +48,22 @@ function floorTape(x0, x1, z, step) {
  * phòng thí nghiệm / cung thiên văn — trời vòm chuyển sắc từ ngà (đỉnh) xuống xám xanh (chân vòm), lưới kinh–vĩ tuyến mờ,
  * sàn tròn sáng có vòng cự ly mỗi 5 m (khi so sánh theo mét). Một mesh vòm + một sàn + hai LineSegments: rẻ trên UHD 620.
  */
-const DOME_TOP = new THREE.Color(0xf4efe6), DOME_HORIZON = new THREE.Color(0xc9d3db), FLOOR_C = 0xe2ddd3, NAVY = 0x0b2b4d;
+// 08/12 (Nghia: "không gian bát úp phải có chiều sâu hơn, hiện tại đang trùng màu với nền"): vòm đổi sang chuyển sắc mạnh
+// kiểu cung thiên văn — chân vòm xám xanh sáng, lên đỉnh sẫm dần về Navy -> mắt đọc được độ cong; dải chân vòm tối tách vòm khỏi sàn;
+// sàn đá ngà sáng ở tâm, tối dần ra mép (vignette) -> mẫu và người nổi lên giữa không gian.
+const DOME_TOP = new THREE.Color(0x1f3a58), DOME_MID = new THREE.Color(0x7d95ab), DOME_HORIZON = new THREE.Color(0xc4d0da), DOME_BASE = new THREE.Color(0x56697c);
+const FLOOR_C = 0xece6da, FLOOR_EDGE = new THREE.Color(0x9c958a), NAVY = 0x0b2b4d;
 function buildDome(R, metric) {
   const g = new THREE.Group(); g.name = 'compare-dome';
-  const geo = new THREE.SphereGeometry(R, 48, 18, 0, Math.PI * 2, 0, Math.PI / 2);
+  const geo = new THREE.SphereGeometry(R, 64, 24, 0, Math.PI * 2, 0, Math.PI / 2);
   const pos = geo.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
-  for (let i = 0; i < pos.count; i++) { c.lerpColors(DOME_HORIZON, DOME_TOP, Math.pow(Math.max(0, pos.getY(i) / R), 0.6)); c.toArray(col, i * 3); }
+  for (let i = 0; i < pos.count; i++) {
+    const t = Math.max(0, pos.getY(i) / R);
+    if (t < 0.035) c.lerpColors(DOME_BASE, DOME_HORIZON, t / 0.035); // dải chân vòm tối
+    else if (t < 0.45) c.lerpColors(DOME_HORIZON, DOME_MID, Math.pow((t - 0.035) / 0.415, 0.9));
+    else c.lerpColors(DOME_MID, DOME_TOP, Math.pow((t - 0.45) / 0.55, 0.8));
+    c.toArray(col, i * 3);
+  }
   geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
   g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false })));
   // lưới kinh–vĩ tuyến của vòm (gợi chiều sâu và độ cong)
@@ -64,8 +74,12 @@ function buildDome(R, metric) {
     for (let i = 0; i < 12; i++) { const a0 = i / 12 * Math.PI / 2, a1 = (i + 1) / 12 * Math.PI / 2, r9 = R * 0.995;
       v.push(Math.cos(t) * Math.cos(a0) * r9, Math.sin(a0) * r9, Math.sin(t) * Math.cos(a0) * r9, Math.cos(t) * Math.cos(a1) * r9, Math.sin(a1) * r9, Math.sin(t) * Math.cos(a1) * r9); } }
   const lg = new THREE.BufferGeometry(); lg.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
-  g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: NAVY, transparent: true, opacity: 0.08, fog: false, depthWrite: false })));
-  const floorM = new THREE.Mesh(new THREE.CircleGeometry(R, 72), new THREE.MeshStandardMaterial({ color: FLOOR_C, roughness: 0.92 }));
+  g.add(new THREE.LineSegments(lg, new THREE.LineBasicMaterial({ color: 0xe6eef5, transparent: true, opacity: 0.22, fog: false, depthWrite: false })));
+  // sàn: vòng đồng tâm có màu đỉnh (sáng ở tâm, tối dần ra mép vòm)
+  const fg = new THREE.RingGeometry(0.001, R, 72, 8), fp = fg.attributes.position, fc = new Float32Array(fp.count * 3), base = new THREE.Color(FLOOR_C);
+  for (let i = 0; i < fp.count; i++) { const q = Math.hypot(fp.getX(i), fp.getY(i)) / R; c.lerpColors(base, FLOOR_EDGE, Math.pow(Math.max(0, (q - 0.18) / 0.82), 1.4)); c.toArray(fc, i * 3); }
+  fg.setAttribute('color', new THREE.BufferAttribute(fc, 3));
+  const floorM = new THREE.Mesh(fg, new THREE.MeshStandardMaterial({ color: 0xffffff, vertexColors: true, roughness: 0.9 }));
   floorM.rotation.x = -Math.PI / 2; floorM.receiveShadow = false; g.add(floorM);
   if (metric) { // vòng cự ly mỗi 5 m quanh tâm mẫu
     const rv = [];
@@ -83,44 +97,6 @@ function heightPole(h) {
   const pole = new THREE.Mesh(new THREE.BoxGeometry(0.05, H, 0.05), navy); pole.position.y = H / 2; g.add(pole);
   for (let i = 1; i <= H; i++) { const major = i % 5 === 0, t = new THREE.Mesh(new THREE.BoxGeometry(major ? 0.34 : 0.2, 0.035, 0.035), major ? coral : navy); t.position.set((major ? 0.34 : 0.2) / 2, i, 0); g.add(t); }
   return g;
-}
-/** 08/12 (Nghia: "xóa trắng trơn mặt của ma nơ canh"): một vật liệu trắng mờ đồng nhất cho cả người tham chiếu — không còn
- *  texture mắt, mũi, miệng; không đụng tệp GLB gốc (chỉ thay vật liệu trên bản clone). */
-const MANNEQUIN = new THREE.MeshStandardMaterial({ color: 0xf6f4ef, roughness: 0.82, metalness: 0 });
-// Mặt của human-reference.glb được tạc thẳng vào lưới (mắt, mũi, miệng), nên chỉ đổi vật liệu chưa đủ: phần đầu (từ cằm lên)
-// được kéo dần về một khối trứng nhẵn như đầu ma-nơ-canh trưng bày. Làm trên BẢN SAO hình học, tính một lần rồi dùng lại.
-const blankGeo = new WeakMap();
-function blankMannequin(o) {
-  o.updateMatrixWorld(true);
-  const box = new THREE.Box3().setFromObject(o, true), H = box.max.y - box.min.y, top = box.max.y;
-  const neck = top - 0.135 * H, band = 0.025 * H, v = new THREE.Vector3();
-  // hộp bao phần đầu (bỏ dải cằm/cổ để vai không làm phình bề ngang)
-  const hb = new THREE.Box3();
-  o.traverse((n) => { if (!n.isMesh || blankGeo.has(n.geometry)) return; const pa = n.geometry.attributes.position;
-    for (let i = 0; i < pa.count; i += 7) { v.fromBufferAttribute(pa, i).applyMatrix4(n.matrixWorld); if (v.y > top - 0.1 * H) hb.expandByPoint(v); } });
-  const c = hb.isEmpty() ? null : new THREE.Vector3((hb.min.x + hb.max.x) / 2, top - 0.0675 * H, (hb.min.z + hb.max.z) / 2);
-  const r = c && new THREE.Vector3(Math.max(0.02 * H, (hb.max.x - hb.min.x) / 2 * 0.92), 0.0675 * H, Math.max(0.02 * H, (hb.max.z - hb.min.z) / 2 * 0.92));
-  o.traverse((n) => {
-    if (!n.isMesh) return;
-    n.material = MANNEQUIN; n.castShadow = false;
-    if (blankGeo.has(n.geometry)) { n.geometry = blankGeo.get(n.geometry); return; }
-    const src = n.geometry; if (!c) { blankGeo.set(src, src); return; }
-    const g = src.clone(); g.deleteAttribute('color');
-    const pa = g.attributes.position, na = g.attributes.normal, inv = n.matrixWorld.clone().invert(), nm = new THREE.Matrix3().getNormalMatrix(inv);
-    const d = new THREE.Vector3(), q = new THREE.Vector3(), nn = new THREE.Vector3();
-    let touched = false;
-    for (let i = 0; i < pa.count; i++) {
-      v.fromBufferAttribute(pa, i).applyMatrix4(n.matrixWorld); if (v.y <= neck) continue;
-      const t = Math.min(1, (v.y - neck) / band), w = t * t * (3 - 2 * t);
-      d.set((v.x - c.x) / r.x, (v.y - c.y) / r.y, (v.z - c.z) / r.z); if (d.lengthSq() < 1e-8) continue; d.normalize();
-      q.set(c.x + d.x * r.x, c.y + d.y * r.y, c.z + d.z * r.z);
-      v.lerp(q, w).applyMatrix4(inv); pa.setXYZ(i, v.x, v.y, v.z);
-      if (na) { nn.set(d.x / r.x, d.y / r.y, d.z / r.z).normalize().applyMatrix3(nm).normalize(); q.fromBufferAttribute(na, i).lerp(nn, w).normalize(); na.setXYZ(i, q.x, q.y, q.z); }
-      touched = true;
-    }
-    if (touched) { pa.needsUpdate = true; if (na) na.needsUpdate = true; g.computeBoundingBox(); g.computeBoundingSphere(); blankGeo.set(src, g); n.geometry = g; }
-    else { g.dispose(); blankGeo.set(src, src); }
-  });
 }
 
 const tier = () => host?.tier?.() || 'low';
@@ -227,10 +203,11 @@ export function mountModelViewer(container, { modes, initial } = {}) {
         if (d.z > d.x * 1.2) { obj.rotation.y += Math.PI / 2; b = bounds(wrap); d = b.getSize(new THREE.Vector3()); }
         // SCIENTIFIC SCALE: mô hình -> kích thước sinh học tham khảo (m), người tham chiếu -> 1,80 m. Không dùng tỉ lệ trưng bày.
         const len = sci.axis === 'height' ? d.y : Math.max(d.x, d.z);
-        wrap.scale.setScalar(sci.size / len);
+        const boost = sci.boost > 1 ? sci.boost : 1; // mẫu nhỏ phóng to có nhãn (COMPARE_BOOST)
+        wrap.scale.setScalar(sci.size * boost / len);
         const hg = await assets.gltf(HUMAN_REFERENCE.path, { tier: tier() });
         if (token !== serial) return;
-        const human = new THREE.Group(); human.add(cloneSkinned(hg.scene)); blankMannequin(human);
+        const human = new THREE.Group(); human.add(cloneSkinned(hg.scene)); // 08/12 (Nghia): trả lại hình dạng và màu gốc của human-reference.glb (bỏ ma-nơ-canh trắng mặt trơn)
         const hb = bounds(human), hh = hb.getSize(new THREE.Vector3()).y;
         human.scale.setScalar(HUMAN_REFERENCE.height / hh);
         human.userData.rawHeight = hh;
@@ -261,13 +238,14 @@ export function mountModelViewer(container, { modes, initial } = {}) {
       if (compare && sci) {
         const human = items[1];
         const hs = bounds(human).getSize(new THREE.Vector3()), ws = bounds(wrap).getSize(new THREE.Vector3());
-        measured = { human: +hs.y.toFixed(3), specimen: +(sci.axis === 'height' ? ws.y : Math.max(ws.x, ws.z)).toFixed(3), axis: sci.axis, humanRaw: +human.userData.rawHeight.toFixed(3) };
+        measured = { human: +hs.y.toFixed(3), specimen: +(sci.axis === 'height' ? ws.y : Math.max(ws.x, ws.z)).toFixed(3), axis: sci.axis, boost: sci.boost || 1, humanRaw: +human.userData.rawHeight.toFixed(3) };
         // 08/12 (Nghia: "đừng để nhãn ghi chú đè lên hiện vật"): không còn nhãn nổi trong cảnh. Số đo đưa vào bảng chú giải
         // HTML ở góc màn hình; trong cảnh chỉ còn thước sàn (trước mặt mẫu) và cột thước chiều cao (phía ngoài người).
         if (imm.on) {
           const wb = bounds(wrap), hb2 = bounds(human), sz = wb.getSize(new THREE.Vector3());
-          const real = sci.axis === 'height' ? sz.y : Math.max(sz.x, sz.z);
-          const step = real > 40 ? 5 : 1;
+          const shown = sci.axis === 'height' ? sz.y : Math.max(sz.x, sz.z), boost = sci.boost > 1 ? sci.boost : 1, real = shown / boost;
+          const zoom = boost > 1 ? ` <small>· mô hình phóng to ×${String(boost).replace('.', ',')} để dễ quan sát (${fmtM(shown)})</small>` : '';
+          const step = shown > 40 ? 5 : 1;
           if (sci.axis !== 'height') extras.add(floorTape(wb.min.x, wb.max.x, wb.max.z + 0.6, step));
           // cột thước đứng ngoài đầu mút trái của nhóm, trên vạch trước của mẫu: không che hiện vật ở góc nhìn mặc định
           const pole = heightPole(Math.max(sz.y, 2));
@@ -275,15 +253,15 @@ export function mountModelViewer(container, { modes, initial } = {}) {
           extras.add(pole);
           const word = sci.axis === 'height' ? 'Cao' : sci.axis === 'wingspan' ? 'Sải cánh' : 'Dài';
           setLegend([
-            [`<i class="sw sw-spec"></i><b>${esc(m.speciesName || 'Sinh vật')}</b> · ${word.toLowerCase()} ${fmtM(real)}${sci.range ? ` <small>(${esc(sci.range)})</small>` : ''}`],
-            [`<i class="sw sw-human"></i>Ma-nơ-canh người cao 1,80 m · ${(real / 1.8).toLocaleString('vi-VN', { maximumFractionDigits: 1 })} lần`],
+            [`<i class="sw sw-spec"></i><b>${esc(m.speciesName || 'Sinh vật')}</b> · ${word.toLowerCase()} ${fmtM(real)}${sci.range ? ` <small>(${esc(sci.range)})</small>` : ''}${zoom}`],
+            [`<i class="sw sw-human"></i>Người tham chiếu cao 1,80 m · ${boost > 1 ? 'mẫu thật bằng ' : ''}${(real / 1.8).toLocaleString('vi-VN', { maximumFractionDigits: 2 })} lần`],
             [`<i class="sw sw-pole"></i>Cột thước: vạch 1 m, vạch cam mỗi 5 m`],
-            sci.axis !== 'height' ? [`<i class="sw sw-tape"></i>Thước sàn ${fmtM(real)} · vạch ${step} m`] : null,
+            sci.axis !== 'height' ? [`<i class="sw sw-tape"></i>Thước sàn ${fmtM(shown)}${boost > 1 ? ' (đo mô hình phóng to)' : ''} · vạch ${step} m`] : null,
             [`<i class="sw sw-grid"></i>Lưới sàn ô 1 m · vòng tròn cách nhau 5 m`],
           ]);
           placeEye(bounds(stage));
         }
-        scaleEl.textContent = `Người tham chiếu cao 1,80 m${DEV_MODE ? ` (mô hình gốc cao ${human.userData.rawHeight.toFixed(2)} đơn vị, đã chuẩn hóa)` : ''}. ${m.speciesName || 'Sinh vật'}: ${sci.axis === 'height' ? 'cao' : sci.axis === 'wingspan' ? 'sải cánh' : 'dài'} khoảng ${String(sci.size).replace('.', ',')} m${sci.range ? ` (${sci.range})` : ''}. Lưới 1 m.`;
+        scaleEl.textContent = `Người tham chiếu cao 1,80 m${DEV_MODE ? ` (mô hình gốc cao ${human.userData.rawHeight.toFixed(2)} đơn vị, đã chuẩn hóa)` : ''}. ${m.speciesName || 'Sinh vật'}: ${sci.axis === 'height' ? 'cao' : sci.axis === 'wingspan' ? 'sải cánh' : 'dài'} khoảng ${String(sci.size).replace('.', ',')} m${sci.range ? ` (${sci.range})` : ''}${sci.boost > 1 ? `; mô hình phóng to ×${String(sci.boost).replace('.', ',')} để dễ quan sát` : ''}. Lưới 1 m.`;
       } else scaleEl.textContent = '';
       loaded = true; state.hidden = true;
     } catch (e) {
@@ -341,11 +319,11 @@ export function mountModelViewer(container, { modes, initial } = {}) {
     imm.on = true; imm.keys.clear();
     const o = document.createElement('div');
     o.className = 'hp-imm'; o.setAttribute('role', 'dialog'); o.setAttribute('aria-modal', 'true'); o.setAttribute('aria-label', 'Không gian so sánh kích thước 3D');
-    o.innerHTML = `<div class="hp-imm-top"><div><div class="hp-imm-eyebrow">SO SÁNH KÍCH THƯỚC THẬT</div><h2>${esc(mode.speciesName || 'Hiện vật')} và người cao 1,80 m</h2></div>
+    o.innerHTML = `<div class="hp-imm-top"><div><div class="hp-imm-eyebrow">${mode.scientific?.boost > 1 ? `SO SÁNH KÍCH THƯỚC · MÔ HÌNH PHÓNG TO ×${String(mode.scientific.boost).replace('.', ',')}` : 'SO SÁNH KÍCH THƯỚC THẬT'}</div><h2>${esc(mode.speciesName || 'Hiện vật')} và người cao 1,80 m</h2></div>
       <div class="hp-imm-tools" role="toolbar"><button type="button" data-imm="walk" aria-pressed="true">Tầm mắt người</button><button type="button" data-imm="orbit" aria-pressed="false">Nhìn toàn cảnh</button><button type="button" data-imm="home">Về chỗ đứng</button><button type="button" data-imm="exit" class="hp-imm-exit">Thoát · Esc</button></div></div>
       <nav class="hp-imm-views" aria-label="Chọn hướng quan sát"><div class="hp-imm-eyebrow">HƯỚNG QUAN SÁT</div><button type="button" data-view="front">Chính diện</button><button type="button" data-view="quarter">Góc ¾</button><button type="button" data-view="side">Bên hông</button><button type="button" data-view="back">Phía sau</button><button type="button" data-view="top">Từ trên cao</button><button type="button" data-imm="spin" aria-pressed="false">Xoay tự động</button></nav>
       <aside class="hp-imm-legend" aria-live="polite"></aside>
-      <p class="hp-imm-hint"></p><p class="hp-imm-note">Kích thước thật theo số đo khoa học (không phóng to như trong phòng trưng bày).</p>`;
+      <p class="hp-imm-hint"></p><p class="hp-imm-note">${mode.scientific?.boost > 1 ? `Mẫu nhỏ được phóng to ×${String(mode.scientific.boost).replace('.', ',')} để dễ quan sát; số đo trong chú giải là kích thước thật theo nguồn khoa học.` : 'Kích thước thật theo số đo khoa học (không phóng to như trong phòng trưng bày).'}</p>`;
     document.body.appendChild(o); o.insertBefore(stageEl, o.firstChild); imm.overlay = o;
     stageEl.classList.add('is-immersive');
     o.querySelector('[data-imm=walk]').onclick = () => { imm.walk = true; syncImmUi(); };

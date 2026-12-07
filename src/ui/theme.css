@@ -906,20 +906,57 @@ html:not(.hp-dev) .dev-only { display: none !important; }
 .hp-imm-note { bottom: 14px; font-size: 12px; color: var(--museum-muted, #cbb998); }
 @media (max-width: 720px) { .hp-imm-top { flex-direction: column; } .hp-imm h2 { font-size: 18px; } }
 
-/* 08/12 · Nút marker dưới chân hiện vật: luôn hiện (kể cả chế độ ẩn nhãn), bấm để mở hồ sơ PaleoDex. */
+/* 08/12 · Nút marker dưới chân hiện vật: luôn hiện (kể cả chế độ ẩn nhãn), bấm để mở hồ sơ PaleoDex.
+   Bản 2 (Nghia: "chuyên nghiệp hơn, mang dấu ấn bảo tàng tiền sử"): huy hiệu đồng cổ khắc hình cúc đá (ammonite) trên
+   nền mực, đặt trên vòng sàn bằng đồng (gợi tấm đồng gắn sàn ở bảo tàng); thẻ giấy da "Hồ sơ PaleoDex · tên" hiện khi
+   rê chuột, chọn bằng bàn phím hoặc khi khách đứng gần (< 9 đơn vị, lớp .is-near do vòng lặp cảnh đặt). Tâm huy hiệu
+   trùng điểm neo trên sàn nên thẻ tên mở sang phải không làm lệch vị trí. */
 body #hotspots .hotspot.hp-marker,
 body.hp-immersive:not(.hp-show-labels) #hotspots .hotspot.hp-marker {
-  visibility: visible; pointer-events: auto; width: 28px; height: 28px; max-width: none; padding: 0; border-radius: 50%;
-  background: radial-gradient(circle at 50% 50%, #fff 0 22%, var(--hp-coral, #ff6036) 23% 58%, #fff 59% 66%, transparent 67%);
-  border: 0; box-shadow: 0 0 0 3px #ff603640, 0 4px 12px #0007; transform: translate(-50%, -50%);
-  animation: hpMarkerPulse 2.4s ease-in-out infinite;
+  --mk: 34px;
+  visibility: visible; pointer-events: auto; display: flex; align-items: center; gap: 9px;
+  max-width: none; overflow: visible; padding: 0; margin: 0; border: 0; border-radius: 0;
+  background: none; box-shadow: none; color: inherit; white-space: nowrap;
+  transform: translate(calc(var(--mk) / -2), -50%);
 }
-body #hotspots .hotspot.hp-marker:hover, body #hotspots .hotspot.hp-marker:focus-visible {
-  background: radial-gradient(circle at 50% 50%, #fff 0 24%, var(--hp-navy, #0b2b4d) 25% 58%, #fff 59% 66%, transparent 67%);
-  transform: translate(-50%, -50%) scale(1.18); animation: none;
+body #hotspots .hotspot.hp-marker:hover, body #hotspots .hotspot.hp-marker:focus-visible { background: none; border: 0; outline: none; }
+/* vòng sàn đồng + gợn sóng chậm (ánh đồng, không dùng màu cam để giữ chất bảo tàng) */
+.hp-marker::before, .hp-marker::after {
+  content: ''; position: absolute; left: calc(var(--mk) / 2); top: 50%; width: 66px; height: 22px; border-radius: 50%;
+  transform: translate(-50%, -18%); pointer-events: none; z-index: -1;
 }
-@keyframes hpMarkerPulse { 0%, 100% { box-shadow: 0 0 0 3px #ff603640, 0 4px 12px #0007; } 50% { box-shadow: 0 0 0 9px #ff603610, 0 4px 12px #0007; } }
-@media (prefers-reduced-motion: reduce) { body #hotspots .hotspot.hp-marker { animation: none; } }
+.hp-marker::before {
+  border: 1.5px solid #d9bd86cc;
+  background: radial-gradient(closest-side, #f3dca455, #b08d5522 62%, transparent 100%);
+  box-shadow: 0 0 0 4px #b08d5522, 0 2px 10px #0008;
+}
+.hp-marker::after { border: 1.5px solid #f3dca4; opacity: 0; animation: hpMkRipple 3.2s ease-out infinite; }
+@keyframes hpMkRipple { 0% { opacity: .85; transform: translate(-50%, -18%) scale(.7); } 70%, 100% { opacity: 0; transform: translate(-50%, -18%) scale(1.55); } }
+/* huy hiệu: viền đồng chải xước (conic) + lòng mực, khắc cúc đá màu ngà */
+.hp-mk-disc {
+  position: relative; flex: none; width: var(--mk); height: var(--mk); border-radius: 50%; border: 2.5px solid transparent;
+  background:
+    radial-gradient(circle at 38% 30%, #4a3424 0%, #2a1c12 55%, #1a110b 100%) padding-box,
+    conic-gradient(from 210deg, #f6e2ae, #a77d3e 18%, #e9cd8e 34%, #7a5a28 52%, #f1d9a0 70%, #94703a 86%, #f6e2ae) border-box;
+  box-shadow: 0 6px 14px #000a, 0 0 0 1px #00000066, inset 0 1px 2px #ffffff22, inset 0 -3px 6px #0007;
+  display: grid; place-items: center; transition: transform .18s ease, box-shadow .18s ease;
+}
+.hp-mk-icon { width: 76%; height: 76%; fill: none; stroke: #efdcb4; stroke-width: 1.35; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 1px 0 #0009); }
+.hp-mk-icon .r { stroke-width: .75; opacity: .8; }
+/* thẻ tên giấy da (nhãn hiện vật) */
+.hp-mk-tag {
+  display: grid; gap: 1px; padding: 6px 12px 7px 11px; border-radius: 3px 10px 10px 3px;
+  background: linear-gradient(180deg, #fbf4e3, #eedfc0); color: var(--hp-navy, #0b2b4d);
+  border: 1px solid #b08d55; border-left: 3px solid #8a6a35; box-shadow: 0 6px 16px #0008;
+  opacity: 0; transform: translateX(-6px); pointer-events: none; transition: opacity .18s ease, transform .18s ease;
+}
+.hp-mk-tag small { font: 600 9.5px/1.2 var(--font-ui); letter-spacing: .14em; text-transform: uppercase; color: #8a6a35; }
+.hp-mk-tag b { font: 600 14px/1.25 var(--font-display); color: var(--hp-navy, #0b2b4d); max-width: 240px; overflow: hidden; text-overflow: ellipsis; }
+.hp-marker:hover .hp-mk-disc, .hp-marker:focus-visible .hp-mk-disc { transform: scale(1.12); box-shadow: 0 8px 18px #000b, 0 0 0 3px #f3dca466, inset 0 1px 2px #ffffff22, inset 0 -3px 6px #0007; }
+.hp-marker:focus-visible .hp-mk-disc { outline: 2px solid var(--hp-coral, #ff6036); outline-offset: 3px; }
+.hp-marker:hover .hp-mk-tag, .hp-marker:focus-visible .hp-mk-tag, .hp-marker.is-near .hp-mk-tag { opacity: 1; transform: none; }
+.hp-marker:hover::after, .hp-marker:focus-visible::after { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hp-marker::after { animation: none; } .hp-mk-disc, .hp-mk-tag { transition: none; } }
 
 /* ---------- 08/12 (Nghia: "đổ màu nền phần thông tin sáng hơn nhưng vẫn giữ phong cách") ----------
    Hồ sơ PaleoDex: nền giấy da sáng (sổ khảo cổ), chữ mực Navy, viền đồng giữ phong cách bảo tàng. Chỉ áp cho hộp thoại hồ sơ. */
@@ -964,8 +1001,47 @@ body .dialog article:has(.hp-dex-grid) .close { background: #fffaf1; color: var(
 .hp-imm-legend small { color: #5d5142; }
 .hp-imm-legend .sw { display: inline-block; width: 12px; height: 12px; margin-right: 8px; vertical-align: -1px; border-radius: 3px; }
 .hp-imm-legend .sw-spec { background: #b9a88a; }
-.hp-imm-legend .sw-human { background: #f6f4ef; border: 1px solid #8f8778; border-radius: 50%; }
+.hp-imm-legend .sw-human { background: linear-gradient(180deg, #e9e4dc 0 50%, #3d5a80 50%); border: 1px solid #8f8778; border-radius: 50%; } /* 08/12: người tham chiếu gốc (áo sáng, quần jean) */
 .hp-imm-legend .sw-pole { background: linear-gradient(90deg, #0B2B4D 50%, #FF6036 50%); }
 .hp-imm-legend .sw-tape { background: #FF6036; height: 4px; vertical-align: 3px; }
 .hp-imm-legend .sw-grid { background: repeating-linear-gradient(90deg, #0B2B4D55 0 1px, transparent 1px 4px), #e2ddd3; }
 @media (max-width: 720px) { .hp-imm-views { top: auto; bottom: 150px; transform: none; grid-template-columns: repeat(3, auto); } .hp-imm-legend { bottom: 220px; max-width: 70vw; } }
+
+/* ---------- 08/12 (Nghia: "PaleoDex phải có sự khác biệt về hiển thị giữa Đã khám phá và chưa khám phá") ----------
+   Đã khám phá: thẻ hồ sơ đầy đủ, viền đồng sáng, dấu niêm cúc đá, nhãn xanh "✓ Đã khám phá".
+   Chưa khám phá: phiếu lưu trữ mờ, viền nét đứt, ổ khoá, tên nhạt, chỉ dẫn phòng cần đến (vẫn bấm để học). */
+.hp-dex-progress p { margin: 0 0 8px; }
+.hp-dex-progress p b { color: var(--brass-light); font-size: 1.15em; }
+.hp-dex-bar { height: 8px; border-radius: 999px; background: #ffffff14; border: 1px solid #b08d5555; overflow: hidden; }
+.hp-dex-bar i { display: block; height: 100%; background: linear-gradient(90deg, #8a6a35, var(--brass-light)); border-radius: inherit; }
+.hp-dex-filters { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 2px; }
+.hp-dex-filters button { padding: 6px 12px; border-radius: 999px; font-size: 12px; }
+.hp-dex-filters button[aria-pressed="true"] { background: var(--brass-light); border-color: var(--brass-light); color: #2a1c12; font-weight: 650; }
+body .dexTile { position: relative; overflow: hidden; }
+body .dexTile .hp-dex-state { font-weight: 700; }
+/* đã khám phá */
+body .dexTile.is-found {
+  background: linear-gradient(160deg, #5a3f2b, #3a281b 70%); border: 1px solid var(--brass-light);
+  box-shadow: inset 0 0 0 1px #f3dca422, 0 4px 14px #0006; padding-right: 58px;
+}
+body .dexTile.is-found .hp-dex-state { color: #9fd3a6; }
+body .dexTile.is-found b { color: #f6e6c2; }
+.hp-dex-seal {
+  position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 2px solid transparent; display: grid; place-items: center;
+  background: radial-gradient(circle at 38% 30%, #4a3424, #1a110b) padding-box, conic-gradient(from 210deg, #f6e2ae, #a77d3e, #e9cd8e, #7a5a28, #f6e2ae) border-box;
+  box-shadow: 0 3px 8px #0008; transform: rotate(-8deg);
+}
+.hp-dex-seal svg { width: 74%; height: 74%; fill: none; stroke: #efdcb4; stroke-width: 1.35; stroke-linecap: round; }
+.hp-dex-seal svg .r { stroke-width: .75; opacity: .8; }
+/* chưa khám phá */
+body .dexTile.is-locked {
+  background: repeating-linear-gradient(135deg, #ffffff06 0 8px, transparent 8px 16px), #221811;
+  border: 1px dashed #7a6a55; box-shadow: none; padding-right: 50px;
+}
+body .dexTile.is-locked b { color: #a99a84; filter: blur(.2px); }
+body .dexTile.is-locked .eyebrow, body .dexTile.is-locked small { color: #8c7f6d; }
+body .dexTile.is-locked .hp-dex-state { color: #c9b48d; font-weight: 600; }
+body .dexTile.is-locked:hover { border-style: solid; border-color: var(--brass); background: #2c1f16; }
+body .dexTile.is-locked:hover b { color: #e6d6b8; }
+.hp-dex-lock { position: absolute; top: 14px; right: 14px; width: 26px; height: 26px; opacity: .7; }
+.hp-dex-lock svg { width: 100%; height: 100%; fill: none; stroke: #b9a888; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
